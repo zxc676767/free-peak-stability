@@ -1,0 +1,1057 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\title[Planar fitting and relaxed energy]{Moving trapezoids, normal traces and relaxed\\
+mixed-volume energy in free-peak stability}
+\date{}
+\begin{document}
+\begin{abstract}
+We determine the sharp free-peak modulus and all asymptotically maximizing
+sequences within an affine class of trapezoidal level sets. The position of
+the vertex enters on the scale of the square root of the deficit. For
+general planar sequences we construct normalized comparison densities
+and obtain their first variation on compact intervals of positive heights.
+In every dimension at least two we factor the limiting normal velocity
+through the supporting covector, even on flat faces. A relaxation of
+the second mixed-volume form gives a sharp two-body lower bound with
+unit-volume polyhedral recovery at every prescribed sequence of scales.
+Exterior interpolation gives an explicit integrated energy bound.
+Nested density levels realize the relaxed energy and the support trace.
+Optimization of the free-peak distance for unrestricted inputs remains open.
+\end{abstract}
+\maketitle
+
+\section{The scale and the two levels}
+We use the class of upper semicontinuous $s$-concave probability densities
+in \tool{ND.Law}, in Euclidean dimension $n\ge2$ with $1+ns>0$.
+Write $M_f=\sup f$, $T(y)=T_s(y)=\int_0^y e^{-sz}\dd z$ and
+$L_f(y)=\{x:f(x)\ge M_fe^{-y}\}$. Define
+\[
+ J_k=\int_0^\infty e^{-y}T(y)^k\dd y,\quad
+ \eg(f)=\sum_{i=1}^n(1+is)^{-2}-\operatorname{Var}_f(\log f),
+ \qquad \del(f)=\sqrt{\eg(f)}.
+\]
+The distance $D_*(f)$ is the infimum of $\frac12\int|f-g|$ over the
+mean-information extremizers. Their positive relative levels have the
+form $p+T(y)D$, where $D$ is a compact convex body containing zero.
+The peak is determined by $M_g |D| J_n=1$ and can vary with $D$.
+We use the two positive roots $u<v$ of
+\[
+ (y-1-\textstyle\sum_{i=1}^n(1+is)^{-1})^2
+     =1+\sum_{i=1}^n(1+is)^{-2}
+\]
+and put $a=T(u)$, $b=T(v)$.
+For a sequence with $0<\eg_j\to0$, write $\del_j=\sqrt{\eg_j}$.
+Let $H_j(y)=(M_{f_j}|L_{f_j}(y)|)^{1/n}$, and denote the secant
+through the two readings by $k_j(T(y)+c_j)$. Eventually $k_j>0$ and
+$c_j\ge0$, with $k_j\to J_n^{-1/n}$ and $c_j^{n+1}=O(\del_j^2)$.
+This follows from \tool{JS.near\_cross}, \tool{JS.slope\_limit}
+and \tool{JS.near\_bound}. All integrals over directions use angular
+measure $\sigma$ for Lebesgue polar coordinates, so the volume formula
+is $|K|=\int \rho_K^n\dd\sigma/n$.
+
+\section{The sharp planar theorem for moving trapezoids}
+In this section $n=2$. Write $\lambda=(1+2s)/2=J_1/J_2$.
+With $Y$ of density $e^{-y}T(y)/J_1$ on $(0,\infty)$ and $R$
+independent uniform on $[0,1]$, let $Z=\lambda T(Y)$ and $W=2RZ$.
+Both variables are atomless and have mean one. For $B=Z,W$ define
+\[
+ \E B\ind_{\{B<q_B(c)\}}=(1+c)/2,\qquad
+ P_B(c)=2\Pr\{B<q_B(c)\}-1-c,\qquad -1<c<1.
+\]
+Use the continuous endpoint values and write $F=P_Z$, $L=P_W$.
+Let $c_*$ be the unique maximizer on $[-1,1]$ of
+$m(c)=\min\{F(c),\sqrt{F(-c)L(-c)}\}$. Put
+\begin{equation}\label{eq:interval}
+ I_s=\left[\frac{F(c_*)}{F(-c_*)},\,\frac{L(-c_*)}{F(c_*)}\right],
+ \qquad C_s^{\rm tr}=\lambda F(c_*).
+\end{equation}
+The quantile construction and uniqueness are supplied by
+\tool{LB.QData\_exists}. Here $c_*<0$, $m(c_*)=F(c_*)>0$
+and $I_s$ is nonempty and contained in $(1,\infty)$.
+
+We specify the family precisely. In coordinates $(x,z)$ put
+\[
+ K_{r,\gamma}(t)=\{0\le x\le t,\ 0\le z\le t+\gamma+(r-1)x\},
+ \qquad r>0,\quad\gamma\ge0.
+\]
+The class $\TEST_s$ comprises the laws with levels
+$K_{r,\gamma}(T(y))-T(y)w$, $w\in K_{r,0}(1)$, and their
+nonsingular affine images with the density Jacobian.
+Every permitted $w$ is realized (\tool{OK.tile\_placed}).
+Interchanging the two ends and rescaling allows $r\ge1$.
+Thus $x=0$ denotes the shorter parallel side of the limiting trapezoid.
+Write $w=(w_0,w_1)$. Neither the coordinates nor the parameters need be fixed
+along a sequence.
+
+\begin{theorem}\label{th:trap}
+For every $s>-1/2$,
+\[
+ \lim_{\varepsilon\downarrow0}\frac{1}{\sqrt\varepsilon}
+   \sup_{f\in\TEST_s,\ \eg(f)\le\varepsilon}D_*(f)=C_s^{\rm tr}.
+\]
+For normalized representatives with $r_j\ge1$ and $0<\eg_j\to0$,
+\begin{equation}\label{eq:class}
+ \frac{D_*(f_j)}{\del_j}\longrightarrow C_s^{\rm tr}
+ \quad\Longleftrightarrow\quad
+ \operatorname{dist}(r_j,I_s)\to0,\qquad w_{0,j}/\del_j\to0 .
+\end{equation}
+There is no further restriction on $w_{1,j}$. If the denominator is
+$\sqrt{\varepsilon_j}$ with $0<\varepsilon_j\to0$ and $\eg_j\le\varepsilon_j$,
+one must in addition have $\eg_j/\varepsilon_j\to1$.
+\end{theorem}
+
+
+\begin{proof}
+Here and below the named lemmas refer to the accompanying Lean
+development. We give the reductions explicitly, in particular the
+argument at a moving vertex.
+
+\emph{Location of the maximizer.}
+Both size-biased laws give mass at most $1/2$ to $(0,1)$.
+For $W$, the integral at fixed $Z$ is
+$Z\min(1,1/(2Z))^2\le1/2$. For $Z$, put $A=1+2s$ and
+$t_*=\log(A)/s$ for $s\ne0$, with $t_*=2$ at zero. Direct integration gives
+\[
+ \E[Z\ind_{\{Z\ge1\}}]=e^{-t_*}(A^2+3A+1)/A^2.
+\]
+For $P(A)=A^2+3A+1$, the function
+$(A-1)\log(2P(A))-2A\log A$ vanishes at one. Its second derivative is
+$(A-1)(2A^2+A+2)/(AP(A)^2)$ and its first derivative at one
+is $\log 10-2>0$. It has the sign of $A-1$.
+Dividing by $A-1$ proves the claim, with the value at one obtained
+directly. The factor $A-1$ changes sign, so retaining its sign in
+this step matters for $s<0$.
+The quantile monotonicity and strict comparison
+in \tool{OK.at\_peak} and \tool{OK.aspect\_strict} now give
+$c_*<0$, $F(c_*)>F(-c_*)$ and $m(c_*)=F(c_*)$.
+The last identity implies the ordering of the endpoints in
+\eqref{eq:interval}.
+
+\emph{The anchored problem.}
+Put $v_r=(1+r)/2$. The level area is $v_rt^2+\gamma t$ and
+$\del=\gamma/(2v_r+(1+2s)\gamma)$, independently of $w$.
+For $w=0$ the three supporting prices at $c=c_*$ are
+$-H,rH,-r^2H$, with $H=F(c)/r$. The two ordinary prices must lie
+in $[-F(-c),F(c)]$ and the negative wall price must be at least
+$-L(-c)$. These requirements reduce to
+\[
+ F(c)\le rF(-c),\qquad rF(c)\le L(-c).
+\]
+Indeed, the ordinary inequalities apply to
+$\E(|d-T(Y)l|-c(d-T(Y)l))$, and the wall inequality applies to the
+integral of this expression over the ray parameter, with the slope
+divided by that parameter nonincreasing. The sharp lower test
+\tool{OK.adapted\_prices} thus gives the required lower bound.
+The matching comparisons in \tool{OK.range\_exact} treat the left
+endpoint separately. Outside the interval, one of these two
+inequalities fails strictly. The two corresponding constructions
+\tool{OK.strict\_price} and \tool{OK.large\_price} give strict upper
+bounds. Joint estimates in $r,\gamma$ at each fixed $r>0$,
+together with the bounds at $0$ and $\infty$, give
+\tool{OK.moving\_iff}. In particular the rate at which $r$ approaches
+an endpoint is unrestricted.
+
+\emph{Arbitrary vertices.}
+For the comparison which cuts a corner, let $H(x)=1+\gamma d+(r-1)x$
+and $0\le\rho\le1$. Replace the fiber $[0,H(x)]$ by its intersection
+with
+\[
+ \rho(\gamma eH(x)-x)\le\gamma e z\le x+\rho(\gamma eH(x)-x).
+\]
+When $\gamma e>0$ the length becomes $\min(H(x),x/(\gamma e))$,
+independently of $\rho$. The cut is split between the two corners to
+admit the prescribed vertex. Both boundaries are affine, and the
+zero-cut case is obtained directly. The estimates in
+\tool{OK.upper\_localV} and the fiber estimates in \tool{OKFold}
+through \tool{OKWallV} retain the same leading price uniformly in the
+split. If necessary, reflect the ends to place the vertex in the
+nearer half. The uniform estimates outside compact aspect ranges
+(\tool{OK.tailsV}) and a finite subcover on the remaining compact
+range give \tool{OK.uniform\_upperV} and \tool{OK.uniform\_gapV}.
+The latter is a strict gap off any given open neighborhood of $I_s$.
+Since $I_s\subset(1,\infty)$, a sequence with $r_j\ge1$ that attains
+the bound must eventually use the shorter end as the nearer one.
+This proves the upper bound and the aspect condition. An anchored
+choice at the left endpoint with deficit exactly $\varepsilon$ yields
+the matching lower bound (\tool{OK.trap\_limit}).
+
+\emph{The vertex scale.}
+Suppose $r\in I_s$ and $k>0$. The following strictly improving
+comparison is the key to necessity. Put $t=T(Y)$. Its price is
+\[
+ \E\{r|A+Bt|+|1-A-rw'-Dt|+|-w'+Et|\}
+\]
+under the mass constraint
+\[
+ 1-(r+1)A-(r+1)w'=(rB+D-E)J_2/J_1.
+\]
+Here $A>0$, $w'\ge0$, $A+rw'<1$, $B<0$, $D\ge0$ and
+$0\le E<k$. The price can be made strictly less than $F(c_*)$.
+In fact blend the non-strict comparison at $r$ with the reflected
+ordinary comparison at $1/r$. The latter has a strict gain because
+$r^{-1}F(-c_*)<F(c_*)$. The mass constraint is affine and the price
+convex in the parameters. A small positive weight preserves the gain
+and makes $E<k$. Perturb into the indicated strict inequalities
+(\tool{OK.pair\_fit}). The shell identity in \tool{OK.seg\_shell}
+and the integrated error estimate in \tool{OK.pair\_local} now give
+a strict gap for $k\gamma\le w_0\le1/2$, uniform in a neighborhood of
+$r$. Compactness gives this gap near the whole closed interval,
+including when it consists of a single point. As $\gamma/\del$ stays
+bounded there, saturation forces $w_0=o(\del)$.
+
+Conversely, compression of the fibers to a common lower endpoint
+cannot increase distance to the extremal class. Indeed interval
+compression increases every intersection length, and compressing
+a homothetic family preserves homothety. The resulting comparison
+with the anchored law loses at most $2w_0$ in $D_*$, by
+\tool{OK.Placed.close\_any}. This proves sufficiency by the anchored
+limit. Finally the budget quotient is the product of the actual
+quotient and $\sqrt{\eg_j/\varepsilon_j}$. The uniform upper bound
+and positivity of $C_s^{\rm tr}$ force both factors to saturate.
+The zero-deficit case has $D_*=0$ and cannot persist along a saturating
+sequence.
+\end{proof}
+
+
+\section{A common comparison density in the plane}
+
+Write $m_j=k_j/M_{f_j}^{1/2}$. Apply the same area-preserving linear
+map $e_j$ and translation $o_j$ to the two sets
+$L_{f_j}(u)/(m_j(a+c_j))$ and $L_{f_j}(v)/(m_j(b+c_j))$,
+obtaining $A_j,B_j$. Put $C_j=(A_j+B_j)/2$. In this section $h_D$
+is the support function of $D$ and $V$ is mixed area, with $V(D,D)=|D|$.
+
+\begin{proposition}\label{prop:chart}
+One can choose the maps and a subsequence so that $C_j\to K$ in
+Hausdorff distance, $|K|=1$, $|C_j|=1+O(\del_j^2)$ and, for suitable
+vectors $w_j$,
+\[
+ U_j(p)=\frac{h_{A_j}(p)-h_{B_j}(p)-2p(w_j)}{2\del_j}
+       \longrightarrow U(p)
+\]
+locally uniformly on the dual space. The limit is continuous and
+positively homogeneous. In each radial chart centered in $\operatorname{int}K$
+the limiting normal displacement coincides almost everywhere with
+$U$ evaluated at the normalized supporting covector.
+\end{proposition}
+
+\begin{proof}
+We detail why the normal convergence extends to moving covectors.
+The affine compactness and transport theorem
+\tool{LU.support\_compactness} gives the displayed volume bounds and
+a trace at moving supporting covectors. In area coordinates let $b_D$
+be the two upper coordinate extrema of a body, and $s_D$ the sum of
+the coordinate widths. For each $\|p\|\le1$ there is a test body $P_p$
+such that $2V(D,P_p)=h_D(p)-p(b_D)+s_D$. The balanced measure consists
+of the atom $p$ and coordinate contributions with nonnegative
+coefficients. Translation cancels because its first moment is zero.
+Apply the mixed-area Cauchy inequality to the signed difference
+$P_p-P_q$. For
+\[
+ R_j(p)=
+ \frac{h_{A_j}(p)-p(b_{A_j})-h_{B_j}(p)+p(b_{B_j})}{2\del_j}
+\]
+this yields $|R_j(p)-R_j(q)|^2\le C\|p-q\|$ with a common $C$
+(\tool{OA.sharp}, \tool{OA.holder}).
+Here $V(A_j,B_j)-1=2(|C_j|-1)$ and the widths are uniformly bounded.
+Extract on a countable dense set, then extend uniformly by the estimate.
+The remaining discrepancy is linear. If its coefficient were unbounded,
+normalize and extract a unit direction. Convergence on the radial trace
+would force almost all limiting normals to annihilate that direction.
+The separating lemma \tool{OA.separating} rules this out. A final
+finite-dimensional extraction proves the claim (\tool{OA.planar}).
+\end{proof}
+
+Fix $z\in\operatorname{int}K$, write $G=K-z$, $G_j=C_j-z$,
+and put $p=p(\omega)=\nu_{K,z}(\omega)$ with
+$p(\rho(\omega)\omega)=h_G(p)=1$.
+Only almost-everywhere statements use this choice. For the geometric
+contact condition below all covectors, including those at corners, enter.
+Let
+\[
+ L_j=-\frac{a+b+2c_j}{b-a},\quad
+ B'_j=\frac{2(a+c_j)(b+c_j)}{b-a},\qquad
+ x_j=o_j-z-L_j w_j .
+\]
+The nesting of the original levels implies
+\begin{equation}\label{eq:contact}
+ p(x_j)\le h_{G_j}(p)+\del_jL_jU_j(p)\quad\text{for all }p.
+\end{equation}
+Indeed after clearing $b-a$ this is just monotonicity of the raw support
+values at $u,v$. The right side is bounded on the unit sphere, so
+$x_j\to x\in G$ after extraction.
+Write $L_0=-(a+b)/(b-a)$ and $B'_0=2ab/(b-a)$.
+
+For $t=T(y)>0$ let $\widehat L_j(y)$ be the intersection of the raw
+support half-spaces with thresholds interpolated at $t$ from $a,b$.
+The definition uses the same affine formula outside $[a,b]$, where
+the thresholds may fail to be a support function. Let $V_0$ be any
+continuous positively homogeneous function of covectors such that
+\begin{equation}\label{eq:admit}
+ V_0(p)\ge L_0 U(p)\qquad\text{whenever }p(x)=h_G(p).
+\end{equation}
+Set $J(V_0)=\int\rho^2 V_0(p)\dd\sigma$. For any $r\in\R$
+and vector $\xi$ put $l=-\tfrac12\{(1+2s)r+J(V_0)\}$ and define
+\[
+ \Psi(t)=\int\rho^2\abs{
+  (L_0+B'_0/t)U(p)-V_0(p)
+  -(l+r/t)(h_G(p)-p(x))-p(\xi)/t}\dd\sigma.
+\]
+\begin{theorem}\label{th:fit}
+There are normalized mean-information extremizers $g_j$ with
+$\log(M_{g_j}/M_{f_j})=T_{-s}^{-1}(c_j)+r\del_j$ such that
+\begin{equation}\label{eq:compact}
+ \frac{|\widehat L_j(y)\mathbin\triangle
+   \{g_j\ge M_{f_j}e^{-y}\}|}{m_j^2(T(y)+c_j)^2\del_j}
+   \longrightarrow\Psi(T(y))
+\end{equation}
+uniformly on every compact subset of $0<y<\infty$.
+\end{theorem}
+
+\begin{proof}
+Define the Wulff set $S_j$ by the thresholds
+\[
+ h_{G_j}+\del_j V_j,\qquad
+ V_j(p)=\max\left(V_0(p),\frac{p(x_j)-h_{G_j}(p)}{\del_j}\right).
+\]
+Then $x_j\in S_j$. For any $p_j\to p$ off the contact set the second
+branch eventually lies below the first. At contact it is bounded above
+by $L_j U_j(p_j)$ by \eqref{eq:contact}. Use \eqref{eq:admit}.
+Thus $V_j(p_j)\to V_0(p)$ even at a moving contact.
+For uniformly bounded perturbations $d_j$ on the unit sphere
+converging at all moving covectors, the radial derivative of the Wulff
+set at a direction with unique normal is $\rho\,d(p)$.
+To see this, bound its radius using the old active normal and bound
+the old radius using the new one. Compactness and uniqueness force both
+normals to the same limit. Inradius control bounds the radial difference
+quotient uniformly. Integration of the signed derivative gives
+$|S_j|=1+\del_jJ(V_0)+o(\del_j)$.
+For the symmetric difference of two perturbations the same reasoning
+integrates the absolute difference of the two derivatives
+(\tool{OD.Sweep.signed\_limit}, \tool{OD.Sweep.two}).
+
+Put $\tau_j=T_{-s}^{-1}(c_j)+r\del_j$ and
+\[
+ \lambda_j=\{k_j^2 e^{(1+2s)\tau_j}J_2 |S_j|\}^{-1/2},
+ \quad D_j=m_je_j^{-1}(S_j-x_j),\qquad
+ P_j=m_je_j^{-1}(B'_jw_j+\del_j\xi).
+\]
+Choose the density having peak $M_{f_j}e^{\tau_j}$ and relative
+levels $P_j+T(y)e^{s\tau_j}\lambda_jD_j$.
+The mass is exactly one by the definition of $\lambda_j$.
+At the common threshold in \eqref{eq:compact} its level is therefore
+\[
+ P_j+\lambda_j\{t+T_{-s}(\tau_j)\}D_j,\qquad y>-\tau_j .
+\]
+Below this logarithmic cutoff the level is empty.
+For $r=0$ the scalar mass factor without $|S_j|$ equals
+$1+o(\del_j)$: the secant mass differs from one by
+$O(\del_j^2)$ and the missing cap has mass $O(c_j^3)$
+(\tool{OD.amount\_limit}). Consequently
+\[
+ (\lambda_j-1)/\del_j\to l,\qquad
+ \lambda_j\{T_{-s}(\tau_j)-c_j\}/\del_j\to r .
+\]
+In coordinates divided by $m_j(t+c_j)$ and mapped by $e_j$, add
+$o_j-z-(L_j+B'_j/(t+c_j))w_j$.
+The reconstructed set now has thresholds
+$h_{G_j}+\del_j(L_j+B'_j/(t+c_j))U_j$.
+The comparison has the form
+$(1+\del_j\alpha_j)S_j+\del_j(\xi/(t+c_j)-\alpha_j x_j)$
+where $\alpha_j\to l+r/t$. This proves \eqref{eq:compact} by the
+two-perturbation formula. Every calculation holds along arbitrary
+$y_j\to y>0$. The subsequence criterion for compact uniform convergence
+finishes the proof (\tool{OD.fitted}, \tool{OD.Samples.uniform}).
+\end{proof}
+
+
+\subsection{Passage to the full height integral}
+The next argument is an analytical continuation of Theorem~\ref{th:fit}.
+We state its verification status separately. The Lean proof establishes
+the compact-height formula and the exact normalization above. The
+uniform geometric sandwich used below is a paper argument.
+
+\begin{proposition}[A trial bound for all heights]\label{prop:trial}
+For each fixed admissible triple $(V_0,r,\xi)$ the constructed
+comparison satisfies
+\begin{equation}\label{eq:integral}
+ \lim_j\frac{\TV(f_j,g_j)}{\del_j}
+  =\frac{1}{2J_2}\int_0^\infty e^{-y}T(y)^2\Psi(T(y))\dd y.
+\end{equation}
+Consequently the infimum of the right side over these triples bounds
+$\limsup_j D_*(f_j)/\del_j$ from above on the extracted subsequence.
+\end{proposition}
+\begin{proof}
+Put $q=t+c_j$ and $d=C\del_j(1+t)$ for a sufficiently large
+constant independent of $y>0$ and all sufficiently large $j$.
+Use the common coordinates of the preceding proof, multiplied by $q$.
+The reconstructed set has thresholds
+$q h_{G_j}+\del_j(qL_j+B'_j)U_j$.
+For unit covectors the second term is bounded by $C_1\del_j(1+t)$.
+The comparison, when nonempty and away from the cutoff, is the image of
+$S_j$ by
+\[
+ w\longmapsto(q+\del_j b_j)w+\del_j(\xi-b_jx_j),
+ \qquad b_j=q(\lambda_j-1)/\del_j+
+       \lambda_j(T_{-s}(\tau_j)-c_j)/\del_j .
+\]
+Here $|b_j|\le C_2(1+t)$, and $V_j$ is uniformly bounded on the
+unit sphere by \eqref{eq:contact}. The image therefore has defining
+thresholds within $C_3\del_j(1+t)$ of $q h_{G_j}$.
+Since $G_j$ contain a common ball about zero, both sets lie in
+$(q+d)G_j$, and both contain $(q-d)G_j$ when $q>d$.
+Indeed in this last case the comparison scale is positive. If the
+comparison is empty, $q\le\del_j|b_j|$, covered by the other case.
+The single cutoff height may be omitted from the integral.
+
+Returning to physical area, the symmetric difference is bounded by
+\[
+ m_j^2 |G_j|\big((q+d)^2-(q-d)_+^2\big)
+ \le 4 m_j^2 |G_j|\,d(q+d).
+\]
+After multiplying by $M_{f_j}e^{-y}/\del_j$, this has the integrable
+majorant $C_4 e^{-y}(1+T(y))^2$ since $1+2s>0$.
+For $y\le0$ only the comparison can contribute to the reconstructed
+cost. The interval has length at most $(\tau_j)_+$ and the scaled
+area is $O((\tau_j)_+^2)$ throughout. The contribution after division
+by $\del_j$ is $O((c_j+\del_j)^3/\del_j)=o(1)$.
+Now use dominated convergence, $M_{f_j}m_j^2=k_j^2\to1/J_2$,
+and the $O(\del_j^2)$ reconstruction error of \tool{NA.local\_bound}.
+The same subsequence and limit data serve all fixed triples, so one can
+take the infimum after the limit superior.
+\end{proof}
+
+\subsection{Which equalities are detected by mixed area?}
+For a convex summand $P$ of a nonnegative multiple of $K$, let
+\[
+ R(P)=\lim_j\frac{V(A_j,P)-V(B_j,P)}
+ {\del_j\{(a+c_j)^{-1}-(b+c_j)^{-1}\}} .
+\]
+The support convergence proves existence simultaneously in the sense
+that a single subsequence works for every fixed $P$.
+By the mixed-area dual estimate and passage to the limit,
+\begin{equation}\label{eq:mixed}
+ |R(P)|\le\sqrt{V(K,P)^2-|P|}.
+\end{equation}
+The formal statement \tool{OC.bound} uses \tool{LH.Summand}.
+For the tests $P,J$ at $-1<c<1$ impose
+\[
+ V(K,P)=F(c),\quad P+J=(F(c)+L(-c))K,\quad
+ V(J,P)\le (F(c)+F(-c))V(J,K).
+\]
+For $d=\pm1$, $dR(P)=m(c_*)$ holds exactly when
+$c=c_*$, $|P|=0$, and for every such summand $Q$ of a multiple of $K$,
+\[
+ dR(Q)=\frac{V(K,P)V(K,Q)-V(P,Q)}{F(c_*)}.
+\]
+Indeed the length in \eqref{eq:mixed} is bounded by $m(c)$ by the
+three constraints. Equality forces the unique maximizing parameter
+and zero area. Polarize the nonnegative quadratic defect on the span
+of the summands to obtain the displayed identity. Conversely take
+$Q=P$. Positive mixed area excludes a point, so $P$ is a nondegenerate
+segment (\tool{OC.rigidity}, \tool{OC.shape}).
+A mixed-area equality leaves the position $x$ undetermined.
+In fact \tool{OK.optimizer\_separation} gives equal mixed readings and
+equal deficits for two laws, one attaining the trapezoid coefficient
+asymptotically and one staying strictly below it. This is why
+\eqref{eq:admit} and the vertex scale in \eqref{eq:class} are retained.
+
+
+\section{Arbitrary dimension and the normal factor}
+
+Take $n=m+2$. In an interior chart we translate the limiting body
+so that $0\in\operatorname{int}K$. Write $\nu_C(\omega)$ for the
+supporting covector with $h_C(\nu_C)=1$ at $\rho_C(\omega)\omega$
+where this covector is unique. The exceptional set is angular null.
+The two bodies below are ordered with the upper-height level first
+and the lower-height level second.
+
+Let $S_j,T_j$ have volume one, $C_j=(S_j+T_j)/2$ and
+$S_j,T_j\to K$. Set
+\[
+ d_j(\omega)=2-\frac{\rho_{S_j}(\omega)+\rho_{T_j}(\omega)}
+                         {\rho_{C_j}(\omega)},\qquad
+ f_j^N(\omega)=\frac{(h_{T_j}-h_{S_j})(\nu_{C_j}(\omega))}{2\del_j}.
+\]
+We use the following conditions, spelled out in \tool{OP.Aligned}.
+The steps are positive and tend to zero, the origin is eventually
+interior to all three bodies, $|C_j|-1=O(\del_j^2)$,
+$\int d_j\dd\sigma=O(\del_j^2)$, and $f_j^N\to f^N$ strongly
+in $L^2(\sigma)$. The loss $d_j$ is nonnegative by radial inclusion.
+
+\begin{theorem}\label{th:normal}
+For any density sequence as in Section 1, the normalized two levels
+admit common volume-preserving linear maps, translations and opposite
+displacements such that, on a subsequence, the above conditions hold
+in every interior chart. If $W$ denotes the trace of the limiting
+displacement in that chart, there exists a measurable $U$ with
+\[
+ U\in L^2((\nu_K)_\#\sigma),\qquad
+ f^N(\omega)=\nu_K(\omega)(W(\omega))=U(\nu_K(\omega))
+ \quad\text{for almost every }\omega .
+\]
+Here $U$ may depend on the chart. The subsequence is common to the charts.
+\end{theorem}
+
+\begin{proof}
+We describe the steps of \tool{LU.aligned\_compactness} and
+\tool{OP.factorization}. Affine compactness and the scaled transport
+estimates first give an $L^2$ trace of displacement and convergence
+in $L^1$ of the midpoint support readings. Translating by the
+opposite displacements preserves the midpoint. The translated
+endpoints converge to the same body and the integrated loss of the
+radial chord is quadratic. Comparing supports to the two radial
+readings gives the strong square-integrable version
+(\tool{OPNormalL2}, \tool{OPStrong}, \tool{OPAligned}).
+
+The factorization requires a common full measure set on which any
+two points with the same normal have the same value. A statement
+for almost every pair in product measure would not suffice.
+Lift the readings to a shell by making them constant on rays.
+For a fixed target point, select its metric projection on the
+exposed face of the observed normal. Approximate this selection by
+maximizers of linearly tilted strictly concave functions on finite
+cells. The interpolation from a shell point towards its selected
+point has controlled compression for each fixed interior parameter.
+The support oscillation estimate on these cells and the quadratic
+radial loss imply invariance of the limiting reading under the
+interpolation. The finite approximation and passage to the limit
+are given in \tool{OPBasePlan}, \tool{OPPhysical} and their imports.
+
+For a countable sequence of interpolation times, Fubini gives a
+single conull set of starting points for which the invariance holds
+for almost every target. If two starting points on the same shell
+level have the same normal, their projected targets range over the
+same exposed face. Interpolating sufficiently far towards relative
+interior points produces overlapping relative open sets. Null
+exceptions can be avoided in that intersection by the projection
+lemma in \tool{OPFill}. This proves equality of the lifted readings
+(\tool{OP.fibre}). Passing back to the sphere gives the required
+conull set. Separate the images of complementary measurable level
+sets under the normal map by Borel sets, and apply measurable
+factorization. The pushforward identity proves the stated $L^2$
+bound. No absolute continuity of the normal distribution is used.
+\end{proof}
+
+\section{Sharp relaxation for two bodies}
+
+For a body $Y$ and $g=h_D-h_C$, take the mixed-volume derivatives
+$V_1(Y,g)=nV(Y[n-1],g)$ and
+$V_2(Y,g)=n(n-1)V(Y[n-2],g,g)$ by multilinear extension.
+Define
+\[
+ Q_Y(g)=\left(\frac{V_1(Y,g)}{n|Y|}\right)^2
+          -\frac{V_2(Y,g)}{n(n-1)|Y|}.
+\]
+The relaxation is
+\begin{equation}\label{eq:relaxed}
+ E_K(f^N)=
+ \lim_{\epsilon\downarrow0}
+ \inf\left\{Q_Y(h_D-h_C):
+ \begin{array}{l}
+  d_H(Y,K)<\epsilon,\quad 0\in\operatorname{int}Y,\\
+  \|(h_D-h_C)\circ\nu_Y-f^N\|_{L^2(\sigma)}^2<\epsilon
+ \end{array}\right\}.
+\end{equation}
+Here $Y,C,D$ range over compact convex bodies with interior.
+The formal definition uses the supremum of all certified lower
+bounds, with finiteness for aligned data proved in \tool{OR.attain}.
+It is important that $Y$ is allowed to move.
+
+\begin{theorem}\label{th:recover}
+For any aligned sequence, $0\le E=E_K(f^N)<\infty$. For $0<t<1$,
+\begin{equation}\label{eq:lsc}
+ \liminf_j\frac{|(1-t)S_j+tT_j|-1}{(2\del_j)^2}
+       \ \ge\ \frac{n(n-1)}2\,t(1-t)E .
+\end{equation}
+For every prescribed $\eta_j>0$ tending to zero, there are unit-volume
+polytopes $P_j,Q_j$ aligned with the same $K,f^N$ at steps $\eta_j/2$.
+The same sequence works for every fixed $0<t<1$. With
+$Y_j=(1-t)P_j+tQ_j$ one has
+\[
+ \frac{(h_{Q_j}-h_{P_j})\circ\nu_{Y_j}}{\eta_j}
+       \longrightarrow f^N\ \text{in }L^2(\sigma),
+ \qquad
+ \frac{|Y_j|-1}{\eta_j^2}\longrightarrow\frac{n(n-1)}2t(1-t)E .
+\]
+\end{theorem}
+
+\begin{proof}
+The proof has four steps. We describe the normalization in detail,
+since convergence of the two volumes alone would leave a first-order
+error.
+
+\emph{Finite tests.} The threshold formulation of \eqref{eq:relaxed}
+is equivalent to testing the ridge form on polytopes $A,B$ close to
+$K$, at an interior base $(1-t)A+tB$, with
+$g=(h_B-h_A)/\eta$ and $\eta$ small. In one direction the common
+normal fan and the first and second volume derivatives identify the
+ridge form with $Q$. In the other direction approximate the base and
+the two bodies defining the support difference by polytopes. Add
+small positive Minkowski multiples of the two approximations to the
+same approximating base. The divided support difference survives
+unchanged. At regular rays the moving covectors converge and the
+errors pass by domination. Continuity of the coefficients of the
+volume polynomial then proves the equivalence
+(\tool{OQ.finite\_iff}).
+
+\emph{Lower estimate.} For parameters in $[\kappa,1-\kappa]$ the
+strong midpoint trace transfers to the corresponding moving
+covectors (\tool{OR.transfer}). The comparison of radial readings
+uses a small oscillation parameter $r$. Then the integrated error is
+bounded by the midpoint error times $3/\kappa^2$, a constant
+times $r\int d_j/\del_j^2$, and $3r^2\|f^N\|_2^2$.
+First let $j$ tend to infinity, then let $r$ decrease to zero.
+Every lower threshold below $E$ now applies to the curvature along
+compact interior subintervals. Indeed, writing
+$Y(t)=(1-t)S_j+tT_j$ and $R(t)=|Y(t)|^{1/n}$, one has
+\[
+ -R''(t)=(n-1)R(t)Q_{Y(t)}(h_{T_j}-h_{S_j}).
+\]
+Integration against the nonnegative Dirichlet Green kernel on an
+interior subinterval, with endpoint values bounded below by one,
+and exhaustion of $(0,1)$ prove \eqref{eq:lsc}. The integral of the
+kernel on the full interval is $t(1-t)/2$. Passing from radius to
+volume contributes the factor $n$. This is \tool{OR.sharp}.
+At $t=1/2$ the assumed quadratic bound gives finiteness of $E$.
+
+\emph{Recovery at prescribed scales.} For any threshold strictly above the supremum, the corresponding
+lower bound fails.
+Use the resulting support differences, approximate by polytopes as
+above and shrink the pair around the base. Keeping the approximation
+fixed first gives uniform control for all sufficiently small positive
+steps. A diagonal selection along $\eta_j$ gives the required
+polyhedral trials, with the divided supports and the ridge energies
+converging along every moving interior parameter. Integration gives
+the homogeneous chord deficit with leading coefficient $E$
+(\tool{OR.recovery}, \tool{OR.Recovery.gap\_limit}).
+
+\emph{Removing volume drift.} The first variation on an aligned pair
+of equal volumes gives
+$\int \rho_K^n f^N\dd\sigma=0$
+(\tool{OR.variation}, \tool{OR.drift\_zero}).
+For the recovered endpoints with volume radii $\alpha_j,\beta_j$,
+the first variation consequently gives
+$(\beta_j-\alpha_j)/\eta_j\to0$.
+Dividing each body by its own volume radius thus changes the
+limiting trace by zero. The interpolated normalized body is a
+homothety of the old interpolation at parameter
+\[
+ \frac{t/\beta_j}{(1-t)/\alpha_j+t/\beta_j}.
+\]
+The uniform statements before normalization apply at this moving
+parameter. The first-order trace and normalized volume excess
+therefore survive simultaneously
+(\tool{OR.Recovery.true\_trace}, \tool{OR.Recovery.excess\_limit}).
+The midpoint value supplies the quadratic bound for the new sequence,
+which is again aligned by \tool{OR.prepare}. This proves
+\tool{OR.aligned\_matching}.
+\end{proof}
+
+
+\section{What the density deficit pays for}
+
+For $t=T(y)$ define
+\[
+ H(t)=\begin{cases}
+ (a-t)(b-a)/a,&t<a,\\
+ (b-t)(t-a)/t,&a\le t\le b,\\
+ (t-b)(b-a)/b,&t>b ,
+ \end{cases}\qquad q(y)=(y-u)(y-v).
+\]
+Put
+\begin{equation}\label{eq:weight}
+ B(y)=\frac{2n(n-1)ab}{J_n(b-a)^2}\,
+       e^{-y}|q(y)|T(y)^{n-1}H(T(y)),\qquad I=\int_0^\infty B(y)\dd y .
+\end{equation}
+This gives an unconditional estimate on the relaxed energy of the
+trace extracted from densities. To describe equality let
+\[
+ b_j(y)=
+ \frac{e^{-y}|q(y)|}{\eg_j}
+   \abs{H_j(y)^n-k_j^n(T(y)+c_j)^n},
+ \qquad o_j^*=\frac{uv\,c_j^{n+1}}{(n+1)J_n\eg_j}.
+\]
+
+\begin{theorem}\label{th:budget}
+On the subsequence of Theorem~\ref{th:normal}, in each interior chart,
+the value $E=E_K(f^N)$ of Theorem~\ref{th:recover} satisfies
+\[
+ 0<I<\infty,\qquad IE\le1,\qquad
+ \|b_j-EB\|_{L^1(0,\infty)}+o_j^*\longrightarrow1-IE .
+\]
+In particular $IE=1$ if and only if $b_j\to EB$ in $L^1$ and
+$c_j^{n+1}/\eg_j\to0$.
+\end{theorem}
+\begin{proof}
+On $u<y<v$, interpolation of the normalized endpoints uses the
+limiting coefficient $\alpha=a(b-t)/((b-a)t)$ for the lower-height
+level. Theorem~\ref{th:recover} gives a lower bound for $b_j$ there
+with density
+\[
+ 4e^{-y}|q(y)|t^n J_n^{-1}\,
+      \frac{n(n-1)}{2}\alpha(1-\alpha) E=B(y)E.
+\]
+For the tails, the profile is concave in $t$ and its difference from
+the secant vanishes at $a,b$. Bound the exterior slopes by an interior
+chord ending at the corresponding anchor. Pass to the lower limit for
+that chord, then send its interior endpoint to the anchor. This gives
+the two one-sided tangent factors in $H$. Conversion from profile to
+volume uses the divided difference of the $n$th power at the common
+limit $tJ_n^{-1/n}$. Thus $\liminf b_j\ge EB$ almost everywhere
+(\tool{OP.all\_bills}). Positivity holds on the middle interval and
+integrability follows from $1+ns>0$. The scalar deficit identity
+\tool{JS.budget} gives $\int b_j+o_j^*\to1$.
+Dominated convergence applied to $(EB-b_j)_+\le EB$ proves the
+remainder formula by $|b_j-EB|=b_j-EB+2(EB-b_j)_+$. The constant
+in front of $c_j^{n+1}/\eg_j$ is strictly positive. The formal
+chain \tool{OS.sequence} uses \tool{OR.attain} and
+\tool{OQ.finite\_iff} to insert the same relaxed value in the
+remainder and the recovery statement.
+\end{proof}
+
+
+\section{The quadratic weight on the two outer intervals}
+
+There is a stronger conclusion than the tangent estimate of
+Theorem~\ref{th:budget}. It uses the inclusion of bodies before taking
+volumes. Define
+\begin{equation}\label{eq:bar}
+ \overline B(y)=\frac{2n(n-1)ab}{J_n(b-a)^2}
+ e^{-y}|q(y)|T(y)^{n-2}|(T(y)-a)(T(y)-b)|,\qquad
+ \ell=\frac1a-\frac1b.
+\end{equation}
+
+\begin{theorem}\label{th:bar}
+Under the hypotheses of Theorem~\ref{th:budget},
+\[
+ \int_0^\infty\overline B(y)\dd y=\frac4{\ell^2},\quad
+ 4E\le\ell^2,\quad
+ \|b_j-E\overline B\|_1+o_j^*\longrightarrow1-\frac{4E}{\ell^2}.
+\]
+In particular $4E=\ell^2$ if and only if $b_j\to E\overline B$
+in $L^1$ and $c_j^{n+1}/\eg_j\to0$. The older inequality $IE\le1$
+is always strict.
+\end{theorem}
+
+\begin{proof}
+Fix $y>0$ with $t=T(y)$ outside $[a,b]$. We write $S_j$ for the
+normalized level at the farther anchor, $A_j$ for the nearer one.
+Their order is that of Section 4 on the left and reversed on the
+right. Write $f$ for the corresponding trace, thus $f=f^N$ on the
+left and $f=-f^N$ on the right. Exchanging the two support functions
+in \eqref{eq:relaxed} preserves $Q$ and changes the sign of the trace,
+so the value $E$ is the same. Put
+\[
+ \beta_j=\frac{H_j(y)}{k_j(t+c_j)},\qquad
+ \alpha_j=\begin{cases}
+ \dfrac{(b-a)(t+c_j)}{(b-t)(a+c_j)} & t<a,\\[6pt]
+ \dfrac{(b-a)(t+c_j)}{(t-a)(b+c_j)} & t>b .
+ \end{cases}
+\]
+Eventually $0<\beta_j\le1$ by concavity, and
+$\alpha_j\to\alpha\in(0,1)$.
+In fact $1-\beta_j=O(\del_j^2)$ for this fixed $y$ by
+\tool{JS.near\_radius}, since the secant tends to
+$tJ_n^{-1/n}>0$. The constant may depend on $y$.
+
+Apply the same linear map to the level at $y$ and divide by its
+secant spatial scale $M_{f_j}^{-1/n} k_j(t+c_j)$. A translation gives
+a body $R_j$ such that
+\begin{equation}\label{eq:contain}
+ (1-\alpha_j)S_j+\alpha_j R_j\subset A_j,\qquad |R_j|=\beta_j^n .
+\end{equation}
+Indeed the unnormalized coefficient of the outer level in the
+interpolation is $(b-a)/(b-t)$ on the left and $(b-a)/(t-a)$ on
+the right. Rescaling gives precisely $\alpha_j$. The translation of
+$R_j$ is uniquely specified by making the weighted average of the
+two translations equal the one used for $A_j$.
+The support of $R_j$ is bounded above by
+$(h_{A_j}-(1-\alpha_j)h_{S_j})/\alpha_j$, which converges uniformly
+on the unit sphere to $h_K$. Thus the bodies are bounded and every
+Hausdorff cluster point lies in $K$ and has volume one. A proper
+closed convex subset of $K$ has smaller volume. Consequently
+$Y_j=R_j/\beta_j\to K$.
+
+
+\emph{Preservation of the trace.}
+Abbreviate $\rho_{S_j},\rho_{A_j},\rho_{Y_j}$ by $r,h,v'$ for the
+next calculation. They converge uniformly to $\rho_K$, bounded away
+from zero. For the original pair the difference of the support and
+relative radial readings is bounded in absolute value by
+$d_j/(2\del_j)$. This follows by evaluating both supports at the
+midpoint normal and using their sum, which is two. Since
+$\|d_j\|_\infty=o(1)$ and $\|d_j\|_1=O(\del_j^2)$, multiplication
+by the midpoint radius gives
+\[
+ \frac{h-r}{2\del_j}\longrightarrow \rho_K f
+       \quad\text{strongly in }L^2(\sigma).
+\]
+Set $z=r+(h-r)/\alpha_j$. By \eqref{eq:contain} we have
+$z\ge\beta_jv'$. On a fixed compact subinterval of $(0,\infty)$
+containing all these radii, Taylor expansion at $r$ gives
+\[
+ z^n\le r^n+(h^n-r^n)/\alpha_j+C(h-r)^2 .
+\]
+The same estimate follows from Bernoulli's inequality for $h^n$
+and a quadratic upper estimate for $z^n$ (\tool{OW.extrapolate}).
+All three unit bodies have radial $n$th moment $n$. Consequently
+for a fixed common positive lower radius $r_0$,
+\[
+ r_0^{n-1}\int(z-\beta_j v')^2\dd\sigma
+ \le \|z-\beta_jv'\|_\infty
+    \left(n(1-\beta_j^n)+C\int(h-r)^2\dd\sigma\right)
+ =o(\del_j^2).
+\]
+Using $1-\beta_j=O(\del_j^2)$ gives the required outer trace
+\[
+ \frac{v'-r}{2\del_j/\alpha_j}\longrightarrow\rho_K f
+          \quad\text{in } L^2(\sigma).
+\]
+
+\emph{Midpoint control.}
+Let $w_j=1-\alpha_j+\alpha_j\beta_j$ and
+$\theta_j=\alpha_j\beta_j/w_j$. By \eqref{eq:contain}, the volume
+radius at $\theta_j$ on the chord from $S_j$ to $Y_j$ is at most
+$1/w_j=1+O(\del_j^2)$. Its excess above one is concave, nonnegative
+and at least $2\min(\theta_j,1-\theta_j)$ times the midpoint excess.
+Thus the midpoint volume is $1+O(\del_j^2)$.
+The radial convergence just proved and this midpoint bound imply
+alignment with step $\del_j/\alpha_j$ (\tool{OV.prepare}).
+Indeed the radial chord lies inside the midpoint, and the difference
+between the average of the two $n$th powers and the $n$th power of
+the average is at most a constant times the squared radial difference.
+The midpoint bound then gives integrated loss $O(\del_j^2)$, and
+uniform decay of the loss gives the strong support trace as above.
+
+
+\emph{Cost of contraction.}
+Let $P_j=(1-\theta_j)S_j+\theta_jY_j$ and
+$D_j=1-|w_jP_j|\ge0$. The exact accounting is
+\[
+ \frac{1-w_j^n}{\del_j^2}
+ =\frac{4w_j^n}{\alpha_j^2}
+   \frac{|P_j|-1}{(2\del_j/\alpha_j)^2}+\frac{D_j}{\del_j^2}.
+\]
+The divided difference of the $n$th power at $1,w_j$ tends to $n$,
+and $1-w_j=\alpha_j(1-\beta_j)$. The moving-parameter version of
+\eqref{eq:lsc} (\tool{OP.sharp\_moving}) applies since
+$\theta_j\to\alpha$. Thus
+\begin{equation}\label{eq:contraction}
+ \liminf_j\frac{1-\beta_j}{\del_j^2}
+ \ \ge\ 2(n-1)\frac{1-\alpha}{\alpha^2} E .
+\end{equation}
+The quotient on the left converges to the right side precisely when
+$D_j=o(\del_j^2)$ and the normalized excess of $P_j$ converges to
+$n(n-1)\alpha(1-\alpha)E/2$ (\tool{OU.outer\_iff}).
+For either outer interval
+\[
+ \frac{1-\alpha}{\alpha^2}=
+ \frac{ab|(t-a)(t-b)|}{t^2(b-a)^2}.
+\]
+Multiplication by $e^{-y}|q(y)|nt^n/J_n$ gives
+$\liminf b_j(y)\ge E\overline B(y)$. On the middle interval
+this was already proved, and at the two anchors both sides vanish.
+
+\emph{Integrating without an endpoint estimate.}
+The factors $q(y)$ and $(T(y)-a)(T(y)-b)$ have the same sign.
+Put $M_k=\int_0^\infty e^{-y}T(y)^k q(y)\dd y$.
+Then
+\[
+ M_n=M_{n-1}=0,\qquad M_{n-2}=\frac{2J_n}{n(n-1)} .
+\]
+Indeed, under the probability weight $e^{-y}T(y)^k/J_k$, the mean
+is $1+\sum_{i=1}^k(1+is)^{-1}$ and the variance is
+$1+\sum_{i=1}^k(1+is)^{-2}$. Inserting these in the centered
+quadratic for $q$ gives the identities using
+$J_k/J_{k-1}=k/(1+ks)$. Expanding the product yields
+$\int\overline B=4/\ell^2$. Apply the same positive-part argument
+as in Theorem~\ref{th:budget} with this weight.
+Finally $\overline B\ge B$, strictly on both outer intervals,
+so $I<4/\ell^2$ and $IE<1$ even when $E=0$.
+\end{proof}
+
+\noindent\textit{Formal dependencies.}
+The inclusion and convergence steps are \tool{OW.third} and
+\tool{OV.near\_end}. The radial estimate and change of charts are
+\tool{OW.propagation}, \tool{OV.link} and \tool{OW.inclusion}.
+The contraction, integral and strict comparison are
+\tool{OU.outer}, \tool{OT.sharp\_integral} and \tool{OT.weaker}.
+The combined statement \tool{OW.sequence} starts at the original
+density sequence and discharges the outer hypotheses internally.
+The $L^1$ equality condition permits passage to an almost everywhere
+convergent subsequence. It does not by itself imply convergence at
+every individual height.
+
+
+\section{Realizing the energy by nested density levels}
+
+Fix two convex bodies $A,B$ with interior. For $0<x<1$ put
+\[
+ Z=(1-x)A+xB,\qquad D=(1-x)^{-1}B,\qquad g=h_B-h_A.
+\]
+Assume $0\in Z$. No constraint on the position of $D$ is required.
+
+\begin{theorem}\label{th:law}
+There is a family of probability densities $f_\tau$ in the original
+class such that, for every $\tau>0$ and $y\ge0$,
+\[
+ L_{f_\tau}(y)=T(y)Z+\tau D,\qquad
+ M_{f_\tau}^{-1}=\int_0^\infty e^{-y}|T(y)Z+\tau D|\dd y.
+\]
+It satisfies
+\[
+ \lim_{\tau\downarrow0}\frac{\eg(f_\tau)}{\tau^2}
+  =Q_Z(g).
+\]
+For the last limit, equality of the positive-height volumes with
+those of the stated layers suffices.
+\end{theorem}
+\begin{proof}
+The layers are nested because $0\in Z$ and are Minkowski affine in
+$t=T(y)$. Their defining inequalities, for every linear functional
+$p$, are $p(w)\le t h_Z(p)+\tau h_D(p)$. To construct the density,
+first center $D$ at one of its points. For each spatial point take
+the smallest $t\ge0$ for which the inequalities hold, with value
+infinity if necessary. This extended function is convex and lower
+semicontinuous by the closed convex epigraph. At values in the
+range of $T$ on $[0,\infty)$ assign relative density $e^{-T^{-1}(t)}$,
+and zero elsewhere. This gives the required concavity, including
+the exponential convention at $s=0$. At a finite upper endpoint of
+the range the relative density tends to zero. Translate back by
+$\tau$ times the chosen center. The layer integral is finite and
+positive by the polynomial growth in $T$ and $1+ns>0$, and yields
+the peak formula. These steps use all supporting inequalities, so
+no finite choice of normals or smoothness is needed.
+
+Write $d=h_D$ and let $X_1=V_1(Z,d)/(n|Z|)$,
+$X_2=V_2(Z,d)/(n(n-1)|Z|)$. The polynomial
+$|tZ+\tau D|/|Z|$ starts with
+$t^n+nX_1 t^{n-1}\tau+\binom{n}{2}X_2 t^{n-2}\tau^2$.
+The integrated polynomial expansion \tool{FG.expansion} gives
+$X_1^2-X_2=Q_Z(d)$ as the coefficient of the variance deficit.
+Since $d=g+h_Z/(1-x)$ and the radial direction is in the kernel
+of the polarized form, $Q_Z(d)=Q_Z(g)$.
+This is \tool{OU.density\_realization} with \tool{OU.layer\_energy}.
+\end{proof}
+
+The spatial normalization relevant to this construction is explicit.
+For $t\ge0$ put
+\[
+ N(t)=\frac{tZ+\tau D}{t+\tau/(1-x)}
+      =(1-\lambda(t))A+\lambda(t)B,\qquad
+ \lambda(t)=x+\frac{\tau}{t+\tau/(1-x)} .
+\]
+In particular $\lambda(0)=1$. For $0<a'<b'$ one has the identity
+\begin{equation}\label{eq:diff}
+ h_{N(a')}-h_{N(b')}=
+ \tau\frac{b'-a'}{(a'+\tau/(1-x))(b'+\tau/(1-x))}\,g .
+\end{equation}
+This normalization is explicit even when the bodies have unequal
+volumes. It need not agree with division by the actual volume radius.
+
+
+\begin{theorem}\label{th:joint}
+Let $K,f^N,E$ arise from any aligned pair as in
+Theorem~\ref{th:recover}. Prescribe $0<\eta_j<1$ with
+$\eta_j\to0$ and arbitrary positive upper bounds $r_j$.
+One can choose polytopal pairs $A_j,B_j\to K$, numbers
+$0<\tau_j<r_j$ tending to zero and, for all large $j$, actual
+densities $F_j$ as in Theorem~\ref{th:law} with $x=1/2$,
+$Z_j=(A_j+B_j)/2$, $D_j=2 B_j$, such that
+\[
+ \frac{Q_{Z_j}(h_{B_j}-h_{A_j})}{\eta_j^2}\longrightarrow E,\qquad
+ \frac{\eg(F_j)}{(\tau_j\eta_j)^2}\longrightarrow E .
+\]
+Let $N_j$ be as above with $x=1/2$ and step $\tau_j$.
+For any $0<a'_j<b'_j$ in the positive range of $T$, and any
+$0<t_j<1$, put $P_j=(1-t_j)A_j+t_j B_j$. Then
+\[
+ \frac{(h_{N_j(a'_j)}-h_{N_j(b'_j)})\circ\nu_{P_j}}
+      {\displaystyle \tau_j\eta_j
+      \frac{b'_j-a'_j}{(a'_j+2\tau_j)(b'_j+2\tau_j)}}
+       \longrightarrow f^N\qquad\text{in } L^2(\sigma).
+\]
+\end{theorem}
+\begin{proof}
+Use the polytopal recovery before the removal of drift in
+Theorem~\ref{th:recover}. Its energy at $1/2$ and its trace along
+every interior sequence have the two required limits. The midpoints
+eventually contain zero in their interiors. Theorem~\ref{th:law}
+now supplies a family for each such $j$. At fixed $j$ send $\tau$
+to zero, then select $\tau_j<\min(r_j,\eta_j)$ so the difference
+of the two normalized energies is less than $\eta_j$.
+This order of selection requires no uniform Taylor remainder
+over polytopes. Finally \eqref{eq:diff} cancels the height factor
+exactly, leaving the recovered trace. See \tool{OU.realize\_diagonal},
+\tool{OU.midpoint\_energy}, \tool{OX.readout} and \tool{OX.joint}.
+\end{proof}
+
+The convergence here concerns the prescribed mixed-volume energy
+and the indicated support readings. It permits $E=0$. In particular,
+one cannot divide by $\sqrt E$ without an extra hypothesis.
+
+\subsection{Scope and remaining questions}
+Theorem~\ref{th:trap} concerns the actual free-peak distance, with
+unrestricted comparison laws, on a specified family of input laws.
+For general planar inputs the missing optimization is to bound
+the infimum in \eqref{eq:integral} by $C_s^{\rm tr}$ for every
+admissible limiting geometry, or find a mechanism that gives a
+different optimum. A segment summand in the mixed-area equality
+does not resolve the contact restrictions in \eqref{eq:admit}.
+
+In all dimensions, Theorem~\ref{th:joint} recovers the energy by
+actual nested levels. A remaining issue is the cost of moving the
+peak and the vertex on the zero-support part of the boundary. The
+mixed-volume energy is invariant under translations of the direction
+and addition of a radial direction. Those invariances do not decide
+which first-order corrections are compatible with the contact locus.
+In particular no estimate here shows that the distances of the
+recovered laws to every comparison density have the required lower
+bound. The equality of the upper and lower limiting distance
+coefficients for unrestricted inputs, and classification of all
+maximizing shapes, remain open in this development.
+
+\medskip
+\noindent\textit{Verification guide.}
+The associated archive lists theorem statements, source lines,
+axiom checks and replay logs. The proofs here summarize the reductions
+in those files. Proposition~\ref{prop:trial} includes a paper-only
+step as indicated there. The manuscript and earlier supplements
+retain their original pagination and local notation.
+\end{document}

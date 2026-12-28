@@ -1,0 +1,667 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ddp}{\delta_j}
+\newcommand{\ww}{\mathrm d\tau}
+\newcommand{\nuu}{\ell}
+\title[Boundary fitting and geometric recovery]{Free peaks on the boundary\\of a limiting convex body}
+\date{}
+\begin{document}
+\begin{abstract}
+A peak on a supporting plane changes the class of admissible
+first variations for gauge fitting. We compute the corresponding
+minimum by three residual masses and one scalar equation. The extra
+price is a quantile price in dimension one lower. We characterize
+when refitting removes it, including for moving marked points.
+For every fixed body and trace a most costly mark can be chosen
+among the extreme points. For arbitrary inputs approaching maximal
+varentropy, we extract convex comparison bodies with the optimal
+angular variation, the correct first-order volume and the required
+moving center. The passage to total variation over all levels and a
+matching unrestricted lower bound for the marked model remain open.
+\end{abstract}
+\maketitle
+
+\section{The marked problem}
+
+Take $n\ge2$ and $1+ns>0$. We use the notation of Article 15
+and reserve $q=(1+ns)/n$ for the mean reciprocal radius.
+For $y>0$ let
+\[
+ T_s(y)=\int_0^y e^{-st}\dd t,\quad w(y)=e^{-y}T_s(y)^n,\quad
+ J=\int_0^\infty w(y)\dd y .
+\]
+Under the probability law $w(y)\dd y/J$, put $S=1/T_s(y)$.
+For $-1<c<1$ let $b_c$ be the $(1+c)/2$ quantile of $y$ and set
+\[
+ a_c=1/T_s(b_c),\qquad p_c=2w(b_c)/(nJ).
+\]
+The subscripts $(n,s)$ on these functions are suppressed.
+
+The radial chart of a compact convex body $K$ has its origin in
+$\operatorname{int}K$. Its distinguished point $p$ may be anywhere
+in $K$. Write $\rho=\rho_K$ and $x_\omega=\rho(\omega)\omega$.
+Use spherical measure $\sigma$ and $\ww=\rho^n\dd\sigma$, of total mass
+$n|K|$. At regular points write $\ell_\omega$ for the supporting
+linear functional with $\ell_\omega(x_\omega)=1$. Define
+\[
+ C_p=\{\omega:\ell_\omega(p)=1\},\qquad
+ \xi=\inf\{t\ge0:x_\omega-p\in t(K-p)\},\qquad D=\tfrac n{n-1}\xi .
+\]
+On exceptional rays use the closed representative consisting of
+points admitting at least one supporting functional with this
+property. The representatives agree outside one null set simultaneously
+for every $p$ by \tool{ICW.mask\_ae}. All equalities of profiles below
+are understood almost everywhere.
+
+Let $F$ be a square-integrable trace factoring measurably through
+$\ell_\omega$. For minimization in the spatial parameters we use
+the motion hypothesis of Article 15. It holds for all aligned data
+in Section~\ref{sec:inputs} by \tool{IGH.motion}. Given
+$\beta\in\R$ and $x\in\R^n$, set
+\begin{equation}\label{eq:res}
+ R=F-\beta-\ell_\omega(x),\qquad
+ P=\int R_+\ww,\quad Q=\int_{C_p^c}R_-\ww,\quad Z=\int_{C_p}R_-\ww .
+\end{equation}
+Here $R_-=\max(-R,0)$. The implementation \tool{YJ.residual}
+includes the factor $\rho^n$ and uses $\sigma$ instead. The
+unweighted convention is \tool{ICY.raw}. They give the same three
+masses. For zero-mean $F$, $\int R\ww=-n|K|\beta$.
+
+We minimize over $\beta,x$ and integrable functions $B,V$ of
+the normal. With $L=B+DV$ the problem is
+\begin{equation}\label{eq:mark}
+ \J_p=\inf \int \E|SR-L|\ww,\qquad \int(L-qR)\ww=0.
+\end{equation}
+On $C_p$ impose $B\ge0$ and $V\le0$. Elsewhere impose $V=0$.
+In this chart a dilation about $p$ yields the term
+$\beta(1-\ell_\omega(p))$. Absorbing the resulting linear
+functional into the translation gives \eqref{eq:res}.
+The value of the model without the contact constraints,
+with $V=0$ everywhere, is denoted by $\J$.
+
+\section{A lower-dimensional law}
+\begin{lemma}\label{lem:law}
+On $C_p$ the joint measure of the normal and $\xi$ is the product
+of the normal marginal and $\pi(\dd t)=(n-1)t^{n-2}\dd t$ on
+$(0,1)$. Outside $C_p$ the gauge is one almost everywhere.
+\end{lemma}
+\begin{proof}
+For $0<a\le1$ contract the boundary about $p$ by $a$.
+The boundary part with gauge at most $a$ on a plane through $p$
+is exactly the contraction of the part on that plane. Conversely,
+if a ray endpoint has gauge strictly below one, a supporting
+functional there must take the value one at $p$ by convexity.
+On regular contact points the supporting functional is unchanged
+by contraction. The cone volume under a contact patch scales by
+$a^{n-1}$. In radial coordinates this follows by the cone
+change of variables of \tool{IBF.scaling}. This argument
+applies to unions of supporting planes, without any decomposition
+into facets.
+
+Thus for each closed normal set the sublevel measure is $a^{n-1}$
+times its marginal. Uniqueness of measures gives the product law,
+including when the marginal vanishes. See \tool{IBF.zero\_cdf},
+\tool{IBF.joint} and \tool{IBF.xi\_off}.
+\end{proof}
+
+Define
+\[
+ n'=n-1,\qquad s'=s/(1+s),\qquad
+ \kappa=\frac{n-1}{n}(1+s),\qquad
+ a^*_c=\kappa a_c(n',s'),\quad p^*_c=\kappa p_c(n',s').
+\]
+In particular $1+n's'>0$ and $\kappa q(n',s')=q$.
+\begin{lemma}\label{lem:drop}
+For independent $S$ and $t\sim\pi$, with $D=nt/(n-1)$,
+\[
+  \E|SR-DV|=\E|\kappa S' R-V|,
+\]
+where $S'$ is the reciprocal radius in dimension $n'$ with
+parameter $s'$. The identity holds for all real $R,V$.
+\end{lemma}
+\begin{proof}
+After weighting by $D$, which has mean one, $t$ has density
+$nt^{n-1}$. Integrating first in $t$ gives
+\[
+ \Pr_D\{t T_s(Y)\le T_s(y)\}
+ = \frac{\int_0^y w(z)\dd z + w(y)}{J}.
+\]
+The numerator has derivative
+$n e^{-(1+s)y} T_s(y)^{n-1}$, and vanishes at zero.
+Since $T_{s'}((1+s)y)=(1+s)T_s(y)$, the displayed
+distribution is that of $T_{s'}(Y')/(1+s)$.
+
+Under this weighting $S/D$ has the law of $\kappa S'$.
+The formal argument allows measurable tests of linear growth
+(\tool{ICZ.star\_law}, \tool{ICZ.fee\_star}).
+\end{proof}
+
+\begin{theorem}\label{th:point}
+Add $c(B+V-qR)$ to the conditional objective for a fixed normal.
+The unique minimizing pair and the minimum are
+\[
+\begin{array}{c|ccc}
+ &B&V&\text{minimum}\\ \hline
+ R\ge0 &R a_c&0&R p_c\\
+ R<0,\ \ell(p)<1&R a_{-c}&0&-R p_{-c}\\
+ R<0,\ \ell(p)=1&0&R a^*_{-c}&-R p^*_{-c}.
+\end{array}
+\]
+For every $-1<c<1$ one has $p^*_c>p_c$.
+\end{theorem}
+\begin{proof}
+With a constant correction, the derivative of the absolute loss
+plus the linear charge gives the ordinary quantile from Article 15.
+It is unique by the strict distribution function on the interior
+of the support. For $R=0$ uniqueness follows from $|c|<1$.
+Conditioning on $t$ shows that the unrestricted optimum on a
+contact plane is the same constant, and an affine function of $t$
+equal to it almost surely has zero slope. This proves the first
+two rows. Restricting to $B=0$ gives the starred price by
+Lemma~\ref{lem:drop}. At $R=1$ this restriction strictly increases
+the cost since the unrestricted optimal constant $a_c$ is positive.
+
+For $R<0$ let $u=R a_{-c}<0$. If a feasible pair with $B>0$ were
+at least as good as the best pair of zero intercept, mix it with
+$(u,0)$, assigning weight $B/(B-u)$ to the latter.
+
+The new intercept is zero. Convexity and strict improvement at
+$(u,0)$ would give a strictly smaller cost than the minimum on
+that line. The optimum on the line has the required sign for $V$.
+This proves the third row, including uniqueness. See
+\tool{IDB.positive}, \tool{IDE.premium} and \tool{IDB.negative}.
+\end{proof}
+
+\section{Refitting and the choice of mark}
+
+\begin{theorem}\label{th:main}
+For each pair $\beta,x$ solve
+\begin{equation}\label{eq:bal}
+ P(a_c-q)=Q(a_{-c}-q)+Z(a^*_{-c}-q).
+\end{equation}
+A solution exists in $(-1,1)$ and is unique if $P+Q+Z>0$.
+Put
+\[
+ H(P,Q,Z)=Pp_c+Qp_{-c}+Zp^*_{-c}.
+\]
+Then $\J_p=\min_{\beta,x}H(P,Q,Z)$. All minimizers are
+precisely the minimizing spatial pairs equipped with the
+profiles in Theorem~\ref{th:point}. When all three masses
+vanish every $c\in(-1,1)$ gives the same zero profile.
+\end{theorem}
+\begin{proof}
+Both quantile functions $a,a^*$ are continuous and strictly
+decreasing. Each takes the value $q$ at some point in $(-1,0)$.
+If $z$ is the smaller of those two points, the left side of
+\eqref{eq:bal} minus the right side is nonnegative at $z$ and
+nonpositive at $-z$. Its strict decrease for positive total
+mass proves uniqueness. The pointwise optimum at this root
+satisfies the integral constraint by Lemma~\ref{lem:law}.
+The charge vanishes on every feasible profile after integration.
+Thus $H$ is also the maximum over $-1<c<1$ of the indicated
+linear combination of prices. Nonnegativity of the pointwise
+gap gives the almost-everywhere equality criterion.
+
+The proof applies on the normal marginal by \tool{IBH.optimum}.
+On the ray space the minimizing profiles still factor through
+the normal after removal of the weight $\rho^n$
+(\tool{ICY.weighted\_trial}). Thus optimization on that space
+does not reduce the infimum.
+
+The trial $c=0$ bounds $H$ below by $p_0\int|R|\ww$.
+The compactness lemma \tool{YJ.cost\_compact} therefore applies to
+a minimizing sequence. The contact mass converges on the extracted
+subsequence by \tool{ICW.mass\_limit}. Testing at the limiting
+root gives lower semicontinuity and proves attainment. The outer
+statements are \tool{IGM.attained}, \tool{IGM.classification}
+and \tool{IGM.realize}.
+\end{proof}
+
+\begin{theorem}\label{th:gap}
+There are $0<l\le u<\infty$ depending only on $n,s$ such that
+\begin{equation}\label{eq:gap}
+ lZ\le H(P,Q,Z)-H(P,Q+Z,0)\le uZ.
+\end{equation}
+Moreover $\J_p=\J$ exactly when at least one unmarked
+minimizer has $R\ge0$ almost everywhere on $C_p$.
+For fixed $K,F$ and any sequence of marks $p_j$ one has
+$\J_{p_j}\to\J$ if and only if there exist pairs $\beta_j,x_j$
+whose unmarked costs tend to $\J$ and whose contact masses
+$Z_j$ tend to zero.
+\end{theorem}
+\begin{proof}
+Use the minimum and maximum of $p^*_{-c}-p_{-c}$ on $[z,-z]$.
+They are positive and finite by continuity and strictness.
+Test the marked expression at an unmarked root for the lower
+bound, and reverse the roles for the upper bound.
+
+If the two minima are equal, a marked minimizer has zero
+contact mass by \eqref{eq:gap} and must also minimize the
+unmarked objective. The converse follows by evaluation.
+Applying these two comparisons with errors tending to zero
+gives the assertion for sequences. See \tool{IDE.uniform},
+\tool{IGM.premium} and \tool{IGM.vanish\_peak}.
+\end{proof}
+\begin{remark}
+A strict increase at a prescribed pair need not persist after
+refitting. In particular no test of a single unmarked minimizer
+with $Z>0$ suffices unless the other minimizers are also controlled.
+\end{remark}
+
+\begin{theorem}\label{th:shape}
+For fixed $K,F$, the function $p\mapsto\J_p$ is upper
+semicontinuous and attains its maximum at some extreme point.
+If $C_p\subset C_u$ up to null sets, then $\J_p\le\J_u$.
+Equality holds exactly when some minimizing pair for $p$ has
+zero negative residual mass on $C_u\setminus C_p$.
+\end{theorem}
+\begin{proof}
+For fixed $\beta,x$ the only variable mass in the expression
+at a fixed test $c$ is $Z$, with strictly positive coefficient
+$p^*_{-c}-p_{-c}$. The difference between the two maxima is
+bounded above and below by the corresponding two multiples
+of the added mass, as in \eqref{eq:gap}. Minimizing again
+gives the assertion including equality (\tool{IGM.compare}).
+
+If $p_j\to p$, new contacts outside $C_p$ vanish pointwise
+on the common regular set. Their mass tends to zero by
+dominated convergence. Evaluate at a fixed minimizing pair for $p$,
+using the uniform upper price bound on $[z,-z]$.
+This gives upper semicontinuity, hence a maximizing $p$.
+
+Intersect the supporting faces through $p$ selected by the
+contact normals. The resulting nonempty compact face has an extreme
+point $u$ which is also extreme in $K$. It retains every contact of $p$,
+so $\J_u=\J_p$. The argument applies when the face is the entire body.
+See \tool{ICW.extreme\_contact}, \tool{IGM.upper} and \tool{IGM.worst}.
+\end{proof}
+
+\begin{proposition}
+If $K$ is strictly convex, $\J_p=\J$ for every $p\in K$,
+even at a nonsmooth point of its boundary.
+\end{proposition}
+\begin{proof}
+A supporting plane through $p$ meets $K$ only at $p$.
+Indeed, the midpoint of two distinct points of intersection
+would be interior and would still lie on the supporting plane.
+Consequently $\xi=0$ on the whole contact patch. By
+Lemma~\ref{lem:law} the contact measure gives zero mass to
+$\xi=0$, since $n-1>0$. Thus $C_p$ is null for $\tau$,
+and also for $\sigma$ by strict positivity of $\rho$. Apply
+Theorem~\ref{th:gap}. The proof in \tool{IGM.no\_contact}
+and \tool{IGM.strict\_convex} does not require a smooth Gauss map.
+\end{proof}
+
+\section{Actual bodies for a sequence of inputs}\label{sec:inputs}
+
+Use the free-peak density class, the deficit $\eg$ and the two
+fixed secant heights $0<u<v$ of Articles 3 and 15. Here $u,v$
+are in the logarithmic height variable. For a sequence with
+$\eg(f_j)>0$ tending to zero, write $\ddp=\sqrt{\eg(f_j)}$.
+We take the extracted coordinates of \tool{OW.sequence}, with
+the sections at $v,u$ in that order. Denote the normalized
+and translated sections by $A_j,B_j$ and their Minkowski midpoint
+by $H_j$. All three converge to the unit-volume body $K$.
+The coordinate origin is an interior point.
+The orientation of the trace is fixed by
+\begin{equation}\label{eq:trace}
+ f_j^\circ(\omega)=
+ \frac{h_{B_j}(\ell_{j,\omega})-h_{A_j}(\ell_{j,\omega})}{2\ddp}
+ \longrightarrow F(\omega)\quad\text{in }L^2(\sigma),
+\end{equation}
+where $h$ denotes support and $\ell_{j,\omega}$ supports $H_j$
+at its radial endpoint with support value one. This is part of
+\tool{OP.Aligned}. The limiting trace factors through the normal,
+has zero weighted mean, and carries the relaxed energy budget
+\[
+ \lambda^2\cE\le1,\qquad
+ \lambda=\frac{2T_s(u)T_s(v)}{T_s(v)-T_s(u)},\qquad
+ \cE=\operatorname{relaxed}(K,F).
+\]
+
+\begin{theorem}\label{th:geometry}
+After a further extraction there are $r_j\to r=T_s(u)/T_s(v)$
+and $Z_j\to p\in K$ such that eventually
+\begin{equation}\label{eq:nest}
+ r_jB_j+(1-r_j)Z_j\subset A_j,\qquad 0<r_j<1.
+\end{equation}
+There is a minimizing triple $\beta,x,c$ from
+Theorem~\ref{th:main} with the following property.
+Let $L$ be its optimal correction and $k=-(1+r)/(1-r)$.
+For every $a\ge0$ there are actual convex bodies $U_j\to K$,
+eventually containing $Z_j$ with $0\in\operatorname{int}U_j$, such that
+\begin{align}
+ \frac{\rho_{U_j}^n-\rho_{H_j}^n}{\ddp}
+     &\longrightarrow n\rho^n(kF+aL)
+                   &&\text{in }L^1(\sigma),\label{eq:power}\\
+ \frac{|U_j|-|H_j|}{\ddp}
+     &\longrightarrow -anq\beta .\label{eq:volume}
+\end{align}
+The same triple minimizes the angular problem before $a$ is
+chosen. In particular one may set $a=\lambda$.
+\end{theorem}
+
+\begin{proof}
+\emph{The center and its constraint.}
+The section at $u$ is included in the section at $v$. Dividing by their
+volume radii gives \eqref{eq:nest}, where $r_j$ is the ratio
+of the radii at $u$ and $v$. If $o_j$ is the common translation
+before alignment, the two shifts bring a point $y$ to
+$o_j+e_j y\mp w_j-z$ in the two charts for $u,v$ respectively.
+The center is $Z_j=o_j-z+(1+r_j)w_j/(1-r_j)$.
+
+The containment gives boundedness of $Z_j$ since $r<1$.
+Every subsequential limit satisfies $rK+(1-r)p\subset K$,
+whence $p\in K$ by supporting halfspaces.
+These steps are \tool{IBN.nesting} and \tool{IAC.focus}.
+No assumption on a uniform interior ball at $Z_j$ is used.
+
+The coefficient $k$ lies outside the range $[-1,1]$ generated
+by interpolation along the segment of bodies. The use of
+nesting here is essential. Put $k_j=-(1+r_j)/(1-r_j)$.
+At $\ell=\ell_{j,\omega}$ we have
+\[
+ (1-r_j)\ell(Z_j)\le h_{A_j}(\ell)-r_jh_{B_j}(\ell),
+ \qquad h_{A_j}(\ell)+h_{B_j}(\ell)=2.
+\]
+Thus $(\ell(Z_j)-1)/\ddp\le k_j f_j^\circ$. In particular,
+\begin{equation}\label{eq:obstacle}
+ \int\left(\frac{\ell_{j,\omega}(Z_j)-1}{\ddp}-kF\right)_+
+            \dd\sigma\longrightarrow0
+\end{equation}
+by \eqref{eq:trace} and $k_j\to k$. This direct argument is
+\tool{IK.point} and \tool{IK.obstacle}.
+
+
+\emph{Corrections of the first kind.}
+Write $aL=A(\ell)+\xi B_1(\ell)$ with $A\ge0$ on
+$\ell(p)=1$ and $B_1\le0$ everywhere. First take continuous
+coefficients. All polar bodies that occur at large indices
+lie in one ball. Approximate $kF$ in the weighted integral
+by a continuous function $W$ of the normal. Use
+\[
+ T_j=\{y:\ell(y)\le1+\ddp(W+A)(\ell)\ \text{for every }
+              \ell\in H_j^\circ\},
+ \qquad P_j=\conv(T_j\cup\{Z_j\}).
+\]
+The inequalities sandwich $T_j$ between dilations of $H_j$
+of ratios $1\pm O(\ddp)$. On each regular limiting ray,
+every cluster point of an active polar vector supports $K$ there.
+Testing the old and new endpoints against the two active vectors
+therefore gives the same limit $\rho(W+A)(\ell_\omega)$ for
+the radial increment divided by $\ddp$. The sandwich bound
+permits integration and passage to powers (\tool{IAC.first\_step}).
+
+For clarity, the hull estimate needed here is
+\[
+ \limsup_j \frac{|P_j\setminus T_j|}{\ddp}
+ \le \int |kF-W(\ell_\omega)|\ww .
+\]
+In the support estimate for $P_j$ the extra displacement is bounded by
+\[
+ \left((\ell_{j,\omega}(Z_j)-1)/\ddp-(W+A)(\ell_{j,\omega})\right)_+ .
+\]
+Off contact it is eventually zero. Subtract the nonnegative
+violation in \eqref{eq:obstacle} and take the positive part.
+This remainder is bounded by $|kF|$ plus a fixed constant.
+On contact its upper limit is at most $|kF-W(\ell_\omega)|$.
+
+To obtain the displayed constant, evaluate the hull radius on
+the supporting functional of $H_j$. The difference of the
+$n$th powers is the difference of radii times the sum of the
+$n$ mixed monomials of degree $n-1$. Multiplication by
+$\rho_{H_j}$ makes this sum converge uniformly to $n\rho^n$.
+The two bodies converge to $K$ since $Z_j\to p\in K$.
+After integrating, subtract the signed expansion for $T_j$
+and divide by $n$. Dominated convergence on the remainder
+and \eqref{eq:obstacle} give the estimate
+(\tool{IAC.contact\_budget}). By inclusion, the $L^1$ cost in
+powers of radii is precisely $n$ times the hull volume increment.
+
+\emph{The spatial correction.}
+Let $g_\epsilon$ be the gauge of the enlargement of $K-p$ by a
+closed ball of radius $\epsilon>0$ centered at zero. Replace
+$P_j$ by
+\[
+ U_{j,\epsilon}=
+ \{y:\ell(y)\le1+\ddp B_1(\ell)g_\epsilon(y-Z_j)
+                    \text{ for all }\ell\in P_j^\circ\}.
+\]
+The right side is concave in $y$. Since $g_\epsilon(0)=0$,
+the center stays in the body. For fixed $\epsilon$ the same
+two active constraints give first variation
+$n\rho^n B_1(\ell_\omega)g_\epsilon(x_\omega-p)$ in powers of
+radii. On the limiting boundary the gauges increase to $\xi$
+and are bounded by one. These facts give the required $L^1$
+convergence by \tool{IAC.spatial\_result} and \tool{IBG.power\_limit}.
+
+\emph{Passage to measurable data.}
+Use continuous approximation in the normal marginal. For the
+slope take the minimum with zero. For the first coefficient replace
+a bounded continuous approximation $A_0$ by
+$\max\{A_0(\ell),-m|\ell(p)-1|\}$. On contact this clips at zero
+without increasing the error. Off contact it converges to $A_0$.
+The uniform bound on the relevant polar sets and dominated
+convergence justify the approximation. In particular the sign
+condition is required only on the zero-support stratum.
+The estimates just proved permit an arbitrarily small $L^1$
+error by first choosing the data and gauge, then taking $j$
+large. The resulting eventual existence for each tolerance
+gives one sequence by diagonal selection. See
+\tool{ICX.approx\_pair}, \tool{IIR.factored} and
+\tool{IIR.Possible.diagonal}. This proves \eqref{eq:power}.
+
+Finally, radial integration divides \eqref{eq:power} by $n$.
+Use $\int F\ww=0$, $\int L\ww=q\int R\ww$ and $|K|=1$
+to obtain \eqref{eq:volume}. The complete extraction is
+\tool{IGH.near\_input}, with the output predicates
+\tool{IGH.Centered} and \tool{IGH.Realized}. The order of the
+quantifiers allows a further subsequence for each fixed interior
+chart. The construction of $U_j$ may depend on $a$.
+\end{proof}
+
+\section{A family with a strict increase after refitting}\label{sec:cuts}
+Here is a finite normal example where the extra price survives
+all translations and intercepts. It also illustrates the scope
+of the extreme-point principle. The proof of the discrete
+optimization is formalized. The facet arithmetic identifying
+this family with the geometric model is included below as an
+ordinary mathematical argument.
+
+Fix $n\ge3$. Write $e_1,\dots,e_n$ for the coordinate vectors
+and $\mathbf{1}=\sum_i e_i$. For $0<\epsilon<1$ take
+\[
+ K_\epsilon=[-1,1]^n\cap
+ \{y:|\langle\mathbf{1},y\rangle|\le L\},\qquad L=n-\epsilon .
+\]
+The $2n$ coordinate facets have equal weight $h$ each. The two
+new facets have combined weight $m$, where
+\[
+ h=2^{n-1}-\frac{\epsilon^{n-1}}{(n-1)!},\qquad
+ m=\frac{2L\epsilon^{n-1}}{(n-1)!}.
+\]
+Indeed the radial mass of a facet is its area times its distance
+to the chart origin, by integrating the cone. Each old face
+loses a coordinate simplex of side parameter $\epsilon$.
+Projection of one cut onto $n-1$ coordinates gives another such
+simplex with area multiplier $\sqrt n$ and support $L/\sqrt n$.
+Give the old facets trace $H_0$ and the two cuts trace $H_0-d$ for
+$d>0$, taking $H_0=md/(2nh+m)$ to center the trace.
+
+\begin{proposition}
+For all sufficiently small $\epsilon$ depending only on $n,s$,
+the unique minimizing pair is $\beta=H_0$, $x=0$ for every mark.
+The model value is
+\[
+ \J_p=H(0,(m-z)d,zd),\qquad
+ z=\begin{cases}
+ m/2 & \text{if }|\langle\mathbf{1},p\rangle|=L,\\
+ 0 &\text{otherwise},
+ \end{cases}
+\]
+where $H$ is the function of
+Theorem~\ref{th:main}. Thus the maximizing marks are precisely
+both entire cut facets, including their relative interiors.
+The maximum is strictly larger than the unmarked minimum.
+\end{proposition}
+\begin{proof}
+Let $b=\beta-H_0$, $W=|b|+\sum_i|x_i|$.
+All optimizing tests can be chosen in the compact interval
+of Theorem~\ref{th:main}. Choose $l_0>0$ and $M_0<\infty$ bounding
+the three prices below and above there (\tool{IP.bounds}).
+At $b=0,x=0$ only the cuts contribute. Evaluate the dual cost
+at that same optimal test after changing $b,x$. The old facets
+contribute at least
+\[
+ hl_0\sum_i (|b+x_i|+|b-x_i|)\ge hl_0 W.
+\]
+Each cut has normalized functional $\pm\mathbf{1}/L$.
+The two negative residual magnitudes are
+$(d+b\pm \sum_i x_i/L)_+$ and are both at least $d-W$.
+The decrease in their total contribution is at most $mM_0 W$,
+while any new positive part contributes nonnegatively.
+
+Hence the cost above the displayed minimum is at least
+$(hl_0-mM_0)W$, strictly positive for $W>0$ as soon as
+$mM_0<hl_0$. This condition holds for all sufficiently
+small $\epsilon$. Finally the value increases strictly with $z$
+by Theorem~\ref{th:gap} for these two choices.
+The finite cost, allowing any allocation of the negative mass on
+the old facets to their contact set, is \tool{IP.cuts}.
+The verifications are \tool{IP.example\_packet},
+\tool{IP.deficit}, \tool{IP.unique\_fit} and
+\tool{IP.strict\_price}.
+\end{proof}
+
+For fixed parameters in the strict regime, this bound also forces
+$b_j\to0$ and $x_j\to0$ for any minimizing sequence.
+Conversely these convergences imply convergence of the costs,
+since the three masses are continuous for fixed contact pattern
+and the maximizing tests lie in a common compact interval.
+No assertion of optimality across different bodies is made.
+
+
+\begin{remark}[Explicit three-dimensional separation]
+Take $n=3$, $s=0$, $\epsilon=1/16$. The two quantiles
+come from unit-rate gamma laws of shapes $4$ and $3$.
+The two prices at the corresponding quantile positions $y,t$ are
+\[
+ p=y^3 e^{-y}/9,\qquad p^*=t^2 e^{-t}/3 .
+\]
+Both signed parameters where the quantiles give the mean
+reciprocal radius lie in $(-1/2,0)$. Thus take the common
+test interval $[-1/2,1/2]$, on which $2<y<6$ and $1<t<5$.
+Each price first increases and then decreases in its position.
+The choices $l_0=1/1000$ and $M_0=1/4$ work and give
+$hl_0>mM_0$.
+
+At the unmarked optimal test, the price on a negative
+residual has $y=3$. At the same quantile level one has
+$2<t<11/5$. The excess in the unnormalized minimum for any
+mark on a cut is therefore at least
+\[
+ \frac{md}{2}\left(
+  \frac{(11/5)^2}{3e^{11/5}}-\frac3{e^3}\right)
+ >\frac{d}{6250}.
+\]
+For verification, use $F_j(y)=1-e^{-y}\sum_{i<j}y^i/i!$.
+The independent script \texttt{CheckBoundary.py} checks all
+brackets and inequalities with rational arithmetic. It bounds
+$e^y$ by summing through degree 48 and bounding the tail by the
+first omitted term divided by $1-y/50$. These numerical
+brackets are separate from the Lean proof of the finite model.
+
+For a narrower enclosure, at the marked optimum both negative masses
+are $md/2$. Balance and equality of the two quantile levels give
+\[
+ t=\frac{2y}{2y-3},\qquad F_4(y)=F_3(t),\qquad
+ \J_p/d=\frac m2\left(\frac{y^3 e^{-y}}9+\frac{t^2 e^{-t}}3\right).
+\]
+On $[5/2,3]$, $F_4(y)-F_3(t(y))$ is strictly increasing
+and changes sign. Both price terms increase with $y$ on this
+interval. Rational bisection with the same exponential bounds,
+followed by subtraction of $\J/d=3m e^{-3}$, gives
+\[
+ 0.000176980405224 <(\J_p-\J)/d<0.000176980405225.
+\]
+\end{remark}
+
+\section{What the unrestricted modulus still requires}
+
+Let $L_-$ be the lower limit of $\M(\varepsilon)/\sqrt\varepsilon$
+as $\varepsilon\downarrow0$. For an aligned trace with energy
+$\cE>0$ write $C_0=\J/(2|K|\sqrt{\cE})$ and
+$C_p=\J_p/(2|K|\sqrt{\cE})$ in this section only.
+If $a^*_d=q$, set $M=p^*_d$. Then
+\begin{equation}\label{eq:env}
+ 0<C_0\le L_-,\qquad C_0\le C_p\le C_0\,M/p_0 .
+\end{equation}
+Indeed the supporting line to the starred price at $d$ is
+horizontal, so $M$ bounds both prices. Evaluate the marked
+objective at an unmarked minimizer and use the test $c=0$ in
+the unmarked problem. The first bound is \tool{YG.global\_lower}
+and the comparison is \tool{IGM.envelope}. At zero relaxed energy
+all marked minima vanish by \tool{IGH.zero}. Whenever the
+criterion of Theorem~\ref{th:gap} holds one obtains $C_p\le L_-$
+without the factor. These statements are collected in
+\tool{IGH.report}. The multiplier in \eqref{eq:env} is an upper
+estimate. Its optimality is not asserted.
+
+Two implications are still needed for a sharp global conclusion.
+First, one needs a comparison of the original level sets with the
+constructed gauge over \emph{all} heights, with integrable errors
+at the two ends and the exact free-peak shift. For the scale
+$a=\lambda$ the desired upper bound is
+$\limsup_j\F(f_j)/\ddp\le\lambda\J_p/2$ in the unit-volume chart.
+Theorem~\ref{th:geometry} proves the comparison-body expansion
+at the reference section. It gives neither that bound nor a
+lower bound against every possible comparison law for those inputs.
+
+Second, if the extra cost survives optimal refitting, one must
+recover the marked coefficient by genuine input densities at
+arbitrary small budgets, or prove a different sharp bound on it.
+Interior recovery alone yields $C_0$ and does not imply this step.
+Even for a fixed limiting mark, the rate at which the centers
+approach its supporting planes can matter. In particular, the
+extreme-point result classifies a choice of mark at fixed data.
+Identifying the maximizing bodies, proving unrestricted equality
+of the two limits and classifying all asymptotically extremizing
+densities remain separate questions.
+\end{document}

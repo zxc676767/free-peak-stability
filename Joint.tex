@@ -1,0 +1,621 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HHt}{\mathcal H}
+\newcommand{\D}{D_*}
+\title[Joint fitting of recovery laws]{Joint fitting of free-peak gauges\\
+and the first-order distance of recovery laws}
+\date{}
+\begin{document}
+\begin{abstract}
+We compute the first-order distance to the full free-peak comparison
+class on joint recovery sequences with an interior marked point.
+The answer is an attained minimization over one intercept and one
+translation. Its objective is evaluated by solving a monotone
+one-dimensional equation. Two complementary quantiles describe the
+unique optimal radial correction. Intersections and closed convex
+hulls realize this correction. We characterize all asymptotically
+optimal comparison sequences and solve the even two-valued problem
+explicitly. The result improves the lower estimate for the unrestricted
+modulus whenever every best affine fit has nonzero intercept.
+\end{abstract}
+\maketitle
+
+\section{The distance formula}
+Let $n\ge2$, $s>-1/n$, $T(y)=(1-e^{-sy})/s$ with $T(y)=y$
+for $s=0$. We use the normalized laws of article 14. Write $M_f$
+for the peak and $L_f(y)=\{f\ge M_f e^{-y}\}$. The quantity $\D(f)$
+is the infimum of $\frac12\int |f-g|$ over normalized extremal
+gauges $g$ with arbitrary peak, vertex and convex body. Write
+$\eg(f)=\sum_{i=1}^n(1+is)^{-2}-\operatorname{Var}_f(-\log f)$.
+Our scale and height law are
+\[
+ w(y)=e^{-y}T(y)^n,\quad J=\int_0^\infty w,\quad
+ \dd\mu=w\dd y/J,\qquad S(y)=T(y)^{-1},\quad q=\frac{1+ns}{n}.
+\]
+These quantities are used for $y>0$. For $-1<c<1$, define
+\begin{equation}\label{eq:price}
+ \mu(0,b_c)=\frac{1+c}2,\qquad
+ a_c=S(b_c),\qquad p_c=\frac{2w(b_c)}{nJ}.
+\end{equation}
+
+Let $K$ be a convex body with $0\in\operatorname{int}K$, volume
+$V$, radial function $\rho$, and supporting covector $\nu(\omega)$
+at $\rho(\omega)\omega$, normalized there to one. This covector
+is unique for almost all directions. Use spherical area $\sigma$
+with $\int\rho^n\dd\sigma=nV$. For $F\in L^2(\sigma)$ put
+\begin{align}
+ R=R_{\beta,x}&=\rho^n(F-\beta-\nu(x)),&
+ P&=\int R_+\dd\sigma,& Q&=\int R_-\dd\sigma,\label{eq:res}\\
+ B_0&=\inf_{\beta,x}(P+Q),&
+ \Phi(\beta,x)&=\sup_{|c|<1}\{Pp_c+Qp_{-c}\},&
+ \J&=\inf_{\beta,x}\Phi(\beta,x).\label{eq:outer}
+\end{align}
+Here $R_\pm=\max(\pm R,0)$, $\beta\in\R$, $x\in\R^n$.
+All angular integrals below are with respect to $\sigma$.
+
+\medskip
+\noindent\textbf{Recovery assumptions.}
+Use the joint approximation of articles 12--14,
+\tool{OR.Recovery}, at center zero and exponent two.
+Polytopes $A_j,B_j$ approach $K$ in Hausdorff distance, with a
+common list of supporting inequalities active on the open segment of
+Minkowski interpolates. At every sequence of interior interpolation
+parameters, the support difference $(h_{B_j}-h_{A_j})/\eta_j$
+read at the normalized covectors of the interpolate converges to $F$
+in $L^2(\sigma)$ and the corresponding normalized curvature converges
+to $E$. We take $\eta_j,\tau_j>0$ tending to zero and set $d_j=\tau_j\eta_j$.
+For all sufficiently large $j$ assume
+\begin{equation}\label{eq:levels}
+ L_{f_j}(y)=T(y)(A_j+B_j)/2+2\tau_jB_j\quad(y\ge0),
+ \qquad \eg(f_j)/d_j^2\longrightarrow E>0.
+\end{equation}
+The energy in this last limit must be the one in the joint
+approximation. This hypothesis controls the contribution from
+the peak.
+
+\begin{theorem}\label{th:result}
+Under the recovery assumptions all optima in \eqref{eq:outer}
+are attained, and
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \lim_j\frac{\D(f_j)}{d_j}=\frac{\J}{2V},\qquad
+ \lim_j\frac{\D(f_j)}{\sqrt{\eg(f_j)}}=\frac{\J}{2V\sqrt E}.}
+\end{equation}
+For each $(\beta,x)$ choose $c$ by the equation
+\begin{equation}\label{eq:bal}
+ P(a_c-q)=Q(a_{-c}-q).
+\end{equation}
+Then $\Phi=Pp_c+Qp_{-c}$. The solution is unique if $P+Q>0$.
+The exact improvement on the median coefficient at scale $d_j$ is
+\begin{equation}\label{eq:gap}
+ \frac{\J-p_0B_0}{2V}
+ =\frac{1}{2V}\min_{\beta,x}
+ \left\{p_0(P+Q-B_0)+\Phi(\beta,x)-p_0(P+Q)\right\}.
+\end{equation}
+Both summands are nonnegative. If $\int\rho^nF=0$, the improvement
+is strictly positive if and only if no minimizing pair for $B_0$
+has intercept zero.
+\end{theorem}
+
+The Lean statements are \tool{YM.exact\_distance},
+\tool{YG.normalized\_exact} and \tool{YM.strict\_iff}.
+The integral spread in article 14 is $Jp_0$. Formula
+\eqref{eq:main} requires no centering. For example, adding a
+constant to $F$ simply shifts the minimizing intercept by that constant.
+
+\section{Why two quantiles enter}
+Let $\epsilon_c(y)=2\ind_{\{y<b_c\}}-1$. From
+$w'=nw(S-q)$, with $w$ vanishing at both ends, we obtain
+\[
+ \E_\mu S=q,\qquad \E_\mu\epsilon_c=c,\qquad
+ \E_\mu[\epsilon_c(S-q)]=p_c .
+\]
+Thus the positive prices in \eqref{eq:price} are integrals of
+signed tests (\tool{YH.price\_formula}). The function $a_c$ is
+continuous and strictly decreasing. By the strict median inequality
+of article 14, $a_0<q$. There is a unique $z\in(-1,0)$ with $a_z=q$.
+The left side minus the right side of \eqref{eq:bal} is nonnegative
+at $z$ and nonpositive at $-z$. It decreases strictly if $P+Q>0$.
+In particular $Q=0<P$ gives $c=z$, and $P=0<Q$ gives $c=-z$.
+If $P=Q=0$, every $c$ works.
+
+\begin{lemma}\label{lem:inner}
+For fixed $R$ and $c$ solving \eqref{eq:bal},
+\begin{align}
+ \inf_{\int H=0}\int \E_\mu\abs{(S-q)R-H}
+ &=Pp_c+Qp_{-c}=\Phi,\label{eq:inner}\\
+ H_c&=(a_c-q)R_+-(a_{-c}-q)R_-. \label{eq:shape}
+\end{align}
+The infimum is over integrable functions on the sphere. Its
+unique minimizer up to null sets is $H_c$.
+\end{lemma}
+\begin{proof}
+For $r\ge0$, $h\in\R$, and any $d\in(-1,1)$,
+\[
+ \E_\mu|(S-q)r-h|\ \ge\ rp_d-dh .
+\]
+Equality holds precisely for $h=r(a_d-q)$. For $r>0$ the
+test must have the right sign on both sides of $b_d$ and the
+density of heights is positive there. For $r=0$ use $|d|<1$.
+For $r<0$ apply the same inequality to $(-r,-h,-d)$.
+Consequently the angular lower bound is $Pp_d+Qp_{-d}-d\int H$,
+and equality fixes $H$ pointwise almost everywhere. At $d=c$
+equation \eqref{eq:bal} makes that function admissible.
+This also proves uniqueness of the maximizing parameter when
+$P+Q>0$. See \tool{YH.fee\_eq}, \tool{YJ.dual},
+\tool{YJ.realize} and \tool{YJ.optimal\_iff}.
+\end{proof}
+
+There is an elementary quantitative form. Write
+$\mathcal L(R,H)=\int\E_\mu|(S-q)R-H|$. For $0<\delta<1-|c|$,
+\begin{align*}
+ \delta\int |H-H_c|&\le
+ \mathcal L(R,H)-Pp_c-Qp_{-c}+c\int H +\delta\,\Omega_\delta,\\
+ \Omega_\delta&=P(a_{c-\delta}-a_{c+\delta})
+     +Q(a_{-c-\delta}-a_{-c+\delta}).
+\end{align*}
+Use the scalar test with parameter $c-\delta$ where $H>H_c$ and
+$c+\delta$ where $H\le H_c$. Bound the price increments by the
+supporting lines at these two parameters and at $c$.
+Indeed $p_d\le p_c+(d-c)(a_c-q)$ follows by taking $r=1$,
+$h=a_c-q$ in the scalar estimate. Since $\Omega_\delta\to0$,
+if $\int H_j\to0$, then
+\begin{equation}\label{eq:angular}
+ \mathcal L(R,H_j)\longrightarrow\Phi
+ \quad\Longleftrightarrow\quad \|H_j-H_c\|_1\longrightarrow0.
+\end{equation}
+The reverse implication uses the Lipschitz bound in $H$.
+See \tool{YF.convergence\_fixed}.
+
+For the outer minimization, $\Phi\ge p_0(P+Q)$, with equality
+precisely for $P=Q$ by Lemma~\ref{lem:inner} and $a_0<q$.
+The affine part has integral $nV\beta$ by the first variation
+of volume under dilation and translation (\tool{YR.affine\_mass}).
+Therefore
+\[
+ P-Q=\int\rho^n F-nV\beta.
+\]
+Sublevels of $P+Q$ are compact. Indeed $\int\rho^n|\beta+\nu(x)|$
+is a norm on the parameter space. Its kernel first forces
+$\beta=0$ by integration, and a nonzero translation has positive
+absolute normal flux through the boundary of a body with interior.
+The formal proof \tool{YJ.cost\_compact} obtains the same compactness
+from near homotheties of the approximating bodies.
+Every fixed test is continuous in the parameters, so the supremum
+is lower semicontinuous. This proves attainment, the strictness
+criterion in \eqref{eq:gap}, and the full angular equality test
+(\tool{YJ.exact\_min}, \tool{YJ.joint\_iff}, \tool{YJ.gap\_iff}).
+
+\section{Geometry of the all-height problem}
+For two bodies $A,B$ put $\Delta(A,B)=|A\triangle B|$ and
+$P_A=\rho_A^n$. For a competing law $g_j$ take its superlevel
+sets $G_j(y)$ at \emph{the input threshold} $M_{f_j}e^{-y}$,
+including negative $y$. Set $L_j=L_{f_j}$. Layer integration gives
+\begin{align}
+ \frac{2\TV(f_j,g_j)}{M_{f_j}d_j}
+   &=\int_{\R} e^{-y}\Delta(L_j(y),G_j(y))\,\dd y/d_j,\label{eq:layer}\\
+ 0&=\int_{\R} e^{-y}(|L_j(y)|-|G_j(y)|)\,\dd y/d_j .
+ \label{eq:signed}
+\end{align}
+Also $M_{f_j}\to1/(VJ)$. Both identities apply to the complete
+superlevel sets, with no fixed-peak assumption.
+
+\begin{lemma}\label{lem:chart}
+Suppose $\TV(f_j,g_j)=O(d_j)$. There is a subsequence with
+$\beta_j\to\beta$, $x_j\to x$ and convex bodies $W_j$ eventually
+containing zero in their interiors such that, simultaneously for $y>0$,
+\begin{align}
+ r_j(y)&=T(y)+2\tau_j+d_j\beta_j,\qquad
+ G_j(y)=d_jx_j+r_j(y)W_j,\label{eq:chart}\\
+ A_j(y)'&=\frac{L_j(y)-d_jx_j}{r_j(y)},\qquad
+ \Delta(W_j,A_j(t)')=O(d_j) \label{eq:anchor}
+\end{align}
+at the unique $t$ with $S(t)=q$. For each fixed positive $y$,
+$A_j(y)'\to K$ in Hausdorff distance and
+\begin{equation}\label{eq:linear}
+ \frac{P_{A_j(y)'}-P_{A_j(t)'}}{nd_j}
+      \longrightarrow (S(y)-q)R_{\beta,x}
+          \qquad\text{in }L^1(\sigma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Fatou's lemma choose a height with bounded rescaled difference
+along a subsequence. Repeat on this subsequence at a distinct
+height. Order the two heights $u<v$. The comparison gauge has
+positive-volume sections at both heights eventually. Its sections
+are homothetic about the vertex, with radii affine in $T$ wherever
+positive. Absorb the common positive slope into the body and call
+the offset $a_j$ and the vertex $z_j$.
+
+Write $s_j(y)=T(y)+2\tau_j$ and $C_j(y)=L_j(y)/s_j(y)$.
+The latter is an interpolate with parameter
+$1/2+\tau_j/s_j(y)$. The homothety carrying the rescaled
+comparison at $v$ to the one at $u$ has ratio and translation
+\[
+ k_j=\frac{(T(u)+a_j)s_j(v)}{(T(v)+a_j)s_j(u)},\qquad
+ Z_j=\left(\frac1{s_j(u)}-\frac{k_j}{s_j(v)}\right)z_j .
+\]
+The two rescaled comparison volumes tend to $V$, so $k_j\to1$.
+The same motion between $C_j(v)$ and $C_j(u)$ has symmetric
+difference $O(d_j)$ by the triangle inequality. The compactness
+estimate for homotheties gives convergent subsequences of
+$(k_j-1)/d_j$ and $Z_j/d_j$. Now
+\[
+ k_j-1=\frac{(T(v)-T(u))(a_j-2\tau_j)}
+                 {(T(v)+a_j)s_j(u)} .
+\]
+Solving this identity first gives $a_j\to0$, then convergence of
+$\beta_j=(a_j-2\tau_j)/d_j$.
+The multiplier of $z_j$ tends to $S(u)-S(v)>0$, giving convergence
+of $x_j=z_j/d_j$. Thus $a_j=\tau_j(2+\eta_j\beta_j)>0$ eventually.
+The affine representation extends to all positive heights.
+Pulling back at $u$ gives \eqref{eq:anchor} initially at $u$.
+The pulled-back input contains a common ball centered at zero.
+If the origin failed to be interior to $W_j$, separation would
+lose at least half this ball. See \tool{YL.extract}.
+
+For clarity, the signed radial-variation estimate used here is
+\tool{YR.signed}. For two approaching bodies with common limiting
+body $K$ and normalized support difference $F$ read at both
+sets of normals at scale $\lambda$, replacing the second body by
+its dilation $1+\lambda b+o(\lambda)$ and translation
+$\lambda z+o(\lambda)$ changes the limit of their powered radial
+difference divided by $n\lambda$ to $\rho^n(F-b-\nu(z))$.
+The two endpoint readings sandwich the radial quotients in
+$L^1$ by the support inequalities. We apply this on the open
+segment, where both readings are available even for moving
+parameters. The separation of the two interpolation parameters,
+multiplied by $\eta_j/d_j$, is
+$s_j(y)^{-1}-s_j(t)^{-1}$. At height $y$ the additional
+dilation and translation taking $C_j(y)$ to $A_j(y)'$ are
+$s_j(y)/r_j(y)$ and $-d_jx_j/r_j(y)$.
+Subtract the two expansions to obtain \eqref{eq:linear}.
+The calculation holds with any positive reference height in
+place of $t$, with $q$ replaced by the corresponding $S$.
+Taking absolute values and integrating moves \eqref{eq:anchor}
+from $u$ to $t$. See \tool{YR.variable\_diff} and
+\tool{YN.recenter}.
+\end{proof}
+
+Define the angular correction of a chart \eqref{eq:chart} by
+\[
+ H_j=\frac{P_{W_j}-P_{A_j(t)'}}{nd_j}.
+\]
+In particular $\int|H_j|=\Delta(W_j,A_j(t)')/d_j$ is bounded.
+The functions $H_j$ need not converge at this stage.
+
+\begin{proposition}\label{prop:compare}
+In any chart of Lemma~\ref{lem:chart}, with $R=R_{\beta,x}$,
+\begin{equation}\label{eq:charge}
+ \int H_j\longrightarrow0,\qquad
+ \frac{2\TV(f_j,g_j)}{M_{f_j}d_j}
+       =J\,\mathcal L(R,H_j)+o(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At fixed $y>0$ the symmetric difference in \eqref{eq:layer}
+divided by $d_j$ equals
+\[
+ r_j(y)^n\int\left|
+  \frac{P_{A_j(y)'}-P_{A_j(t)'}}{nd_j}-H_j\right|.
+\]
+By \eqref{eq:linear} this differs from
+$T(y)^n\int|(S(y)-q)R-H_j|$ by $o(1)$, even for varying $H_j$.
+This uses the reverse triangle inequality and the boundedness of
+$\int|H_j|$. Removing both absolute values gives the corresponding
+signed estimate.
+
+Here are the controls needed to integrate these assertions.
+For $y>0$ the difference of the unscaled sets in
+\eqref{eq:layer}, divided by $d_j$, is at most
+$C(1+T(y)^n)$, uniformly for large $j$
+(\tool{YD.envelope\_of\_delta}). To see the dependence on $y$,
+first replace $W_j$ by $A_j(t)'$.
+The common factor after rescaling by $s_j(y)$ is bounded by a
+constant times
+\[
+ s_j(y)^n\left|s_j(y)^{-1}-s_j(t)^{-1}\right|.
+\]
+Indeed the support variation over this parameter interval is
+controlled by the two moving endpoint readings, and the extra
+motion has size at most a fixed multiple of
+$d_j |s_j(y)^{-1}-s_j(t)^{-1}|$. Uniformity follows by testing
+any violating sequence of positive heights, using the moving
+parameter hypothesis. At $y=t$ the two trial bodies agree.
+Returning to $W_j$ costs $O(r_j(y)^n)$ by \eqref{eq:anchor}.
+These estimates remain integrable after multiplication by $e^{-y}$.
+The angular expressions have the common integrable majorant
+$w(y)(|S(y)-q|\|R\|_1+\sup_j\|H_j\|_1)$.
+Dominated convergence applies to the \emph{difference} of the
+two expressions (\tool{YN.read}).
+
+There is also a possible contribution for $y\le0$.
+The same affine volume formula, truncated at zero radius, extends
+to these heights, since its coefficients are fixed by two
+positive-height volumes. Its integral over this part of the
+axis before division by $d_j$ is $O(\tau_j^{n+1})$.
+The equality of the two energy limits in the recovery hypotheses
+implies $\tau_j^n/\eta_j\to0$ by \tool{ZW.automatic}.
+Thus this contribution vanishes on our scale
+(\tool{YQ.negative}). The signed integral of the model on the
+positive half-line equals $-J\int H_j$, since $\E_\mu S=q$.
+Equations \eqref{eq:layer} and \eqref{eq:signed} now give
+\eqref{eq:charge}. The unscaled identities use
+\tool{YB.mass\_abs} and \tool{YB.mass\_signed\_general}.
+\end{proof}
+
+\section{Lower bound and realization}
+\noindent\textit{Lower bound in Theorem~\ref{th:result}.}
+Along any subsequence with bounded scaled distance take comparisons
+within $o(d_j)$ of the infimum and extract a chart.
+The scalar test gives
+$\mathcal L(R,H_j)\ge\Phi-c\int H_j$ at the balancing $c$.
+Proposition~\ref{prop:compare} yields the lower limit $\J/(2V)$
+as a bound. This argument covers oscillating comparison bodies.
+
+The formal proof of \tool{YM.lower} also gives a direct route
+to the bound without an upper envelope for competitors.
+Subtract $c$ times the signed integrand from the nonnegative one.
+The result is nonnegative on the entire height axis.
+Along a subsequence suppose the integrals of $H_j$ over
+$\{R\ge0\}$ and $\{R<0\}$ tend to $u,v$, respectively.
+By the sign tests, the pointwise lower limit of the charged
+integrand at $y>0$ is at least
+\[
+ w(y)\left[(\epsilon_c-c)((S-q)P-u)
+       +(-\epsilon_{-c}-c)(-(S-q)Q-v)\right].
+\]
+Its integral is $J(Pp_c+Qp_{-c})$ for \emph{all} $u,v$.
+Fatou's lemma and the zero signed integral finish the argument.
+This is \tool{YP.pointwise}, \tool{YF.bound} and \tool{YM.full}.
+
+\medskip
+\noindent\textit{Upper bound.}
+Fix any minimizer $(\beta,x)$ and a balancing $c$. Use the
+pullbacks in \eqref{eq:anchor} with these constant parameters.
+Write $U_j=A_j(b_c)'$, $V_j=A_j(b_{-c})'$. Choose
+\begin{equation}\label{eq:choice}
+ W_j=\begin{cases}
+ \overline{\conv}(U_j\cup V_j),&a_c\ge a_{-c},\\
+ U_j\cap V_j,&a_c<a_{-c}.
+ \end{cases}
+\end{equation}
+Both bodies eventually contain an interior ball.
+For the intersection the powered radial function is the pointwise
+minimum. For the hull it is the pointwise maximum up to an
+$L^1$ error $o(d_j)$. This last step requires proof.
+
+
+At the supporting covector of $U_j$ on a ray, the support of
+the hull is the larger of the two supports. Thus the excess
+radial length over that of $U_j$ is bounded by its radial length
+times the positive part of the normalized support difference
+$h_{V_j}-h_{U_j}$ at that covector. On passing to powers the
+multiplier converges uniformly to $n\rho^n$. At scale $d_j$
+the one-sided upper bound has the same $L^1$ limit as the
+positive part of the actual powered difference of the two
+endpoints, by the two trace readings and the small common affine
+changes of coordinates. The hull contains the union, so this
+squeezes the excess over the union to $o(d_j)$ in volume.
+The affine pullback is made before comparing the supports in
+\tool{YK.envelope} and \tool{YK.trials}.
+
+It follows from \eqref{eq:linear} that $H_j\to H_c$ in $L^1$.
+In fact the maximum of $(a_c-q)R$ and $(a_{-c}-q)R$ in the first
+case, or the minimum in the second, is just \eqref{eq:shape}.
+Consequently the trial levels $d_jx+r_j(y)W_j$ have integrated
+positive-height difference $d_j J\Phi+o(d_j)$, and their integrated
+signed difference is $o(d_j)$, with weight $e^{-y}$.
+These levels can be prescribed before mass normalization.
+To pass to a probability law, the free-peak gauge construction
+of \tool{ZV.trial} adds at most the absolute integrated signed
+error and $O((2\tau_j+d_j\beta)^{n+1})$ to the positive-height
+difference in the units of \eqref{eq:layer} before division by
+$d_j$. Both costs are $o(d_j)$. This proves the upper bound with
+a single law at each index (\tool{YU.body}, \tool{YU.upper}).
+The energy limit gives the second assertion of \eqref{eq:main}.
+\hfill$\square$
+
+\begin{theorem}[All optimal comparison sequences]\label{th:eq}
+Fix a recovery satisfying \eqref{eq:levels}, and let $g_j$ be
+any sequence of normalized free-peak comparison gauges. Then
+\[
+ \frac{\TV(f_j,g_j)-\D(f_j)}{d_j}\longrightarrow0
+\]
+if and only if every subsequence admits a further subsequence with
+a chart \eqref{eq:chart}--\eqref{eq:anchor} such that
+\begin{equation}\label{eq:criterion}
+ \Phi(\beta,x)=\J,\qquad
+ \int|H_j-H_c|\to0
+\end{equation}
+for a solution of \eqref{eq:bal} for $R_{\beta,x}$.
+\end{theorem}
+\begin{proof}
+In a chart, \eqref{eq:charge} forces $\Phi\le\J$ for a sequence
+achieving the optimum. By definition $\Phi\ge\J$.
+Now \eqref{eq:angular} is precisely the required equivalence.
+Bounded scaled cost gives extraction by Lemma~\ref{lem:chart}.
+Conversely the criterion implies convergence along a further
+subsequence of every subsequence, which suffices.
+This is \tool{YN.equality} and \tool{YN.classification}, using
+\tool{YN.Optimal} for the chart condition. In particular, if
+the angular minimizer is not unique, convergence of the entire
+sequence of translation parameters is unnecessary.
+\end{proof}
+
+
+\section{Uniqueness of the intercept for general traces}
+\begin{theorem}\label{th:unique}
+There is exactly one optimal intercept $\beta_*$. If $x_*$ is
+any minimizing translation at that intercept, then all minimizing
+pairs are precisely
+\[
+ (\beta_*,x),\qquad
+ \int|R_{\beta_*,x}|=\int|R_{\beta_*,x_*}|.
+\]
+In particular the two masses and, for a nonaffine trace, the
+balanced quantile are independent of the chosen minimizer.
+\end{theorem}
+\begin{proof}
+Take two minimizers and a maximizing test $c$ at their midpoint.
+The cost of this fixed test is convex in the parameters since
+it is a positive linear combination of the integrals of the
+two parts of an affine residual. At the midpoint it is at least
+$\J$ and at each endpoint it is at most $\J$. Consequently it
+is optimal at both endpoints. Their mass vectors therefore satisfy
+the same two linear equations
+\[
+ P(a_c-q)-Q(a_{-c}-q)=0,\qquad p_cP+p_{-c}Q=\J .
+\]
+The first row cannot vanish since $a_0<q$ and $a$ is strictly
+decreasing. The second row is strictly positive. If $\J>0$,
+proportional rows would contradict consistency, and for $\J=0$
+nonnegativity gives $P=Q=0$. Hence both masses coincide at the
+endpoints. Their difference determines the intercept, and at that
+intercept their sum determines both masses. This also proves the
+converse. See \tool{YO.common}, \tool{YO.equal\_masses} and
+\tool{YO.all\_minimizers}.
+\end{proof}
+
+\section{An explicit two-valued answer}
+Suppose $K=-K$, $F$ is even with zero weighted mean, and
+$F\in\{t,-1\}$ a.e., where $t>1$. Here $t$ denotes the amplitude,
+independent of the reference height in the previous sections.
+Put $N=nV$. Recall $a_z=q$ and $-1<z<0$.
+Choose $c_*$ as follows.
+\begin{itemize}
+\item If $p_z\le t p_{-z}$, put $c_*=z$.
+\item If $p_z>t p_{-z}$, take the unique $c_*\in(z,0)$ satisfying
+$p_{c_*}=t p_{-c_*}$.
+\end{itemize}
+Let $A=q-a_{c_*}$, $B=q-a_{-c_*}$. Then
+\begin{equation}\label{eq:binary}
+ \beta_*=\frac{t(A-B)}{A+tB},\qquad
+ \J=Np_{c_*},\qquad
+ 0<\frac{n}{2}(p_{c_*}-p_0)
+       <\frac n2\,\frac{t-1}{t+1}p_0.
+\end{equation}
+The first case gives $\beta_*=-1$, including at the transition.
+In the second case $-1<\beta_*<0$. All minimizing pairs are
+\[
+ \beta=\beta_*,\qquad |\nu(\omega)(x)|\le|F(\omega)-\beta_*|
+               \quad\text{for a.e. }\omega .
+\]
+
+Indeed reflection pairs the absolute values at opposite points.
+Their average at intercept $\beta$ is the larger of
+$|F-\beta|$ and $|\nu(x)|$. The signed mass is independent of
+translation. Since both prices are strictly positive at an
+optimal test, lowering the total absolute mass at fixed signed
+mass strictly lowers the optimized value. Hence $x=0$ suffices,
+and equality is exactly the displayed constraint.
+After division by $N$, on $[-1,t]$ the two masses become
+$(t-\beta)/(t+1)$ and $t(1+\beta)/(t+1)$. Clipping any outside
+intercept strictly improves the value. At a fixed test $c$ the
+objective is affine in $\beta$ with slope
+$(t p_{-c}-p_c)/(t+1)$.
+On $[z,0]$, $p_c$ is strictly decreasing and $p_{-c}$ strictly
+increasing, by the supporting-line inequality. Thus the stated
+test gives a lower bound $p_{c_*}$ for every $\beta$.
+Solving the balance equation yields exactly $\beta_*$ and meets
+this bound. Any other attaining intercept would have to balance
+the same test, so it is excluded. The strict inequalities follow
+from $B_0=N$, the absence of a zero-intercept minimizer for $B_0$,
+and the strict improvement on the zero-intercept trial.
+See \tool{YB.binary}, \tool{YB.joint\_binary} and
+\tool{YG.binary\_exact}.
+
+
+\subsection*{A check in dimension three}
+For $s=0$, $n=3$, one has $J=6$,
+$\mu(0,y)=1-e^{-y}(1+y+y^2/2+y^3/6)$ and $b_z=3$.
+At $t=2$, $p_z<2p_{-z}$ and hence
+\[
+ \frac{\J}{2V}=\frac9{2e^3},\qquad
+ \frac{\J-p_0B_0}{2V}\in(0.014233538389,0.014233538390).
+\]
+For example, the trace equal to $2$ on the directions hitting
+a specified pair of opposite faces of a cube and $-1$ on the
+other directions satisfies the angular hypotheses. At $t=11/10$
+the price comparison is reversed, illustrating the interior branch
+for a different two-valued trace. The enclosure and both price
+comparisons are independent rational checks in
+\texttt{CheckJoint.py}. They use the degree 60 exponential sum
+and a geometric bound on its remainder. These numerical enclosures
+are separate from the Lean proof of the general formula.
+The cube illustrates the angular computation. No claim that the
+cube maximizes the unrestricted modulus is made.
+
+\section{Consequence for the unrestricted problem}
+Take a nonaffine trace from an aligned approximation in the
+sense of \tool{OP.Aligned} and let $\cE(K,F)$ denote the
+relaxed energy of that approximation problem. Then
+\begin{equation}\label{eq:global}
+ 0<\frac{\J}{2V\sqrt{\cE(K,F)}}\le
+ \liminf_{\varepsilon\downarrow0}
+    \frac{\M_{n,s}(\varepsilon)}{\sqrt\varepsilon},
+ \qquad
+ \M_{n,s}(\varepsilon)=\sup_{\eg(f)\le\varepsilon}\D(f).
+\end{equation}
+For the proof, take a lower target $b<\J/(2V)$ and an energy
+ceiling $L>\cE(K,F)>0$. If arbitrarily small budgets violated
+the bound $b/\sqrt L$, choose successively smaller such budgets
+on the aligned diagonal, with $d_j^2=\varepsilon_j/L$.
+At each fixed approximation index the height parameter can be
+taken small enough to control the normalized energy error.
+The diagonal has limiting energy $\cE(K,F)$, eventually uses
+at most its budget, and contradicts \eqref{eq:main}.
+Now let $b$ increase and $L$ decrease to their target values.
+See \tool{YG.all\_budgets} and \tool{YG.global\_lower}.
+The strict improvement for a fixed aligned pair is
+\tool{YG.strict\_global}.
+
+The supremum of the left side of \eqref{eq:global} over all
+such pairs is therefore a lower bound. To prove a global limit
+with this value one would still have to control arbitrary
+near-extremizing inputs by this supremum, or enlarge the class
+and prove a corresponding recovery theorem. In particular the
+normalization $\nu(\rho\omega)=1$ and the common interior ball
+in Lemma~\ref{lem:chart} do not cover a marked point on a
+supporting face. The classification in Theorem~\ref{th:eq}
+is for optimal comparisons at a given input recovery.
+The maximizing input bodies for the unrestricted problem in
+dimensions $n\ge3$ remain undetermined.
+\end{document}

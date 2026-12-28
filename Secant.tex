@@ -1,0 +1,684 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+\title[Two sections and free peaks]{Two sections of a density, a translation obstruction\\
+and polyhedral tests for free-peak stability}
+\date{}
+\begin{document}
+\begin{abstract}
+Two prescribed superlevel sets determine the free-peak distance
+up to an additive error of the order of the varentropy deficit.
+Their relative position matters. In the plane, two explicit laws have
+identical peaks, deficits and mixed-area readings at every height,
+yet their distances differ at the square-root scale. We reconstruct
+a normalized law from the two sets and identify the nonnegative
+part of the deficit discarded in this operation. This gives a
+criterion for sequences attaining the upper coefficient. Finite
+systems of moving planes and polytopal comparison bodies suffice
+to determine both limiting envelopes in all dimensions. We also
+identify the kernel of the fixed-polytope quadratic form. The
+coincidence of the two envelopes remains an additional question.
+\end{abstract}
+\maketitle
+
+\section{Setup and the two sections}
+Let $n\ge1$, $1+ns>0$. We use the class \texttt{ND.Law} of the
+main paper. It consists of upper semicontinuous probability densities
+with attained positive peak $M$ and the convexity condition on
+the transformed information height on the positive set. Put
+\[
+ t_y=T_s(y)=\int_0^y e^{-sz}\dd z,\qquad
+ L_y=\{x:f(x)\ge M e^{-y}\},
+\qquad y\in\R,
+\]
+\[
+ \mu=\sum_{i=1}^n(1+is)^{-1},\quad \sigma^2=\sum_{i=1}^n(1+is)^{-2}.
+\]
+Thus interpolation between two levels is linear in $t_y$.
+The nonnegative deficits are $d(f)=\mu-\E_f\log(M/f)$ and
+$e(f)=\sigma^2-\operatorname{Var}_f(\log(M/f))$.
+We use $\TV(f,g)=\|f-g\|_1/2$ and $D_*(f)=\inf_g\TV(f,g)$
+over the laws with $d(g)=0$. Their peaks may differ from $M$.
+Write $\M(\varepsilon)=\sup_{e(f)\le\varepsilon}D_*(f)$.
+
+Choose $0<u<v$ by
+\[
+ q(y)=(y-u)(y-v)=(y-1-\mu)^2-(1+\sigma^2).
+\]
+These two roots are fixed independently of the density. For
+$A=L_u$, $B=L_v$, let $\lambda=(t_y-t_u)/(t_v-t_u)$.
+For a body $P$, write $h_P(\ell)=\max_P\ell$ for a linear form $\ell$.
+Define
+\begin{equation}\label{bridge}
+ H_\lambda=\{x:\ell(x)\le(1-\lambda)h_A(\ell)+\lambda h_B(\ell)
+ \text{ for every }\ell\}.
+\end{equation}
+We write $E_y=H_\lambda$ for $y>0$ and $E_y=\varnothing$ for $y\le0$
+in integrals. The value of the cut at zero does not affect them.
+
+\begin{theorem}\label{t:two}
+There are $C,\rho>0$ depending only on $n,s$ such that
+for every $f$ with $e(f)<\rho$ and every comparison law $g$,
+\[
+ \left|\TV(f,g)-\frac M2\int_{\R} e^{-y}
+ |E_y\triangle\{g\ge M e^{-y}\}|\dd y\right|\le C e(f).
+\]
+Consequently the infimum of the integral expression differs from
+$D_*(f)$ by at most $C e(f)$. At zero deficit the comparison is exact.
+\end{theorem}
+
+\begin{proof}
+Set $P(y)=(M|L_y|)^{1/n}$, $G(y)=(M|E_y|)^{1/n}$ for $y>0$,
+and $S(y)=(1-\lambda)P(u)+\lambda P(v)$.
+We use the following scalar conclusions of \texttt{JS.near\_cross}
+and \texttt{JS.near\_bound}. For small positive deficit, $S$ is
+positive at positive heights, $P-S$ is nonnegative between the roots
+and nonpositive outside, and
+\begin{equation}\label{R}
+ R=\int_0^\infty e^{-y}(1+y^2)|P(y)^n-S(y)^n|\dd y\le C_0 e(f).
+\end{equation}
+For zero deficit the root estimate \texttt{V.Cmp.root\_error}
+gives $P(y)=J_n^{-1/n}t_y$, where
+$J_k=\int_0^\infty e^{-y}t_y^k\dd y$. Thus $P=S$ on the open half-line.
+
+For $0\le\lambda\le1$, $H_\lambda=(1-\lambda)A+\lambda B$
+by separation. The level inclusion and Brunn--Minkowski give
+$E_y\subset L_y$ and $S(y)\le G(y)\le P(y)$.
+For $\lambda>1$, set $r=1/\lambda$. The defining half-spaces give
+\[
+ H_\lambda=\{x:rx+(1-r)A\subset B\}.
+\]
+In particular $L_y\subset E_y$ and
+$rG(y)+(1-r)P(u)\le P(v)=rS(y)+(1-r)P(u)$.
+For $\lambda<0$, set $r=1/(1-\lambda)$ and interchange $A,B$.
+Then $H_\lambda=\{x:rx+(1-r)B\subset A\}\subset A$,
+using $A\subset B$. Hence $P(y)\le G(y)\le S(y)$ on both outer
+intervals. Compactness follows by fixing any one point in the
+body being added.
+
+Thus $M|E_y\triangle L_y|\le|S(y)^n-P(y)^n|$. All the
+$H_\lambda$ are nested since $h_B\ge h_A$. Measurability of the
+symmetric difference follows by writing it in terms of volumes
+of two increasing families and their intersections. At negative heights
+both the predicted and the actual first layer are empty. The
+comparison layer may still be nonempty there. The reverse triangle
+inequality, integration over levels and \eqref{R} give an error at
+most $R/2$. The same constant works for the infimum over $g$.
+\end{proof}
+
+\section{Reconstruction and the discarded deficit}
+A pair of solid compact convex bodies arises at $u,v$ precisely when
+\begin{equation}\label{pair}
+ A\subset B,\qquad \exists p\in A,\quad p+(t_u/t_v)(B-p)\subset A.
+\end{equation}
+For necessity take a peak point. For sufficiency use the flow
+$K(t)=H_{(t-t_u)/(t_v-t_u)}$. It has a closed convex graph, is
+increasing, and $K(0)\ne\varnothing$ by \eqref{pair}. Positive
+sections have positive volume by interpolation with $K(t_u)$.
+Define $I_j=\int_0^\infty e^{-y}|K(t_y)|y^j\dd y$ and
+\[
+ f^\circ(x)=I_0^{-1}\sup\big(\{e^{-y}:y\ge0,\ x\in K(t_y)\}\cup\{0\}\big).
+\]
+The volume root of the flow is concave on the positive axis,
+so these moments are finite for $0\le j\le2$. Closedness gives
+the exact superlevels, including the level at zero. The convex
+graph condition gives the shape condition for $f^\circ$, and
+layer integration gives total mass one. In particular the two
+specified levels are recovered exactly. The map $f\mapsto f^\circ$
+is idempotent. Its peak and deficit are
+\[
+ M^\circ=I_0^{-1},\qquad e(f^\circ)=\sigma^2+1-I_2/I_0+(I_1/I_0)^2.
+\]
+
+\begin{theorem}\label{t:slack}
+Use the notation of Theorem~\ref{t:two} and set $r=M/M^\circ$.
+The quantity
+\[
+ \Delta(f)=\int_0^\infty e^{-y}|q(y)|\,|G(y)^n-P(y)^n|\dd y
+\]
+is nonnegative and vanishes precisely when $f=f^\circ$ pointwise.
+With $d^\circ=d(f^\circ)$ and $e^\circ=e(f^\circ)$, one has
+\begin{align}
+ \Delta(f)&=e(f)-d(f)^2+r\big((d^\circ)^2-e^\circ\big),\label{id}\\
+ \Delta(f)+e^\circ&=e(f)+o(e(f)),\label{energy}\\
+ \TV(f,f^\circ)^3&\le C e(f)\Delta(f)^2.\label{cubic}
+\end{align}
+In particular $\TV(f,f^\circ)=O(e(f))$. The limits and
+bounds here are uniform as the positive deficit decreases to zero.
+\end{theorem}
+
+\begin{proof}
+The pointwise order in the preceding proof gives both
+\[
+ |P^n-G^n|+|G^n-S^n|=|P^n-S^n|,
+ \qquad q(G^n-P^n)\ge0.
+\]
+The density $e^{-y}P(y)^n$ on $y>0$ has mean $1+\mu-d(f)$
+and variance $1+\sigma^2-e(f)$ by layer integration.
+The same assertion holds with $G^n/r$ and $f^\circ$.
+Integration against $q$ gives \eqref{id}. The zeroth and first
+moment differences give
+\[
+ |r-1|\le R,\qquad
+ |r d^\circ-d(f)|\le(\mu+2)R.
+\]
+The scalar limit $d(f)\to0$ gives $d^\circ\to0$, and \eqref{id}
+with nonnegative $\Delta$ gives $e^\circ\to0$. In fact
+\[
+ \Delta+e^\circ-e=(d^\circ+d)(rd^\circ-d)
+                     -(d^\circ d+e^\circ)(r-1).
+\]
+This proves \eqref{energy}, even if $d^2$ is much larger than $e$.
+
+Set $U=\int_0^\infty e^{-y}|G^n-P^n|\dd y$.
+By inclusion of one set in the other at each height,
+$\|f-rf^\circ\|_1=U$. Thus $|r-1|\le U$ and
+$\TV(f,f^\circ)\le U$. If $\Delta=0$ then $U=0$, since the
+roots form a null set. The rigidity lemma \texttt{JI.identify\_ae}
+upgrades almost everywhere equality of laws to equality everywhere.
+The converse follows from their levels.
+
+For the sharper estimate write $Y=\int_0^\infty e^{-y}
+ |q|\,|S^n-P^n|\dd y$. The scalar estimates give $Y\le2e$ and
+$\Delta\le Y$. On fixed small neighborhoods of the two roots,
+\[
+ e^{-y}|P^n-S^n|\le C Y\,\operatorname{dist}(y,\{u,v\}).
+\]
+Indeed $P-S$ is concave in $t_y$ and vanishes at the two roots.
+A fixed interval on either side, separated from both roots, controls
+the corresponding secant slope by the weighted integral, using
+concavity and the uniform lower and upper bounds on $S$ there.
+The detailed estimates are \texttt{NQProbe} and \texttt{NQEdge}.
+Integrating the displayed bound on the two windows of radius $a$,
+and using $|q|\ge a(v-u)/2$ elsewhere, gives
+$U\le C(a^2Y+\Delta/a)$. For $0<\Delta\le Y$, take
+$a$ proportional to $(\Delta/Y)^{1/3}$ with a sufficiently small
+fixed factor. The zero case was dealt with above. This proves \eqref{cubic}.
+\end{proof}
+
+\section{A planar obstruction to using only mixed areas}
+
+For the remainder of this section $n=2$. Let $Y$ have density
+$e^{-y}t_y/J_1$ on $y>0$, $r_s=J_1/J_2=(1+2s)/2$,
+$Z=r_s t_Y$ and $W=2UZ$ with $U$ independent and uniform on $(0,1)$.
+For $X=Z,W$ choose $q_X(c)$ with
+$\E[X\ind_{\{X<q_X(c)\}}]=(1+c)/2$, and set
+\[
+ F_X(c)=2\mathbb P(X<q_X(c))-1-c,\quad
+ F=F_Z,\quad L=F_W .
+\]
+These are the tilted capacities of the trapezoid supplement.
+For $c=0$, splitting the absolute value gives
+$F_X(0)=\E|1-X/q_X(0)|=\min_{\ell}\E|1-\ell X|$.
+Indeed the sign at the displayed minimizer pairs to zero with $X$.
+Both capacities are positive. Moreover
+\begin{equation}\label{strict}
+ F(0)<L(0).
+\end{equation}
+To see strictness pair $1-W/q_W(0)$ with the sign of
+$1-Z/q_Z(0)$. The resulting expectation is $F(0)$ by independence.
+On the event $Z>q_Z(0)$, of positive probability, sufficiently
+small positive $U$ make the two signs opposite. This establishes
+\eqref{strict} without comparing numerical quantiles.
+
+\begin{theorem}\label{t:counter}
+For every $s>-1/2$ there exists $\kappa>0$ such that for each
+sufficiently small $\varepsilon>0$ there are laws $f,g$ with the
+same peak and $e(f)=e(g)=\varepsilon$ satisfying
+\[
+ D_*(g)+\kappa\sqrt\varepsilon<D_*(f).
+\]
+At every positive height their levels are translates. All mixed
+areas with a common test body, including the normalized differences
+of two levels used in the trapezoid supplement, agree.
+\end{theorem}
+
+\begin{proof}
+Write $b=L(0)/F(0)>1$, $V=(1+b)/2$, $m=q_Z(0)/r_s$.
+Take $C>0$, $\gamma=(1+b)C$ and $\alpha=C/(m+C)$.
+With $t=t_y$, use the following two families of superlevels in
+coordinates $(x,z)$,
+\[
+ P_t=\{0\le x\le t,\quad 0\le z\le t+\gamma+(b-1)x\},
+ \qquad Q_t=P_t-(\alpha t,0).
+\]
+The second family is increasing since $\alpha<1$ and
+$1+(b-1)\alpha>0$. Both families have closed convex graphs
+on $t\ge0$. Their area is $Vt^2+\gamma t$, giving the same peak and
+\[
+ e(f)=e(g)=\left(\frac{C}{1+(1+2s)C}\right)^2 .
+\]
+This relation can be inverted at every sufficiently small budget.
+Translation invariance gives the asserted mixed-area identities
+even if the centering points used for the two laws differ.
+
+For $P_t$ take the zero tilt and height $H=F(0)/b$ in the
+three capacity inequalities \texttt{LB.Prices}. The top, side
+and base coefficients are $-H,bH,-b^2H$. They are allowed since
+$H\le F(0)$, $bH=F(0)$ and $b^2H=L(0)$.
+The anchored lower bound therefore gives
+$\liminf D_*(f)/\sqrt e\ge r_s F(0)$.
+For $Q_t$ take the vertex $p=(-(1-\alpha)C,0)$ and body
+\[
+ D=\{0\le x\le1-\alpha,\quad 0\le z\le1+b\alpha+(b-1)x\}.
+\]
+At time $t$ compare with $p+(t+C)D$. The two upper endpoints
+in the $x$ coordinate coincide. In the other two moving constraints
+the shift is governed by $C-\alpha(t+C)$. Direct intersection
+of the trapezoids yields, with $B_t=p+(t+C)D$,
+\[
+ \frac{|Q_t\triangle B_t|+\big||Q_t|-|B_t|\big|}{2}
+ \le Ct|1-t/m|+VC^2(1+t/m)^2 .
+\]
+The absolute area term pays for normalization. Indeed, integrating
+the maximum of the two one-sided differences bounds the normalized
+TV distance by the larger directed loss at a common scale. The
+clock shift is implemented by changing the gauge peak and scale
+using $T_s(y+d)=e^{-sd}(T_s(y)+T_{-s}(d))$ with $T_{-s}(d)=C$.
+The extra interval $-d<y<0$ contributes $O(C^3)$.
+The resulting bound from \texttt{NK.upper\_limit} is
+\[
+ \limsup \frac{D_*(g)}{\sqrt e}
+ \le\frac{r_s}{V}\E|1-t_Y/m|
+ =\frac{r_s}{V}F(0)<r_s F(0).
+\]
+Choosing two strict intermediate constants gives the claim.
+\end{proof}
+
+Thus no statistic determined solely by these translation-invariant
+readings can approximate $D_*$ with an $o(\sqrt e)$ error on all
+sequences. This argument leaves tests with explicit contact or
+position constraints open. In the translated example the lower wall
+of the normalized level at either reference height has displacement
+divided by $\sqrt e$ tending to $1/(m\sqrt V)$, as checked by
+\texttt{NK.wall\_tends}.
+
+\section{Two limiting coefficients and a criterion for extremizing sequences}
+
+For an admissible pair \eqref{pair}, let $E(A,B)=e(f^\circ)$
+and $J(A,B)=D_*(f^\circ)$. Both have purely geometric expressions.
+The first uses $I_0,I_1,I_2$ from Section~2. To describe the second,
+take a solid compact convex $D$ containing $0$, a vertex $p$, and
+write $m_D=(|D|J_n)^{-1}$. At a reference peak $a$ let
+$d_0=\log(a/m_D)$ and set
+\[
+ Q_y(a,p,D)=
+ \begin{cases}
+ p+T_s(y-d_0)D & y>d_0,\\
+ \varnothing & y\le d_0.
+ \end{cases}
+\]
+For a family $K(t)$ use $K_y^+=K(t_y)$ when $y>0$ and the empty
+set otherwise. Define
+\begin{equation}\label{cost}
+ \mathcal L_a(K,p,D)=\frac a2\int_{\R}
+ e^{-y}|K_y^+\triangle Q_y(a,p,D)|\dd y .
+\end{equation}
+Then $J(A,B)=\inf_{p,D}\mathcal L_{1/I_0}(K,p,D)$.
+One may restrict $D$ to polytopes. Indeed approximate $D$ from
+outside by a decreasing sequence of bounded polyhedral intersections.
+The peaks converge and the superlevels at a common relative height
+are nested. If the latter sets for $g$ lie inside those for $g'$,
+then $g\le (M_g/M_{g'})g'$, whence
+$\TV(g,g')\le M_g/M_{g'}-1$. This also proves the restriction to
+polytopal gauges for arbitrary input laws.
+
+Put
+\[
+ B(\varepsilon)=\sup\{J(A,B):\eqref{pair},\ E(A,B)\le\varepsilon\},
+ \qquad
+ C_-=\liminf_{\varepsilon\downarrow0}\frac{\M(\varepsilon)}{\sqrt\varepsilon},
+ \quad C_+=\limsup_{\varepsilon\downarrow0}\frac{\M(\varepsilon)}{\sqrt\varepsilon}.
+\]
+Here the letter $B$ in $B(\varepsilon)$ denotes a function of
+the budget. For $n\ge2$, $0<C_-\le C_+<\infty$ by the previously
+verified square-root estimates. In Lean the coefficients are defined
+by eventual lower and upper thresholds, respectively.
+
+\begin{theorem}\label{t:end}
+For every $\eta>0$ and all sufficiently small $\varepsilon>0$,
+\[
+ B(\varepsilon)\le\M(\varepsilon)\le
+ B((1+\eta)\varepsilon)+C\varepsilon .
+\]
+Thus $B(\varepsilon)/\sqrt\varepsilon$ has the same two limiting
+coefficients as the full modulus. Suppose $n\ge2$,
+$\varepsilon_j>0$, $\varepsilon_j\to0$ and $e_j=e(f_j)\le\varepsilon_j$.
+Then $D_*(f_j)/\sqrt{\varepsilon_j}\to C_+$ if and only if
+\begin{equation}\label{equal}
+ \frac{e_j}{\varepsilon_j}\to1,\qquad
+ \frac{\Delta(f_j)}{\varepsilon_j}\to0,\qquad
+ \frac{J(A_j,B_j)}{\sqrt{E(A_j,B_j)}}\to C_+.
+\end{equation}
+The quotient at zero is assigned the value zero. In either case
+$\TV(f_j,f_j^\circ)=o(\varepsilon_j)$.
+\end{theorem}
+\begin{proof}
+The first bound follows from realization, the second from
+\eqref{energy} and $|D_*(f)-D_*(f^\circ)|\le\TV(f,f^\circ)\le R$.
+Zero deficits contribute zero to the original supremum.
+Letting $\eta\downarrow0$ gives both threshold identities, since
+rescaling the positive budget is a bijection of neighborhoods of
+the right endpoint.
+
+If the upper coefficient is attained along the sequence, the first
+ratio in \eqref{equal} tends to one. Otherwise a subsequence uses
+at most $1-\xi$ of the budget for some $\xi>0$ and its normalized
+distance is at most $\sqrt{1-\xi}(C_++o(1))$. For the reconstructed
+laws the budget
+$\varepsilon_j+|\Delta(f_j)+e(f_j^\circ)-e_j|$
+is asymptotic to $\varepsilon_j$ and is always admissible.
+Apply the same argument to these laws to get
+$e(f_j^\circ)/\varepsilon_j\to1$. Now \eqref{energy} gives the second
+ratio, and the distance bound gives the third. Conversely the first
+two ratios imply $e(f_j^\circ)/\varepsilon_j\to1$, so the third gives
+the claim. The last estimate follows from \eqref{cubic}.
+\end{proof}
+
+There is also an equivalent test with no optimization symbol.
+For every $b<C_+$ one must eventually have
+$\mathcal L_{M_j}(K_j,p,D)\ge b\sqrt{\varepsilon_j}$ simultaneously
+for all vertices and all polytopal gauges. Here $K_j$ is built
+from the unshifted pair of levels. Theorem~\ref{t:two} proves
+necessity and sufficiency by first inserting a strict intermediate
+threshold. The quantifier over the tests is inside the eventual
+quantifier. See \texttt{NS.uniform\_criterion}.
+
+\section{A finite-plane problem for both thresholds}
+
+Consider finite lists of linear forms $\ell_i$ and scalars $a_i,b_i$
+with $b_i\ge0$ giving the moving polyhedra
+\begin{equation}\label{planes}
+ K(t)=\{x:\ell_i(x)\le a_i+b_i t\ \text{for all }i\}.
+\end{equation}
+Require bounded sections, $K(0)\ne\varnothing$, and positive
+volume at some positive time. The empty set is allowed at negative
+times. For these data define $I_k$ as in Section~2 and put
+\[
+ E_K=\sigma^2+1-I_2/I_0+(I_1/I_0)^2,\qquad
+ J_K=\inf_{p,D}\mathcal L_{1/I_0}(K,p,D)
+\]
+with $D$ a solid polytope containing zero. Let $P(\varepsilon)$
+be the supremum of $J_K$ over \eqref{planes} with $E_K\le\varepsilon$,
+adjoining zero to the set of values. Every instance of either
+optimization is specified by finitely many coefficients. The
+lengths of the lists are unrestricted.
+
+\begin{theorem}\label{t:plane}
+$P(\varepsilon)/\sqrt\varepsilon$ has limiting coefficients
+$C_-,C_+$. For $n\ge2$ the following tests characterize them.
+\begin{enumerate}
+\item For $c>0$, $C_+\le c$ if and only if for each $b>c$ there
+is $\rho>0$ such that every list with $0<E_K<\rho$ admits
+$p,D$ with $\mathcal L_{1/I_0}(K,p,D)<b\sqrt{E_K}$.
+\item $c\le C_-$ if and only if for each $0<b<c$, at every sufficiently
+small positive $\varepsilon$ there is a list with $E_K\le\varepsilon$
+for which all $p,D$ give $\mathcal L_{1/I_0}(K,p,D)\ge b\sqrt\varepsilon$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+As in the reconstruction proof each admissible flow gives a genuine
+law. Thus $P(\varepsilon)\le\M(\varepsilon)$. For every $\eta>\varepsilon$
+we claim $B(\varepsilon)\le P(\eta)$. Given \eqref{pair}, the graph
+in \eqref{bridge} is an intersection of closed half-spaces in
+$\R^{n+1}$ with nonnegative height slopes. Its complement admits
+a countable subcover by the open complementary half-spaces.
+Include the constraints for all signed coordinate projections at every
+finite stage. This gives bounded nested outer approximations $K_j(t)$
+with intersection $K(t)$ simultaneously for all real $t$. All $K_j$
+are admissible. Continuity from above of volume at each height
+and domination by the first flow give convergence of the three
+moments. The ordered-level estimate of Section~4 then gives
+convergence in TV, so also of the optimal distances. The small
+increase in the allowed deficit avoids any monotonicity assumption
+on the deficits of these approximating densities.
+The claim follows by taking suprema.
+Combine with Theorem~\ref{t:end} and let $\eta/\varepsilon$
+decrease to one to prove the threshold identities.
+
+For the first test use the budget $\varepsilon=E_K$ in the forward
+direction. In the converse direction insert $c<b'<b$ and use
+$J_K\le b'\sqrt{\varepsilon}$ whenever $E_K\le\varepsilon$ is
+sufficiently small. A zero deficit contributes zero. For the second
+test use the supremum at each positive budget and a strict
+intermediate threshold. Both arguments work without an attained
+infimum or supremum. These statements are
+\texttt{NS.upper\_iff} and \texttt{NS.lower\_iff}.
+\end{proof}
+
+\subsection*{The remaining planar inequality}
+With the tilted capacities from Section~3 define
+\[
+ a_s=r_s\max_{-1\le c\le1}
+ \min\{F(c),\sqrt{F(-c)L(-c)}\}.
+\]
+The anchored trapezoid result gives $0<a_s\le C_-$ in dimension
+two. Consequently convergence to $a_s$ is equivalent to the
+first test of Theorem~\ref{t:plane} at $c=a_s$
+(\texttt{NS.planar}). Theorem~\ref{t:counter} rules out replacing
+the positioned sections in that test by their separate mixed-area
+readings in a pointwise first-order identity. It does not determine
+whether the uniform fitting bound holds. The limiting equality
+test \eqref{equal} also leaves open the classification by shapes
+and the behavior of contacts with the comparison vertex.
+
+\section{The sharp fixed-polytope energy problem}
+
+Let $n\ge2$ and $P(h)=\{x:A_i x\le h_i,\ 1\le i\le m\}$ be
+compact with a strictly feasible point. Here $A_i$ denotes a
+linear form. For the formulas in this section each inequality
+has a point of equality where all other inequalities are strict.
+We allow nonsimple vertices. Set $V=|P(h)|$. In a linear coordinate
+system $(A_i x,z)$ write $e_i$ for the inverse image of $(1,0)$.
+Let $m_i$ be the volume of the $i$th facet in $z$ coordinates
+divided by the absolute Jacobian of the coordinate map. On that
+section let $m_{ij}$ be the corresponding weight of the $j$th
+constraint divided once more by the first Jacobian. Parallel
+constraints and null sections contribute zero. In dimension two,
+a nonempty zero-dimensional section has mass one before division
+by the Jacobian factors. Define
+\begin{align}
+ x(d)&=\frac{\sum_i m_i d_i}{nV},\nonumber\\
+ z(d)&=\frac{\sum_i d_i\sum_{j\ne i}m_{ij}(d_j-d_i A_j e_i)}
+                  {n(n-1)V},\qquad Q(d)=x(d)^2-z(d).
+ \label{Q}
+\end{align}
+For unit normals in orthogonal frames the ridge weight is the
+ridge volume divided by the sine of the angle between the normals
+when the normals are independent. The formal proof uses the
+Jacobian definition, with no angle convention.
+
+\begin{theorem}\label{poly}
+For $t>0$ small the volume $|P(h+td)|$ is polynomial in $t$,
+with first terms
+\[
+ V\left(1+n x(d)t+\tfrac{n(n-1)}2 z(d)t^2\right)+O(t^3).
+\]
+$Q$ is nonnegative. Its zero set consists exactly of
+$d_i=x(d)h_i+A_i p$ for a common $p$, with arbitrary choice of origin.
+If $0\in P(h)$, a change $w_i=d_i+a h_i+A_i p$ with $a>0$
+can be chosen to make all $w_i>0$ and
+\[
+ P(\tau h+t w)=\tau P(h)+t P(w)\qquad(\tau,t>0).
+\]
+The normalized laws with levels $t_yP(h)+tP(w)$ have
+$e(f_t)/t^2\to Q(d)$. When $Q(d)>0$ every sufficiently small
+positive budget is attained exactly, with
+$t/\sqrt\varepsilon\to1/\sqrt{Q(d)}$.
+\end{theorem}
+
+\begin{proof}
+First place the origin in the body. Translation of the origin
+does not alter section volumes or the first two coefficients
+for fixed velocities. Use a strict interior point to add a large
+multiple of the support numbers measured from that point.
+For sufficiently small $\alpha>0$ every active set at a vertex
+of $P(h+\alpha d)$ is simultaneously active somewhere in $P(h)$.
+Otherwise a violating set persists along a subsequence by finiteness,
+and a limit point gives a contradiction. A small perturbation of
+the heights stays in a common bounded set by strict feasibility
+and dilation about the interior point. Thus each vertex direction
+cone lies in a cone of $P(h)$. Taking a scaled translate of the
+perturbed body gives $P(w)$ and the Minkowski identity by maximizing
+each linear form at a common active set. The argument does not
+require that the face fan of the original body be preserved.
+The volume polynomial follows by coning and slicing on faces,
+or by the volume polynomial of the resulting Minkowski sum.
+The first route is formalized in \texttt{NI.polynomial}.
+Undoing the change of coordinates yields the one-sided polynomial
+in the original signed direction.
+
+Moving a single height through a short interval integrates its
+section volume divided by the Jacobian. Moving the heights
+successively and taking the first difference quotient gives
+$\sum_i m_i d_i$. This remains true for additional constraints
+whose sections have zero measure, by enclosing the thin sections
+in shrinking outer neighborhoods. On face $i$ the induced heights
+are $h_j-h_i A_j e_i$. Their velocities are
+$d_j-d_i A_j e_i$. A nonzero-volume face of this section cannot
+lie on two different other supporting planes, since at a ridge
+there are only two genuine incident facets. Lower-dimensional
+coincidences have zero section measure. Applying the same first
+derivative formula inside the facet gives the inner sum in
+\eqref{Q}. The first derivative identity at nearby positive
+parameters and the local volume polynomial now give the coefficient
+of $t^2$. In particular the factor two is necessary for the
+oriented double sum.
+
+The layer moment expansion for $t_yP(h)+tP(w)$ gives the limit
+$x(w)^2-z(w)$. A direct change of scale and translation in the
+volume polynomial gives $Q(w)=Q(d)$. Nonnegativity follows from
+the variance bound, and continuity and the positive quadratic term
+give the exact parameter selection. The formal construction of this
+selection is \texttt{NI.Motion.Spectrum.exact}.
+
+For the converse at zero energy, set $b=d-x(d)h$. Then
+$|P(h+tb)|=V+O(t^3)$. The midpoint of $P(h)$ and $P(h+tb)$
+lies in $P(h+tb/2)$. The quantitative Brunn--Minkowski estimate
+from the transport supplement, after matching volumes, gives a
+translate with symmetric difference $O(t^{3/2})$. The volume
+correction costs only $O(t^3)$. For each genuine facet a fixed
+patch in its relative interior has a positive lower section
+weight in a uniform strip. The aligning translations tend to
+zero by compactness and uniqueness of a translate at zero
+symmetric difference. In the strip all other inequalities
+stay strict, so the absolute height discrepancy on each face
+is $o(t)$. Dividing by $t$ shows that $b$ belongs to the closure
+of $\{(A_i p)_i:p\in\R^n\}$. This finite-dimensional image is
+closed. Conversely a dilation and translation give zero energy
+by direct expansion. This also proves the assertion at an arbitrary
+origin by translating the description back.
+\end{proof}
+
+\subsection*{Optimal directions for a fixed linear functional}
+For this paragraph take $0\in P(h)$ and a linear functional $\Lambda$
+on the velocities annihilating $h$ and every $(A_i p)_i$.
+Polarize $Q$ to obtain $Q(d,w)$. The nullspace theorem and
+finite-dimensional duality give a vector $d_*$ with
+$\Lambda(d)=Q(d,d_*)$. Thus
+\[
+ |\Lambda(d)|\le\sqrt{\Lambda(d_*)}\sqrt{Q(d)}.
+\]
+The constant is optimal. It is positive exactly when $\Lambda\ne0$.
+For positive optimum and $Q(d)>0$ equality in the signed upper
+bound holds precisely at
+$d_i=\alpha(d_*)_i+\beta h_i+A_i p$ with $\alpha>0$.
+For the absolute value one allows either nonzero sign.
+This follows from equality in Cauchy--Schwarz on the quotient.
+Theorem~\ref{poly} realizes a strictly positive representative by
+genuine laws. The Lean results \texttt{NN.optimal},
+\texttt{NN.sharp\_bound} and \texttt{NN.attained} deal with a
+specified functional. They do not identify which functional gives
+the first variation of the optimized total variation distance.
+
+\section{Moving normals and the outstanding energy bound}
+
+We describe the boundary convergence in \texttt{LU.support\_compactness}.
+Let $e_j\to0$ through positive deficits and $\delta_j=\sqrt{e_j}$.
+Individually normalize the two levels to volume one and use a common
+volume-preserving affine change to obtain $A_j,B_j$. On a tail,
+$C_j=(A_j+B_j)/2$ lie in a fixed ball of radius $R$ and satisfy
+$|C_j|-1\le D\delta_j^2$ with $D$ independent of $j$.
+After extraction, $C_j\to K$ in Hausdorff distance and $|K|=1$.
+Use the contact transports $X_j,Y_j$ of the transport supplement,
+with $X_j+Y_j=2\,\mathrm{id}$, and centering vectors $w_j$.
+The rescaled displacements $F_j=(X_j-\mathrm{id}-w_j)/\delta_j$
+have a weak limit $V$ on the interior whose weak derivative $T$
+is symmetric and trace free, with
+$\int_K\|T\|_{\rm HS}^2\le 2D$.
+
+For each $z\in\operatorname{int}K$, let $\rho_j,\rho$ be the
+radial functions of $C_j,K$ about $z$, and $p_j,p$ the associated
+supporting covectors at regular radial points in the normalization of
+\texttt{LD.normal}. The same extraction gives a boundary trace
+$W_z$ with
+\begin{align*}
+ F_j(z+\rho_j(\omega)\omega)&\longrightarrow W_z(\omega)
+                 &&\text{in }L^2(\dd\omega),\\
+ \frac{h_{A_j}(p_j)-h_{B_j}(p_j)-2p_j(w_j)}{2\delta_j}
+   &\longrightarrow p(W_z) &&\text{in }L^1(\dd\omega).
+\end{align*}
+Here $\dd\omega$ is the spherical measure from polar decomposition.
+The normalized normals on the left move with $j$.
+
+For the first assertion, averaging on small balls and bounding
+translations by the derivative energy give strong convergence on
+compact subsets of the interior. Apply the fundamental theorem along
+rays and Cauchy--Schwarz on a shell. The resulting traces form an
+$L^2$ Cauchy sequence, and for small $\tau>0$
+\[
+ \int\!\!\int_{\rho(\omega)-2\tau}^{\rho(\omega)-\tau}
+ |W_z(\omega)-V(z+t\omega)|^2\dd t\dd\omega\le C_z\tau^2 .
+\]
+For the second assertion the contact construction supplies a set
+$G_j\subset C_j$ with $Y_j(G_j)\subset B_j$ and
+$|C_j\setminus G_j|\le|C_j|-1$. At $x=z+\rho_j(\omega)\omega$,
+supporting the midpoint identity and testing at nearby good points
+bounds the nonnegative gap $h_{A_j}(p_j)-p_j(X_j(x))$ by a constant
+times the length of the terminal bad part of the ray. If there is no
+good point on the outer band, use the uniform diameter bound.
+Polar integration, with the radial Jacobian bounded below in this
+band, gives $O_z(\delta_j^2)$ for the integral of the gap.
+Dividing by $\delta_j$ and using convergence of the normals and of
+the traces proves the asserted support formula.
+
+\medskip
+The missing implication in the proposed fixed-body approach is the
+passage from this radial limit to a function of the limiting normal
+alone with the sharp relaxed mixed-volume energy bound. A facet has
+many points with the same normal. Radial $L^1$ convergence by itself
+does not provide this factorization. Likewise the polynomial
+expansion for one fixed list in Theorem~\ref{poly} supplies no
+uniform remainder when the face system varies with the deficit.
+Neither a proof of $C_-=C_+$ for all $n\ge2$ nor a proof of the
+specific planar fitting bound is claimed here.
+\end{document}

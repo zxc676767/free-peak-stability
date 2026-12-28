@@ -1,0 +1,817 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\newcommand{\Best}{\mathcal B}
+\newcommand{\cost}{\mathcal C}
+\title[Trapezoids and a median height]{Rigidity of the planar extremizers\\
+and a sharp integral over all heights}
+\date{}
+\begin{document}
+\begin{abstract}
+The two quantile bounds for the planar free-peak modulus coincide
+at their joint optimum for every $s>-1/2$. As a consequence, the
+planar limiting body is a trapezoid with a prescribed side ratio.
+All placements of the marked point along its shorter parallel side
+occur in actual extremizing families.
+In dimension $n\ge2$ we compute the optimal integral implied by
+two-height separation, identify its unique loss profile, and give a
+necessary and sufficient $L^1$ criterion for attainment. For centered recovery sequences of positive finite limiting energy,
+we prove that the integrated lower coefficient is attained exactly
+when the optimal affine fit can be chosen with zero intercept.
+Failure of this condition yields a strict gap. The lower estimate
+also applies to the unrestricted modulus in every dimension.
+\end{abstract}
+\maketitle
+
+\section{The planar classification}
+We keep the conventions of article 13. A law is an upper
+semicontinuous $s$-concave probability density in the sense of
+\tool{ND.Law}. Throughout $1+ns>0$. Write
+\[
+ T(y)=\int_0^y e^{-st}\dd t,\quad
+ J_k=\int_0^\infty e^{-y}T(y)^k\dd y,\quad
+ \eg(f)=\sum_{i=1}^n(1+is)^{-2}-\operatorname{Var}_f(\log f).
+\]
+Set $M_f=\sup f$, $L_f(y)=\{f\ge M_f e^{-y}\}$, and let $D_*(f)$
+be the infimum of $\frac12\int |f-g|$ over normalized comparison
+laws with positive-height levels $z+T(y)C$, $0\in C$. Their peak
+satisfies $M_g|C|J_n=1$. Put $\M_{n,s}(e)=\sup_{\eg(f)\le e} D_*(f)$.
+
+For $n=2$ put $a=1+2s$, $\lambda=a/2$. Let $Y$ have density
+$e^{-y}T(y)/J_1$ on the positive half-line, and let $R$ be
+independent and uniform on $[0,1]$. Define $Z=\lambda T(Y)$,
+$W=2RZ$. For $D=Z,W$ and $-1<c<1$, set
+\[
+ \E[D\ind_{\{D<q_D(c)\}}]=(1+c)/2,\qquad
+ B_D(c)=2\Pr(D<q_D(c))-1-c .
+\]
+Write $B=B_Z$, $L=B_W$, with endpoint values zero. Denote by $c_*$
+the unique maximizer of $\min(B(c),\sqrt{B(-c)L(-c)})$. Set
+\[
+ p=B(c_*),\qquad k=B(-c_*),\qquad g=L(-c_*).
+\]
+By article 13, $0<k<p$, $p^2\le kg$, and
+$\M_{2,s}(e)/\sqrt e\to C_s=\lambda p$.
+
+\begin{theorem}\label{th:planar}
+For every $s>-1/2$ one has
+\[
+ \boxed{p^2=kg,\qquad r_s=p/k=g/p>1.}
+\]
+In the normalized planar extraction of article 13 the limiting
+body of a saturating sequence is a trapezoid. Its marked point lies
+on the shorter parallel side and the longer-to-shorter ratio is $r_s$.
+Every unit-area profile of this form, with either endpoint or any
+intermediate point of the short side as marked origin, is realized
+by genuine extremizing laws.
+\end{theorem}
+
+The shape statement concerns limits after the affine normalizations
+and subsequence extraction of article 13. It imposes no exact
+polygonality on each member of the original sequence. For the moving
+placed trapezoids of article 12, with budgets $e_j\downarrow0$,
+$\eg_j=\eg(f_j)\le e_j$, ratios $r_j\ge1$ and displacement $w_j$,
+\begin{equation}\label{eq:placed}
+ \frac{D_*(f_j)}{\M_{2,s}(e_j)}\to1
+ \quad\Longleftrightarrow\quad
+ \frac{\eg_j}{e_j}\to1,\quad r_j\to r_s,\quad
+ \frac{w_{0j}}{\sqrt{\eg_j}}\to0.
+\end{equation}
+Budget saturation makes the deficits eventually positive.
+This is \tool{XW.trapezoid\_iff}. For arbitrary inputs the exact
+criterion in \tool{PZ.equality} remains applicable. It requires
+budget saturation, a negligible reconstruction remainder, and
+saturation by the reconstructed geometry. Shape convergence by
+itself is not the equality criterion.
+
+\section{Why the two prices coincide}
+For $t=T(y)>0$, the first-moment tails at the thresholds
+$\lambda t$ for $Z$ and $at$ for $W$ are respectively
+\[
+ Q_Z=e^{-y}(1+t+(1+s)t^2/2),\qquad
+ Q_W=e^{-y}(1-st)(1+(1+s)t).
+\]
+Indeed, integrate on $Y\ge y$ and for $W$ first integrate over
+$R\ge t/T(Y)$. The ordinary tails are $e^{-y}(1+t)$ and
+$e^{-y}(1-st)$. Thus
+\[
+ B(1-2Q_Z)=(1+s)e^{-y}t^2,\quad
+ L(1-2Q_W)=2(1+s)e^{-y}(1-st)t .
+\]
+A supporting line of $B$ at $1-2Q_Z$ has slope
+$1/(\lambda t)-1$ by the threshold test in article 13
+(\tool{XY.priceZ}). Take $T(y_0)=2/a$. Then $x_0=1-2Q_Z(y_0)$
+maximizes $B$. Write $p_0=B(x_0)$, $v=1+x_0$,
+$k_0=B(-x_0)$ and $g_0=L(-x_0)$.
+
+\begin{lemma}\label{lem:bounds}
+One has $k_0g_0\le p_0^2$.
+\end{lemma}
+\begin{proof}
+First
+\begin{equation}\label{eq:cap}
+ k_0,g_0\le v,\qquad ak_0\le v,\qquad 2ag_0\le(a+1)v .
+\end{equation}
+For example the upper tail at $q_Z(-x_0)$ has mass
+$(v-k_0)/2$ and first moment $v/2$. Use $2sZ\le a$ on that
+tail. Use $2sW\le 2a$ on the other tail. The argument works also
+when $s\le0$ (\tool{XW.upper}).
+
+We next prove
+\begin{equation}\label{eq:envel}
+ v\le \tfrac65 p_0\sqrt a .
+\end{equation}
+Put $x=\sqrt a$. One has $y_0=4\log x/(x^2-1)$ with limiting
+value $2$ at $1$. By the preceding tail formulas the required
+inequality is $e^{y_0}\le P(x)/(5x^4)$, where
+\[
+ P=5x^4+6x^3+15x^2+6x+5,\quad
+ U=3x^4+25x^3+18x^2+25x+3.
+\]
+Write $G=\log(P/(5x^4))-4\log x/(x^2-1)$, extended at $1$,
+and $H=\log x-(x^2-1)U/(4xP)$. One checks $G(x)=G(1/x)$ and, for $x>1$,
+\[
+ G'=\frac{8xH}{(x^2-1)^2},\qquad
+ H'=-\frac{(x^2-1)^2(15x^6-64x^5-50x^3-64x+15)}{4x^2P^2}.
+\]
+The sextic divided by $x^6$ increases from a negative value to $15$
+on $[1,\infty)$. Its derivative has numerator
+$64x^5+150x^3+320x-90$ over $x^7$. Hence $H$ first increases
+from zero and then decreases to $-\infty$. The infimum of $G$ is
+bounded below by the smaller endpoint limit. These limits are
+$\log(37/5)-2>0$ and $0$. For the first inequality one may bound
+the exponential series for $e^2$ after degree eight by a geometric
+tail of ratio $1/5$. This proves \eqref{eq:envel} (\tool{XZ.bound}).
+
+For $a>1/2$, use the supporting line at $T(y')=2/(a-1/2)$.
+Its slope is $-1/(2a)$. Substitution and $\Delta=y'-y_0$ give
+\[
+ k_0\le\frac{v}{2a}+
+ \frac{a+1/2}{a+1} e^{-(1+s)\Delta}p_0
+ \le\frac{v}{2a}+J(a)p_0,\qquad
+ J(a)=\frac{a+1/2}{a+1}\frac{(3a-1)^2}{17a^2+2a+1}.
+\]
+In fact $T(\Delta)=2/(2a-1)$. The trapezoid bound
+$2T(\Delta)\le\Delta(1+e^{-s\Delta})$ gives
+$(1+s)\Delta\ge 2(a+1)/(3a-1)$. Use $e^u\ge1+u+u^2/2$
+for $u\ge0$ (\tool{XW.tangent}).
+
+For $a\le25/36$ use $k_0g_0\le v^2$. For $a\ge18/7$
+use $k_0g_0\le(a+1)v^2/(2a^2)$. Both suffice by
+\eqref{eq:envel}. In the intermediate range with $a\le1$ use
+$J(a)\le3/20$ and $g_0\le v$ to get $k_0g_0/p_0^2\le
+18/25+9/50$. For $1\le a\le18/7$ use
+$\sqrt a\le(a+1)/2$ in the term linear in $v$. It suffices that
+\[
+ (a+1)\big(18/25+3(a+1)J(a)/5\big)\le 2a .
+\]
+Multiplying the difference by $50(17a^2+2a+1)$ yields
+$200+788u+590u^2-217u^3-270u^4$ with $u=a-1$. This is
+positive by successively applying $u\le8/5$ to the highest negative
+power (\tool{XY.algebra}).
+\end{proof}
+
+If $p^2<kg$, the first branch alone is active near $c_*$.
+Lemma~\ref{lem:bounds} excludes $c_*=x_0$. Strict concavity of
+$B$ then gives a strict improvement by moving a sufficiently small
+distance toward $x_0$, a contradiction. This proves
+\tool{XW.crossing} and reduces the interval in article 13 to a
+singleton (\tool{XW.singleton}).
+
+\section{Shape and realization}
+\begin{proof}[Proof of the geometric assertions of Theorem~\ref{th:planar}]
+Use the flat extraction and supporting edges of article 13. In
+orthonormal coordinates the horizontal width is $D$, the marked
+point is on the left supporting line after reflection if necessary,
+and the two extreme vertical sections have lengths $l,r$. For
+a saturated limit,
+\[
+ |K|=1,\qquad (p+g)l\ge 2p/D,\qquad (p+k)r\ge 2p/D .
+\]
+The sum of the lower bounds on $l,r$ is exactly $2/D$, since
+$p^2=kg$. On the other hand the convex hull of the two sections
+has area $D(l+r)/2\le1$. Equality forces both bounds to be
+equalities. It forces the two graphs bounding $K$ to be their
+chords, since any further point strictly outside that hull increases
+area. Hence $r/l=p/k>1$. Conversely such a trapezoid has both
+required lengths. This proves \tool{XW.eligible\_iff}.
+The extraction and the full signed support condition, including the
+required width reading, are \tool{XW.extremal\_limit} and
+\tool{XW.two\_normals\_iff}. Equation~\eqref{eq:placed} follows
+from \tool{PZ.trapezoid\_iff}.
+
+Translate the marked point to zero. For $\gamma>0$ prescribe
+\begin{equation}\label{eq:tile}
+ L_{f_\gamma}(y)=T(y)K+\{0\}\times[0,\gamma]\quad (y\ge0).
+\end{equation}
+These are nested compact convex sets, Minkowski affine in $T$.
+The layer construction \tool{XS.realize} produces a law. Integrating
+vertical lengths gives area $T^2+D\gamma T$, so that
+\[
+ M_{f_\gamma}^{-1}=J_2+D\gamma J_1,\qquad
+ \eg(f_\gamma)=\left(\frac{D\gamma}{2+aD\gamma}\right)^2 .
+\]
+The second formula follows from the first two information moments
+(\tool{XS.Tile.gap}). In particular, for every fixed $y>0$ the
+sections divided by $T(y)$ tend to $K$.
+
+For completeness we describe the lower estimate against arbitrary
+comparison shapes. It is needed even though the two edge bounds are
+equalities. Compress each vertical column of $K$ down to a common
+base. This preserves the areas in \eqref{eq:tile}. Compression
+commutes with adding the vertical segment and can only increase
+overlap with a simultaneously compressed comparison family. The
+resulting comparison is again admissible. Thus the distance after
+compression is a lower bound (\tool{XS.compress}).
+
+It suffices to consider comparisons of cost $O(\gamma)$, by the
+planar upper estimate. At two separated positive heights, chosen
+in fixed disjoint intervals by averaging, their levels have errors
+$O(\gamma)$ in symmetric difference. The square roots of their
+areas are affine in $T$ there. Solving the two equations gives
+an $O(\gamma)$ bound on the offset and a slope bounded away from
+zero. Bringing both sections back to a common scale now bounds
+the translation of the fixed body in symmetric difference by
+$O(\gamma)$. The translation estimate for a body with interior
+gives vertex size $O(\gamma)$
+(\tool{XS.PairRead.solve\_fit}, \tool{XS.PairRead.vertex}).
+
+Use the comparison peak as origin of height. After the common
+change of scale, denote the rescaled small parameter by $h$,
+where $h/\gamma\to1$. In variables $hz+T(y)x$ the comparison
+indicator is that of a fixed body $C\ni0$ in $x$. The input is
+the indicator of $(T(y)-h\eta)K+\{0\}\times[0,h]$ at $hz+T(y)x$,
+taken as zero for $T(y)<h\eta$. Both $z,\eta$ stay bounded.
+Let $u$ be the input indicator minus the comparison indicator.
+Consider the integral of
+\[
+ \frac{T(y)}h \big(|u|-c_*u\big)
+\]
+in $\dd x$ and the law of $Y$. The signed term integrates to zero
+with all thresholds included, and the omitted part has nonnegative
+cost. The prefactor converting this integral into a lower bound
+on $\TV/\gamma$ tends to $J_1/(2J_2)$
+(\tool{XS.law\_dist}).
+
+Put $m(y)=2\ind_{\{Z<q_Z(c_*)\}}-1$, with $Z=\lambda T(y)$.
+Then $\E[(m-c_*)(d-T(Y)b)]=pd$ for all $d,b$.
+Split the integrand into the terms from $(m-c_*)u$ and
+$|u|-mu$. In the first, the comparison area disappears and the
+input area formula gives $p(D-2\eta)+O(h)$
+(\tool{XR.total}). The cutoff error is uniform for bounded offsets.
+The second term is nonnegative. On the two vertical sides retain
+the contributions of horizontal strips, first trimming end
+segments of length at most $2\delta$. The outward shifts in units
+of $h$ are $d_0=z_0$ and $d_1=-D\eta-z_0$. The corresponding
+corrections are bounded below, as $h\to0$, by
+\[
+ -l\,\frac{2p}{Dl}\,d_0-r\,\frac{2p}{Dr}\,d_1-O(\delta)
+ =2p\eta-O(\delta).
+\]
+Here is the price argument behind this estimate. For the right
+side the fee $\E[|d-Tb|-c_*(d-Tb)]$ is at least $-kd$
+for every section slope $b$. For the left side one may use
+$-gd$ after averaging the slope $b(v)$ over normalized vertical
+position $0<v\le1$. Convexity and $0\in C$ make $b(v)/v$
+nonincreasing there, precisely the ray condition for the wall
+estimate of article 12. Subtract $pd$ on either side and use
+$p-2p/(Dl)=-g$, $p-2p/(Dr)=-k$. To make the wall argument precise, fix a sufficiently small
+window half-width $\rho>0$ after trimming. For $0<v\le1$ set
+\[
+ b(v)=\frac{v}{h}\Big(\big|\{q\in[-\rho,\rho]:
+       (vq,v(l-\delta))\in C\}\big|-\rho\Big).
+\]
+The sets of $q$ decrease with $v$ by convexity and $0\in C$.
+When $\rho vT(y)\ge Mh$ for a sufficiently large fixed $M$,
+the input on this row is cut only by the left supporting line.
+Consequently
+\[
+ \frac{vT(y)}h\int_{-\rho}^{\rho}
+ u\big(y,(vq,v(l-\delta))\big)\dd q=d_0-T(y)b(v).
+\]
+Apply the triangle inequality to the absolute term. On the
+excluded region $\rho vT(y)<Mh$, $T(y)|b(v)|\le M$,
+so the missing fee tends to zero by dominated convergence.
+The right side uses an unscaled horizontal window on the
+trimmed rows. These estimates are \tool{XR.gap} and \tool{XR.pay}. The order of limits in \tool{XR.global\_bound} takes
+$h\to0$ before $\delta\to0$, uniformly over $C$.
+
+We obtain $\liminf D_*(f_\gamma)/\gamma\ge DpJ_1/(2J_2)$.
+The deficit formula and the upper bound give
+\[
+ D_*(f_\gamma)/\sqrt{\eg(f_\gamma)}\to\lambda p,\qquad
+ D_*(f_\gamma)/\M_{2,s}(\eg(f_\gamma))\to1 .
+\]
+This proves realization (\tool{XW.attain}) for the original body
+before compression.
+\end{proof}
+
+\section{Optimal integration of two-height separation}
+Let $n\ge2$ and let $K$ be a convex body containing the origin
+in its interior. Write $\rho_K$ for the radial function and
+$\nu_K$ for the a.e.\ unique supporting covector at the radial
+point, scaled to support value one. Use the sphere measure $\sigma$
+of article 13, so $\int \rho_K^n\dd\sigma=n|K|$. For
+$F\in L^2(\sigma)$ put
+\[
+ \cost(\beta,x)=\int \rho_K^n|F-\beta-\nu_K(x)|\dd\sigma,
+ \qquad B_0=\Best(K,F)=\inf_{\beta,x}\cost(\beta,x).
+\]
+Here $\nu_K(x)$ denotes evaluation at $x$. A nonaffine trace is
+one with no a.e.\ representation $\beta+\nu_K(x)$.
+
+We use the joint recoveries of articles 12 and 13
+(\tool{OR.Recovery} with center zero and exponent two). In detail,
+the polytopes $A_j,B_j$ converge in Hausdorff distance to $K$.
+For each $j$ a common list of supporting inequalities describes all
+Minkowski combinations, with every listed facet active on the open
+segment. Redundancies at the endpoints are allowed. With $\eta_j>0$ tending
+to zero, the support difference $(h_{B_j}-h_{A_j})/\eta_j$
+read at the normalized covectors of
+$(1-t_j)A_j+t_jB_j$ tends to $F$ in $L^2(\sigma)$ for every
+moving $0<t_j<1$. The corresponding quadratic energies tend to
+$E$ in the joint sense specified there. Take $\tau_j>0$ tending
+to zero and laws $f_j$ with
+\begin{equation}\label{eq:recovery}
+ L_{f_j}(y)=T(y)(A_j+B_j)/2+2\tau_j B_j\quad(y\ge0).
+\end{equation}
+All requirements on the laws may hold eventually. Set
+$d_j=\tau_j\eta_j$, $w(y)=e^{-y}T(y)^n$ on $(0,\infty)$,
+$S(y)=1/T(y)$ and let $b$ divide the integral of $w$ into equal halves.
+Define
+\begin{equation}\label{eq:spread}
+ I=\int_0^\infty w(y)|S(y)-S(b)|\dd y
+   =\frac{2}{n}w(b),\qquad
+ R_{n,s}=\frac{I}{2J_n}.
+\end{equation}
+Indeed $w'=nwS-(1+ns)w$, and both endpoint limits of $w$
+vanish. Integrating on the two halves proves the identity
+(\tool{XT.spread\_formula}).
+
+\begin{theorem}\label{th:lower}
+Every recovery as above satisfies
+\[
+ \liminf_j D_*(f_j)/d_j\ge R_{n,s} B_0/|K|.
+\]
+For every aligned nonaffine trace of article 12, with relaxed
+energy $E=\cE(K,F)$, one has
+\begin{equation}\label{eq:budget}
+ 0<\frac{R_{n,s} B_0}{|K|\sqrt E}\le
+ \liminf_{e\downarrow0}\frac{\M_{n,s}(e)}{\sqrt e}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $g_j$ be arbitrary comparison laws. Use the common threshold
+$M_{f_j}e^{-y}$, writing $D_j(y)$ for the superlevel set of $g_j$
+there. Define the loss on the \emph{whole} real line by
+\[
+ e_j(y)=\frac{e^{-y}}{d_j}|L_{f_j}(y)\triangle D_j(y)|.
+\]
+Layer integration gives $\int e_j=2\TV(f_j,g_j)/(M_{f_j}d_j)$.
+For each fixed $0<y<z$ we claim
+\begin{equation}\label{eq:pair}
+ \liminf_j\left(\frac{e_j(y)}{w(y)}+\frac{e_j(z)}{w(z)}\right)
+ \ge B_0\big(S(y)-S(z)\big).
+\end{equation}
+In fact any strict lower bound holds eventually for every comparison
+simultaneously (\tool{XU.pair\_lower}).
+
+Divide each set by $r_j(y)=T(y)+2\tau_j$ at its own height.
+The input becomes $K_j(y)=(1-t_j)A_j+t_j B_j$ with
+$t_j=1/2+\tau_j/r_j(y)$. The two-body separation scale is exactly
+\[
+ d_j(1/r_j(y)-1/r_j(z)).
+\]
+The two-section theorem of article 13 applies in both orders,
+because the reversed trace is $-F$ with the same best cost.
+If both rescaled comparison sets have positive volume, map the
+larger to the smaller by a translated homothety of ratio at most
+one. Apply the same map to the input at the larger comparison.
+The triangle inequality bounds the optimized discrepancy in that
+order by the sum of the two errors, since the map is a contraction
+in volume. A null or empty comparison already costs the corresponding
+input volume, tending after rescaling to $|K|>0$. Lastly
+$r_j(y)\ge T(y)$ transfers the bound to \eqref{eq:pair}.
+This argument avoids a multiplicative loss from separately
+normalizing the two volumes.
+
+Integrate over $0<y\le b<z$ with product weight $w(y)w(z)$.
+Fatou's lemma applies without any uniform choice of the starting
+index in \eqref{eq:pair}. Both halves have mass $J_n/2$.
+Dividing by this common mass gives
+$\liminf\int_0^\infty e_j\ge B_0 I$ (\tool{XT.sharp}).
+This is optimal under the pair constraints themselves. The function
+\begin{equation}\label{eq:opt}
+ e_*(y)=B_0 w(y)|S(y)-S(b)|\quad(y>0),\qquad e_*(y)=0\quad(y\le0)
+\end{equation}
+satisfies every pair constraint and gives equality on every pair
+straddling the cut (\tool{XT.isLeast}). Dominated convergence
+for the volumes in \eqref{eq:recovery} gives
+$M_{f_j}\to 1/(|K|J_n)$ (\tool{XU.peak\_limit}).
+Take comparisons within $o(d_j)$ of the infimum to obtain the
+first conclusion (\tool{XU.lower}).
+
+For \eqref{eq:budget} use the fixed-index families of article 13,
+with $\eta_j=1/(j+2)$ and positive parameter $\tau$.
+Their limiting quadratic coefficients divided by $\eta_j^2$
+tend to $E>0$. Given $L>E$ and $0<c<B_0/|K|$, suppose that
+arbitrarily small budgets violate the bound with right coefficient
+$cR_{n,s}/\sqrt L$. For each sufficiently large fixed $j$, choose
+such a budget small enough that
+$\tau_j=\sqrt{e_j^{\,\rm bud}/L}/\eta_j\le\eta_j$
+and the law has deficit at most $e_j^{\,\rm bud}$.
+This contradicts the first bound. Take $L\downarrow E$ and
+$c\uparrow B_0/|K|$ (\tool{XV.all\_budgets},
+\tool{XV.modulus\_lower}).
+\end{proof}
+
+\section{An equality criterion on the whole height axis}
+\begin{theorem}\label{th:l1}
+Under the assumptions of Theorem~\ref{th:lower} on the recovery,
+for a sequence of admissible comparisons one has
+\[
+ \frac{\TV(f_j,g_j)}{d_j}\longrightarrow\frac{R_{n,s}B_0}{|K|}
+ \quad\Longleftrightarrow\quad
+ \int_{\R}|e_j-e_*|\dd y\longrightarrow0 .
+\]
+The same distance limit with $D_*(f_j)$ in the numerator holds
+if and only if there exists such a sequence of comparisons with
+the indicated $L^1$ convergence.
+\end{theorem}
+\begin{proof}
+By the peak limit, equality requires $\int_{\R}e_j\to B_0 I$.
+The positive half-line already has this lower bound, so the loss on
+$y\le0$ tends to zero in integral. On the positive half-line write
+$u_j=e_j/w$ and $u_*=e_*/w$. Use $\mu=w(y)\dd y$ and the two
+halves $A=(0,b]$, $D=(b,\infty)$. On $A\times D$ set
+\[
+ H_j(y,z)=u_j(y)+u_j(z)-u_*(y)-u_*(z).
+\]
+Its negative part tends to zero pointwise by \eqref{eq:pair},
+and is bounded by $u_*(y)+u_*(z)$, an integrable majorant.
+Also $\int H_j\dd(\mu\times\mu)\to0$, so $\|H_j\|_1\to0$.
+
+Cancellation of opposite constants on the two halves needs to
+be excluded. For $\epsilon>0$ choose on $D$ an interval $D'$ of
+positive $\mu$-measure next to the cut with $u_*<\epsilon$.
+Since $u_j\ge0$,
+\[
+ \int_A (u_j-u_*)_+\dd\mu
+ \le\epsilon\mu(A)+\|H_j\|_1/\mu(D').
+\]
+Interchange the halves and then send $\epsilon$ to zero. Convergence
+of the masses gives the negative part as well. The Lean proof uses
+the test $\min(w,(\epsilon w-e_*)_+)$ in place of the restricted
+weight (\tool{XT.pair\_convergence}, \tool{XT.surplus\_limit},
+\tool{XT.whole\_rigidity}). The converse follows by integration.
+For the infimum, use approximating laws in one direction and
+Theorem~\ref{th:lower} in the other
+(\tool{XT.recovery\_iff}, \tool{XT.distance\_iff}).
+\end{proof}
+
+\section{A matching comparison family}
+Call a trace centered if $\int\rho_K^n F\dd\sigma=0$.
+All aligned traces used in \eqref{eq:budget} are centered
+(\tool{ZT.aligned\_mean}). For a centered trace put
+$B_{\rm tr}=\inf_x\cost(0,x)$.
+
+\begin{theorem}\label{th:sharp}
+Suppose \eqref{eq:recovery} holds with the joint recovery assumptions
+above, the trace is centered and
+$\eg(f_j)/d_j^2\to E\in(0,\infty)$. Then
+\begin{equation}\label{eq:bounds}
+ \frac{R_{n,s}B_0}{|K|}\le
+ \liminf_j\frac{D_*(f_j)}{d_j}\le
+ \limsup_j\frac{D_*(f_j)}{d_j}\le
+ \frac{R_{n,s} B_{\rm tr}}{|K|}.
+\end{equation}
+In particular if $\cost(0,x)=B_0$ for some $x$, then
+\[
+ \boxed{\displaystyle
+ \lim_j\frac{D_*(f_j)}{\sqrt{\eg(f_j)}}=
+ \frac{w(b)\Best(K,F)}{nJ_n|K|\sqrt E}.}
+\]
+This includes all centrally symmetric $K=-K$ with
+$F(-\omega)=-F(\omega)$ a.e. For each nonaffine aligned input with
+the stated fit condition, there are actual recovery laws satisfying
+this conclusion and the criterion of Theorem~\ref{th:l1}, with
+$\eta_j$ prescribed in $(0,1)$ tending to zero and $\tau_j$ below
+any prescribed positive bounds.
+\end{theorem}
+
+\begin{proof}
+\emph{The peak cap.} We first show that $\tau_j^n/\eta_j\to0$
+is automatic. Uniformly for laws with small positive deficit,
+\begin{equation}\label{eq:capcost}
+ (M_f|L_f(0)|)^{n+1}\le C\,\eg(f)^n.
+\end{equation}
+Indeed, the positive-height profile $(M_f|L_f(y)|)^{1/n}$ lies
+below its continued secant $k_f(T(y)+c_f)$ to the left of the
+first root of the information test. The slope stays bounded and
+$c_f^{n+1}\le C'\eg(f)$ by \tool{JS.near\_bound}. Use
+$L_f(0)\subset L_f(y)$ and send $y\downarrow0$ on the secant side
+(\tool{ZW.peak\_secant}, \tool{ZW.cap}).
+Now $M_{f_j}|L_{f_j}(0)|=p_j\tau_j^n$ with
+$p_j=2^nM_{f_j}|B_j|\to 2^n/J_n>0$. By \eqref{eq:capcost}
+\[
+ p_j^{n+1}(\tau_j^n/\eta_j)^{2n}
+ \le C\tau_j^{n(n+1)}\big(\eg(f_j)/d_j^2\big)^n\to0 .
+\]
+This proves \tool{ZW.automatic}. In particular the cap mass of
+order $\tau_j^{n+1}$ will be $o(d_j)$.
+
+\emph{One shape for all heights.} Fix $x\in\R^n$. At the median
+set $C_j=K_j(b)=L_{f_j}(b)/r_j(b)$, where $r_j(y)=T(y)+2\tau_j$.
+Consider
+\begin{align*}
+ H_j(y)&=r_j(y)C_j+d_j(1-r_j(y)/r_j(b))x\\
+       &=d_j x+r_j(y)W_j,\qquad W_j=C_j-d_jx/r_j(b).
+\end{align*}
+As $C_j\to K$ and $0\in\operatorname{int}K$, $W_j$ contains zero
+eventually, and $|W_j|$ is bounded. These sets use one vertex and
+one convex body. For each $y>0$,
+\begin{align}
+ |L_{f_j}(y)\triangle H_j(y)|/d_j
+   &\to T(y)^n|S(y)-S(b)|\,\cost(0,x),\label{eq:angle}\\
+ (|L_{f_j}(y)|-|H_j(y)|)/d_j&\to0.\label{eq:vol}
+\end{align}
+To see this divide by $r_j(y)$ and use the exact signed step
+$d_j(1/r_j(y)-1/r_j(b))$ between the two rescaled sections.
+The translation becomes that step times $x$. The support difference
+divided by the step has trace $F$, so the radial variation with
+translation gives the absolute limit in \eqref{eq:angle}.
+The signed volume variation vanishes by centering. Reverse the
+order for $y>b$. At $b$ the difference is zero identically
+(\tool{ZU.delta\_limit}, \tool{ZU.volume\_limit}).
+
+The left side of \eqref{eq:angle} is bounded by $C_x(1+T(y)^n)$
+simultaneously for all $y>0$. Indeed the section discrepancy
+divided by the absolute step stays bounded even for moving
+ordered heights. Otherwise select violating pairs. Their
+interpolation parameters remain in $(0,1)$ and the step has
+magnitude at most $\eta_j$, so the same trace argument applies
+along this selection. Finally
+$r_j(y)^n|1/r_j(y)-1/r_j(b)|\le C(1+T(y)^n)$
+(\tool{ZU.envelope}). This gives an integrable bound after
+multiplication by $e^{-y}$ and also dominates \eqref{eq:vol}.
+
+
+\emph{Normalization.} Put $\theta_j=T_{-s}^{-1}(2\tau_j)$, where
+the subscript indicates the parameter in the definition of $T$.
+The identity
+$e^{s\theta_j}T(y+\theta_j)=T(y)+2\tau_j$ gives a density
+$h_j$ with vertex $d_jx$, body $e^{s\theta_j}W_j$ and peak
+$M_{f_j}e^{\theta_j}$ before mass normalization. At the input
+threshold its levels are $H_j(y)$ for $y>-\theta_j$ and empty
+for $y<-\theta_j$. On $-\theta_j<y<0$ the total volume integral
+with weight $e^{-y}$ is bounded by
+\[
+ (2\tau_j)^n|W_j|(e^{\theta_j}-1)
+ \le 8(2\tau_j)^n|W_j|\tau_j .
+\]
+Here \tool{JGTV.offset\_le} applies for large $j$.
+Write $h_j=q_jg_j$ with $g_j$ a normalized comparison law.
+Use
+\[
+ 2\TV(f_j,g_j)\le\int|f_j-h_j|+|1-q_j|.
+\]
+Crucially the second term is the absolute value of a signed
+integral. By layer integration the resulting bound is
+\begin{align*}
+ \frac{2\TV(f_j,g_j)}{M_{f_j}}
+ &\le\int_0^\infty e^{-y}|L_{f_j}(y)\triangle H_j(y)|\dd y\\
+ &\quad+\left|\int_0^\infty e^{-y}(|L_{f_j}(y)|-|H_j(y)|)\dd y\right|
+       +O(\tau_j^{n+1}).
+\end{align*}
+This is \tool{ZV.trial} with the geometric conditions verified in
+\tool{ZV.real\_models}. Divide by $d_j$, apply dominated convergence
+and the peak limit, and take the infimum over fixed $x$
+(\tool{ZV.upper}). This proves \eqref{eq:bounds} and the matching
+statement (\tool{ZW.sharp}).
+
+If $K=-K$ and $F$ is odd, the sphere measure is antipodally
+invariant, $\rho_K$ is even and the covector is odd a.e.
+Thus $F$ is centered and $\cost(\beta,x)=\cost(-\beta,x)$.
+Convexity in $\beta$ gives $\cost(0,x)\le\cost(\beta,x)$.
+A minimizing pair exists by the two-section theorem applied
+at the interior parameters $1/4$ and $3/4$
+(\tool{ZT.symmetry}). Finally use the joint realization in article
+12, decreasing the upper bound on the step to at most $\eta_j$
+if needed. Its positive relaxed energy gives the required deficit
+limit and \tool{ZV.realize} gives the claimed laws.
+\end{proof}
+
+\section{When can a true comparison attain the median bound?}
+\begin{theorem}\label{th:necessary}
+Suppose the recovery in \eqref{eq:recovery} has centered trace.
+If $D_*(f_j)/d_j\to R_{n,s}B_0/|K|$, then there exists $x$
+with $\cost(0,x)=B_0$. If no such $x$ exists, some
+$r>R_{n,s}B_0/|K|$ satisfies $D_*(f_j)\ge r d_j$ eventually.
+Consequently under the energy hypothesis of Theorem~\ref{th:sharp}
+the zero-intercept condition is necessary and sufficient for the
+median coefficient. Equivalently one may require the existence
+of a sequence of comparison laws with the loss convergence of
+Theorem~\ref{th:l1}.
+\end{theorem}
+
+\begin{proof}
+We give the details since the intercept allowed in the two-body
+fit cannot in general be chosen independently of normalization.
+
+\emph{Strict separation of two scalar constraints.}
+For $S=1/T$ the mean under $w/J_n$ strictly exceeds the median,
+\begin{equation}\label{eq:strict}
+ S(b)<\frac{1+ns}{n}=\frac{J_{n-1}}{J_n}.
+\end{equation}
+The last identity follows by integrating $w'$. For the first,
+$S$ is convex on the positive half-line, since
+$S''=e^{-sy}(2-sT(y))/T(y)^3>0$.
+If $nS(b)\ge1+ns$, the derivative of
+$\log w(b+x)-\log w(b-x)$ is
+$n(S(b+x)+S(b-x))-2(1+ns)\ge0$ for $0\le x<b$.
+Thus $\int_b^{2b}w\ge\int_0^b w$, contradicting the strictly
+positive tail beyond $2b$ (\tool{ZZ.mode}).
+
+\emph{Expansion forced by two heights.}
+Use Theorem~\ref{th:l1} and pass to a subsequence with
+$e_j\to e_*$ a.e. Write $P_j(y)=|L_{f_j}(y)|$ and
+$Q_j(y)=|D_j(y)|$. For $c_j=|K_j(b)|\to |K|$,
+\eqref{eq:vol} gives $P_j(y)=c_jr_j(y)^n+o(d_j)$ for each
+fixed $y>0$. For a comparison law the exact identity is
+\[
+ Q_j(y)=(a_j T(y)+b_j)_+^n.
+\]
+Indeed, shift the height by the log peak ratio and absorb the
+body volume into the radius. At the peak itself the section has
+volume zero (\tool{ZZ.affine\_vol}).
+
+At two distinct positive heights of convergence of the losses,
+$|c_jr_j(y)^n-Q_j(y)|=O(d_j)$. Both volumes tend to a
+strictly positive value at each height. The clipping is then
+inactive there and
+\[
+ \frac{c_j^{1/n}(t+2\tau_j)-(a_jt+b_j)}{d_j}
+\]
+is bounded at two distinct values $t=T(y)$. Extract a common
+subsequence on which both readings converge. Since this expression
+is affine, it converges for every $t>0$. The clipping is eventually
+inactive at each such $t$. Multiplying by the divided difference
+of the $n$th power yields, for some constants $A,L$,
+\begin{equation}\label{eq:signed}
+ \frac{P_j(y)-Q_j(y)}{d_j}\longrightarrow
+ T(y)^{n-1}(AT(y)+L)\qquad(y>0)
+\end{equation}
+on this single subsequence (\tool{ZZ.volume\_expand},
+\tool{ZZ.expand}).
+
+\emph{Elimination of both coefficients.}
+Set $q_j=e^{-y}(P_j-Q_j)/d_j$. Its integral on the real line
+vanishes by mass normalization and $|q_j|\le e_j$. Write
+$H=e^{-y}T^{n-1}(AT+L)$ for its positive-height limit.
+Fatou applied to each of $e_j\pm q_j$ on the positive half-line
+gives
+\[
+ \int_0^\infty(e_*\pm H)\dd y\le
+ \liminf_j\int_{\R}(e_j\pm q_j)\dd y=\int_0^\infty e_*\dd y .
+\]
+This justifies $\int_0^\infty H=0$ without assuming a fixed
+integrable majorant on the varying comparisons (\tool{ZZ.cancel}).
+Also $|H|\le e_*$ a.e., hence everywhere on $(0,\infty)$ by
+continuity. In particular $H(b)=0$. The two conditions give
+\[
+ A+L J_{n-1}/J_n=0,\qquad A+L S(b)=0.
+\]
+By \eqref{eq:strict}, $A=L=0$ (\tool{ZZ.force},
+\tool{ZZ.flatten}).
+
+\emph{Recovery of an optimal translation.}
+Choose $0<y<b<z$ at which both loss limits hold. Divide the
+sections at these heights by $r_j(y)$ and $r_j(z)$, respectively.
+By centering and \eqref{eq:signed}, both comparison volumes after
+division equal $c_j+o(d_j)$. Translate one comparison to make
+the two concentric. They are nested homothets, so the resulting
+difference has volume $o(d_j)$. The same translation on the input,
+by the triangle inequality, achieves a difference at most
+\[
+ d_j B_0(S(y)-S(z))+o(d_j)
+\]
+because \eqref{eq:opt} is exact across the cut. Relative to the
+two-section scale $d_j(1/r_j(y)-1/r_j(z))$, this is an optimizing
+sequence with dilation identically one. The compactness and
+variation statement of article 13 (\tool{QC.Motion.compact})
+therefore supplies a minimizer with scalar part zero
+(\tool{ZZ.fit\_sub}, \tool{ZZ.necessary}).
+
+\goodbreak
+Finally, if there were no eventual strict gap, one could choose
+indices tending to infinity with the distance ratios at most the
+lower coefficient plus $1/j$. Theorem~\ref{th:lower} then gives
+convergence to that coefficient along the selection, which is
+again a recovery (\tool{ZZ.subrecovery}). This proves the strict
+alternative \tool{ZZ.strict\_gap}. The converse under the energy
+hypothesis follows from Theorem~\ref{th:sharp}
+(\tool{ZZ.distance\_iff}).
+\end{proof}
+
+\subsection*{An obstruction to removing the intercept condition}
+Let $K=-K$ and let $F$ be a centered \emph{even} trace taking only
+the values $t,-1$ for some $t\ge1$. Write $N=n|K|$.
+Then
+\[
+ \Best(K,F)=N,\qquad B_{\rm tr}=\frac{2t}{t+1}N .
+\]
+Indeed, pairing antipodes gives
+$\cost(\beta,0)\le\cost(\beta,x)$, since the two normal evaluations
+are opposite. The masses of the two values under $\rho_K^n\dd\sigma$
+are $N/(t+1)$ and $tN/(t+1)$. Therefore
+\[
+ \frac{t+1}{N}\cost(\beta,0)
+ =|t-\beta|+t|-1-\beta|
+ \ge t+1+(t-1)|-1-\beta|.
+\]
+Equality at $\beta=-1$ gives the optimum. A minimizer with zero
+intercept exists exactly when $t=1$ (\tool{ZY.even\_cost},
+\tool{ZY.binary}). In this balanced case the limit in
+Theorem~\ref{th:sharp} equals $nR_{n,s}/\sqrt E$ under its
+recovery and energy assumptions (\tool{ZY.balanced}).
+
+For $t>1$, \tool{ZZ.even\_gap} proves an eventual strict gap above
+the median bound for every recovery satisfying these trace hypotheses.
+It does not imply that the upper endpoint of \eqref{eq:bounds} is sharp.
+
+For example, on a cube take $F=n-1$ on the radial directions
+meeting a chosen pair of opposite faces and $-1$ on all other
+faces, ignoring ties. By symmetry the chosen pair has a fraction
+$1/n$ of the radial mass. For $n\ge3$ this gives a strict gap
+between the angular costs. This illustration concerns the two
+optimization problems on the sphere. It makes no assertion about
+a strict gap in the unrestricted density modulus.
+
+\section{Scope of the conclusions}
+The planar ratio interval of articles 12 and 13 always degenerates
+to one point. In particular the possibility of a curved optimal
+limiting side suggested by an interior ratio is excluded.
+
+In higher dimensions the integral in \eqref{eq:spread} exhausts the
+two-height constraints. Equations~\eqref{eq:budget} and
+\eqref{eq:bounds} have different quantifiers. The first gives a bound
+at all small budgets for the unrestricted problem. The second
+computes the limit along specified recoveries when a zero-intercept
+minimizer exists. Centering alone is a mean condition, while
+minimizing in the intercept is a weighted median condition for
+the residual. Theorem~\ref{th:necessary} distinguishes these conditions.
+When the zero-intercept condition fails, the lower endpoint of
+\eqref{eq:bounds} is strictly too small, and the proof gives no
+formula for the resulting positive gap. A sharp comparison would
+have to incorporate the compatibility of the vertex with supporting
+faces and the mass constraint. An upper estimate for all near-extremizing
+inputs by a recoverable coefficient, and a classification of its
+maximizing bodies for $n\ge3$, remain open here.
+
+\medskip
+\noindent\textbf{Guide to the formal statements.}
+The identifiers in typewriter font refer to declarations below
+\texttt{Planar} in the Lean archive. The principal statements
+are \tool{XW.crossing} and \tool{XW.attain} for the plane,
+\tool{XT.distance\_iff} for saturation by a sequence of laws,
+\tool{ZW.sharp} for the matching construction, and
+\tool{ZZ.distance\_iff} and \tool{ZZ.strict\_gap} for the
+obstruction. The two-valued cost calculation is parameterized by
+the weighted mean and the parity assumptions. The cube above is
+a geometric illustration of these assumptions. It is not a
+separate formal construction of a recovering cube sequence.
+\end{document}

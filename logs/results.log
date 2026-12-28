@@ -1,0 +1,271 @@
+structure Planar.ND.Law {n : ℕ} (s : ℝ) (f : Planar.Dimension.Space n → ℝ) : Prop
+number of parameters: 3
+fields:
+  Planar.ND.Law.nonneg : ∀ (x : Planar.Dimension.Space n), 0 ≤ f x
+  Planar.ND.Law.integrable : MeasureTheory.Integrable f MeasureTheory.volume
+  Planar.ND.Law.mass : ∫ (x : Planar.Dimension.Space n), f x = 1
+  Planar.ND.Law.usc : UpperSemicontinuous f
+  Planar.ND.Law.shape : (0 < s → ConcaveOn ℝ (Planar.Dimension.positive f) fun x => f x ^ s) ∧
+      (s = 0 → ConcaveOn ℝ (Planar.Dimension.positive f) fun x => Real.log (f x)) ∧
+        (s < 0 → ConvexOn ℝ (Planar.Dimension.positive f) fun x => f x ^ s)
+constructor:
+  Planar.ND.Law.mk {n : ℕ} {s : ℝ} {f : Planar.Dimension.Space n → ℝ}
+    (nonneg : ∀ (x : Planar.Dimension.Space n), 0 ≤ f x) (integrable : MeasureTheory.Integrable f MeasureTheory.volume)
+    (mass : ∫ (x : Planar.Dimension.Space n), f x = 1) (usc : UpperSemicontinuous f)
+    (shape :
+      (0 < s → ConcaveOn ℝ (Planar.Dimension.positive f) fun x => f x ^ s) ∧
+        (s = 0 → ConcaveOn ℝ (Planar.Dimension.positive f) fun x => Real.log (f x)) ∧
+          (s < 0 → ConvexOn ℝ (Planar.Dimension.positive f) fun x => f x ^ s)) :
+    Planar.ND.Law s f
+def Planar.FP.dist : {n : ℕ} → ℝ → (Planar.Dimension.Space n → ℝ) → ℝ :=
+fun {n} s f => sInf {v | ∃ g, Planar.ND.Law s g ∧ Planar.BL.mean g = Planar.Center.mu n s ∧ Planar.BL.tv f g = v}
+def Planar.FP.modulus : ℕ → ℝ → ℝ → ℝ :=
+fun n s ε => sSup {v | ∃ f, Planar.ND.Law s f ∧ Planar.V.errorV s f ≤ ε ∧ Planar.FP.dist s f = v}
+def Planar.BEJ.Sample : {m : ℕ} →
+  ℝ →
+    Set (Planar.Dimension.Space (m + 2)) →
+      Set (Planar.Dimension.Space (m + 2)) → Planar.Dimension.Space (m + 2) → ℝ → Prop :=
+fun {m} s X Y z r => Planar.BEY.Sample s X Y z r ∧ Planar.ON.Polytope X ∧ Planar.ON.Polytope Y
+def Planar.BEY.Sample : {m : ℕ} →
+  ℝ →
+    Set (Planar.Dimension.Space (m + 2)) →
+      Set (Planar.Dimension.Space (m + 2)) → Planar.Dimension.Space (m + 2) → ℝ → Prop :=
+fun {m} s X Y z r =>
+  ∃ ι x l h b,
+    Planar.PR.Solid X ∧
+      z ∈ X ∧
+        Planar.PR.Solid Y ∧
+          Planar.BCW.Facets (Planar.NJ.center X z) l h b ∧
+            0 < Planar.OQ.Q X X Y ∧
+              r =
+                Planar.BCQ.value (Planar.BCL.bill s l h (fun i => Planar.NP.supVal Y (l i)) b) /
+                    (2 * MeasureTheory.volume.real X) /
+                  √(Planar.OQ.Q X X Y)
+def Planar.BEJ.rates : ℕ → ℝ → Set ℝ :=
+fun m s => {r | ∃ X Y z, Planar.BEJ.Sample s X Y z r}
+def Planar.BCL.bill.{u_1} : {n : ℕ} →
+  {ι : Type u_1} →
+    [inst : Fintype ι] →
+      ℝ → (ι → Planar.NP.Dual (n + 1)) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → ℝ → ℝ → Planar.Dimension.Space (n + 1) → ℝ :=
+fun {n} {ι} [Fintype ι] s l h g m c β x =>
+  ∑ i,
+    m i *
+      if h i = 0 then Planar.BBX.contact (n + 1) s c (g i - (l i) x - β * h i)
+      else Planar.BBX.ordinary (n + 1) s c (g i - (l i) x - β * h i)
+def Planar.BCQ.value : {N : ℕ} → (ℝ → ℝ → Planar.Dimension.Space N → ℝ) → ℝ :=
+fun {N} f => sInf (Planar.BBX.levels N f)
+def Planar.OQ.Q : {m : ℕ} →
+  Set (Planar.Dimension.Space (m + 2)) →
+    Set (Planar.Dimension.Space (m + 2)) → Set (Planar.Dimension.Space (m + 2)) → ℝ :=
+fun {m} K C D =>
+  (Planar.OQ.linear K C D / (↑(m + 2) * MeasureTheory.volume.real K)) ^ 2 -
+    Planar.OQ.quadratic K C D / (↑(m + 2) * ↑(m + 1) * MeasureTheory.volume.real K)
+Planar.BEM.diagonal {m : ℕ} {K X : Set (Planar.Dimension.Space (m + 2))} (hk : Planar.PR.Solid K)
+  (hx : Planar.PR.Solid X) : Planar.OQ.Q K K X = Planar.BEM.cross K X X
+Planar.BEM.atoms {m : ℕ} {K X : Set (Planar.Dimension.Space (m + 2))} (hk : Planar.PR.Solid K) (hz : 0 ∈ interior K)
+  (hx : Planar.PR.Solid X) (hp : Planar.ON.Polytope K) (hq : Planar.ON.Polytope X) :
+  ∃ ι x l a b d, Planar.BEM.Atoms K X l a b d
+Planar.BEP.pair {s : ℝ} {m : ℕ} {X : Set (Planar.Dimension.Space (m + 2))} {z : Planar.Dimension.Space (m + 2)}
+  {f : Planar.NJ.Dir (m + 2) → ℝ} {E : ℝ} {P A' B' : ℕ → Set (Planar.Dimension.Space (m + 2))}
+  (hs : 0 < 1 + ↑(m + 2) * s) (hk : Planar.PR.Solid X) (hi : 0 ∈ interior X)
+  (hf : MeasureTheory.MemLp f 2 (Planar.NJ.σ (m + 2))) (h : Planar.BDN.Marked X z 2 f E P A' B') :
+  ∃ c ∈ Set.Ioo (-1) 1,
+    Planar.BEO.value s c X f (Planar.ICW.contact X z) = Planar.IGM.peak s X f z ∧
+      Filter.Tendsto
+          (fun j =>
+            Planar.BEO.value s c (P j) (Planar.BEO.speed (P j) (A' j) (B' j))
+              (Planar.BDN.artificial (P j) z (Planar.OQ.shrink j)))
+          Filter.atTop (nhds (Planar.IGM.peak s X f z)) ∧
+        ∀ (R e : ℝ),
+          e > 0 →
+            ∀ᶠ (j : ℕ) in Filter.atTop,
+              ∀ (Y : Set (Planar.Dimension.Space (m + 2))),
+                Planar.PR.Solid Y → Metric.diam Y ≤ R → |Planar.BEP.difference s c (P j) z (Planar.OQ.shrink j) Y| < e
+Planar.BER.tests {m : ℕ} {K : Set (Planar.Dimension.Space (m + 2))} {p : Planar.Dimension.Space (m + 2)} {s : ℝ}
+  {F : Planar.NJ.Dir (m + 2) → ℝ} {E : ℝ} {S L H : ℕ → Set (Planar.Dimension.Space (m + 2))} (hs : 0 < 1 + ↑(m + 2) * s)
+  (hk : Planar.PR.Solid K) (hi : 0 ∈ interior K) (hf : MeasureTheory.MemLp F 2 (Planar.NJ.σ (m + 2)))
+  (h : Planar.BDN.Marked K p 2 F E S L H) : Planar.BEY.Tests s (Planar.IGM.peak s K F p) E K p
+Planar.BEZ.sharp {m : ℕ} {s : ℝ} (hs : 0 < 1 + ↑(m + 2) * s) :
+  let C := sSup (Planar.BEJ.rates m s);
+  0 < C ∧
+    Planar.BAQ.upper m s = C ∧
+      Planar.IGH.lower m s = C ∧
+        Filter.Tendsto (fun ε => Planar.FP.modulus (m + 2) s ε / √ε) (nhdsWithin 0 (Set.Ioi 0)) (nhds C)
+Planar.BEZ.global {m : ℕ} {s : ℝ} (hs : 0 < 1 + ↑(m + 2) * s) :
+  Planar.BAQ.upper m s = Planar.BDP.C m s ∧
+    Planar.IGH.lower m s = Planar.BDP.C m s ∧
+      Filter.Tendsto (fun ε => Planar.FP.modulus (m + 2) s ε / √ε) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Planar.BDP.C m s))
+def Planar.BEJ.EnvelopeSample : {m : ℕ} →
+  ℝ → Set (Planar.Dimension.Space (m + 2)) → Planar.Dimension.Space (m + 2) → ℝ → Prop :=
+fun {m} s A z r =>
+  ∃ ι x l h b g,
+    Planar.PR.Solid A ∧
+      z ∈ A ∧
+        Planar.BCW.Facets (Planar.NJ.center A z) l h b ∧
+          Planar.PR.Solid (Planar.NI.cell l g) ∧
+            (∀ (i : ι), Planar.NP.supVal (Planar.NI.cell l g) (l i) = g i) ∧
+              0 < Planar.OQ.Q A A (Planar.NI.cell l g) ∧
+                0 < r ∧
+                  r =
+                    Planar.BCQ.value (Planar.BCL.bill s l h g b) / (2 * MeasureTheory.volume.real A) /
+                      √(Planar.OQ.Q A A (Planar.NI.cell l g))
+Planar.BEJ.envelope_supremum {m : ℕ} {s : ℝ} (hs : 0 < 1 + ↑(m + 2) * s) :
+  Planar.BDP.C m s = sSup (Planar.BEJ.envelopeRates m s)
+Planar.BEJ.envelope_shape_iff {m : ℕ} {A : Set (Planar.Dimension.Space (m + 2))} {z : Planar.Dimension.Space (m + 2)}
+  {s : ℝ} (hs : 0 < 1 + ↑(m + 2) * s) : Planar.BEJ.EnvelopeShape s A z ↔ Planar.BEJ.Shape s A z
+structure Planar.BEK.Frame {m : ℕ} (s u v : ℝ) (P : ℕ → Planar.Dimension.Space (m + 2) → ℝ)
+  (K : Set (Planar.Dimension.Space (m + 2))) (F : Planar.NJ.Dir (m + 2) → ℝ) (p : Planar.Dimension.Space (m + 2))
+  (Q : ℕ → Planar.Dimension.Space (m + 2) → ℝ) : Prop
+number of parameters: 9
+fields:
+  Planar.BEK.Frame.point : p ∈ K
+  Planar.BEK.Frame.aligned : ∃ A B H, Planar.OP.Aligned K A B H (Planar.BAH.rate s P) F
+  Planar.BEK.Frame.budget : Planar.OW.Budget s u v P (Planar.OR.relaxed K F)
+  Planar.BEK.Frame.laws : ∀ᶠ (j : ℕ) in Filter.atTop,
+      Planar.ND.Law s (Q j) ∧ Planar.BL.mean (Q j) = Planar.Center.mu (m + 2) s
+  Planar.BEK.Frame.cost : Filter.Tendsto (fun j => Planar.BL.tv (P j) (Q j) / Planar.BAH.rate s P j) Filter.atTop
+      (nhds (Planar.BAG.factor s u v * Planar.IGM.peak s K F p / 2))
+constructor:
+  Planar.BEK.Frame.mk {m : ℕ} {s u v : ℝ} {P : ℕ → Planar.Dimension.Space (m + 2) → ℝ}
+    {K : Set (Planar.Dimension.Space (m + 2))} {F : Planar.NJ.Dir (m + 2) → ℝ} {p : Planar.Dimension.Space (m + 2)}
+    {Q : ℕ → Planar.Dimension.Space (m + 2) → ℝ} (point : p ∈ K)
+    (aligned : ∃ A B H, Planar.OP.Aligned K A B H (Planar.BAH.rate s P) F)
+    (budget : Planar.OW.Budget s u v P (Planar.OR.relaxed K F))
+    (laws : ∀ᶠ (j : ℕ) in Filter.atTop, Planar.ND.Law s (Q j) ∧ Planar.BL.mean (Q j) = Planar.Center.mu (m + 2) s)
+    (cost :
+      Filter.Tendsto (fun j => Planar.BL.tv (P j) (Q j) / Planar.BAH.rate s P j) Filter.atTop
+        (nhds (Planar.BAG.factor s u v * Planar.IGM.peak s K F p / 2))) :
+    Planar.BEK.Frame s u v P K F p Q
+def Planar.BEK.Saturated : {m : ℕ} →
+  ℝ →
+    ℝ →
+      ℝ →
+        (ℕ → Planar.Dimension.Space (m + 2) → ℝ) →
+          Set (Planar.Dimension.Space (m + 2)) →
+            (Planar.NJ.Dir (m + 2) → ℝ) →
+              Planar.Dimension.Space (m + 2) → (ℕ → Planar.Dimension.Space (m + 2) → ℝ) → Prop :=
+fun {m} s u v P K F p Q =>
+  0 < Planar.OR.relaxed K F ∧
+    Planar.IGH.model s K F p = Planar.BDP.C m s ∧
+      Planar.BAR.Spent m s u v P (Planar.OR.relaxed K F) ∧ Filter.Tendsto (Planar.BAR.loss s P Q) Filter.atTop (nhds 0)
+def Planar.BEK.Refines : {m : ℕ} → ℝ → ℝ → ℝ → (ℕ → Planar.Dimension.Space (m + 2) → ℝ) → Prop :=
+fun {m} s u v P =>
+  ∀ (φ : ℕ → ℕ),
+    StrictMono φ →
+      ∃ ψ,
+        StrictMono ψ ∧
+          ∃ K F p Q, Planar.BEK.Frame s u v (P ∘ φ ∘ ψ) K F p Q ∧ Planar.BEK.Saturated s u v (P ∘ φ ∘ ψ) K F p Q
+def Planar.BAR.Spent : (m : ℕ) → ℝ → ℝ → ℝ → (ℕ → Planar.Dimension.Space (m + 2) → ℝ) → ℝ → Prop :=
+fun m s u v P E =>
+  Filter.Tendsto
+      (fun j => ∫ (y : ℝ) in Set.Ioi 0, |Planar.OP.bills s u v (P j) y - Planar.OT.sharpWeight m s u v y * E|)
+      Filter.atTop (nhds 0) ∧
+    Filter.Tendsto (fun j => Planar.OP.offsetCost s u v (P j)) Filter.atTop (nhds 0)
+def Planar.BAR.loss : {m : ℕ} →
+  ℝ → (ℕ → Planar.Dimension.Space (m + 2) → ℝ) → (ℕ → Planar.Dimension.Space (m + 2) → ℝ) → ℕ → ℝ :=
+fun {m} s P Q j => (Planar.BL.tv (P j) (Q j) - Planar.FP.dist s (P j)) / Planar.BAH.rate s P j
+Planar.BEK.extremal_iff {m : ℕ} {s u v : ℝ} {P : ℕ → Planar.Dimension.Space (m + 2) → ℝ} (hs : 0 < 1 + ↑(m + 2) * s)
+  (h : Planar.JS.Roots (m + 2) s u v) (hf : Filter.Tendsto P Filter.atTop (Planar.JS.near (m + 2) s)) :
+  Filter.Tendsto (fun j => Planar.FP.dist s (P j) / √(Planar.V.errorV s (P j))) Filter.atTop (nhds (Planar.BDP.C m s)) ↔
+    ∀ (φ : ℕ → ℕ),
+      StrictMono φ →
+        ∃ ψ,
+          StrictMono ψ ∧
+            ∃ K F p Q,
+              Planar.BEK.Frame s u v (P ∘ φ ∘ ψ) K F p Q ∧
+                0 < Planar.OR.relaxed K F ∧
+                  Planar.IGH.model s K F p = Planar.BDP.C m s ∧
+                    Planar.BAR.Spent m s u v (P ∘ φ ∘ ψ) (Planar.OR.relaxed K F) ∧
+                      Filter.Tendsto (Planar.BAR.loss s (P ∘ φ ∘ ψ) Q) Filter.atTop (nhds 0)
+Planar.BEK.budget_iff {m : ℕ} {s u v : ℝ} {P : ℕ → Planar.Dimension.Space (m + 2) → ℝ} (hs : 0 < 1 + ↑(m + 2) * s)
+  (h : Planar.JS.Roots (m + 2) s u v) {ε : ℕ → ℝ} (hf : ∀ (j : ℕ), Planar.ND.Law s (P j)) (hε : ∀ (j : ℕ), 0 < ε j)
+  (ht : Filter.Tendsto ε Filter.atTop (nhds 0)) (hb : ∀ (j : ℕ), Planar.V.errorV s (P j) ≤ ε j) :
+  Filter.Tendsto (fun j => Planar.FP.dist s (P j) / √(ε j)) Filter.atTop (nhds (Planar.BDP.C m s)) ↔
+    Filter.Tendsto (fun j => Planar.V.errorV s (P j) / ε j) Filter.atTop (nhds 1) ∧ Planar.BEK.Refines s u v P
+Planar.BEK.attained {m : ℕ} {s u v : ℝ} (hs : 0 < 1 + ↑(m + 2) * s) (h : Planar.JS.Roots (m + 2) s u v) :
+  ∃ P,
+    Filter.Tendsto P Filter.atTop (Planar.JS.near (m + 2) s) ∧
+      Planar.BAR.Best s P (Planar.BDP.C m s) ∧
+        ∃ K F p Q, Planar.BEK.Frame s u v P K F p Q ∧ Planar.BEK.Saturated s u v P K F p Q
+Planar.BEK.geometric {m : ℕ} {s u v : ℝ} {K : Set (Planar.Dimension.Space (m + 2))} {p : Planar.Dimension.Space (m + 2)}
+  {F : Planar.NJ.Dir (m + 2) → ℝ} {P Q : ℕ → Planar.Dimension.Space (m + 2) → ℝ} (hs : 0 < 1 + ↑(m + 2) * s)
+  (hw : Planar.BEK.Frame s u v P K F p Q) (hz : Planar.BEK.Saturated s u v P K F p Q) :
+  p ∈ Planar.BEK.positions s K F ∧
+    IsCompact (Planar.BEK.positions s K F) ∧
+      IsExtreme ℝ K (Planar.BEK.positions s K F) ∧
+        (∃ q ∈ Set.extremePoints ℝ K,
+            q ∈ Planar.BEK.positions s K F ∧ Planar.ICW.contact K p ⊆ Planar.ICW.contact K q) ∧
+          (∀ q ∈ Planar.BEK.positions s K F, Planar.BEJ.Shape s K q) ∧
+            ∀ q ∈ K,
+              q ∈ Planar.BEK.positions s K F ↔
+                ∃ z ∈ Set.extremePoints ℝ K,
+                  z ∈ Planar.BEK.positions s K F ∧
+                    Planar.ICW.contact K q ⊆ Planar.ICW.contact K z ∧ Planar.BEK.SameMass s K F q z
+Planar.BEK.dichotomy {m : ℕ} {s : ℝ} {K : Set (Planar.Dimension.Space (m + 2))} {p : Planar.Dimension.Space (m + 2)}
+  {F : Planar.NJ.Dir (m + 2) → ℝ} {A B H : ℕ → Set (Planar.Dimension.Space (m + 2))} {d : ℕ → ℝ}
+  (hs : 0 < 1 + ↑(m + 2) * s) (hm : Planar.BEK.ModelBound m s) (ha : Planar.OP.Aligned K A B H d F)
+  (he : 0 < Planar.OR.relaxed K F) (hp : p ∈ Planar.BEK.positions s K F) :
+  (Planar.IGH.base s K F = Planar.BDP.C m s ∧ Planar.BEK.positions s K F = K ∧ ∀ q ∈ K, Planar.IGH.Clear s K F q) ∨
+    Planar.IGH.base s K F < Planar.BDP.C m s ∧
+      ¬StrictConvex ℝ K ∧
+        ∀ q ∈ Planar.BEK.positions s K F,
+          q ∈ frontier K ∧ 0 < (Planar.NJ.σ (m + 2)) (Planar.ICW.contact K q) ∧ ¬Planar.IGH.Clear s K F q
+def Planar.BEZ.LimitShape : {m : ℕ} →
+  ℝ → ℝ → ℝ → Set (Planar.Dimension.Space (m + 2)) → Planar.Dimension.Space (m + 2) → Prop :=
+fun {m} s u v K p =>
+  ∃ P E O,
+    Filter.Tendsto P Filter.atTop (Planar.JS.near (m + 2) s) ∧
+      Planar.BAR.Best s P (Planar.BDP.C m s) ∧
+        (∀ (j : ℕ), MeasureTheory.MeasurePreserving (⇑(E j)) MeasureTheory.volume MeasureTheory.volume) ∧
+          Filter.Tendsto O Filter.atTop (nhds p) ∧
+            (Planar.OQ.Near K fun j => Planar.LU.normalized (P j) u (E j) (O j)) ∧
+              Planar.OQ.Near K fun j => Planar.LU.normalized (P j) v (E j) (O j)
+def Planar.BEJ.Shape : {m : ℕ} → ℝ → Set (Planar.Dimension.Space (m + 2)) → Planar.Dimension.Space (m + 2) → Prop :=
+fun {m} s K p =>
+  ∃ X Y z r,
+    Planar.OQ.Near K X ∧
+      Filter.Tendsto z Filter.atTop (nhds p) ∧
+        Filter.Tendsto r Filter.atTop (nhds (Planar.BDP.C m s)) ∧ ∀ (j : ℕ), Planar.BEJ.Sample s (X j) (Y j) (z j) (r j)
+structure Planar.BEL.Extremal {m : ℕ} (s : ℝ) (K : Set (Planar.Dimension.Space (m + 2)))
+  (p : Planar.Dimension.Space (m + 2)) (F : ℕ → Planar.Dimension.Space (m + 2) → ℝ) : Prop
+number of parameters: 5
+fields:
+  Planar.BEL.Extremal.law : ∀ (j : ℕ), Planar.ND.Law s (F j)
+  Planar.BEL.Extremal.positive : ∀ (j : ℕ), 0 < Planar.V.errorV s (F j)
+  Planar.BEL.Extremal.approach : Filter.Tendsto F Filter.atTop (Planar.JS.near (m + 2) s)
+  Planar.BEL.Extremal.sharp : Filter.Tendsto (fun j => Planar.FP.dist s (F j) / √(Planar.V.errorV s (F j))) Filter.atTop
+      (nhds (Planar.BDP.C m s))
+  Planar.BEL.Extremal.mode : ∀ (j : ℕ), F j 0 = Planar.Dimension.M (F j)
+  Planar.BEL.Extremal.layers : ∀ y ≥ 0,
+      Planar.OQ.Near (Planar.Ref.T s y • Planar.NJ.center K p) fun j => Planar.ND.level (F j) y
+  Planar.BEL.Extremal.peak : Planar.OQ.Near {0} fun j => Planar.ND.level (F j) 0
+  Planar.BEL.Extremal.base : ∀ y > 0,
+      Planar.OQ.Near K fun j => Planar.LU.normalized (F j) y (Planar.BEL.ident (m + 2)) p
+  Planar.BEL.Extremal.marked : ∀ y > 0, Planar.OQ.Near {p} fun j => Planar.BEL.peakAt (F j) y p
+  Planar.BEL.Extremal.selected : ∀ (j : ℕ) (y : ℝ), p ∈ Planar.BEL.peakAt (F j) y p
+constructor:
+  Planar.BEL.Extremal.mk {m : ℕ} {s : ℝ} {K : Set (Planar.Dimension.Space (m + 2))} {p : Planar.Dimension.Space (m + 2)}
+    {F : ℕ → Planar.Dimension.Space (m + 2) → ℝ} (law : ∀ (j : ℕ), Planar.ND.Law s (F j))
+    (positive : ∀ (j : ℕ), 0 < Planar.V.errorV s (F j))
+    (approach : Filter.Tendsto F Filter.atTop (Planar.JS.near (m + 2) s))
+    (sharp :
+      Filter.Tendsto (fun j => Planar.FP.dist s (F j) / √(Planar.V.errorV s (F j))) Filter.atTop
+        (nhds (Planar.BDP.C m s)))
+    (mode : ∀ (j : ℕ), F j 0 = Planar.Dimension.M (F j))
+    (layers : ∀ y ≥ 0, Planar.OQ.Near (Planar.Ref.T s y • Planar.NJ.center K p) fun j => Planar.ND.level (F j) y)
+    (peak : Planar.OQ.Near {0} fun j => Planar.ND.level (F j) 0)
+    (base : ∀ y > 0, Planar.OQ.Near K fun j => Planar.LU.normalized (F j) y (Planar.BEL.ident (m + 2)) p)
+    (marked : ∀ y > 0, Planar.OQ.Near {p} fun j => Planar.BEL.peakAt (F j) y p)
+    (selected : ∀ (j : ℕ) (y : ℝ), p ∈ Planar.BEL.peakAt (F j) y p) : Planar.BEL.Extremal s K p F
+Planar.BEZ.classification {m : ℕ} {s u v : ℝ} {K : Set (Planar.Dimension.Space (m + 2))}
+  {p : Planar.Dimension.Space (m + 2)} (hs : 0 < 1 + ↑(m + 2) * s) (h : Planar.JS.Roots (m + 2) s u v)
+  (hk : Planar.PR.Solid K) (hi : 0 ∈ interior K) (hv : MeasureTheory.volume.real K = 1) :
+  Planar.BEZ.LimitShape s u v K p ↔ Planar.BEJ.Shape s K p
+Planar.BEZ.all_heights {m : ℕ} {s : ℝ} {K : Set (Planar.Dimension.Space (m + 2))} {p : Planar.Dimension.Space (m + 2)}
+  (hs : 0 < 1 + ↑(m + 2) * s) (hk : Planar.PR.Solid K) (hi : 0 ∈ interior K) (hv : MeasureTheory.volume.real K = 1) :
+  (∃ P, Planar.BEL.Extremal s K p P) ↔ Planar.BEJ.Shape s K p
+'Planar.BEZ.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEK.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEZ.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEZ.all_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]

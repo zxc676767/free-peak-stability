@@ -1,0 +1,218 @@
+% Compile twice with pdfLaTeX. Companion to FreeGeometry, HPCompact and HigherPeak.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\En}{\mathcal E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{D_{\mathrm{free}}}
+\DeclareMathOperator{\TV}{TV}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Equality by polar tests]{Testing asymptotic equality by polar bodies\\ in the free-peak problem}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a necessary and sufficient sequence criterion in every dimension $n\ge2$, conditional on the variational formula and geometric lemmas of the companion papers. A single normalized level enters the criterion through the support function of its polar after recentering. The tests involve bounded functions, a scalar and linear inequalities against support functions. They apply to nonsmooth bodies even when potential comparisons have concentrated first variations. The criterion is variational and does not require classifying maximizing convex bodies up to affine equivalence. This analytical argument requires independent review and has not been formally verified.
+\end{abstract}
+\maketitle
+
+\section{The data and the test}
+Write FG for \emph{Free-peak stability of varentropy in dimension at least two}, HC for \emph{Compactness and the second mixed volume for varying level bodies}, and HP for the companion manuscript \emph{A variational formula for the free-peak coefficient and a dual equality criterion}. Use their notation, including $T$, the law of $X$ in FG (1.1) and $r=1/\E X$. Fix $n\ge2$ and $s>-1/n$. Denote the sharp variational coefficient of HP, Theorem 1.1, by $\mathcal C_{n,s}>0$. We use two statements from HP, Sections 3 and 4, specified in Section 4 below. Sections 2 and 3 of this note require only FG and HC.
+
+Let $f_j$ be normalized as in FG with positive deficits $\eg_j$ tending to zero. Write $\delta_j=\sqrt{\eg_j}$. Use any extraction of HC, Theorem 1.1. Thus the normalized reference level $H_j=H_j(v)$ has volume one and tends to $K$, $|K|=1$, $0\in K$. We have a trace $U\in L^2(S_K)$ of mean zero with energy $\En_K(U)\le1$. The level parameter is $t=T(y)$, $y>0$. Fix $p_0\ne0$ in the interior of $K$. Identify almost every boundary point $p=p_0+\rho(\omega)\omega$ with the direction $\omega$ from $p_0$. Write
+\[
+ \nu=N_K(p),\quad \theta=\nu\cdot\omega,\quad h=h_K(\nu),\quad
+ D=\theta\rho^2,\qquad p_j(\omega)=1/\rho_j(\omega),
+\]
+where $\rho_j$ is the radius of $H_j$ from $p_0$. The functions $\rho,\theta,D$ are bounded above and below by positive constants. For all sufficiently large $j$, $p_j$ is the support function of $(H_j-p_0)^\circ$. All boundary integrals below use surface measure $\dd S$ on $\partial K$, so $\dd S=\rho^{n-1}\dd\omega/\theta$. We write $U$ for $U(\nu)$ on this boundary.
+
+A test consists of a measurable $\lambda=\lambda(p,X)$ with $|\lambda|\le1$ and a scalar $a\ge0$. Write
+\[
+ \alpha=\E\lambda,\qquad g=r\E[X\lambda],\qquad
+ c=\frac1n\int h\alpha\dd S.
+\]
+In the notation of HP, Section 5, our $\alpha_j$ and $a_j$ correspond to its $a_j(p)$ and $d_j$ respectively. The functions $\alpha,g$ are allowed to vary on a single face, and $|c|\le1$ since $\int h\dd S=n$. Require
+\begin{equation}\label{eq:tests}
+ \int\nu\alpha\dd S=0,\qquad
+ \int (g-c)D\,\ell(\omega)\dd S +a\ell(-p_0)\ge0
+ \quad\text{for every support function }\ell .
+\end{equation}
+Here supports of arbitrary nonempty compact convex sets are taken on $\R^n$, with their homogeneous extensions, and may have either sign. It suffices to test maxima of finitely many linear functions with rational coefficients, by uniform approximation on compact sets. In particular the linear functions of either sign force $\int(g-c)D\omega\dd S=a p_0$, so $a$ is determined by $\lambda$. Define
+\begin{equation}\label{eq:slack}
+ \Psi_j(\lambda,a)=\int(g-c)\frac{U}{v}\dd S+
+         \frac{1}{\delta_j}\left(\int (g-c)D\,p_j\dd S+a\right).
+\end{equation}
+
+\begin{theorem}\label{thm:test}
+On this extraction,
+\[
+ \frac{\F(f_j)}{\delta_j}\longrightarrow \mathcal C_{n,s}
+\]
+if and only if there exist tests $(\lambda_j,a_j)$ satisfying \eqref{eq:tests} with
+\begin{equation}\label{eq:equality}
+ \int U\alpha_j\dd S\longrightarrow 2\mathcal C_{n,s}/r,\qquad
+ \Psi_j(\lambda_j,a_j)\longrightarrow0 .
+\end{equation}
+In this case $\En_K(U)=1$. The criterion for the original sequence is that every subsequence admit a further extraction satisfying these tests, equivalently that every extraction as above satisfy them. For deficits $\eg_j\le\varepsilon_j\downarrow0$, asymptotic equality with denominator $\sqrt{\varepsilon_j}$ holds exactly when $\eg_j/\varepsilon_j\to1$ and the criterion holds after discarding finitely many initial terms.
+\end{theorem}
+In particular, no distance to an optimizing density enters \eqref{eq:tests} or \eqref{eq:equality}. The second limit tests the support restriction imposed by the position of the reference level. For comparison, the separate planar note gives a criterion using the intercepts of supporting lines on individual edges.
+
+\section{An exact first-order reduction}
+Consider the convex set of all support functions $\ell$ with $\ell(-p_0)\le1$, and put
+\begin{equation}\label{eq:polar}
+ b_{j,\ell}=\frac{U}{v}+\frac{D}{\delta_j}(p_j-\ell),\qquad
+ \eta(b)=-\frac1{nr}\int b\dd S .
+\end{equation}
+For $z\in\R^n$ and $b\in L^1(\dd S)$ define
+\[
+ \mathcal J(z,b)=\int \E\left|U-\eta(b)h-z\cdot\nu-X b\right|\dd S,
+ \qquad I_j=\inf_{\ell(-p_0)\le1,\ z\in\R^n}\mathcal J(z,b_{j,\ell}).
+\]
+The infimum here and below over $\ell$ is over support functions.
+
+\begin{lemma}\label{lem:polar}
+The sequence $I_j$ is bounded and
+\[
+ \frac{\F(f_j)}{\delta_j}=\frac r2 I_j+o(1).
+\]
+\end{lemma}
+\begin{proof}
+We first relate bounded costs to nearby convex bodies. Since $X$ is nonconstant with finite mean, $\E|x-Xy|$ is a norm on $\R^2$. The map $z\mapsto\int|z\cdot\nu|\dd S$ is also a norm by full dimensionality. Equivalence of norms, the formula for $\eta(b)$, and $\int h\dd S=n$ give
+\[
+ \|b\|_1+|\eta(b)|+|z|
+ \le C\big(\mathcal J(z,b)+\|U\|_1\big).
+\]
+For $b=b_{j,\ell_j}$ bounded in $L^1$, \eqref{eq:polar} gives
+$\|\ell_j-p_j\|_{L^1(\dd\omega)}=O(\delta_j)$. The bodies having supports $\ell_j$ are uniformly bounded: a point $x$ in such a body forces $\ell_j(\omega)\ge |x|/2$ on a cap of fixed measure if $x\ne0$. Thus $\ell_j$ are equicontinuous on the sphere and converge uniformly to $1/\rho$. In particular they are eventually strictly positive. Taking polars gives bodies $G_j$ with
+\[
+ 0\in G_j,\qquad p_0\in\operatorname{int}G_j,\qquad
+ \rho_{G_j}=1/\ell_j,\qquad G_j\to K.
+\]
+Indeed $G_j=p_0+\{x:\ell_j(x)\le1\}$, and inclusion of zero is exactly the constraint $\ell_j(-p_0)\le1$. Moreover $|G_j\triangle H_j|=O(\delta_j)$ by radial integration. Conversely any bodies $G_j\to K$ satisfying these two inclusions and this last bound give feasible $\ell_j$ and bounded $\|b_{j,\ell_j}\|_1$. Such bodies exist, since FG, Lemma 3.1, allows $G_j=\operatorname{conv}(H_j\cup\{0\})$. This proves boundedness of $I_j$.
+
+Writing $b_j=b_{j,\ell_j}$, the reciprocal difference identity and uniform convergence of both radii show that
+\begin{align}
+ b_j&=U/v+\theta(\rho_{G_j}-\rho_j)/\delta_j+o_{L^1}(1),\label{eq:diff}\\
+ |G_j|&=1+\delta_j\int b_j\dd S+o(\delta_j).\label{eq:mass}
+\end{align}
+For the second identity use the difference of the $n$th powers of the radii and the zero integral of $U$. These arguments only need an $L^1$ bound on the rescaled difference, since every factor replaced by its limit converges uniformly.
+
+
+We give the geometric first variation including sequences $b_j$ whose absolute values may concentrate. Write $k_j,C_j,z_j^0$ for the level normalization of HC. For bounded $\eta_j$ and vectors $z_j$, consider the trial gauges of FG (3.2), with parameters
+\[
+ C'_j=C_j+\delta_j\eta_j,\quad
+ z'_j=z_j^0+k_j\delta_j z_j,\quad F_j=k_jG_j .
+\]
+Initially allow a mass error. The peak is $M_j e^{\tau'_j}$, where $M_j=1/J$ and $\tau'_j=T_{-s}^{-1}(C'_j)$. Here $T_{-s}$ denotes the same transform with parameter $-s$, extended across zero. For $y>0$, $t=T(y)$ fixed, subtract $z_j^0$ and divide lengths by $k_j(t+C_j)$. The trial level becomes
+\[
+ \frac{\delta_j z_j}{t+C_j}
+  +\left(1+\frac{\delta_j\eta_j}{t+C_j}\right)G_j .
+\]
+For fixed $t$ the radial displacement of this set from $G_j$ equals
+\begin{equation}\label{eq:radtrial}
+ \frac{\delta_j}{t\,\theta}\big(z_j\cdot\nu+\eta_j h\big)+o_{L^1}(\delta_j).
+\end{equation}
+Indeed the support displacement is exactly
+$\delta_j(z_j\cdot\zeta+\eta_j h_{G_j}(\zeta))/(t+C_j)$
+at normal $\zeta$. At each regular limiting ray, supporting normals of both bodies converge to $\nu$. Testing each endpoint against the other body's supporting plane bounds the radial displacement between the two corresponding support displacements divided by the normal components of the ray. These components are bounded below. The difference from the claimed leading term divided by $\delta_j$ tends to zero and is bounded uniformly for fixed $t$, proving \eqref{eq:radtrial} without any rate of convergence of the normals.
+
+Use HC (1.3), \eqref{eq:diff} and \eqref{eq:radtrial}. The radial difference of input and trial levels in these coordinates, multiplied by $t\theta/\delta_j$, is
+\[
+ U-\eta_j h-z_j\cdot\nu-t b_j+o_{L^1}(1).
+\]
+Taking the absolute difference of the $n$th powers of the radii and returning to the original scale therefore gives
+\begin{equation}\label{eq:slices}
+ \frac{|\text{input level}\ \triangle\ \text{trial level}|}{\delta_j}
+ = t^{n-1}\int |U-\eta_j h-z_j\cdot\nu-t b_j|\dd S +o(1).
+\end{equation}
+The factor from the difference of powers converges uniformly to $\rho^{n-1}$ after division by $n$. This is why bounded $L^1$ norms suffice even when the rescaled difference is not uniformly integrable.
+
+The integrated error in \eqref{eq:slices} is $o(1)$ with weight $e^{-y}\dd y$ on $y>0$. In detail, the right side without the error is at most $C(1+t^n)$. The left side satisfies the same bound plus a nonnegative remainder of integral $O(\delta_j)$ by comparison with $z_j^0+k_j(t+C_j)H_j$ and FG, Lemmas 2.1 and 3.1. To check the change of this reference level to the trial level, the shape replacement costs at most $C(t+C_j)^n\delta_j$ before division, and a translation and change of scale of size $O(\delta_j)$ cost $O(\delta_j)(1+t^n)$ by the uniform inner and outer balls. If the trial level is empty then $t+C_j=O(\delta_j)$. Dominated convergence after truncating the absolute error by $C'(1+t^n)$ proves the assertion. The total mass of trial levels above the input peak is $O((C_j+\delta_j)^{n+1})=O(\delta_j^2)$ by FG, Lemma 2.1.
+
+The trial mass equals
+\begin{equation}\label{eq:trialmass}
+ k_j^n e^{(1+ns)\tau'_j}|G_j|
+ =1+\delta_j\big(nr\eta_j+\textstyle\int b_j\dd S\big)+o(\delta_j).
+\end{equation}
+Indeed with $C'_j=C_j$ and $G_j=H_j$, the integral below the input peak is the secant mass $1+O(\delta_j^2)$ and the remaining integral is $O(C_j^{n+1})$. This reference mass is computed by the polynomial level volumes and extension above the peak, whether or not $0\in H_j$. The derivative of $T_{-s}^{-1}$ tends to one at zero, and $1+ns=nr$. Thus \eqref{eq:mass} proves \eqref{eq:trialmass}. For $\eta_j=\eta(b_j)$ the mass error is $o(\delta_j)$, removable by a homothety of $G_j$ about zero at the cost of exactly the absolute mass error in $L^1$, by nesting. Taking choices within $\delta_j$ of $I_j$ and using the layer formula with factor $M_j/2=1/(2J)$ proves
+$\F(f_j)/\delta_j\le r I_j/2+o(1)$.
+
+For the opposite direction take normalized gauges within $\delta_j^2$ of the infimum. Their distances are $O(\delta_j)$ by FG, Theorem 1.1. Relative to the peak $M_j$, write their parameters as in FG (3.2). We check that the preceding calculation applies. Their integrated level differences from $z_j^0+k_j(t+C_j)H_j$ are $O(\delta_j)$ by FG, Lemmas 2.1 and 3.1. Choose a time in each of two separated compact time intervals inside $(0,L)$ at which the differences are $O(\delta_j)$ in volume. Such times exist by integration, since the weight has positive fixed mass on both intervals. Both gauge levels are nonempty. The ratio of their volumes to power $1/n$ is
+\[
+ \frac{t_2+C'_j}{t_1+C'_j}
+ =\frac{t_2+C_j}{t_1+C_j}+O(\delta_j),
+\]
+so $C'_j-C_j=O(\delta_j)$, by inverting the ratio which is bounded away from one. In coordinates centered at $z_j^0$ and scaled by $1/k_j$, the two gauge levels are related by this dilation about $(z'_j-z_j^0)/k_j$. The two reference levels are dilates about zero. Replacing the reference dilation ratio by the gauge ratio costs $O(\delta_j)$ by the uniform inner and outer ball bounds. Thus the second reference body differs by $O(\delta_j)$ in symmetric difference from its translate by $(z'_j-z_j^0)/k_j$ times one minus the gauge dilation ratio. The translation lower bound from FG, Lemma 4.2, gives $z'_j-z_j^0=O(\delta_j)$. Undoing the translation and dilation at the first level gives $|G_j\triangle H_j|=O(\delta_j)$ for $G_j=F_j/k_j$ in the notation above. Indeed the required change of center and scale on the reference body has size $O(\delta_j)$. Convex convergence gives $G_j\to K$, so the corresponding $\ell_j$ are feasible and the costs bounded. Equation \eqref{eq:trialmass} forces $\eta_j-\eta(b_j)=o(1)$, which changes the right side of the integrated formula by $o(1)$. We obtain the reverse bound and the lemma.
+\end{proof}
+
+\section{Duality without a compactness requirement on gauges}
+\begin{proposition}\label{prop:dual}
+For each sufficiently large $j$,
+\[
+ I_j=\sup_{(\lambda,a)\ \text{satisfying \eqref{eq:tests}}}
+   \left(\int U\alpha\dd S-\frac1r\Psi_j(\lambda,a)\right).
+\]
+\end{proposition}
+\begin{proof}
+The right norm in the definition of $\mathcal J$ is in
+$L^1(\dd S\otimes\mathbb P_X)$. The set of $\eta(b)h+z\cdot\nu+Xb$ for $b=b_{j,\ell}$ and feasible $\ell$ is convex since the feasible support functions form a convex set and the map is affine. The distance to this set equals the distance to its closure. Separation from open balls centered at $U$ gives the supremum over $|\lambda|\le1$ of the infimum of the signed pairing with the residual. This is also valid at distance zero, using $\lambda=0$. Free translations impose the first constraint in \eqref{eq:tests}. The remaining pairing is
+\[
+ \int U\alpha\dd S-\frac1r\int (g-c)b\dd S .
+\]
+To compute the infimum, write $L(\ell)=\int(g-c)D\ell\dd S$. The quantity
+$\sup_{\ell(-p_0)\le1}(-L(\ell))$ is finite exactly when the second constraint of \eqref{eq:tests} holds for some $a\ge0$, and then equals $a$. Indeed all linear functions of value zero at $-p_0$ must be annihilated. Choose a linear function $\ell_0$ of value one there. Then $a=-L(\ell_0)\ge0$ since negative multiples are feasible. For any support function $\ell$, the function $\ell-\ell(-p_0)\ell_0$ is a translated support function of value zero at $-p_0$. Testing its positive multiples gives $L(\ell)+a\ell(-p_0)\ge0$. Conversely that inequality bounds the supremum by $a$, attained at $\ell_0$ by testing both signs of the linear function. Therefore
+\begin{equation}\label{eq:sup}
+ \Psi_j(\lambda,a)=\sup_{\ell(-p_0)\le1}\int(g-c)b_{j,\ell}\dd S .
+\end{equation}
+This proves the formula.
+\end{proof}
+
+
+\section{Equality in the limiting bound}
+We spell out the two geometric inputs from HP. First, with $Z=\{p:h_K(\nu)=0\}$, let $\mathcal B$ consist of integrable functions of $\nu$ off $Z$, and on $Z$ functions of the form $b_0(\nu)+b_1(\nu)\xi(p)$, with integrable coefficients $b_0\ge0$, $b_1\le0$ and $\xi(p)$ the gauge of $K$ from zero. By HP, Section 3,
+\begin{equation}\label{eq:geo}
+ I_K(U)=\inf_{z,\ b\in\mathcal B}\mathcal J(z,b)
+      \le (2/r)\mathcal C_{n,s}\sqrt{\En_K(U)}.
+\end{equation}
+Second, the realization argument of HP, Section 4, gives for each fixed $b\in\mathcal B$ bodies $G_j\ni0$ converging to $K$ with
+\[
+ U/v+\theta(\rho_{G_j}-\rho_j)/\delta_j\longrightarrow b
+                 \quad\text{in }L^1(\dd S).
+\]
+Indeed it suffices to realize a dense subclass, then take a diagonal sequence. The radial difference here has bounded rescaled $L^1$ norm, so \eqref{eq:diff} gives the same convergence for some feasible $b_{j,\ell_j}$. We shall need this for $b=0$ and for all fixed positive multiples of each $b$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+If \eqref{eq:equality} holds, Proposition~\ref{prop:dual} bounds $\liminf_j I_j$ below by $2\mathcal C_{n,s}/r$. The geometric realization gives $\limsup_j I_j\le I_K(U)$ by the continuity of $\mathcal J$ in $b$. Now \eqref{eq:geo}, HC (1.2) and Lemma~\ref{lem:polar} give the required equality and $\En_K(U)=1$.
+
+Conversely suppose the distance ratio tends to $\mathcal C_{n,s}$. Choose tests within $1/j$ of the dual supremum in Proposition~\ref{prop:dual}. By \eqref{eq:sup} and the realization for $b=0$, $\Psi_j\ge-o(1)$ since $|g_j-c_j|\le2$. These slacks are bounded above because $\int |U|\dd S<\infty$ and the tests are near optimal. For any fixed $b\in\mathcal B$ and $R>0$, use the realization of $Rb$ in \eqref{eq:sup}. We obtain
+\[
+ \limsup_j\int(g_j-c_j)b\dd S\le R^{-1}\limsup_j\Psi_j .
+\]
+Let $R\to\infty$. For every fixed $z$ and $b\in\mathcal B$, the signed pairing with the residual defining $\mathcal J$ yields
+\[
+ \limsup_j\int U\alpha_j\dd S\le \mathcal J(z,b).
+\]
+Taking the infimum and using \eqref{eq:geo} and HC gives $\limsup_j\int U\alpha_j\dd S\le 2\mathcal C_{n,s}/r$. On the other hand near optimality and Lemma~\ref{lem:polar} give
+\[
+ \int U\alpha_j\dd S-\Psi_j/r\to 2\mathcal C_{n,s}/r.
+\]
+The lower bound on the slacks forces both limits in \eqref{eq:equality}, as claimed.
+
+Subsequential compactness in HC proves the equivalences for the original sequence. Finally the upper estimate and positivity of $\mathcal C_{n,s}$ imply $\eg_j/\varepsilon_j\to1$ at equality for the budget. In particular the deficits are eventually positive. The reverse implication follows by multiplying the ratio by $\sqrt{\eg_j/\varepsilon_j}$.
+\end{proof}
+\end{document}
+

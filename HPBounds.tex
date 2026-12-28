@@ -1,0 +1,210 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Two-sided approximation of the free-peak coefficient]{Two-sided approximation of the free-peak coefficient}
+\date{}
+\begin{document}
+\begin{abstract}
+The unbounded number of faces in the polytope formula makes an upper bound by enumeration problematic. We give a second family of bounds using two convex bodies and closed inequalities on their area measures. Together the two formulas give an algorithm to any prescribed absolute accuracy for computable input parameters. Its complexity may be very large. This is a mathematical existence argument for the algorithm. We have not used it to produce numerical upper certificates.
+\end{abstract}
+\maketitle
+\section{Normalized tests}
+Write HP and HC for the variational and compactness papers respectively. Here we study the number $H=2\cC_{n,s}/r$ defined by HP (1.3). We use the mixed-volume estimates of HC, Sections 2--3, and the polytope transfer in HP, Sections 2--3. The identification with the density modulus additionally uses the compactness and recovery theorems.
+
+Write $\mathbb B$ for the closed unit ball. Use the normalization
+\begin{equation}\label{eq:john}
+ |K|=1,\qquad 0\in K,\qquad p+a\mathbb B\subset K\subset p+R\mathbb B,
+ \qquad a=1/(2n),\quad R=n\sqrt n.
+\end{equation}
+Put $h=h_K-p\cdot\nu$, $S=S_K$, $M(g)=n^{-1}\int g\dd S$, and $Q=Q_K$ in the mixed-volume convention of HC. Denote polarizations by $Q(f,g)$. Use $h_K$, with the original origin, for the zero-support test. Say that $\beta$ is feasible if $\beta=\alpha-c$ for the integral constraints of HP (1.2). Thus $|\beta|\le2$ and $\beta$ annihilates $h$ and all linear functions in the $S$ pairing. Then
+\begin{equation}\label{eq:repr}
+ H=\sup_{K,p,\beta,g}\int g\beta\dd S,\qquad
+ Q(g)\le1,\qquad g\text{ a difference of support functions}.
+\end{equation}
+Indeed HP, Lemma 3.1, gives $\le H$ for each pairing by smooth approximation. Conversely, for the polytopes in HP (1.3), apply a linear map putting the John ellipsoid into a ball and normalizing volume. The center $p$ is allowed to move. John's inclusions and $(2/\sqrt n)^n\le|\mathbb B|\le 2^n$ give \eqref{eq:john}. For a linear map $T$, the unit normals transform to $T^{-\top}\nu/|T^{-\top}\nu|$. The support numbers and velocities divide by $|T^{-\top}\nu|$ and the areas multiply by $|\det T|\,|T^{-\top}\nu|$. This preserves feasibility and the objective, including the energy by HP (2.1). By HP, Section 2, after a null modification every velocity comes from a support function giving the exact matrix energy. Rescale to energy one. This proves \eqref{eq:repr}.
+
+An explicit version of the trace estimate in HC is
+\begin{align}
+ \min_{b\in\R^n}\int(g-M(g)h-b\cdot\nu)^2\dd S&\le L^2 Q(g),\label{eq:trace}\\
+ P=2^n(4R)^2,\qquad L^2&=(2/a)(nP+4R\sqrt P)n(n-1).\nonumber
+\end{align}
+To see this, first work with smooth positively curved bodies of volume one with radii $a/2,2R$ about $p$, as needed for approximation. For a smooth mean-zero test use the harmonic Neumann solution $\phi$ from HC, Lemma 2.1. Let $F=\nabla\phi-\int_K\nabla\phi$. We have
+\[
+ \int_K |DF|^2\le n(n-1)Q(g),\qquad
+ \int_K |F|^2\le P\int_K |DF|^2.
+\]
+For the second estimate integrate $|F(x)-F(y)|^2$ over $K^2$ using Jensen on each segment. At parameter $t\le1/2$ change $x$ to $(1-t)x+ty$ with $y$ fixed, at cost at most $2^n$. Interchange $x,y$ for $t>1/2$. The diameter is at most $4R$. The divergence theorem applied to $(x-p)|F|^2$ gives
+\[
+ (a/2)\int_{\partial K}|F|^2\dd S_{\partial K}
+ \le (nP+4R\sqrt P)\int_K|DF|^2.
+\]
+Taking normal components gives \eqref{eq:trace}. The approximation argument of HC, Lemma 2.1, now applies. In \eqref{eq:repr} we may therefore take $M(g)=0$ and $\int g^2\dd S\le L^2$ by subtracting null functions.
+
+\section{Closed upper problems}
+Let $0<\tau\le1/8$, and let $B_\tau$ solve $S_{B_\tau}=(1+\tau\beta)S$. Translations are immaterial. Put
+\[
+ D_\tau=(h_{B_\tau}-h_K)/\tau,\qquad
+ d=12L^2/(na),\qquad T_0=n(d+16)/a.
+\]
+For every difference of supports $f$ we claim
+\begin{equation}\label{eq:error}
+ \left|\int f\beta\dd S+n(n-1)Q(f,D_\tau)\right|
+ \le(n-1)T_0\tau\|f-M(f)h\|_\infty .
+\end{equation}
+Indeed, as in HC, Lemma 3.1, write $m=M(h_{B_\tau})$, $b=|B_\tau|$. Then $b\le1$, $b\le m\le2$ and $Q(h_{B_\tau})\le3(m-b)$. For clarity, on translating $B_\tau$ to contain zero, the measure equation gives $b\ge3m/4$. As $m\ge b^{1/n}$ and $b\le1$ this gives $m\le4/3$. The smooth approximation in the mixed area argument applies throughout this range of $\tau$, since the corrected smooth tests have suprema in absolute value at most $2+o(1)$. Since $S(\Sph^{n-1})\le n/a$,
+\[
+ m-b=-\frac{\tau}{n}\int h_{B_\tau}\beta\dd S
+ \le \frac{2\tau}{n}\sqrt{n/a}\,L\sqrt{3(m-b)} .
+\]
+Thus $m-b\le d\tau^2$. The mixed area inequality of HC gives
+$S(K[n-2],B_\tau)\ge(1+\tau\beta)^{1/(n-1)}S$.
+The power differs from $1+\tau\beta/(n-1)$ by at most $8\tau^2$ by Taylor's theorem on $[3/4,5/4]$. Integrating the nonnegative difference of measures against $h$ bounds its weighted mass by $n(d+8)\tau^2$, since $m-1\le d\tau^2$. A second application of the Taylor bound and $h\ge a$ give
+\[
+ \|S(K[n-2],B_\tau)-(1+\tau\beta/(n-1))S\|_{\mathrm{var}}
+ \le T_0\tau^2.
+\]
+Testing against $f-M(f)h$ proves \eqref{eq:error}.
+
+Define $F(\tau)$ to be the maximum of $\sqrt{Q(D_\tau)}$ over the normalized data. This is a compact maximization with only $K,p,c,B_\tau$ as variables. In fact put $B'=B_\tau$, $S'=S_{B'}$, and require $|c|\le1$, \eqref{eq:john}, and
+\begin{equation}\label{eq:meas}
+ \begin{aligned}
+ (1+\tau(A_*(c)-c))S&\le S'\le(1+\tau(B_X(c)-c))S,\\
+ (1+\tau(A(c)-c))h_K S&\le h_K S',\qquad \int h_K\dd S'=n.
+ \end{aligned}
+\end{equation}
+Indeed $\tau\beta=\dd S'/\dd S-1$ satisfies exactly the constraints, by balance of both measures and the weighted inequality on $\{h_K>0\}$. The first bound keeps $B'$ full-dimensional, since the area measure of a lower dimensional body is zero or supported on an antipodal pair. Translate $B'$ to contain zero. If $\kappa_{n-1}$ denotes unit ball volume in dimension $n-1$, then
+\[
+ \operatorname{diam} B'\le 2n/(\kappa_{n-1}a^{n-1})
+\]
+by testing $nm=\int h_{B'}\dd S$ against the support of a diameter segment and using the projection formula. With these bounds compactness follows from Blaschke selection, weak continuity of area measures and uniform convergence of supports. The constraints are nonempty by taking $B'=K$ and $c=0$.
+
+\section{Convergence}
+\begin{theorem}\label{th:up}
+For $N\ge1$ integral let $\tau_N=2^{-3N}$, $l_N=2L^2/(aN2^N)$ and
+$W_N=1+2(l_N/n)^2+4L^2/(anN)$. Then
+\begin{equation}\label{eq:up}
+ H\le U_N:=n(n-1)\sqrt{W_N}\,F(\tau_N)+2l_N+2R(n-1)T_0\,2^{-N},
+ \qquad U_N\longrightarrow H .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take an adjusted $g$ in \eqref{eq:repr}. Pointwise,
+\[
+ \sum_{i=N}^{2N-1}2^i |g|\ind_{\{2^i h<|g|\}}\le 2g^2/a
+\]
+by summing a geometric progression. Choose $k=2^i$ in this range with
+$k\int_{\{|g|>kh\}}|g|\dd S\le2L^2/(aN)$. Put $f=\max(-kh,\min(g,kh))$, $w=g-f$. Then $\int|w|\dd S\le l_N$ by the choice of $k$, and
+\begin{equation}\label{eq:cross}
+ Q(f,w)=-M(f)^2-\frac1n\int fw/h\dd S .
+\end{equation}
+Indeed for smooth positive curvature the gradient term in the polarized identity of HC, Section 4, vanishes because the gradients of $f/h$ and $w/h$ are disjoint almost everywhere. The identity there extends to Lipschitz differences of supports by smoothing both supports by rotations, with uniform and $H^1$ convergence. To pass \eqref{eq:cross} to arbitrary $K$, approximate $K$ and the supports in $g$ by smooth positively curved bodies, keeping $|K|=1$. The clamped functions remain differences of supports with convergent components, by $\max(u-v,x-y)=\max(u+y,x+v)-(v+y)$ for support functions $u,v,x,y$. The maximum on the right is the support of a convex hull. For approximations without exact centering the first term on the right of \eqref{eq:cross} is $M(f)M(w)$. Mixed-volume continuity proves the claim.
+
+As $Q(w)\ge0$ and $|f|\le kh$, \eqref{eq:cross} gives $Q(f)\le W_N$. Also $\|f-M(f)h\|_\infty\le2R\,2^{2N}$ since $M(h)=1$. Apply \eqref{eq:error} with $\tau_N$ and Cauchy--Schwarz for $Q$. Adding $|\int w\beta\dd S|\le 2l_N$ proves the upper bound.
+
+For convergence, translate $B_\tau$ to have the same Steiner point as $K$. Uniformly over these data $\|h_{B_\tau}-h_K\|_\infty\to0$, by compactness and uniqueness in the Minkowski problem applied to any convergent subsequence. Thus $\tau\|D_\tau-M(D_\tau)h\|_\infty\to0$ uniformly. Taking $f=D_\tau$ in \eqref{eq:error} and using \eqref{eq:repr} for both signs gives
+\[
+ n(n-1)F(\tau)^2\le H F(\tau)+o(1).
+\]
+For $Q(D_\tau)=0$ the pairing vanishes by \eqref{eq:trace}. The quadratic bound gives $\limsup_{\tau\downarrow0}n(n-1)F(\tau)\le H$, which proves convergence.
+\end{proof}
+
+\begin{proposition}\label{pr:rate}
+There is an explicit error bound for the continuous upper problems. With $\tau=\tau_N$, put
+\[
+ E=L\sqrt{3d/(an)},\quad
+ \Delta=(1+d\tau^2+E\tau)^n-1+7d\tau^2/3,\quad
+ \xi=\frac{4\Delta^{1/n}}{3a|\mathbb B|^{1/n}} .
+\]
+If $\xi<1$, put $\ell_0=8R\xi/(3(1-\xi))$. Then
+\begin{align*}
+ 0\le U_N-H&\le 2L\sqrt{n/a}\,(\sqrt{W_N}-1)
+  +\sqrt{W_N n(n-1)^2 T_0\ell_0}\\
+ &\qquad +2l_N+2R(n-1)T_0\,2^{-N}.
+\end{align*}
+In particular $U_N-H=O_n(N^{-1}+2^{-3N/(2n)})$ uniformly in $s$.
+\end{proposition}
+\begin{proof}
+Recall $b\ge3m/4$, $m\ge b^{1/n}\ge\sqrt b$, so $\sqrt b\ge3/4$. Then
+$1-b\le(7/3)(\sqrt b-b)\le7d\tau^2/3$.
+Translate $B_\tau$ to $\widetilde B$ such that $g=h_{\widetilde B}-mh$ satisfies
+$\int g^2\dd S\le 3dL^2\tau^2$ by \eqref{eq:trace}.
+For $C=\conv(\widetilde B\cup m(K-p))$, Minkowski's first inequality gives
+\[
+ |C|^{1/n}\le M(h_C)=m+M(g_+)\le m+E\tau .
+\]
+Consequently $|C|-b\le\Delta$, and $|C|-m^n\le\Delta$ as well.
+
+Suppose $\ell=\|g\|_\infty>0$. In a direction attaining this support gap choose a supporting point $y$ of the body with larger support. Its projection in that direction is at most $mR+\ell$. The ball
+\[
+ (1-\lambda)y+\lambda ma\mathbb B,\qquad \lambda=\ell/(2mR+\ell),
+\]
+is in $C$ and lies beyond the smaller supporting plane up to tangency, because its projection drops by at most $\lambda(2mR+\ell)=\ell$. Its volume is at most $\Delta$. As $3/4\le m\le4/3$ we obtain $\lambda\le\xi$, hence $\ell\le\ell_0$. This also holds for $\ell=0$.
+
+Use $\widetilde B+p$ in $D_\tau$ so that $\tau(D_\tau-M(D_\tau)h)=g$. Testing \eqref{eq:error} at $D_\tau$ and maximizing gives
+\[
+ n(n-1)F(\tau)^2\le H F(\tau)+(n-1)T_0\ell_0.
+\]
+Solving the quadratic yields $n(n-1)F(\tau)\le H+\sqrt{n(n-1)^2T_0\ell_0}$. Use $H\le2L\sqrt{n/a}$ from \eqref{eq:trace} to conclude. This rate concerns the compact maxima. The finite searches below use an independent stopping test.
+\end{proof}
+
+\section{Finite enclosures}
+\begin{theorem}
+For fixed $n\ge2$ and computable $s>-1/n$, $\cC_{n,s}$ is a computable real.
+\end{theorem}
+\begin{proof}
+We describe a terminating search, without an efficiency claim.
+
+\smallskip\noindent
+\emph{Scalar data.}
+Use $T(y)=\int_0^y e^{-su}\dd u$ also near $s=0$. Find a rational lower bound $\sigma$ on $s$ with $1+n\sigma>0$ by search. All tails for $X,Z_*$ and their size biases are bounded by explicit multiples of polynomial tails with decay $e^{-(1+n\min(0,\sigma))y}$, since $T(y)\le ye^{\max(0,-\sigma)y}$. At rational thresholds enclose the distribution functions by integrating continuous piecewise linear upper and lower cutoffs of the indicator on the value axis. On bounded rectangles use derivative bounds on the smooth factors and Lipschitz bounds on the cutoffs. Search for a small enough gap, which exists by absence of atoms. For rational $-1<c<1$, strict increase on the support permits bracketing the size-biased quantile by strict comparisons and bounding the original probability by the corresponding distribution values. The endpoints are explicit. Continuity and monotonicity give effective uniform moduli for $B_X,B_{Z_*}$ by searching for a rational mesh with small certified increments, including at the endpoints.
+
+\smallskip\noindent
+\emph{Lower bounds.}
+Enumerate full-dimensional rational polytopes containing zero, rational $c$ in $(-1,1)$, algebraic $\alpha$ obeying the linear equations and strict box bounds in HP (1.2), and rational velocities of positive matrix energy. Use improving rational lower approximations to the ratios. Compute the cosines by dot products and the sines by positive square roots. Thus the geometric data used in the ratio are real algebraic. Strict comparisons are semidecidable by interval refinement. For density at a fixed polytope, first mix $\alpha$ slightly with the constant $c$, then change $c$ to a nearby rational number, adding the same increment to each coordinate. Strict slack persists. Approximate in the affine space by algebraic coordinates. Endpoint values contribute only zero. Thus these lower bounds, including zero, have supremum $H$.
+
+\smallskip\noindent
+\emph{Upper bounds at fixed $N$.}
+Take rational boxes containing the bounded parameters in Section 2, allowing all nonempty compact convex sets in these boxes. Round points to a finite grid in each box and take the convex hulls of all nonempty subsets of grid points. This gives effective finite Hausdorff nets since rounding commutes with taking convex combinations up to the mesh error. Use rational nets for $p,c$ as well, with $c$ restricted to $[-1,1]$.
+
+All constraints are countably many closed scalar tests with computable uniform error bounds. For ball containment or origin inclusion use support inequalities on a countable dense set of computable unit directions. Test measure inequalities against squares of rational polynomials restricted to the sphere. These are uniformly dense in the nonnegative continuous tests by approximation of square roots. We detail the uniform evaluation on a bounded family.
+\begin{itemize}
+\item For Hausdorff distance at most $\eta$ and common radius $R'$ at zero, expand the volume after adding $\eta\mathbb B$. The change is bounded by $|\mathbb B|((R'+\eta)^n-(R')^n)$ by monotonicity of each mixed coefficient. Evaluate finite polytope volumes by triangulation and use polarization for mixed volumes.
+\item Integrals of fixed polynomials against area measures are computable via mixed volumes. On the sphere a polynomial plus a sufficiently large constant is a support function, by nonnegativity of its spherical Hessian plus the function times the metric. Bound the ambient derivatives term by term to find a sufficient constant. Approximate this convex set by convex hulls of gradients of the homogeneous extension at a fine spherical net, using the bounded derivatives there. Subtract the constant term via a ball.
+\item For tests multiplied by $h_K$, approximate $h_K$ by the support of a grid polytope. Approximate the product uniformly by rational polynomials, e.g.\ by Bernstein polynomials on a cube with the Lipschitz error from the binomial variance. Areas are uniformly bounded by that of the containing ball. To get a modulus first control the change in $h_K$ directly, then use the finitely many polynomial approximants at a fixed auxiliary mesh to control the change in the integrating measure.
+\end{itemize}
+Use the same mixed-volume formulas for the objective on all grid tuples, replacing the radicand by its positive part outside the feasible set. Use the unit-volume formula even at infeasible tuples to avoid division by zero.
+
+At step $j$, take a net fine enough to control changes in the first $j$ tests and the objective by $1/j$, evaluating them by rationals to the same tolerance. Keep tuples passing these tests with tolerance $2/j$ and add $2/j$ to the largest computed objective. This bounds $F(\tau_N)$ from above. Any subsequential limit of maximizing grid tuples as $j\to\infty$ passes every fixed closed test, hence is feasible. Continuity proves convergence to $F(\tau_N)$.
+
+\smallskip\noindent
+\emph{Termination.}
+Dovetail all lower searches and the upper searches for all $N$, enclosing the constants in \eqref{eq:up} by outward rounding. Retain running extrema. By Theorem~\ref{th:up} the bounds for $H$ approach one another. Scaling by $r/2>0$ and refining its enclosure gives any requested absolute accuracy. Neither a quantitative inverse Minkowski theorem nor an a priori face count enters the stopping rule.
+\end{proof}
+\end{document}

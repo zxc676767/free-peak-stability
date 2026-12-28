@@ -1,0 +1,301 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Geometric stability at small deficits]{Geometric stability at small information deficits\\
+and a direct three-dimensional test}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove an exact common-peak modulus on a nontrivial interval of budgets, give a planar square-root estimate by averaging chords, and construct a three-dimensional lower test for the free-peak modulus. For the last test we integrate over thin prisms and concentric shells. This gives a uniform comparison with every convex gauge without identifying a limiting surface measure. The accompanying Lean proofs cover these three assertions. Determining the largest free-peak coefficient requires additional arguments.
+\end{abstract}
+\maketitle
+
+\section{Two comparison problems}
+
+We use Section 6 of the main text and the supplements \emph{FreeGeometry} (FG) and \emph{HigherPeak} (HP). Let $f$ be an upper semicontinuous $s$-concave probability density on $\R^n$, $s>-1/n$, $n\ge1$. Write $M=\sup f$, $K_y=\{f\ge M e^{-y}\}$, $T(y)=(1-e^{-sy})/s$ with $T(y)=y$ for $s=0$, and set
+\[
+ \eg(f)=\sum_{j=1}^n (1+js)^{-2}-\operatorname{Var}_f(-\log f).
+\]
+A comparison gauge has levels $z+T(y)K$ relative to its own peak, where $K$ is a compact convex body containing zero. Total variation is half the $L^1$ distance. Write $D$ and $\F$ for the infimal distances to gauges whose peak equals $M$ and to gauges of arbitrary peak, respectively. Denote their suprema on $\eg\le\varepsilon$ by $\mathcal D$ and $\M$.
+
+For $c\ge0$ let
+\[
+ J(c)=\int_0^\infty e^{-y}(T(y)+c)^n\dd y,\quad
+ p_c(y)=e^{-y}(T(y)+c)^n/J(c),\quad p(y)=Me^{-y}|K_y|.
+\]
+They are densities on the positive half-line. For $g$ a probability density there let $\mu(g)$ and $V(g)$ be its mean and variance. Put $G(c)=V(p_0)-V(p_c)$ and $D(c)=\TV(p_c,p_0)$, using the scalar argument to distinguish this last function from the distance of a density.
+
+\begin{theorem}\label{th:common}
+There is $b>0$ such that, for every sufficiently small $\varepsilon>0$, the largest $d\in[0,b]$ with $G(d)\le\varepsilon$ belongs to $(0,b)$ and satisfies $G(d)=\varepsilon$. Then
+\[
+ \mathcal D(\varepsilon)=D(d).
+\]
+Equality holds precisely for the densities with levels $z+(T(y)+d)K$ for all $y\ge0$, where $0\in K$ and $M|K|J(d)=1$. The value is attained at every prescribed positive input peak. For $n\ge2$ the supremum of $\F(f)/\M(\varepsilon)$ over these maximizers tends to zero.
+\end{theorem}
+
+\begin{proof}
+First we sharpen the secant estimate in FG, Section 2. For small positive $\eg$ match the mean of $p$ by $p_c$ with $c>0$ small, as in the boundary theorem of the main text. Then $e_*=\eg-G(c)\ge0$. With $\Delta,Z,p_\ell$ as in FG, write $u$ for the offset of the secant, so $p_\ell=Zp_u$. Set $d_v=\mu(p_0)-\mu(p_v)$ for scalar $v$.
+The weighted comparison at the two fixed crossing points in FG gives
+\[
+ \int(1+y^2)|p-p_\ell|\dd y+|Z-1|+|d_u-d_c|=O(\Delta).
+\]
+For clarity, the control near either zero of the quadratic weight uses concavity in $T$. On each side of a zero, compare the absolute difference of the two roots of the level volumes with its values farther out on the same side, on a fixed interval separated from both zeros. The extrapolation on the outside uses the other zero. Inside, use the chord to the other zero. The factors from converting the roots back to powers are bounded above and below on these compact intervals as the deficit tends to zero. Off the two neighborhoods the quadratic weight bounds a positive multiple of $1+y^2$.
+
+The moment integrals defining $d_v$ and $G(v)$ have polynomial numerators and nonvanishing denominators near zero, with $d'_0=1$ and $G'(0)=0$. Thus $u-c=O(\Delta)$ and $G(u)-G(c)=o(\Delta)$. The exact identity
+\[
+ \Delta=\eg-d_c^2-ZG(u)+Z d_u^2
+\]
+now gives $\Delta-e_*=o(\Delta)$. These estimates are inequalities also at $\Delta=0$. The weighted distance of $p_c$ and $Zp_u$ is $O(\Delta)$ by the same moment formulas and monotonicity of the unnormalized powers. Since $p_c$ and $p$ have equal mass and mean,
+\[
+ e_* \le \int(1+y^2)|p-p_c|\dd y\le A e_*
+\]
+for a fixed $A$. The lifted comparison inequality of Section 6 therefore gives $D(f)\le D(c)+A e_*/2$.
+
+We record the strict comparison needed to exclude all $c<d$. For $0<c<d$, convexity of the powers and integration on $\{p_c>p_0\}$ give, for some $\theta\in[0,1]$,
+\[
+ J(c)D(c)\le(c/d)J(d)D(d)+
+ \big[(c/d)J(d)+(1-c/d)J(0)-J(c)\big]\theta .
+\]
+The bracket divided by $d-c$ is
+$(J(d)-J(c))/(d-c)-(J(d)-J(0))/d=o(1)$ uniformly as $d\downarrow0$. Moving terms and dividing by $d-c$ gives
+\[
+ J(d)\frac{D(d)-D(c)}{d-c}\ge J(d)\frac{D(d)}{d}
+ -\frac{J(d)-J(c)}{d-c}D(c)-o(1).
+\]
+The right side has a strictly positive lower limit by Section 6. As $G'(0)=0$, this implies $D(d)-D(c)>(A/2)(G(d)-G(c))$ for small $d$.
+
+Choose $b$ in this range. Continuity, $G(0)=0$ and strict positivity of $G$ on $(0,b]$ give the asserted largest point. For positive deficit the matching parameter satisfies $c\le d$. Strict comparison excludes $c<d$. For $c=d$ we must have $e_*=0$, hence the full profile is $p_d$. Rigidity of the affine level profile yields exactly the stated bodies, including the top plateau. Conversely the realization and distance formulas from the main text give equality. At zero deficit the distance is zero. Finally the peak-adjusted comparison for this family gives $\F(f)=O(\eg(f))$, while $\M(\varepsilon)\gtrsim\sqrt\varepsilon$ for $n\ge2$ by the box test. This proves the last assertion.
+\end{proof}
+
+The Lean entries are \texttt{JS.local\_linear}, \texttt{JS.exact\_geometry} and \texttt{JS.decoupling} in the namespace \texttt{Planar}. The choice of the largest root avoids imposing any extra monotonicity on $G$.
+
+\section{The planar exponent by averaging chords}
+
+Quantitative Brunn--Minkowski estimates are available in much greater generality, as discussed in FG. Here we supply the particular input for the plane by an elementary argument that can be checked directly in Lean.
+
+\begin{theorem}\label{th:plane}
+Let $A,B$ be planar convex bodies of area one, $C=(A+B)/2$ and $\delta=|C|-1$. Then
+\[
+ \min_z |A\mathbin{\triangle}(z+B)|\le 10200\sqrt{\delta}.
+\]
+Consequently, for $n=2$, $s>-1/2$, $\F(f)\le C_s\sqrt{\eg(f)}$ for every admissible $f$, and $\M(\varepsilon)=\Theta_s(\sqrt\varepsilon)$ at zero.
+\end{theorem}
+
+\begin{proof}
+For $\delta=0$ use the equal-volume equality theorem. For $\delta\ge1/16$ the trivial bound two suffices. Assume henceforth $0<\delta\le1/16$. Use a horizontal coordinate with projection lengths $a,b,c=(a+b)/2$ for $A,B,C$. Normalize each projection separately to $I=[0,1]$. Write the vertical fibers as $[-f_-,f_+]$, $[-g_-,g_+]$, $[-u_-,u_+]$, respectively. The six signed endpoints are bounded, measurable and concave. Indeed their upper level sets in the normalized coordinate are projections of compact subsets, and taking convex combinations of fiber endpoints gives the concavity inequalities.
+
+Set $d=a/b$, $t=b/(a+b)$ and $\lambda=1-t$. Put
+\[
+ F_\pm=af_\pm,\qquad G_\pm=(a^2/b)g_\pm,\qquad U_\pm=(a^2/c)u_\pm .
+\]
+The normalized horizontal coordinate of a midpoint is $\lambda x+ty$. Thus
+\[
+ U_\pm(\lambda x+t y)\ge\lambda F_\pm(x)+t G_\pm(y).
+\]
+Let $W=U_++U_-$ and $D=W-\lambda(F_++F_-)-t(G_++G_-)\ge0$. Integration over $I$ gives
+\[
+ v=\int W=4\lambda^2(1+\delta),\qquad \int D=v-d.
+\]
+Indeed $\lambda+td^2=d$. Thus $(d-1)^2\le4d\delta$ and $4\lambda^2\le d$. In particular $1/2<d<2$, $\lambda t\ge1/6$, $v\le5$, $\int D\le4\delta$ and $|d^2-1|\le100\sqrt\delta$.
+
+Fix one sign and let $H=F_\pm-G_\pm$. The midpoint inequality for this sign and concavity for the other give
+\begin{equation}\label{eq:osc}
+ \lambda t(H(x)-H(y))\le
+ W(\lambda x+ty)-\lambda W(x)-t W(y)+D(x)+D(y).
+\end{equation}
+In detail, subtract $\lambda U_\pm(x)+tU_\pm(y)$ from the midpoint inequality. The two diagonal errors are nonnegative and each is at most the corresponding $D$. Adding the concavity gap of the other profile can only enlarge the bound.
+
+Divide the segment from $x$ to $y$ into $N\ge2$ equal parts at points $p_i$. Write $w_i=W(p_{i+1})-W(p_i)$. The $w_i$ decrease. On edge $i\ge1$ the gap above its linear interpolant is at most $w_{i-1}-w_i$ by extrapolating the preceding chord to that edge. This works in both orders of its endpoints. For edge zero extrapolate the following chord to the left, obtaining $w_0-w_1$. Apply \eqref{eq:osc} in both orders and sum to get
+\[
+ \lambda t|H(x)-H(y)|\le 2(w_0-w_{N-1})
+   +\sum_{i=0}^{N-1}\big(D(p_i)+D(p_{i+1})\big).
+\]
+For independent uniform $x,y$, the density of $(1-u)x+uy$ is bounded by $1/\max(u,1-u)$ by conditioning on one endpoint. Thus $\E w_0,\E(-w_{N-1})\le v/(N-1)$, and averaging yields
+\[
+ \lambda t\int_I\Big|H-\int_I H\Big|\le 8v/N+4N\int_I D .
+\]
+Taking $N=\lceil1/\sqrt{\delta}\rceil+2$ bounds each centered deviation by $1200\sqrt\delta$.
+
+Translate $dB$ to match the two horizontal intervals, then shift vertically by $\int_I(F_+-G_+)/a$. The sum of the means of the two differences is $1-d^2$. For any two intervals the length lost by the first is bounded by the sum of absolute endpoint differences, including when the intervals are disjoint. Integrating this inequality bounds the one-sided loss by $5000\sqrt\delta$. Replacing $dB$ by a translate of $B$ costs at most $|d^2-1|$, by nesting about a point of $B$. The resulting areas agree, so doubling gives the stated bound.
+
+For the application, the secant argument in FG, Sections 2--3, normalizes the two crossing levels to equal volume. Concavity of the volume root and the secant error bound give midpoint excess $O_s(\eg)$. The preceding estimate makes the two normalized levels agree up to translation to order $\sqrt{\eg}$. Undoing the normalizations fixes a common center because the two radii stay separated. The level comparison and correction of the center in FG give the stated upper bound for small deficit. The bound one handles larger deficits. The box family supplies the lower bound at all sufficiently small positive budgets.
+\end{proof}
+
+The full implication for densities is checked in \texttt{KD.density\_bound} and \texttt{KD.planar\_order}. The numerical factor in Theorem~\ref{th:plane} applies to convex bodies. It is not a proposed sharp coefficient of the density modulus. The separate modules \texttt{KLArea} and \texttt{KLSharp} give a quadratic area polynomial for Minkowski sums and the mixed-area equality criterion. Their proofs use finite meshes of exposed points and pass to a limit, without assuming smooth boundaries.
+
+\section{A direct six-facet lower bound}
+
+\begin{theorem}\label{th:strict}
+For $n=3$ and $s=0$ one has
+\[
+ \liminf_{\varepsilon\downarrow0}
+ \frac{\M(\varepsilon)}{\sqrt\varepsilon}
+ \ \ge\ \frac{P X\sigma-Q Y}{6V\sqrt{\mathcal E}}>0.261356.
+\]
+The constants below are those of the last section of HP. The inequality holds without the general compactness and recovery results in that supplement.
+\end{theorem}
+
+\subsection{The density and its competitors}
+Let $a=2.74$, $b=-0.4828$, $k=0.29$, $\sigma=2.493$. All terminating decimals here are rational. Use the following three linear forms and their three lower counterparts.
+\[
+ N_{x+}=x-az-ky,\quad N_{y+}=y-bz,\quad N_{z+}=z,\qquad N_{j-}=-j.
+\]
+In expressions with a vector argument we write $N_i(q)$ for their values. Set $\kappa_i=1$ at the upper faces and zero at the others. Let $v_i$ be $\sigma+2,1,2$ in upper order $x,y,z$ and zero at lower faces. For $t\ge0$ put
+\[
+ K_\gamma(t)=\{q:N_i(q)\le\kappa_i t+\gamma v_i\ \text{for all }i\},\qquad K=K_0(1).
+\]
+Write $V=|K|$. On the closed positive octant set $f_\gamma(q)=M_\gamma\exp(-\max(0,\max_{i+}(N_i(q)-\gamma v_i)))$ with $M_\gamma$ chosen to normalize the integral. Elsewhere set $f_\gamma=0$. Its height sets are exactly $K_\gamma(t)$. In particular it is log-concave. The added velocity $2\kappa_i$ keeps every fiber valid down to $t=0$. The shortest $y$-interval has length $(1+b)t+(1+2b)\gamma\ge0$.
+
+Use projected face areas $m_i$ in the corresponding coordinate planes. Direct integration gives
+\[
+ (m_{x+},m_{y+},m_{z+})=(P,Q,A_1),\quad
+ (m_{x-},m_{y-},m_{z-})=(P,L_0,A_0),
+\]
+where $P=1+b/2$, $L_0=1+a/2$, $Q=L_0+kP$, $A_1=(1+b)(1+a+k(1+b)/2)$ and $A_0=1+k/2$.
+For upper intercepts $u,v,w$ and zero lower intercepts the volume is
+\[
+ uvw+(av+bu)w^2/2+ab w^3/3+
+ (k/2)(v^2w+bvw^2+b^2w^3/3).
+\]
+Moving the lower intercepts is handled by translating them back to zero. In particular, differentiation at $K$ with respect to the right side of constraint $i$ gives $m_i$ for all six signs. Substitution of $t+\gamma v_i$ for the three upper intercepts and integration of the first two height moments give
+\[
+ M_\gamma:=\sup f_\gamma\longrightarrow (6V)^{-1},\qquad
+ \eg(f_\gamma)=\mathcal E\gamma^2+O(\gamma^3),\quad
+ \mathcal E=\left(\frac{P\sigma-Q}{3V}\right)^2-\frac{k-2\sigma}{6V}>0 .
+\]
+
+Consider any gauge $g$ within $C\gamma$ of $f_\gamma$ in total variation. Its peak is $m=M_\gamma e^{\gamma\eta}$ and its level bodies are $\gamma z+tF$ with $F$ convex compact, $0\in F$. The parameters $\eta,z$ stay bounded uniformly in $g$. To see this, choose one height in each of two separated compact intervals away from zero, using layer cake relative to $M_\gamma$. At both heights $u<v$ the symmetric differences from $uK$ and $vK$ are $O(\gamma)$ by the volume polynomial and nesting. Both gauge levels are nonempty. Their volume ratio to the power $1/3$ gives $(u+\gamma\eta)/(v+\gamma\eta)=u/v+O(\gamma)$, so $\gamma\eta=O(\gamma)$. Dilating the second comparison about the vertex to the first height now bounds the symmetric difference between $uK$ and its translate by $(1-(u+\gamma\eta)/(v+\gamma\eta))\gamma z$ by $O(\gamma)$. For a body of bounded diameter $R$, the translation loss at displacement $h\ne0$ is bounded below by a constant times $\min(1,|h|/R)$ times its volume. Iterate the translation until disjoint and use the triangle inequality. This proves the uniform bound.
+
+\subsection{The one-dimensional prices}
+Put $c=0.061$ and $\phi(u)=|u|-cu$. Let $T_j$ have the unit-rate gamma law of shape $j$ and let $q_j(d)$ be the $(1+d)/2$ quantile of its size bias. Define
+\[
+ F_j(d)=2\mathbb P(T_j\le q_j(d))-1-d,\qquad
+ L(d,l)=\E\phi(d-T_3 l).
+\]
+For the ordinary faces,
+\begin{equation}\label{eq:price}
+ L(d,l)\ge\beta d,\qquad -F_3(-c)\le\beta\le F_3(c).
+\end{equation}
+For a lower face and a slope $l(r)$ with $l(r)/r$ nonincreasing on $(0,1]$ and $\int_0^1r|l(r)|\dd r<\infty$, one has
+\begin{equation}\label{eq:pricezero}
+ \int_0^1 2r L(d,l(r))\dd r\ge\beta d,\qquad -F_2(-c)\le\beta\le F_3(c).
+\end{equation}
+Indeed, in \eqref{eq:price} test the absolute value against $2\ind_{T_3\le q_3(c)}-1$ and its sign-reversed counterpart with $-c$. Size bias cancels the slope. For \eqref{eq:pricezero} this already treats $d\ge0$. For $d<0$ put $q=q_2(-c)$ and use $1-2\ind_{rT_3\le q}$. The product of independent $T_3$ and $r$ with density $2r$ has law $T_2$ by direct integration. The slope contributes
+\[
+ -6\int_0^1 r^2\,\frac{l(r)}r
+ \big[1-2\mathbb P(T_4\le q/r)-c\big]\dd r .
+\]
+The bracket is increasing with mean zero under density $3r^2$, since the product then has law $T_3$. Opposite monotonicities give a nonnegative contribution.
+
+Assign $\beta_{x\pm}=X=0.40745$, $\beta_{y+}=Y=-0.4297$,
+\[
+ \beta_{y-}=(QY-kPX)/L_0,\qquad
+ \beta_{z+}=-(PX+QY)/A_1,\qquad
+ \beta_{z-}=(A_1\beta_{z+}-aPX-bQY)/A_0.
+\]
+The rational quantile checks of HP place these numbers in the asserted intervals. Put $d_i=v_i-\eta\kappa_i-N_i(z)$. The two balances give the exact cancellation
+\begin{equation}\label{eq:balance}
+ \sum_i m_i\beta_i d_i=PX\sigma-QY.
+\end{equation}
+
+\subsection{From local tests to the total variation}
+Write $p_3(t)=t^2e^{-t}/2$ for the gamma density in this subsection. Set
+\[
+ A_t=\{x:t-\gamma\eta\ge0,\ \gamma z+t x\in K_\gamma(t-\gamma\eta)\},\quad
+ H(x)=\int_0^\infty p_3(t)\frac{t}{\gamma}\phi(\ind_{A_t}(x)-\ind_F(x))\dd t .
+\]
+Layer cake relative to the comparison peak $m$ gives
+\begin{equation}\label{eq:H}
+ \gamma m\int H\le \TV(f_\gamma,g).
+\end{equation}
+Indeed the signed part cancels on the full height line because both densities have mass one. The remaining integrand with $\phi$ is nonnegative, so we may restrict to $t>0$. Changing variables from physical space to $\gamma z+t x$ gives exactly the displayed factor, including $1/2$. Also $0\le H\le6/\gamma$.
+
+Fix $0<\alpha<1$ and $0<\delta<\alpha/6$, to be reduced later. Let $b_i(x)=\kappa_i-N_i(x)$ and $C_i=\{b_i<b_j,\ j\ne i\}$. The $C_i$ are disjoint. Put $R(x)=\max_{j+}N_j(x)$. Choose the reference region $S_i$ by
+\[
+ -\delta\le b_i(x)<\delta,\qquad b_j(x)\ge12\delta\quad(j\ne i)
+\]
+and require also $R(x)>\alpha$ when $i$ is lower. The volume polynomial gives
+\begin{equation}\label{eq:slab}
+ \lim_{\delta\downarrow0}|S_i|/(2\delta)=
+ \begin{cases}m_i&\text{upper},\\ (1-\alpha^2)m_i&\text{lower}.\end{cases}
+\end{equation}
+Indeed each slab is the difference of two polytopes whose $i$th intercepts differ by $2\delta$. All other intercepts move together, hence their first derivatives cancel. For a lower face the subtracted slab with $R\le\alpha$ has limiting projected area $\alpha^2m_i$ by dilation. Here $\delta$ is small enough that $\alpha<1-12\delta$.
+
+Let $e_i$ be the signed coordinate vector with $N_i(e_i)=1$. For $y\in S_i$ set $P_y(h)=y+(b_i(y)-h)e_i$, $|h|\le\delta$. Then $b_i(P_y(h))=h$, and every other slack is at least $6\delta$ since $|N_j(e_i)|\le3$. Thus $P_y(h)\in C_i$. For lower $i$ and $0<r\le1$,
+\[
+ rP_y(h)\in C_i,\qquad (\alpha-6\delta)r\le R(rP_y(h))\le r.
+\]
+For upper faces use only $r=1$. Let $a(r)$ be the length of the set of $h\in[-\delta,\delta]$ for which $rP_y(h)\in F$. Put $l(r)=r(a(r)-\delta)/\gamma$. The ratio $l(r)/r$ is nonincreasing by convexity and $0\in F$, with $|l(r)|\le r\delta/\gamma$. This is why the price for a face through the vertex applies to an arbitrary comparison body.
+
+Take $B>0$ bounding $|\eta|$ and every $|d_i|$, and put $D=(B+1)/\delta$. When $rt>D\gamma$, the interval of $h$ for which $rP_y(h)\in A_t$ is exactly
+\[
+ [-\gamma d_i/(rt),\delta].
+\]
+To check this, the $j$th test is $rtN_j(P_y(h))\le t\kappa_j+\gamma d_j$. All but test $i$ hold by the slack bound and $r\le1$. For $i$ we have $r\kappa_i=\kappa_i$, and the cutoff ensures both the endpoint inclusion and $t-\gamma\eta\ge0$.
+
+Integrate first over $h$ and use $\int\phi(w)\ge\phi(\int w)$. Above the cutoff the resulting integrand for $\int H(rP_y(h))\dd h$ is bounded below by
+$p_3(t)\phi(d_i-tl(r))/r$. Below it use nonnegativity. Define
+\[
+ J_i=\beta_i d_i-2(B+D\delta)D\gamma .
+\]
+Using \eqref{eq:price} and \eqref{eq:pricezero} we obtain
+\begin{align}
+ J_i&\le \int_{-\delta}^\delta H(P_y(h))\dd h &&\text{upper},\label{eq:ordinary}\\
+ J_i&\le \int_0^1 2r^2\int_{-\delta}^{\delta}H(rP_y(h))\dd h\dd r
+ &&\text{lower}.\label{eq:wall}
+\end{align}
+Indeed $|d_i-tl(r)|\le B+D\delta$ on the omitted set and $2r p_3(t)=rt\cdot te^{-t}$. The integral of $te^{-t}$ is one. The same estimate with $r=1$ more than covers the upper case.
+
+For each fixed $r$, integrate the right side over $y\in S_i$. The map
+$(y,h)\mapsto(P_y(h),b_i(y))$ is a volume-preserving involution: it interchanges two affine coordinates and leaves the transverse coordinates fixed. Consequently \eqref{eq:ordinary} gives $J_i|S_i|\le2\delta\int_{C_i}H$. In \eqref{eq:wall} change the three spatial coordinates by $x=rP_y(h)$ after the involution. The Jacobian gives $r^{-3}$. Writing $\lambda=\alpha-6\delta$ gives
+\[
+ J_i|S_i|\le 2\delta\int_{C_i}H(x)
+    \int_{\{0<r\le1:\lambda r\le R(x)\le r\}}\frac{2\dd r}{r}\dd x
+ \le 2\delta\frac{2(1-\lambda)}{\lambda}\int_{C_i}H .
+\]
+For $R(x)>0$ the interval is contained in $[R(x),R(x)/\lambda]$. For $R(x)\le0$ it is empty. This step accounts for every overlap of radial dilations.
+
+Sum the resulting lower bounds on the disjoint zones. At fixed $\alpha,\delta$ let $\gamma$ tend to zero. The penalty disappears uniformly. Then let $\delta$ decrease to zero in \eqref{eq:slab}. The coefficient multiplying $\beta_i d_i$ tends to $m_i$ at an upper face and $\alpha(1+\alpha)m_i/2$ at a lower face. Finally send $\alpha$ to one. All errors are uniform because the rates are bounded. By \eqref{eq:balance} we have proved, without requiring a limit of the parameters,
+\[
+ \liminf_{\gamma\downarrow0}\int H\ \ge\ PX\sigma-QY .
+\]
+By \eqref{eq:H} and $m\to1/(6V)$ this bounds $\F(f_\gamma)/\gamma$ from below in the limit by $(PX\sigma-QY)/(6V)$. Indeed any failure would supply gauges with bounded distance divided by $\gamma$.
+
+For each $d>\sqrt{\mathcal E}$ take $\gamma=\sqrt{\varepsilon}/d$. The variance expansion puts $f_\gamma$ within the budget for all sufficiently small positive $\varepsilon$. Letting $d$ decrease to $\sqrt{\mathcal E}$ proves Theorem~\ref{th:strict}, with the strict rational comparison verified by squaring positive quantities as in HP.
+\hfill$\square$
+
+The proof in \texttt{KMGlobal} treats the infimum over all normalized gauges, including gauges with their vertex on the boundary. For reproducibility, let $c_{\rm test}$ be the explicit fraction in Theorem~\ref{th:strict}. The file \texttt{KMPrecision} verifies
+\[
+ c_{\rm test}^2=\frac{35475184039905938677561}{519347991984961600000000},\qquad
+ 0<10^{18}c_{\rm test}-261356376402204977<1 .
+\]
+Only the lower endpoint transfers to the optimal modulus. Optimality of the polytope remains open here.
+
+\end{document}

@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[width=154mm,height=236mm,top=30mm]{geometry}
+\definecolor{ink}{RGB}{21,66,92}
+\definecolor{teal}{RGB}{0,106,103}
+\usepackage[colorlinks=true,linkcolor=teal,
+  pdftitle={Gaussian limits for information content. A proof supplement}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+{\color{teal}\sffamily\bfseries\small PROOF SUPPLEMENT\quad / \quad SECTION 7}\par
+\vspace{6pt}
+{\color{ink}\sffamily\bfseries\LARGE Gaussian limits for information content\par}
+\vspace{8pt}
+\noindent
+This supplement gives the proofs underlying the Lean verification of
+Theorem 7.1 and its third-cumulant remark. The process uses an explicit
+triangular transformation of independent exponential variables. Its
+non-Gaussian limit differs from the one in the manuscript. All three
+assertions of the theorem have the same quantifiers as before, with
+a stronger dimension range in part (ii).
+\section{Direct proofs of the threshold and the finite-dimensional counterexample}
+
+Let $X$ have a log-concave probability density $f$ on $\mathbb R^n$,
+where $n\ge 1$. Write
+\[
+ A=-\log f(X)-\mathbb E[-\log f(X)],\qquad
+ v=\mathbb E A^2,\qquad H=A/\sqrt v\quad (v>0).
+\]
+Set $G(x)=e^{-x^2/2}$, $K=\int_{\mathbb R}G=\sqrt{2\pi}$ and
+$\Phi(t)=K^{-1}\int_{-\infty}^tG(x)\,dx$.
+Write $F_Z(t)=\mathbb P(Z\le t)$ and
+$D_{\rm K}(Z)=\sup_t|F_Z(t)-\Phi(t)|$.
+The following arguments give explicit constants in the first two
+parts of Theorem~7.1. The only comparison theorem used in the first
+part is the centered convex order from Section~3.
+
+\subsection{The endpoint estimate}
+
+\noindent\textbf{Claim.}
+For $v>0$ one has
+\[
+ D_{\rm K}(H)\le
+ \left(7+\frac{9}{K}\right)
+ \left(\frac{1}{\sqrt n}+\left(1-\frac vn\right)^{1/3}\right).
+\]
+
+\begin{proof}
+\emph{A gamma estimate.}
+Let $S_j$ have the gamma law with shape $j$ and rate one.
+Put $b=1/\sqrt n$ and $B=S_n-n$. We first show that
+\[
+ D_{\rm K}(bB)\le (4+6/K)b .
+\]
+The density of $b(S_{n+1}-n)$ has the form $hE(x)$, where $h>0$ and
+\[
+ E(x)=
+ \begin{cases}
+ e^{-x/b}(1+bx)^{1/b^2},&1+bx>0,\\
+ 0,&1+bx\le0 .
+ \end{cases}
+\]
+In particular $h\int E=1$ and $h\int xE(x)\,dx=b$, with all
+unmarked integrals over $\mathbb R$. On the open support,
+\[
+ \frac{d}{dx}\log\frac{E(x)}{G(x)}
+    =\frac{b x^2}{1+bx}.
+\]
+Since $E(0)=G(0)$, one has $x(E(x)-G(x))\ge0$ everywhere.
+Consequently $\int E\ge K/2$ and $h\le 2/K$. Also $E\le1$ by
+$\log(1+bx)\le bx$. For $|x|\le1/2$ the displayed derivative is
+bounded by $b$, so $|\log E(x)-\log G(x)|\le b$. Exponentiation is
+$1$-Lipschitz on $(-\infty,0]$. Combining this local estimate with
+the sign property outside the interval gives
+\[
+ |E(x)-G(x)|
+ \le 2x(E(x)-G(x))+b\,\mathbf{1}_{[-1/2,1/2]}(x).
+\]
+Thus $h\int |E-G|\le(2+2/K)b$. This controls $|1-hK|$ by the
+same quantity. Integrating over a half-line and using $0\le\Phi\le1$
+now gives
+\[
+ \left|h\int_{-\infty}^t E(x)\,dx-\Phi(t)\right|
+ \le (4+4/K)b.
+\]
+For $z=n+\sqrt n\,t>0$, integration by parts gives
+\[
+ F_{S_n}(z)-F_{S_{n+1}}(z)
+     = e^{-z}z^n/n! = b h E(t).
+\]
+Both distribution functions and $E(t)$ vanish for $z\le0$.
+The correction is at most $2b/K$, proving the gamma estimate.
+
+\smallskip\noindent
+\emph{Comparison by bounded quadratic tests.}
+By the centered convex order, $\mathbb E\psi(A)\le\mathbb E\psi(B)$
+for every convex $\psi$ for which both expectations exist.
+In particular $v\le n$. For $w>0$ let
+$R_w(z)=\min\{(\max\{z,0\})^2,w^2\}$.
+For $p\in\{-1,1\}$ and $r\in\mathbb R$ the function
+\[
+ x\longmapsto x^2-R_w(p(x-r))
+\]
+is convex. Indeed, after reflecting the variable and threshold if
+$p=-1$, it is the maximum of $x^2-w^2$ and the convex function
+$\sup_{s\le r}(2sx-s^2)$. Hence
+\[
+ \mathbb E R_w(p(B-r))\le\mathbb E R_w(p(A-r))+n-v .
+\]
+For $p=-1$ the test on $B$ equals $w^2$ on $\{B\le r-w\}$ and
+the test on $A$ vanishes on $\{A>r\}$. For $p=1$ use
+$\{B>r+w\}$ and $\{A\le r\}$, respectively. These two inequalities
+give
+\[
+ F_B(r-w)-\frac{n-v}{w^2}\le F_A(r)
+ \le F_B(r+w)+\frac{n-v}{w^2}.
+\]
+Take $r=t\sqrt v$, $w=u\sqrt n$ with $u>0$, and put
+$\alpha=\sqrt{v/n}$ and $d=1-v/n$. By the gamma estimate and
+$\Phi'\le1/K$,
+\[
+ |F_H(t)-\Phi(\alpha t)|
+ \le (4+6/K)b+u/K+d/u^2.
+\]
+For $\alpha\ge1/2$ and $t\ge0$, every $z\in[\alpha t,t]$ satisfies
+$tG(z)\le2zG(z)\le2$. The last inequality follows from
+$e^{z^2/2}\ge1+z^2/2\ge z$. The mean value theorem and symmetry
+bound $|\Phi(t)-\Phi(\alpha t)|$ by $2(1-\alpha)/K$ for all $t$.
+For $\alpha<1/2$ the bound $1\le2d$ suffices. In both cases the
+error is at most $(2+2/K)d$. Finally $u=b+d^{1/3}$ satisfies
+$b\le u$, $d\le u$ and $d/u^2\le u$, including when $d=0$.
+Adding the bounds proves the claim.
+\end{proof}
+
+\subsection{Prescribing the variance in every positive dimension}
+
+\noindent\textbf{Claim.}
+Fix $0<\beta<1$ and set
+\[
+ M=1+\sqrt{\frac{27}{1-\beta}},\qquad
+ B_\beta=\frac{M+1}{\sqrt\beta},\qquad c_\beta=1-\Phi(B_\beta)>0.
+\]
+For every $n\ge1$ and every prescribed peak $m>0$, there exists a
+log-concave probability density on $\mathbb R^n$ with supremum $m$,
+$v=\beta n$, $H\le B_\beta$ almost surely and
+$D_{\rm K}(H)\ge c_\beta$.
+
+\begin{proof}
+For a cutoff $a>0$ use the density proportional to
+\[
+ e^{-\sum_{i=1}^n x_i}\,
+ \mathbf{1}_{\{x_i\ge0\ \text{for all }i,\ \sum_{i=1}^n x_i\le a\}} .
+\]
+It is log-concave. The sum of the coordinates has the law of $S_n$
+conditioned on $S_n\le a$, and differs from the information by a
+constant. Denote its conditional mean and variance by $\mu$ and $V$.
+Put $D=n-\mu$, $W=a-\mu$, $x=a-n$, and
+\[
+ Q_k=\int_0^a (s-n)^k s^{n-1}e^{-s}\,ds,\qquad q_k=Q_k/Q_0 .
+\]
+Integrating the derivative of $s^ne^{-s}$ gives
+$D=-q_1=a^ne^{-a}/Q_0>0$. Applying the same argument to
+$(s-n)^j s^ne^{-s}$ gives
+\[
+ q_{j+1}=j(q_j+nq_{j-1})-D x^j\qquad(j\ge1).
+\]
+In particular $W=x+D\ge0$ and
+\[
+ V=q_2-D^2=n-(1+W)D,\qquad WD\le n.
+\]
+For $x\ge0$ we have $D\le W$ and therefore $D\le\sqrt n$.
+The recurrence yields $q_2\le n$, $q_3\le2n$ and
+\[
+ 0\le q_4=3(q_3+nq_2)-D x^3,\qquad
+ D x^3\le3(n^2+2n)\le9n^2.
+\]
+At the upper cutoff $a=n+M\sqrt n$ one has $1+W\le3x$, so
+\[
+ n-V=(1+W)D\le 27n^2/x^2=27n/M^2\le(1-\beta)n.
+\]
+At $a=\beta$ one has $V=\mu-WD\le\beta\le\beta n$.
+The functions $Q_k$ are continuous in $a$ and $Q_0>0$.
+The intermediate value theorem therefore gives a cutoff in
+$[\beta,n+M\sqrt n]$ with $V=\beta n$.
+
+For this cutoff, if $x\ge0$ then $W=x+D\le(M+1)\sqrt n$.
+If $x<0$ then $W\le D$ and $W^2\le WD\le n$.
+In either case the upper endpoint of the standardized information
+is at most $W/\sqrt{\beta n}\le B_\beta$. Thus
+$F_H(B_\beta)=1$, proving the stated lower bound for $D_{\rm K}$.
+Finally, if the current peak is $m_0$, dilate the vector by
+$(m_0/m)^{1/n}$. This sets the peak to $m$ and adds only a
+constant to the information.
+\end{proof}
+
+\paragraph{Lean correspondence.}
+In namespace \texttt{Planar}, the gamma estimate is
+\texttt{QG.gamma\_error}. The two-sided comparison is
+\texttt{QS.two\_sided}. The quantitative bound and its convergence
+corollary are \texttt{QC.threshold} and \texttt{QC.normal\_limit}.
+The cutoff construction uses \texttt{QF.fourth\_bound} and
+\texttt{QF.tuned}. The density with prescribed peak and variance is
+provided by \texttt{QC.finite\_counterexample}.
+
+
+\section{One process at any prescribed variance ratio}
+
+\noindent\textbf{Claim.}
+Fix $0<\beta<1$. There is a log-concave probability on
+$\R^{\mathbb N}$ with absolutely continuous finite-dimensional
+projections. Write $v_n$ for the variance of the information in its first
+$n$ coordinates and $H_n$ for the standardized information. We have
+$v_n>0$ for all $n\ge1$ and $v_n=\beta n+O_\beta(\sqrt n)$.
+There are strictly increasing integers $d_j$ with $v_{d_j}=\beta d_j$
+such that $H_{d_j}$ converges in distribution to a non-Gaussian law of
+mean zero and variance one. Its third moment is strictly negative, and
+the third moments converge as well.
+
+\subsection{The dependent coordinates}
+
+Choose an integer $r$ with $r\beta>1$ and $r(1-\beta)>2$.
+Consider a block of $rN$ coordinates arranged in $N$ groups of size $r$,
+where $N\ge144$. Give each position its own independent rate-one
+exponential input. A block parameter $D\ge\sqrt N$ will be specified below.
+Denote the input at the first position by $E_0$. Set
+\[
+ T=e^{-E_0/2}-1,\qquad R=e^{T/D}.
+\]
+The first position in each group is distinguished. The very first
+output is $R$. Each subsequent distinguished output is $R e^{-E}$, where
+$E$ denotes the input at its own position. Conditional on $R$, these
+outputs are independent and uniform on $[0,R]$. Every remaining
+position outputs either $E$ or $e^{-E}$ according to a deterministic
+schedule. These positions are independent of all distinguished ones.
+
+Consider any nonempty prefix of the block containing $k$ distinguished
+positions. Since $T$ has density $2(1+t)$ on $(-1,0)$, their joint density
+in coordinates $(x,y_1,\ldots,y_{k-1})$ is
+\[
+ \frac{2D(1+D\log x)}{x^k}
+ \,\mathbf 1_{\{e^{-1/D}<x\le1,\ 0\le y_i\le x\ \text{for all }i\}}.
+\]
+The expression is defined to be zero off the indicated set. This set
+is convex. With $w=1+D\log x\in(0,1]$, the second derivative of
+the logarithm on the radial interval is
+\[
+ x^{-2}\big(k-D/w-D^2/w^2\big)\le0,
+\]
+since $k\le N\le D^2$. Thus each prefix density is log-concave,
+including prefixes ending inside a group.
+
+Up to a constant the information of the distinguished positions is
+$E_0/2+(k/D)T$. For $z\ge0$ put
+\[
+ A_z=(E_0-1)/2+z(T+1/3).
+\]
+The identity $\E E_0^i e^{-jE_0/2}=i!/(1+j/2)^{i+1}$ gives
+$\E T=-1/3$, $\Var T=1/18$, $\Cov(E_0/2,T)=-1/9$. In particular
+$\E A_z=0$ and
+\begin{align*}
+ V(z)=\E A_z^2&=\tfrac14-\tfrac29 z+\tfrac1{18}z^2
+                  =\tfrac1{36}+(z-2)^2/18,\\
+ J(z)=\E A_z^3&=\tfrac14-\tfrac29 z+\tfrac5{72}z^2-z^3/135 .
+\end{align*}
+If $m$ of the other positions in the prefix output exponentials,
+its centered information is distributed as $A_{k/D}+(S_m-m)$ with
+independent summands, where $S_0=0$. The variance and third centered
+moment are therefore $V(k/D)+m$ and $J(k/D)+2m$.
+
+\subsection{Matching the variance without losing prefix control}
+
+For $0\le k\le N$ define
+\[
+ m_k=\left\lfloor r\beta k-\frac{k^2}{72N}\right\rfloor,\qquad
+ X=2+\sqrt{18(r\beta N-m_N)-1/2},\qquad D=N/X.
+\]
+In group $k$ put $m_k-m_{k-1}$ exponential outputs immediately
+after the distinguished position, and use uniform outputs for the rest.
+The increments before taking floors lie between $r\beta-1/36$ and
+$r\beta$. Hence the schedule is feasible. At the block endpoint
+\[
+ V(X)+m_N=r\beta N.
+\]
+Indeed $N/72\le r\beta N-m_N<N/72+1$. The square-root formula gives
+\[
+ N/4\le X^2\le N/4+4X+18,\qquad X\le\sqrt N,\qquad
+ X/\sqrt N\longrightarrow 1/2.
+\]
+For the middle bound compare $X^2-4X$ at $X=\sqrt N$ and use
+$\sqrt N\ge12$. In particular the required condition on $D$ holds.
+
+For the first $k$ whole groups put $z=kX/N$. Then $z\le\sqrt k$
+and $0\le z^2-k^2/(4N)\le4z+18$. Subtract the continuous
+quantity inside the floor in the formula for $m_k$ to obtain
+\[
+ |V(z)+m_k-r\beta k|\le 5\sqrt k,\qquad 1\le k\le N.
+\]
+For a prefix of length $t$ put $k=\lceil t/r\rceil$. It contains all
+$k$ distinguished positions and lacks at most $rk-t$ exponential
+positions from these groups. The discrepancy changes by the difference
+between the number missing and $\beta(rk-t)$, of absolute value at
+most $r$. Thus the error for this prefix is at most $(5+r)\sqrt t$.
+
+\subsection{Consistency and log-concavity of the infinite law}
+
+Let $N_j=2^{2^{j+3}}$ for $j\ge0$ and
+$B_j=r\sum_{i<j}N_i$, so $B_0=0$. Use independent consecutive blocks of
+sizes $rN_j$ on a single countable product of exponential input laws.
+Every output coordinate is a measurable function of its own input and
+the first input in its block. Hence all computed prefix distributions
+are marginals of one law $P$. Independence and the exact equality at each
+completed block give
+\[
+ |v_n-\beta n|\le(5+r)\sqrt n,\qquad
+ v_{B_{j+1}}=\beta B_{j+1}.
+\]
+Positivity holds even before the first endpoint by $V(z)\ge1/36$.
+
+For clarity, the verification passes from log-concave prefix densities
+to the setwise inequality on the sequence space. Here are details of
+the argument. In dimension one, for nonempty compact sets $A,B$
+and $a,b>0$ with $a+b=1$, the subsets $aA+b\min B$ and
+$a\max A+bB$ of $aA+bB$ meet in at most one point. They give the
+lower bound $a|A|+b|B|$ for its length. Inner approximation gives
+the bound for measurable sets and any measurable target containing
+all mixtures. For nonnegative bounded integrable functions $f,g,h$
+satisfying $h(ax+by)\ge f(x)^a g(y)^b$, first normalize $f,g$ to
+supremum one and divide $h$ by the corresponding product of powers
+of the suprema. The zero cases are immediate. At every level strictly
+between zero and one the two strict superlevel sets are nonempty.
+Integrating the set inequality over these levels and applying weighted
+arithmetic-geometric mean proves
+\[
+ \int h\ \ge\ \left(\int f\right)^a\left(\int g\right)^b .
+\]
+The normalizing factors cancel. Integration in successive variables
+proves the finite-dimensional version for bounded measurable functions
+of compact support. For a prefix density $p$, the capped functions
+$\min(p,M)$ are log-concave. Restricting them to two compact sets
+and their mixture, then sending $M$ to infinity, proves the compact
+set inequality for the prefix law.
+
+For compact $A$ in the sequence space, cylinders over its successive
+prefix projections decrease to $A$. Indeed one can match every longer
+prefix by a point of $A$, and these points converge coordinatewise.
+Projections commute with affine mixtures. Taking decreasing limits
+proves the compact set inequality for $P$. Inner regularity extends
+it to measurable input sets. Every continuous linear map to a
+finite-dimensional space factors through a prefix, since an open
+neighborhood of zero constrains only finitely many coordinates and
+a linear map bounded on the remaining subspace vanishes there.
+A surjective linear image of a finite-dimensional density is
+absolutely continuous by linear change of variables and Fubini.
+This includes arbitrary finite coordinate projections.
+
+\subsection{The limit and the third cumulant}
+
+Set $d_j=B_{j+1}$, $L_j=\sqrt{\beta d_j}$ and let $X_j,m^{(j)}$
+denote $X,m_N$ for $N=N_j$. Since $N_{j+1}=N_j^2$, we have
+$B_j/N_j\to0$. Consequently
+\[
+ \frac{X_j}{L_j}\to w=\frac1{2\sqrt{r\beta}},\qquad
+ \frac{\sqrt{m^{(j)}}}{L_j}\to u=\sqrt{1-\frac1{72r\beta}}\in(0,1).
+\]
+Write $P_j$ for the centered information of the earlier blocks.
+The exact distribution of $H_{d_j}$ is that of
+\[
+ \frac{P_j+A_{X_j}+S_{m^{(j)}}-m^{(j)}}{L_j},
+\]
+with independence between earlier blocks, the distinguished component
+and the gamma component. The term $P_j/L_j$ has variance
+$\beta B_j/L_j^2\to0$. To see convergence directly, condition on
+$P_j,E_0$ and apply the uniform gamma estimate to the remaining
+term. This costs at most $(4+6/K)/\sqrt{m^{(j)}}$ for large $j$.
+The Lipschitz bound on $\Phi$ allows removal of
+$P_j+(E_0-1)/2$ from the numerator at a further cost bounded by
+\[
+ \frac{\sqrt{\beta B_j}+1/2}{K\sqrt{m^{(j)}}}=o(1).
+\]
+Dominated convergence gives at each $t$ the limit
+\[
+ \E\Phi\left(\frac{t-w(T+1/3)}{u}\right)
+   =\mathbb P\{uZ+w(T+1/3)\le t\},
+\]
+where $Z$ is standard normal independent of $T$. This proves weak
+convergence. The limit has mean zero, variance $u^2+w^2/18=1$ and
+third moment $-w^3/135<0$, excluding every Gaussian law. Also, for
+$t>w/(3(1-u))$ the displayed distribution function exceeds $\Phi(t)$
+since $T\le0$. Thus even a single fixed threshold witnesses failure
+of the normal approximation along the endpoints.
+
+To check third moments separately, the last block contributes
+$[J(X_j)+2m^{(j)}]/L_j^3\to-w^3/135$. The absolute third cumulants
+of the earlier blocks sum to at most a constant depending on $r$ times
+$\sum_{i<j}N_i^{3/2}$, because $X_i\le\sqrt{N_i}$ and $m^{(i)}\le rN_i$.
+After division by $L_j^3$ this tends to zero by
+$\sum_{i<j}N_i^{3/2}\le(\sum_{i<j}N_i)^{3/2}$. Centering and independence
+give additivity. In particular, if $\kappa_3(n)$ denotes the third
+cumulant of the unstandardized information, then
+\[
+ \lim_{j\to\infty}\frac{\kappa_3(d_j)}{d_j^{3/2}}
+       =-\frac{\beta^{3/2}w^3}{135}<0.
+\]
+
+\paragraph{Lean correspondence.}
+The process is defined in \texttt{QPSequence.lean}. The theorem
+\texttt{Planar.QP.counterexample} combines the probability measure,
+densities, moment identities, strict subsequence, weak convergence
+and the fixed-threshold gap. The two negations are
+\texttt{Planar.QC.refute\_eight} and \texttt{Planar.QP.refute\_nine}.
+The measurable-set extension is \texttt{Planar.PL.LC.measurable}.
+\end{document}

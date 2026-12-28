@@ -1,0 +1,12 @@
+Public theorem inventory 10
+AUDIT OK | modules 1 | safe declarations 21 | theorem declarations 17 | axioms [propext, Quot.sound, Classical.choice]
+'Planar.BEJ.envelope_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.nested_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.EnvelopeSample.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.BEJ.envelope_shape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

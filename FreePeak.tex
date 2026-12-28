@@ -1,0 +1,276 @@
+% Analytical supplement to Section 6. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Free-peak stability on the line]{The sharp free-peak modulus for varentropy on the line}
+\date{}
+\begin{document}
+\begin{abstract}
+For an upper semicontinuous $s$-concave probability density on the line with $s>-1$, let $\eg$ be its deficit in the sharp varentropy inequality. The greatest total variation distance to the family of gauge densities, over deficits at most $\varepsilon$, is $(1+s)\varepsilon/2+o(\varepsilon)$. The approximating density may choose its own peak, vertex and asymmetry. We characterize every sequence attaining the leading coefficient by a weighted concentration condition on the curvature of the level intervals. In every dimension we also determine the least free-peak distance at prescribed small same-peak distance. The formal results are indexed in the accompanying Lean project.
+\end{abstract}
+\maketitle
+\section{Which distance is being minimized?}
+We use the pointwise density conventions and the variance and projection theorems of the main manuscript. Let $n\ge1$, $s>-1/n$, and
+\[
+ T(y)=(1-e^{-sy})/s,\quad \psi(t)=(1-st)^{1/s},
+ \quad J=\int_0^\infty e^{-y}T(y)^n\dd y,\qquad
+ p_0(y)=e^{-y}T(y)^n/J .
+\]
+At $s=0$ use $T(y)=y$ and $\psi(t)=e^{-t}$. The argument of $\psi$ is nonnegative, and the value is zero at infinity and beyond the positive range, including at $1/s$ when $s>0$. Put $L=1/s$ for $s>0$ and $L=\infty$ otherwise. For a convex body $K\ni0$ use $\rho_K(x)=\inf\{r\ge0:x\in rK\}$, including the value $+\infty$. The origin may lie on the boundary. Write
+\[
+ g_{K,z}(x)=\frac{\psi(\rho_K(x-z))}{J|K|},\qquad
+ \F(f)=\inf_{K,z}\TV(f,g_{K,z}),\qquad \TV(f,g)=\tfrac12\int|f-g|.
+\]
+The restriction $J|K|\max f=1$ gives the distance $D$ of Section 6. Here that restriction is absent. Throughout, $f$ ranges over upper semicontinuous $s$-concave probability densities on $\R^n$. Set
+\[
+ \eg(f)=\sum_{j=1}^n(1+js)^{-2}-\Var_f(-\log f),\qquad
+ \M_{n,s}(\varepsilon)=\sup_{\eg(f)\le\varepsilon}\F(f).
+\]
+The random variable in the variance is evaluated under $f$. Its value on $\{f=0\}$ is immaterial. The density class is the one denoted by \texttt{ND.Law} in the formalization.
+
+\begin{theorem}\label{th:main}
+For every $s>-1$,
+\[
+ \lim_{\varepsilon\downarrow0}\frac{\M_{1,s}(\varepsilon)}{\varepsilon}
+ =\frac{1+s}{2}.
+\]
+The limit is unchanged when $\max f$ is required to belong to any fixed set meeting $(0,\infty)$. For each prescribed positive peak and each $a<(1+s)/2$, every sufficiently small $\varepsilon>0$ admits an input of exactly that deficit and peak with $\F(f)>a\varepsilon$. Hence the largest possible power in a uniform local upper bound is one. Theorem~\ref{th:seq} characterizes all asymptotically extremizing sequences.
+\end{theorem}
+The assertion concerns a limiting coefficient. It does not assert the global inequality $\F(f)\le (1+s)\eg(f)/2$ or exact attainment of the supremum for each $\varepsilon>0$.
+
+\section{A lower bound valid in every dimension}
+Define the pressure and the reference distribution function by
+\[
+ P_f(a)=\int (f-a)_+,\qquad S(t)=\int_0^t p_0(y)\dd y\quad(t\ge0),\qquad A=\max_{y\ge0}p_0(y).
+\]
+For $a\ge0$ one has $P_f(a)-P_g(a)\le\TV(f,g)$ by integration of $(f-g)_+$. Put $M_f=\max f$. Layer integration gives $P_g(M_ge^{-t})=S(t)$ for a gauge $g$. The supporting line at $M_ge^{-t}$, $t>0$, gives
+\begin{equation}\label{eq:support}
+ P_g(a)\ge S(t)+(1-a/(M_ge^{-t}))p_0(t).
+\end{equation}
+Indeed the slope is minus the volume of that superlevel set. In particular for any two gauges $G,g$,
+\begin{equation}\label{eq:guard}
+ (1-M_g/M_G)p_0(1)\le\TV(G,g)
+\end{equation}
+by taking $t=1$, $a=M_ge^{-1}$ in the supporting line for $G$.
+
+\begin{proposition}\label{th:trade}
+For all $n,s$ in the stated range and every $t>0$,
+\begin{equation}\label{eq:trade}
+ \min\{S(t),D(f)-At\}\le\F(f)\le D(f).
+\end{equation}
+Thus $\F(f)=0$ if and only if $\eg(f)=0$, equivalently $f=g_{K,z}$ pointwise. Also, with the same freedom to prescribe the input peak as in Theorem~\ref{th:main},
+\[
+ \lim_{u\downarrow0}\frac{\inf\{\F(f):D(f)=u\}}{u^{n+1}}
+   =\frac{1}{(n+1)JA^{n+1}}.
+\]
+\end{proposition}
+\begin{proof}
+If $M_g\ge e^t M_f$, compare pressures at $M_f$. Otherwise compare at $M_fe^{-y}$, where $D(f)=P_f(M_fe^{-y})-S(y)$ for some $y>0$. Such a $y$ exists by the projection theorem and the single crossing of the lifted densities, whose ratio to $p_0$ is nonincreasing. If the densities coincide any $y>0$ works. Since $P_g$ decreases, its value there is at most $S(y+t)\le S(y)+At$. This proves \eqref{eq:trade}. Taking $t=D(f)/(2A)$ when $D(f)>0$ and using the equality classification of the main text gives the zero case.
+
+Since $S(t)\sim t^{n+1}/((n+1)J)$, take $t=(1-\eta)u/A$ for $0<\eta<1$ and then let $\eta\downarrow0$ for the lower limit. For the other direction use a flat top whose level at $M_fe^{-y}$ is $z+(T(y)+c)K$ for $y>0$, scaled to the prescribed peak. Write
+\[
+ \tau=T_{-s}^{-1}(c),\qquad l=S(\tau),\qquad R=1-l ,
+\]
+where $T_{-s}(t)=(e^{st}-1)/s$ and $T_{0}(t)=t$. Only small $c\ge0$ are needed. There is a normalized gauge $G$ with
+\begin{equation}\label{eq:clip}
+ M_G=RM_fe^\tau,\qquad R f=\min(RM_f,G),\qquad \TV(f,G)\le l .
+\end{equation}
+Indeed take the body $e^{s\tau}K$ with the same vertex. The level identity follows from $T(y+\tau)=e^{-s\tau}(T(y)+c)$. Normalization follows by integrating these levels below the clipping threshold, which retain fraction $R$ of the gauge mass. Since $G\ge R f$, only mass $l$ can be lost. Thus $\F(f)\le S(\tau)\sim c^{n+1}/((n+1)J)$. Section 6 gives $D(f)\sim Ac$ and continuity at and near $c=0$. The intermediate value theorem realizes every sufficiently small $u$ with $c\to0$.
+\end{proof}
+
+For this same flat-top family, Section 6 gives $\eg\sim K_{n,s}c^{n+1}$. The two bounds just proved therefore yield
+\begin{equation}\label{eq:flat}
+ \F(f)\sim\frac{c^{n+1}}{(n+1)J},\qquad
+ \frac{\F(f)}{\eg(f)}\longrightarrow\frac{1}{(n+1)JK_{n,s}}.
+\end{equation}
+In dimension one $J=1/(1+s)$ and $K_{1,s}=1$. Continuity of the deficit and the same intermediate value argument prove the lower assertion in Theorem~\ref{th:main}. For $n\ge2$ the worst case is of different order, as shown in the geometric supplement.
+
+\section{Exact one-dimensional moment identities}
+Hereafter take $n=1$, $k=1+s>0$ and $\dd\mu(y)=e^{-y}\dd y$ on $(0,\infty)$. Fix any maximizer $z$ of $f$. The level at $M_f e^{-y}$ is an interval
+\[
+ [z-R_1(T(y))/M_f,\ z+R_2(T(y))/M_f].
+\]
+Both functions $R_i$ are nonnegative, nondecreasing and concave on $(0,L)$ by inclusion of Minkowski interpolants of level sets. We may write
+\begin{equation}\label{eq:mix}
+ R_i(t)=\alpha_i+\beta_i t+\int_{(0,\infty)}\min(t,T(\ell))\dd\kappa_i(\ell)
+\end{equation}
+with $\alpha_i,\beta_i\ge0$. Take the right limit at zero and the limiting slope at $L$, respectively. The measure is the pullback of the negative distributional second derivative under $T$. Integrating the decreasing right derivative gives \eqref{eq:mix}, also for infinite initial slope. Equivalently use Lebesgue measure on a positive half-line of slope parameters and a measurable cutoff $\ell$, with cutoff zero allowed. The latter is the convention in Lean. The sum $\kappa=\kappa_1+\kappa_2$ depends only on the total width.
+
+Put $m_j(R)=\int y^jR(T(y))\dd\mu$, $w_\ell=e^{-k\ell}$ and set
+\[
+ b(R)=(k+1)m_0(R)-k m_1(R),\qquad
+ Q(R)=2(k+1)m_1(R)-2m_0(R)-k m_2(R).
+\]
+For a single hinge $H_\ell(t)=\min(t,T(\ell))$ we have
+\begin{equation}\label{eq:hinge}
+ m_0(H_\ell)=(1-w_\ell)/k,\qquad b(H_\ell)=\ell w_\ell,\qquad
+ Q(H_\ell)=\ell^2w_\ell .
+\end{equation}
+Indeed the first three moments of $t\mapsto t$ are $1/k,(1+1/k)/k,(2+2/k+2/k^2)/k$, obtained from $T'(y)=e^{-sy}$. The omitted part of its $j$th moment is $w_\ell\int (y+\ell)^j T(y)\dd\mu(y)$ by shifting at $\ell$. The two functionals vanish on the linear term, while $b(1)=1$, $Q(1)=0$.
+
+Let $d=1/k-\mathbb E_f\log(M_f/f)$. The lift with density $e^{-y}\sum_i R_i(T(y))$ adds an independent exponential of mean one to this shifted information. Thus its mass is one, its mean is $1+1/k-d$ and its variance is $1+1/k^2-\eg$. Substitution gives
+\begin{equation}\label{eq:budget}
+ kd=\sum_i b(R_i)=\sum_i\alpha_i+\int\ell w_\ell\dd\kappa,\qquad
+ q:=\int\ell^2w_\ell\dd\kappa=\sum_i Q(R_i)=k(\eg-d^2).
+\end{equation}
+The positive terms in each raw moment can be integrated first by Tonelli. Finiteness through order two follows from a linear upper bound on each $R_i$ and $k>0$.
+
+\section{A mass-preserving affine replacement}
+For $\ell\ge0$ abbreviate $w=w_\ell$, $m=(1-w)/k$, $D_\ell=T(\ell)-m$. Choose a nonnegative slope and intercept by
+\begin{equation}\label{eq:line}
+ u_\ell=
+ \begin{cases}
+  \max(s,0)\,kD_\ell & k\ell^2\le2,\\
+  1-w & k\ell^2>2,
+ \end{cases}
+ \qquad a_\ell=m-u_\ell/k,\qquad L_\ell(t)=a_\ell+u_\ell t .
+\end{equation}
+Here $D_\ell=\int_0^\ell e^{-sy}(1-e^{-y})\dd y\ge0$. In the small branch with $s>0$, $a_\ell=e^{-s\ell}(1-e^{-\ell})$ and $1-u_\ell=e^{-s\ell}(k-se^{-\ell})$. In every case $m_0(L_\ell)=m$.
+
+\begin{lemma}\label{lem:affine}
+Writing $\|H\|_1=\int|H(T(y))|\dd\mu(y)$, we have
+\[
+ \|H_\ell-L_\ell\|_1\le w_\ell\ell^2 ,
+\]
+with equality precisely at $\ell=0$. On $\ell\ge\eta>0$ the right side may be multiplied by $1-\rho_\eta$ for some $\rho_\eta>0$.
+Moreover for every $b<1/2$ and all sufficiently small $\eta>0$,
+\begin{equation}\label{eq:early}
+ \int_0^\eta (L_\ell-H_\ell)(T(y))\dd\mu(y)
+ \ge b w_\ell\ell^2\qquad (0\le\ell\le\eta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Half the norm equals the integral of either positive part of the difference. If $k\ell^2>2$, then $(H_\ell-L_\ell)_+\le w H_\ell$, giving the upper bound $w(1-w)/k$ for half the norm. Relative to $w\ell^2/2$ this is uniformly strictly smaller than one on this branch, by continuity up to its lower endpoint and decay at infinity.
+
+If $k\ell^2\le2$, $L_\ell$ stays below $T(\ell)$ on $(0,L)$, with limiting value $T(\ell)$ at $L$ when $s>0$. Put $t=T^{-1}(a_\ell/(1-u_\ell))$. Then
+\[
+ (L_\ell-H_\ell)_+(T(y))=(1-u_\ell)(T(t)-T(y))_+ .
+\]
+Integrating by \eqref{eq:hinge} gives half the norm as
+\[
+ \frac{(1-u_\ell)e^{-kt}-w}{k}=\frac{w}{k}(e^G-1),
+ \quad G=\begin{cases}
+ k(\ell-T^{-1}(m))&s\le0,\\
+ \ell-s^{-1}\log(k-se^{-\ell})&s>0 .
+ \end{cases}
+\]
+For $s>0$ the crossing time is $\log(k-se^{-\ell})/s$.
+
+Put $z=\sqrt{k}\ell$. We claim $G\le z-1+e^{-z}$. Equality holds at $k=1$. Otherwise set $h=\min(\sqrt k,1/\sqrt k)$, so $0<h<1$. In both parameter ranges substitution gives
+\[
+ G=\frac{hz-h^2\log(1+(e^{hz}-1)/h^2)}{1-h^2}.
+\]
+Its derivative in $z$ is $h(e^{hz}-1)/(h^2+e^{hz}-1)$. Since $e^{hz}-1\le h(e^z-1)$, this is at most $1-e^{-z}$. Integrate from zero.
+For $0<z^2\le2$, $z>0$,
+\[
+ z-1+e^{-z}<\frac{2z^2}{4+z^2}\le\log(1+z^2/2).
+\]
+For the first inequality replace $e^{-z}$ by the reciprocal of $\sum_{j=0}^4 z^j/j!$. Clearing denominators leaves the positive factor $z^3(16-4z^2-z^3-z^4)$, since $z^3\le3$ and $z^4\le4$. The second follows by differentiating $\log(1+x)-2x/(2+x)$ for $x\ge0$. This proves strictness and, on compact parts away from zero, the uniform gap. At $\ell=0$ both functions vanish.
+
+For $0\le\ell\le\eta$ with $k\eta^2\le2$, compute the signed integral in \eqref{eq:early} by using the zero total integral and shifting the tail at $\eta$. It equals
+\[
+ e^{-\eta}\big(D_\ell-u_\ell T(\eta)/k\big)
+ =e^{-(1+\max(s,0))\eta}D_\ell .
+\]
+The integral representation gives $D_\ell\ge w_\ell\ell^2/2$, since $1-e^{-y}\ge ye^{-y}$. This proves \eqref{eq:early}.
+\end{proof}
+
+\section{The upper bound and its strict remainder}
+Replace every hinge in \eqref{eq:mix} by \eqref{eq:line}. Write the resulting two functions as $a_i+u_i t$ and put $h=a_1+a_2$. Positivity and mass preservation give
+\[
+ h+(u_1+u_2)/k=1,\qquad |h-kd|\le C_s q .
+\]
+For the second assertion use $|a_\ell-\ell w_\ell|\le C_s\ell^2w_\ell$. On the bounded small branch this follows from $m-\ell w_\ell=O_s(\ell^2)$ and $D_\ell=O_s(\ell^2)$, while on the large branch $a_\ell=0$. By \eqref{eq:budget}, $h=O_s(\sqrt{\eg})$. If $\eg$ is small, $u_1+u_2=k(1-h)>0$. Put
+\[
+ c=\frac{h}{k(1-h)},\quad \tau=T_{-s}^{-1}(c),\quad l=S(\tau),\qquad
+ B_f=q/2+l,\quad Q_\eta(f)=\int_{[\eta,\infty)}\ell^2w_\ell\dd\kappa(\ell).
+\]
+Thus $c=d+O_s(\eg)$, $l=kc^2/2+o_s(c^2)$ and
+\begin{equation}\label{eq:rate}
+ B_f=(k/2+o_s(1))\eg .
+\end{equation}
+The expansion includes $c=0$ by continuity of the extended quotient.
+
+The two new endpoints give a probability density $g$ of peak $M_f$ with levels $z'+(T(y)+c)[-u_1,u_2]/M_f$ where $z'=z+(u_1c-a_1)/M_f$. This remains valid if one slope is zero. The old and new intervals both contain $z$. Their symmetric difference length is exactly the sum of the two endpoint errors. Integrating in height and applying Lemma~\ref{lem:affine} before summing gives
+\[
+ \TV(f,g)\le q/2-\rho_\eta Q_\eta(f)/2.
+\]
+The gauge $G$ obtained by \eqref{eq:clip} from $g$ therefore satisfies
+\begin{equation}\label{eq:gap}
+ \F(f)+\rho_\eta Q_\eta(f)/2\le B_f .
+\end{equation}
+This proves the upper bound of Theorem~\ref{th:main}, including uniformity over the input peaks. Together with \eqref{eq:flat} it proves that theorem.
+
+\section{Equality in the limiting modulus}
+\begin{theorem}\label{th:seq}
+Let $f_j$ be as in Theorem~\ref{th:main}, with $0<\eg_j=\eg(f_j)\to0$. Then
+\[
+ \frac{\F(f_j)}{\eg_j}\longrightarrow k/2
+ \quad\Longleftrightarrow\quad
+ Q_\eta(f_j)=o(\eg_j)\quad\text{for every fixed }\eta>0.
+\]
+More generally if $0<\varepsilon_j\to0$ and $\eg_j\le\varepsilon_j$, possibly with zero deficits, then $\F(f_j)/\varepsilon_j\to k/2$ if and only if
+\[
+ \eg_j/\varepsilon_j\longrightarrow1,\qquad
+ Q_\eta(f_j)/\varepsilon_j\longrightarrow0\quad(\eta>0).
+\]
+\end{theorem}
+\begin{proof}
+Necessity in the first assertion follows from \eqref{eq:gap} and \eqref{eq:rate}. For the other direction fix $0<b<1/2$. At threshold $a=M_f e^{-\eta}$, \eqref{eq:early}, the full norm bound and layer integration give, for all sufficiently small fixed $\eta>0$,
+\begin{equation}\label{eq:cut}
+ P_g(a)-P_f(a)
+ \ge (1-b)q/2-2 Q_\eta(f).
+\end{equation}
+Indeed for $\ell<\eta$ apply \eqref{eq:early} with coefficient $(1-b)/2$. For larger $\ell$ the signed integral is at least $-w_\ell\ell^2$. The full norm bound ensures absolute integrability in this change of order, even when the slope measure is infinite.
+
+For any gauge $H$ satisfying $\TV(f,H)\le B_f$ we have $\TV(G,H)\le2B_f$. By \eqref{eq:guard} and $M_G=(1-l)M_f e^\tau$,
+\[
+ 1-\frac{a}{M_H e^{-(\tau+\eta)}}
+ =1-\frac{1}{(1-l)M_H/M_G}
+ \ge -2 C B_f,\qquad C=1+2/p_0(1),
+\]
+once $CB_f\le 1/2$. In fact $(1-l)M_H/M_G\ge1-CB_f$. Clipping in \eqref{eq:clip} gives
+\[
+ S(\tau+\eta)=P_G((1-l)a)=l+(1-l)P_g(a).
+\]
+Combining the supporting line \eqref{eq:support} for $H$ with the pressure difference bound gives
+\[
+ \TV(f,H)\ge P_g(a)-P_f(a)+l(1-P_g(a))-2CB_f p_0(\tau+\eta).
+\]
+Take $\eta>0$ small and fixed, then $\eg$ sufficiently small so that $P_g(a)\le b$ and $2C p_0(\tau+\eta)\le b$. These follow from the clipping identity and continuity at zero. Substitution of \eqref{eq:cut} yields
+\[
+ \F(f)\ge(1-2b)B_f-2 Q_\eta(f),
+\]
+since gauges at distance greater than $B_f$ also satisfy this weaker bound. This step allows the entire infimum over gauges, without requiring a nearest gauge. Divide by $\eg_j$, use \eqref{eq:rate}, then send $b$ to zero. For the budget formulation the uniform upper estimate and positivity of $k/2$ force $\eg_j/\varepsilon_j\to1$ at equality. The first assertion now applies in both directions.
+\end{proof}
+
+\section*{Scope of the formal proof}
+The namespace \texttt{Planar.FS} contains the sharp asymptotic results in
+\texttt{free\_peak} and \texttt{sharp}. The power obstruction is
+\texttt{optimal\_power}. For any choice of slope coordinates as in
+\texttt{chart}, the two sequence criteria are \texttt{equality\_iff}
+and \texttt{envelope\_iff}. Their tail integrals run over the slope
+coordinate. In all dimensions \texttt{zero\_free} identifies zero
+distance with zero deficit. The density classification and the
+small-distance tradeoff appear in \texttt{Planar.FL} under
+\texttt{zero\_iff\_gauge} and \texttt{tradeoff}. The project guide
+lists the separate machine checks for the geometric supplement.
+\end{document}

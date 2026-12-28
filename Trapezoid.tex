@@ -1,0 +1,976 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+\title[Transport, sections and free peaks]{Transport and planar tests for free-peak stability}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a proof of quantitative Brunn--Minkowski stability for compact
+convex bodies by minimizing a dual functional and cutting the midpoint
+body according to the two Jacobians. This supplies the geometric step in
+the square-root order of the free-peak modulus in every dimension at least
+two. For planar densities an optimized trapezoid construction gives a
+lower bound. We characterize equality for fixed mixed-area tests on a common
+extraction and for moving surface multipliers on the original sequence. We state the remaining distance comparison
+separately.
+\end{abstract}
+\maketitle
+
+We use the notation of the accompanying manuscripts. The stability
+inequality for sets has a substantial prior literature. In particular,
+Figalli, van Hintum and Tiba prove sharp stability for much more general
+sets \cite{sets} and give a transport approach \cite{transport}.
+We give the convex-body argument below to identify precisely the
+ingredients verified in Lean. We make no priority claim for the geometric
+estimate or the proof method.
+
+\section{A quantitative Brunn--Minkowski estimate in every dimension}
+\label{sec-qbm}
+
+For a compact convex body $K$ with nonempty interior in $\R^n$,
+$n\ge1$, write $r_K=|K|^{1/n}$.
+For two such bodies $A,B$ put $a=r_A$, $b=r_B$ and
+\[
+ M_t=tA+(1-t)B,\qquad s_t=ta+(1-t)b,\qquad
+ m_t=\min\{ta,(1-t)b\}.
+\]
+We measure the discrepancy after matching the volumes by
+\[
+ \Delta(w)=\frac{|(w+(b/a)A)\mathbin{\triangle}B|}{|B|}.
+\]
+
+\begin{theorem}\label{th-qbm}
+There is a constant $K_n>0$ such that for each pair $A,B$ one can
+choose a single $w\in\R^n$ for which, throughout $0\le t\le1$,
+\begin{align}
+ m_t \Delta(w)^2 &\le K_n\big(r_{M_t}-s_t\big),\label{eq-qbm-radius}\\
+ n s_t^{n-1}m_t \Delta(w)^2 &\le K_n\big(|M_t|-s_t^n\big).\label{eq-qbm-volume}
+\end{align}
+Either deficit vanishes at an interior weight if and only if $B$ is a
+translate of $(b/a)A$. In this case both vanish for every weight.
+For $n\ge2$ the power two and the linear decay of the weight at the
+endpoints are optimal.
+\end{theorem}
+
+\begin{proof}
+We start with $|A|=|B|=1$ and write
+$C=(A+B)/2$, $\delta=|C|-1\ge0$ by Brunn--Minkowski.
+To estimate the difference between $C$ and a translate of $A$, we
+construct two Lipschitz maps on the whole midpoint body. A covering
+property allows us to choose the smaller of their two Jacobians
+pointwise. This controls the derivative of the displacement, which
+in turn controls the volume lost under translation.
+
+\subsection*{Normalization}
+If $\delta\ge1$ the symmetric difference of the unit bodies is at
+most $2\sqrt{\delta}$. Suppose $1\le |C|\le2$. Apply a common
+volume-preserving affine transformation to arrange
+\begin{equation}\label{eq-qbm-balls}
+ B(0,r)\subset C\subset\overline B(0,R)
+\end{equation}
+for positive $r,R$ depending only on $n$.
+Indeed, translate an interior point of $C$ to zero. Among tuples
+$v_1,\ldots,v_n$ in $C$ maximize the absolute determinant, which
+attains a positive maximum by compactness and the interior condition.
+Let $L$ send this basis to the coordinate basis. Replacing any one
+column by $x\in C$ gives $|(Lx)_i|\le1$ for the corresponding
+coordinate. Also $LC$ contains the simplex spanned by zero and the
+coordinate vectors. Thus
+\[
+ (0,1/n)^n\subset LC\subset[-1,1]^n.
+\]
+Subtract the center of the inner cube and multiply by
+$\lambda=|\det L|^{-1/n}$. Since $\lambda^n=|C|/|LC|$, the two
+inclusions bound $\lambda$ above and away from zero in terms of $n$.
+In fact $1/2\le\lambda\le 2^{1/n}n$, so one can take
+$r=1/(4n)$ and $R=2^{1/n}n(\sqrt n+1/(2\sqrt n))$
+in \eqref{eq-qbm-balls}. Affine maps preserve midpoints,
+and translations of a transformed body pull back by the inverse
+linear part.
+
+\subsection*{Dual minimization and contact pairs}
+Minimize
+\[
+ \int_A f(x)\dd x+\int_B g(y)\dd y,\qquad
+ f(x)+g(y)\ge \langle x,y\rangle\quad (x\in A,\ y\in B)
+\]
+over bounded measurable functions on $A$ and $B$, imposing the constraint everywhere.
+Constant competitors exist, and integration over $A\times B$ bounds
+the infimum from below. For each competitor put
+\[
+ p(x)=\sup_{y\in B}\big(\langle x,y\rangle-g(y)\big),\qquad
+ q(y)=\sup_{x\in A}\big(\langle x,y\rangle-p(x)\big).
+\]
+Then $(p,q)$ is feasible and $p\le f$ on $A$, $q\le g$ on $B$.
+Both functions are convex and Lipschitz, with Lipschitz constants
+bounded by the radii of balls about zero containing $B,A$,
+respectively. Replace them by $p-p(0)$ and $q+p(0)$. This preserves
+the sum of the integrals, since both volumes are one. The first
+function is uniformly bounded on $A$ by its Lipschitz bound, and the
+formula for the second gives a uniform bound on $B$. Applying
+Arzel\`a--Ascoli to a minimizing sequence gives a continuous minimizing
+pair $(f,g)$ with $f$ convex on $A$.
+
+Call $(x,y)\in A\times B$ a contact pair if
+$f(x)+g(y)=\langle x,y\rangle$. If sets $U,V$ satisfy
+$x\in U$ or $y\in V$ for every contact pair, then
+\begin{equation}\label{eq-qbm-cover}
+ 1\le |U|^*+|V|^*,
+\end{equation}
+where the stars denote outer volume. First take $U,V$ open.
+On the compact set $(A\setminus U)\times(B\setminus V)$ the gap in
+the constraint is bounded below by some $\eta>0$, with arbitrary
+$\eta>0$ allowed for the empty set. Consequently
+\[
+ \big(f-\eta+\eta\ind_U,\ g+\eta\ind_V\big)
+\]
+is feasible. Minimality gives $1\le |A\cap U|+|B\cap V|$. Taking
+open supersets gives \eqref{eq-qbm-cover} in full generality.
+
+\subsection*{Moreau regularization}
+For $m\in\R^n$ let $X(m)$ be the unique minimizer over $x\in A$ of
+\[
+ P_m(x)=f(x)+\tfrac12\|x\|^2-2\langle x,m\rangle,
+ \qquad Y(m)=2m-X(m).
+\]
+Existence follows from compactness and uniqueness from strict
+convexity. Completing the square identifies $X(m)$ with the proximal
+point of $f$ restricted to $A$ at $2m$. Writing $x=X(m)$, test
+minimality at $x+h(z-x)$ for $z\in A$, $0<h\le1$. Convexity of $f$
+gives
+\[
+ f(x)+\langle z-x,Y(m)\rangle
+ \le f(z)+\tfrac h2\|z-x\|^2.
+\]
+Letting $h$ decrease to zero gives the supporting inequality.
+Conversely, if $x\in A$ satisfies that inequality with support
+vector $y$ and $x+y=2m$, then
+$P_m(z)-P_m(x)\ge\|z-x\|^2/2$ for all $z\in A$.
+This applies to every contact pair by feasibility and equality at
+$(x,y)$. Hence its midpoint $m\in C$ satisfies
+$X(m)=x$ and $Y(m)=y$.
+
+Adding the supporting inequalities at $m,m'$ gives
+\[
+ \langle X(m)-X(m'),Y(m)-Y(m')\rangle\ge0.
+\]
+The sum of the two differences is $2(m-m')$, so both maps are
+$2$-Lipschitz. Also $X$ is a gradient. Indeed, for the function
+$\Phi(m)=-P_m(X(m))/2$, testing each minimum at the other minimizer
+gives
+\[
+ 0\le \Phi(m+u)-\Phi(m)-\langle X(m),u\rangle
+ \le\langle X(m+u)-X(m),u\rangle\le2\|u\|^2.
+\]
+Thus $\nabla\Phi=X$ and $DX$ is self-adjoint wherever $X$ is
+differentiable. To see the symmetry directly at such a point $m$,
+integrate $X$ around the parallelogram based at $m$ with successive
+edges $hu,hv,-hu,-hv$. The integral is zero since $X$ is a gradient.
+Substitution of $X(m+z)=X(m)+DX(m)z+o(\|z\|)$ gives
+\[
+ 0=h^2\big(\langle DX(m)u,v\rangle-\langle u,DX(m)v\rangle\big)
+ +o(h^2),
+\]
+which proves the assertion. We have $X(\R^n)\subset A$.
+The only information needed about the range of $Y$ is its value on
+the midpoints of contact pairs.
+
+\subsection*{A cut by the smaller Jacobian}
+Every measurable $S\subset C$ gives a cover as in
+\eqref{eq-qbm-cover} by taking $U=X(S)$ and $V=Y(C\setminus S)$.
+Write $J_X=|\det DX|$ and $J_Y=|\det DY|$, assigning zero at points
+of nondifferentiability. These functions are measurable, as the
+partial derivatives on the Borel set of differentiability are limits of
+difference quotients. Rademacher's theorem and the image bound
+in the area formula for Lipschitz maps give
+\[
+ 1\le |X(S)|^*+|Y(C\setminus S)|^*
+ \le\int_S J_X+\int_{C\setminus S}J_Y .
+\]
+Taking $S=C\cap\{J_X\le J_Y\}$ yields
+$\int_C j\ge1$ for $j=\min\{J_X,J_Y\}$. This step allows multiple
+preimages under either map.
+
+Almost everywhere $DX$ and $DY=2I-DX$ have a common orthonormal
+eigenbasis, with eigenvalues $\lambda_i$ and $2-\lambda_i$.
+Their operator norms are at most two, so $0\le\lambda_i\le2$.
+Each factor in the product below belongs to $[0,1]$, whence
+\[
+ j^2\le J_X J_Y
+ =\prod_{i=1}^n\big(1-(\lambda_i-1)^2\big)
+ \le 1-\|DX-I\|_{\mathrm{op}}^2.
+\]
+In particular $\|DX-I\|_{\mathrm{op}}^2\le2(1-j)$. For the displacement
+$F(x)=x-X(x)$, integration and Cauchy--Schwarz give
+\begin{equation}\label{eq-qbm-energy}
+ \int_C\|DF\|_{\mathrm{op}}^2\le2\delta,\qquad
+ E=\int_C\|DF\|_{\mathrm{op}}\le2\sqrt{\delta},
+\end{equation}
+since $|C|\le2$.
+
+\subsection*{From displacement to volume}
+We first choose $u$ such that
+\begin{equation}\label{eq-qbm-poincare}
+ H=\int_C\|F(x)-u\|\dd x\le P E,\qquad P=2R\,2^n.
+\end{equation}
+Indeed, let $x,y$ be independent and uniform on $C$. At each
+$0\le t\le1$ the law of $z_t=(1-t)x+ty$ is bounded by $2^n$ times
+uniform measure on $C$. To see this, condition on the variable with
+smaller coefficient and change variables in the other one, using
+convexity. Thus for each $t$ the map $F$ is differentiable at $z_t$
+almost surely. The function $G(t)=\E\|F(z_t)-F(x)\|$ is Lipschitz
+and, at every point of differentiability in $(0,1)$, satisfies
+\[
+ |G'(t)|\le\E\|DF(z_t)(y-x)\|\le 2R\,2^n E/|C|.
+\]
+The first inequality follows by bounding the absolute difference
+quotient by the expected norm of the corresponding vector quotient
+and applying dominated convergence, using $\|y-x\|\le2R$.
+Integrate from zero to one and fix an $x$ for which the conditional
+average over $y$ is at most $G(1)$. Then $u=F(x)$ gives
+\eqref{eq-qbm-poincare}.
+
+Put $D=u+A$ and $d(x)=\operatorname{dist}(x,D)$.
+Since $u+X(x)\in D$, we have $d(x)\le\|F(x)-u\|$.
+Set $\rho=r/4$ and $\kappa=(r/8)|B(0,r/8)|$. If $PE\ge\kappa$,
+then $|C\setminus D|\le2\le2PE/\kappa$. Otherwise
+$\overline B(0,\rho)\subset D$. Indeed, if some $x$ in this ball lies
+outside $D$, let $p$ be a nearest point of $D$ and move from $x$ a
+distance $\rho$ in the direction $(x-p)/\|x-p\|$, arriving at $y$.
+Testing the nearest point condition along the segment from $p$
+to any $z\in D$ gives $\langle x-p,z-p\rangle\le0$, hence
+$d(y)\ge\rho$. The ball $B(y,r/8)$ lies in $C$ by
+\eqref{eq-qbm-balls}, and $d\ge r/8$ there. This contradicts
+$\int_C d\le H<\kappa$.
+
+Suppose now that $\overline B(0,\rho)\subset D$. For $0<h\le1/2$
+write $x_h=(1-h)x$ and introduce the nonnegative function
+\[
+ Q_h(x)=\|F(x)-u\|-d(x)+h\rho\ind_D(x).
+\]
+If $x_h\notin D$, take a nearest point $p\in D$ to $x$.
+The closed ball about $(1-h)p$ of radius $h\rho$ lies in $D$ by
+convexity. It follows that $d(x_h)\le (1-h)d(x)-h\rho$.
+If $x_h\in D$ then $d(x_h)=0$ and the indicator in $Q_h(x_h)$
+contributes $h\rho$. In both cases the triangle inequality gives
+\[
+ h\rho\ind_{\R^n\setminus D}(x)
+ \le \|F(x_h)-F(x)\|+Q_h(x_h)-Q_h(x).
+\]
+Since $(1-h)C\subset C$ and $Q_h\ge0$, a change of variables gives
+\[
+ \int_C Q_h(x_h)\dd x
+ =(1-h)^{-n}\int_{(1-h)C} Q_h
+ \le (1-h)^{-n}\int_C Q_h .
+\]
+Integrating the preceding pointwise inequality and using
+$\int_C Q_h\le H+h\rho|C|$ gives
+\[
+ \rho|C\setminus D|\le
+ \int_C\frac{\|F(x_h)-F(x)\|}{h}\dd x
+ +\frac{(1-h)^{-n}-1}{h}\big(H+h\rho |C|\big).
+\]
+The scalar quotient is at most $2^{n+1}$ by
+convexity of $(1-h)^{-n}$ on $[0,1/2]$. Letting $h$ decrease to zero
+and using dominated convergence in the first integral yields
+\[
+ \rho|C\setminus D|\le R E+2^{n+1}H.
+\]
+Indeed, the integrand tends almost everywhere to $\|DF(x)x\|$ and
+is bounded by $3R$. Together with \eqref{eq-qbm-energy} and
+\eqref{eq-qbm-poincare}, both cases give
+\[
+ |C\setminus(u+A)|\le 2L_n\sqrt{\delta},\qquad
+ L_n=\max\left\{\frac{R+2^{n+1}P}{\rho},\frac{2P}{\kappa}\right\}.
+\]
+Repeat the argument with the bodies interchanged to obtain a
+translate $v+B$ with the same bound. For either translate $T$,
+$|T\setminus C|\le |C\setminus T|$ since $|T|=1\le |C|$. Hence
+\[
+ |(u+A)\mathbin{\triangle}(v+B)|
+ \le 2|C\setminus(u+A)|+2|C\setminus(v+B)|.
+\]
+Pulling $u-v$ back by the inverse linear part gives a translation
+$w$ in the original coordinates satisfying
+\begin{equation}\label{eq-qbm-mid}
+ |(w+A)\mathbin{\triangle}B|\le c_n\sqrt{\delta},
+ \qquad c_n=\max\{2,8L_n\}.
+\end{equation}
+
+\subsection*{Weights and return to the original volumes}
+Still in the unit volume case, let $d=|(w+A)\mathbin{\triangle}B|$
+for the translation in \eqref{eq-qbm-mid} and put $q=r_C\ge1$.
+Using $d\le2$ gives
+\[
+ d^2\le\max\{4,c_n^2\}\min\{q^n-1,1\}
+ \le 2^n\max\{4,c_n^2\}(q-1).
+\]
+For $1\le q\le2$ this follows by summing the geometric series,
+and for $q\ge2$ it is immediate. If $t\le1/2$ then
+$M_t=2tC+(1-2t)B$. Brunn--Minkowski and the corresponding identity
+with $A,B$ exchanged for $t\ge1/2$ give
+\[
+ r_{M_t}-1\ge2\min\{t,1-t\}(q-1).
+\]
+This proves \eqref{eq-qbm-radius} for unit volumes with
+$K_n=2^{n-1}\max\{4,c_n^2\}$, keeping $w$ fixed.
+
+For arbitrary volumes apply this conclusion to $A'=A/a$, $B'=B/b$,
+obtaining a translation $w'$. Set $w=bw'$ and $\theta=ta/s_t$.
+Then
+\[
+ M_t=s_t\big(\theta A'+(1-\theta)B'\big),\quad
+ m_t=s_t\min\{\theta,1-\theta\},\quad
+ \Delta(w)=|(w'+A')\mathbin{\triangle}B'|.
+\]
+Multiplication by $s_t$ proves \eqref{eq-qbm-radius}.
+Convexity of the power function gives
+$|M_t|-s_t^n\ge n s_t^{n-1}(r_{M_t}-s_t)$, proving
+\eqref{eq-qbm-volume} with the same constant. If either deficit
+vanishes at an interior weight, then $\Delta(w)=0$. Two convex bodies
+agreeing almost everywhere coincide, since each is the closure of
+its interior. Conversely, $B=w+(b/a)A$ gives
+$M_t=(1-t)w+(s_t/a)A$ for all $t$ by convexity.
+
+\subsection*{Optimal powers}
+For $n\ge2$ and $0<e\le1/2$ take $A=[0,1]^n$ and the box
+$B$ with lower corner zero and side lengths
+$(1-e)^{-1},1-e,1,\ldots,1$. Both have volume one. The overlap of
+$B$ with any translate of $A$ has length at most $1-e$ in the second
+coordinate and at most one in all others. Zero translation attains
+these bounds simultaneously. The first two side lengths of $M_t$ are
+$t+(1-t)/(1-e)$ and $t+(1-t)(1-e)$, with all others equal to one.
+Hence
+\[
+ \min_w \Delta(w)=2e,\qquad
+ |M_t|-1=\frac{t(1-t)e^2}{1-e}
+ \le 2\min\{t,1-t\}e^2 .
+\]
+At fixed interior $t$ the deficit is quadratic in $e$ to leading
+order. At fixed $e$ it vanishes linearly at either endpoint. The
+same orders hold for the radius deficit since
+$(1+x)^{1/n}-1\sim x/n$ as $x\downarrow0$. Thus no smaller positive
+power of the discrepancy works uniformly, and no weight larger by
+an unbounded factor near either endpoint works with the squared
+discrepancy.
+\end{proof}
+
+\begin{remark}
+In every dimension $n\ge2$ this example gives a lower bound for
+the best constant. At $t=1/2$
+the volume deficit is $e^2/(4(1-e))$, while the left hand side
+of \eqref{eq-qbm-volume} is at least $2ne^2$. Thus $K_n\ge
+8n(1-e)$ for every $0<e\le1/2$. Letting $e\downarrow0$ gives
+$K_n\ge8n$. The radius deficit is asymptotic to $e^2/(4n)$, so
+\eqref{eq-qbm-radius} alone forces the same lower bound.
+\end{remark}
+
+In the Lean namespace \texttt{Planar}, the midpoint estimate
+\texttt{LU.midpoint} uses \texttt{LS.normalize},
+\texttt{LN.potential\_exists}, \texttt{LO.transport},
+\texttt{LR.energy} and \texttt{LQ.finish}. The weighted estimates
+are \texttt{LU.scaled}. The equality statements are
+\texttt{LW.equal\_iff} and \texttt{LW.one\_implies\_all}.
+The entry \texttt{LW.sharp} gives the two exact box identities used
+in the limiting argument.
+The necessity $K_n\ge 8n$ in the volume estimate is
+\texttt{LU.required}. The numerical choices of the radii and the
+upper constant above are estimates in the exposition. The Lean
+statements assert existence of suitable constants.
+
+
+\section{The full class of densities}
+For $s>-1/n$ use the probability densities of the main theorem, with the
+upper semicontinuous representative. In the notation of the Lean library
+write
+\[
+ e(f)=\sum_{j=1}^n(1+js)^{-2}-\operatorname{Var}_f(-\log f),\qquad
+ D_*(f)=\inf_{g\in\mathcal G_{n,s}}\tfrac12\|f-g\|_1 .
+\]
+The class $\mathcal G_{n,s}$ consists of the equality densities with
+unrestricted peak, vertex and gauge body. Put
+$\M_{n,s}(\varepsilon)=\sup_{e(f)\le\varepsilon}D_*(f)$.
+\begin{theorem}
+There exists $C_{n,s}<\infty$ such that
+$D_*(f)\le C_{n,s}\sqrt{e(f)}$ for every admissible $f$.
+For $n\ge2$ there are $b_{n,s},\varepsilon_0>0$ such that
+\[
+ b_{n,s}\sqrt{\varepsilon}\le \M_{n,s}(\varepsilon)
+ \le C_{n,s}\sqrt{\varepsilon}
+ \qquad(0<\varepsilon<\varepsilon_0).
+\]
+\end{theorem}
+\begin{proof}
+We recall the two reduction estimates to specify how Theorem~\ref{th-qbm}
+enters. Write $T(y)=(1-e^{-sy})/s$, with $T(y)=y$ for $s=0$.
+Let $u<v$ be the two roots of the centered second-moment polynomial of
+the lifted reference law. Thus $u,v$ are log heights. In the companion
+analytic text their transforms $T(u),T(v)$ are used as level parameters.
+Take the two superlevel sets at heights $\max f\,e^{-u}$ and
+$\max f\,e^{-v}$, each dilated to volume one, and call them $A,B$.
+For $0<e(f)$ sufficiently small, the secant estimate and the free-peak
+comparison in the accompanying stability proof give
+\begin{align*}
+ 0&\le |(A+B)/2|-1\le C e(f),\\
+ D_*(f)&\le C'\big(e(f)+|(w+A)\triangle B|\big)
+ \qquad(w\in\R^n).
+\end{align*}
+Here and below constants in density estimates may depend on $n,s$.
+The first estimate is \texttt{JS.near\_bm} together with
+\texttt{LK.body\_eq}. The second follows from
+\texttt{JGTV.near\_upper} and \texttt{JS.relative\_translation}.
+The choice of $w$ given by Theorem~\ref{th-qbm} proves the upper
+estimate near zero. Use exact rigidity at zero and $D_*\le1$ away from
+zero. The reverse estimate follows from the box family in
+\texttt{HI.sharp\_lower}. This proves the assertions, recorded in
+\texttt{LU.global\_dist}, \texttt{LU.global\_modulus} and
+\texttt{LU.sqrt\_order}.
+\end{proof}
+
+The normalization and the transport also provide first variations
+for the two prescribed levels of \emph{any} sequence with $e(f_j)>0$
+tending to zero. After omission of an initial finite segment, write
+$\delta_j=\sqrt{e(f_j)}$, and use the same volume-preserving affine
+chart for the two levels at index $j$. Let $C_j=(A_j+B_j)/2$.
+Then $C_j\subset\overline B(0,R)$ and $|C_j|-1\le D\delta_j^2$.
+The maps $X_j$ of the proof and translations $w_j$ give
+$F_j=(X_j-\mathrm{id}-w_j)/\delta_j$ with
+\[
+ \int_{C_j}|F_j|^2\le24(2R\,2^n)^2D,\qquad
+ \int_{C_j}\|DF_j\|_{\rm op}^2\le2D,\qquad
+ \int_{C_j}|\operatorname{tr}DF_j|\longrightarrow0 .
+\]
+Their derivatives are symmetric almost everywhere. Simultaneously for
+all $C^{1,1}$ functions $\varphi$ with globally Lipschitz derivative,
+\[
+ \frac{\int_{A_j}\varphi(x-w_j)\dd x-\int_{C_j}\varphi(x)\dd x}{\delta_j}
+ -\int_{C_j}D\varphi(x)[F_j(x)]\dd x\longrightarrow0 .
+\]
+For the pushforward estimate, separate $X_j^{-1}(S)$ before cutting
+the remaining midpoint body according to the smaller Jacobian.
+This gives $1\le |S|+|C_j\setminus X_j^{-1}(S)|$ for Borel
+$S\subset A_j$. Applying it to the relative complement and using
+$X_j(C_j)\subset A_j$ shows that the pushforward dominates volume on
+$A_j$, with excess mass $|C_j|-1$. Since
+$\operatorname{diam} A_j\le4R$ and $\int_{C_j}|X_j-x-w_j|=O(\delta_j)$,
+all $A_j-w_j$ lie in a common ball. Taylor's formula on a common bounded
+set now has integrated error $O(\delta_j^2)$ before division. For the
+trace use the arithmetic--geometric mean inequality on both complementary
+derivatives. Their smaller determinant $d$ satisfies
+$d^{1/n}\le 1-|\operatorname{tr}(DX_j-I)|/n$.
+Thus $|\operatorname{tr}(DX_j-I)|\le n(1-d)$. The Lean proof in
+\texttt{LV.trace\_bound} uses the weaker factor $n+1$, which gives
+the same limit. The squared displacement
+bound is the squared version of the chord estimate above, applied with
+the centering in \texttt{LV.Transport.movement}.
+The density formulation is \texttt{LU.density\_variation}.
+
+\subsection*{The limit in the interior}
+There is a common subsequence with $C_j\to K$ in Hausdorff distance,
+where $K$ is a convex body of volume one. Extend both $F_j$ and the
+matrices $DF_j$ separately by zero from $C_j$. Then
+\[
+ F_j\rightharpoonup V,\qquad DF_j\rightharpoonup T
+ \quad\text{in }L^2(\R^n),\qquad
+ \int_{\R^n}\|T\|_{\rm HS}^2\le 2D .
+\]
+Both limits vanish almost everywhere off $K$. In $\operatorname{int} K$,
+$T$ is the weak derivative of $V$, symmetric and trace free. In
+particular the difference of the two integrals against $\varphi$ above,
+divided by $\delta_j$, tends to
+$\int_K D\varphi[V]$. There is no assertion that differentiating the
+zero extension across the boundary gives the zero extension of $T$.
+
+To see why the Hilbert--Schmidt bound has no added factor of $n$,
+put $L=DX_j-I$, $b=\|L\|_{\rm HS}^2$. The spectral product in
+Section~\ref{sec-qbm} and $1-x\le e^{-x}$ give
+$d\le e^{-b/2}\le(1+b/2)^{-1}$. Hence
+\[
+ \int_{C_j}\frac b{1+b/2}\le 2(|C_j|-1).
+\]
+Take a weak limit of the matrices $DF_j/\sqrt{1+b/2}$.
+Their difference from $DF_j$ is bounded in $L^2$ since
+$b\le n\|L\|_{\rm op}^2$. It vanishes in $L^1$ since
+$0\le1-(1+b/2)^{-1/2}\le b/2$, $\|L\|_{\rm op}\le 2$ and
+$\int_{C_j} b=O(\delta_j^2)$. Approximation by bounded $L^2$ tests
+shows that the difference tends weakly to zero. Lower semicontinuity
+gives the claim. Testing against a constant matrix times the indicator
+of any finite-measure Borel set transfers symmetry and the zero trace
+to the limit.
+
+Compactness of the family of nonempty compact subsets of a common
+closed ball gives the Hausdorff extraction. Convexity passes to the
+limit. Every compact set in its interior lies eventually in $C_j$ by
+separation, and every compact subset of its complement is eventually
+disjoint from $C_j$. The null boundary property of convex sets yields
+$|K|=1$ by dominated convergence. Testing on compact subsets of the
+complement gives the support assertions. For each compactly supported
+$C^1$ test $\psi$ in the interior and each coordinate vector $e_i$,
+integrate by parts for the Lipschitz maps $F_j$ and pass to the weak
+limits to obtain
+\[
+ \int\langle T e_i,a\rangle\psi
+   =-\int\langle V,a\rangle\partial_i\psi\qquad (a\in\R^n).
+\]
+Consequently $V$ is weakly harmonic componentwise. Indeed for a
+compactly supported $C^2$ test, symmetry and commutation of mixed
+derivatives give
+\[
+ \sum_i\int V_k\partial_{ii}\psi
+ =-\sum_i\int T_{ik}\partial_i\psi
+ =\sum_i\int V_i\partial_{ki}\psi
+ =-\int (\operatorname{tr}T)\partial_k\psi=0 .
+\]
+Taking $a=e_i$ in the first derivative identity and summing gives
+$\int_K D\psi[V]=0$ for such interior tests of class $C^1$.
+The main Lean entries are \texttt{LV.Transport.cost\_integral},
+\texttt{LV.compact\_first\_variation}, \texttt{MD.compactness} and
+\texttt{LU.harmonic\_limit}.
+
+\section{An optimized lower bound for actual planar densities}
+
+Assume $s>-1/2$. Write $r=(1+2s)/2$ and
+$J_i=\int_0^\infty e^{-y}T(y)^i\dd y$.
+For this section $X=T(Y)$, with $Y$ distributed according to
+$e^{-y}T(y)\dd y/J_1$. Take an independent uniform variable $U$ on
+$(0,1)$ and set $X_*=2UX$. Both variables have mean $1/r$.
+For $Z=X,X_*$ define $q_Z(c)$ by
+$r\E[Z\ind_{\{Z\le q_Z(c)\}}]=(1+c)/2$ for $-1<c<1$.
+Put
+\[
+ F_Z(c)=2\mathbb P(Z\le q_Z(c))-1-c,\qquad
+ F=F_X,\quad L=F_{X_*},\quad
+ m(c)=\min\{F(c),\sqrt{F(-c)L(-c)}\}.
+\]
+Set the endpoint values to zero. The quantile construction in
+\texttt{LB.QData\_exists} uses $rX,rX_*$, which gives the same events.
+Strict concavity gives a unique maximizing $a\in(-1,1)$ with $m(a)>0$.
+
+\begin{theorem}\label{trap}
+For every such $s$,
+\[
+ \liminf_{\varepsilon\downarrow0}
+ \frac{\M_{2,s}(\varepsilon)}{\sqrt{\varepsilon}}\ge r\,m(a).
+\]
+For each $c\in(-1,1)$ and $b<r\,m(c)$, the family below satisfies
+$e(f_{\gamma(\varepsilon)})=\varepsilon$ and
+$D_*(f_{\gamma(\varepsilon)})>b\sqrt{\varepsilon}$ for all
+sufficiently small $\varepsilon>0$.
+\end{theorem}
+\begin{proof}
+Let $H=F(-c)$, $u=m(c)/H$, $V=(1+u)/2$. Take level sets
+\[
+ K_\gamma(t)=\{(q,p):0\le q\le t,\ 0\le p\le t+\gamma+(u-1)q\}.
+\]
+At height $M_\gamma e^{-y}$ use $t=T(y)$. Their area is
+$Vt^2+\gamma t$. Thus $M_\gamma=(VJ_2+\gamma J_1)^{-1}$.
+The convex level parameter on the nonnegative quadrant is
+$\max(0,q,p-(u-1)q-\gamma)$, so these are admissible densities,
+denoted by $f_\gamma$. Integration of the first two log moments gives
+\[
+ \sqrt{e(f_\gamma)}=\frac{\gamma}{2V+(1+2s)\gamma}.
+\]
+Taking $\gamma=2V\sqrt\varepsilon/(1-(1+2s)\sqrt\varepsilon)$
+therefore uses exactly the specified budget.
+
+For clarity we describe the estimates which permit arbitrary changing
+comparison gauges. Write $\phi_c(l)=|l|-cl$. For every $d,l\in\R$,
+\begin{equation}\label{ordinary}
+ \E\phi_c(d-Xl)\ge\beta d\qquad(-H\le\beta\le F(c)).
+\end{equation}
+Indeed the random coefficient $2\ind_{\{X\le q_X(c)\}}-1-c$
+lies in $[-1-c,1-c]$, has mean $F(c)$ and has zero pairing with $X$.
+The opposite quantile gives the other endpoint.
+If $l(v)$ is integrable on $(0,1)$ and $l(v)/v$ is nonincreasing,
+\begin{equation}\label{wall}
+ \int_0^1\E\phi_c(d-Xl(v))\dd v\ge\beta d
+ \qquad(-L(-c)\le\beta\le F(c)).
+\end{equation}
+For $d\ge0$ use \eqref{ordinary}. For $d<0$ put
+$\sigma=1-c-2\ind_{\{2vX\le q_{X_*}(-c)\}}$.
+Its mean is $-L(-c)$ and its pairing with $vX$ vanishes.
+The function $v\mapsto\E[X\sigma]$ is nondecreasing, crossing
+zero at $q_{X_*}(-c)/(2q_X(-c))$. Since $\E[X\sigma]\to-(1+c)\E X<0$ as $v\downarrow0$,
+its zero lies in $(0,1)$ by the zero pairing. Subtract the value of $l(v)/v$ there.
+It follows that $\int_0^1\E[X\sigma]l(v)\dd v\le0$, proving
+\eqref{wall}. The Lean proof uses the sign at the pivot and also
+covers endpoint pivots.
+
+Consider a competing extremal density $g$. It suffices to treat
+$\TV(f_\gamma,g)\le C\gamma$ for any fixed sufficiently large $C$.
+Write $\tau=\log(\max g/M_\gamma)$ and its vertex as $\gamma z$.
+The two separated layer windows in \texttt{LB.control} bound
+$|T_{-s}(\tau)|/\gamma$ and $|z|$ uniformly. The local inverse of
+$T_{-s}$ gives $|\tau|=O(\gamma)$. Put
+$\lambda=e^{-s\tau}$, $h=\lambda\gamma$, $\eta=T_{-s}(\tau)/\gamma$,
+where the subscript indicates the parameter of $T$.
+Then $\lambda\to1$ and $|\eta|$ stays bounded.
+Write $D$ for the gauge body of $g$ multiplied by $\lambda$.
+At level $(\max g)e^{-y}$ use the spatial
+variable $\gamma z+(X/\lambda)x$. The Jacobian is $(X/\lambda)^2$
+and $\lambda T_s(y-\tau)=X-h\eta$. Layer integration, first subtracting $c$ times the zero total signed
+mass difference and then discarding the nonpositive log heights, gives
+\[
+ \TV(f_\gamma,g)\ \ge\
+ \frac{\gamma(\max g)J_1}{2\lambda}\,
+ \E\int_{\R^2}\frac{X}{h}\phi_c\left(
+ \ind_{K_h(X-h\eta)}(hz+Xx)-\ind_D(x)\right)\dd x .
+\]
+A negative level parameter means the empty set. This is the comparison
+in \texttt{LB.loss\_height}. In particular the factor in front, divided
+by $\sqrt{e(f_\gamma)}$, tends to $r$.
+
+Take $q$ vertical and $p$ horizontal. Use coordinates on the bottom, left, right and top edges in this
+order. The four normalized offsets and the corresponding coefficients are
+\[
+\begin{array}{c|c|c|c}
+ &d&\beta&\text{coordinate length}\\ \hline
+ \text{bottom}&z_0&-u^2H&1\\
+ \text{left}&z_1&uH&1\\
+ \text{right}&1-\eta-z_1+(u-1)z_0&uH&1\\
+ \text{top}&-\eta-z_0&-H&u
+\end{array}
+\]
+The last three coefficients are allowed by \eqref{ordinary}, the first
+by \eqref{wall}, since $u^2H\le L(-c)$. The weighted sum of the four
+products $\beta d$ is $uH$.
+
+Here is how to justify those tests without differentiating $D$.
+Choose $0<3\alpha\le\min(1,u)$ and
+$h_0=\alpha/(4(1+|u-1|))$. Use the three charts
+\[
+ (q,b),\quad (q,1+(u-1)q-b),\quad (1-b,p),\qquad |b|\le h_0,
+\]
+with $q\in[\alpha,1-\alpha]$ and $p\in[\alpha,u-\alpha]$.
+For the bottom take $v(b,1-\alpha)$ with $0<v\le1$ and Jacobian
+$v(1-\alpha)$. The charts have disjoint interiors. On each fiber put
+$l=v(\ell-h_0)/h$, with $\ell$ the length in $b$ cut out by $D$,
+taking $v=1$ in the ordinary charts. Since $D$ is convex and contains
+zero, $l/v$ decreases weakly on the bottom chart.
+If $B$ bounds the offsets and $|\eta|$, the model cuts a length
+$h_0+hd/(vX)$ whenever $vX\ge Bh/h_0$ and all other constraints
+are inactive up to null endpoints. The model cuts
+$b\in[-hd/(vX),h_0]$, so multiplication of the signed length
+difference by $vX/h$ gives $d-Xl(v)$. Convexity and positive homogeneity
+of $\phi_c$ give precisely the lower test on that fiber. On the
+discarded part the lost fee is bounded by
+$2(B+(B/h_0)h_0)$ times its probability. Split at $v=\sqrt h$ and
+use $\mathbb P(X\le x)\le x/J_1$ to get a uniform $O_{B,h_0,s}(\sqrt h)$
+error. This yields the sum $uH-O_{B,u,H}(\alpha)-O_{B,h_0,u,s}(\sqrt h)$
+from genuine disjoint subsets of the plane. Let $\gamma$ tend to zero
+before $\alpha$. The argument is uniform over all the competitors in
+the comparison and gives the theorem by taking the infimum.
+\end{proof}
+
+\section{Equality in the planar mixed-area bound}
+
+We now give an intrinsic direction test using only genuine convex
+sets. The comparison of this test with the full total variation
+infimum is a separate issue. Denote planar mixed area by $V(P,Q)$,
+normalized by $V(P,P)=|P|$. A body in this section can be a segment
+or point unless it is specified to have area one. For a unit-area
+body $K$ define
+\[
+ \mathcal P_K=\{Q:\exists D,\ T\ge0,\ Q+D=T K\},\qquad
+ [P,Q]_K=V(K,P)V(K,Q)-V(P,Q).
+\]
+All summands are nonempty, compact and convex.
+Write $\ell_K(P)=\sqrt{[P,P]_K}$.
+
+For a sequence $f_j$ with $0<e_j=e(f_j)\to0$, use the two unit-area
+secant levels at log heights $u,v$. In this section $u,v$ again
+denote roots. Translate the spatial origin by a common point before
+rescaling the two levels, and apply a common area-preserving linear
+map at index $j$. Call the resulting levels $A_j,B_j$. With $C_j$
+now denoting the offset in the volume-radius secant $k_j(t+C_j)$, put
+\[
+ d_j(Q)=
+ \frac{V(A_j,Q)-V(B_j,Q)}
+ {\sqrt{e_j}\big((T(u)+C_j)^{-1}-(T(v)+C_j)^{-1}\big)} .
+\]
+There is an extraction and a choice of coordinates such that $B_j$
+converges in Hausdorff distance to a unit-area body $K$ containing zero,
+and simultaneously
+\begin{equation}\label{dualupper}
+ \limsup_j |d_j(Q)|\le\ell_K(Q)\qquad(Q\in\mathcal P_K).
+\end{equation}
+The formal proof is in \texttt{LH.extract}. Its energy step first
+selects a pair of levels in a fixed compact height window
+(\texttt{LA.sharp}). The mixed-area inequality for four bodies
+(\texttt{LH.four}) controls this pair. Level interpolation transfers
+the test to the fixed secant levels. In this transfer, if
+$Q+D=TK$, the sum of the two nonnegative mixed-area errors is $T$
+times the error tested against $K$. The bounds for the fixed-level
+tests follow by continuity and the limiting argument in
+\texttt{LH.upper}. The conclusion \eqref{dualupper} does not
+assert the sharp quadratic energy bound for the fixed pair itself.
+
+\begin{theorem}\label{criterion}
+Let $c\in(-1,1)$, $p=F(c)$, $g=L(-c)$, $k=F(-c)$. Suppose
+\begin{equation}\label{constraints}
+ V(K,P)=p,\qquad P+J=(p+g)K,\qquad V(J,P)\le(p+k)V(J,K).
+\end{equation}
+Then $\limsup_j |d_j(P)|\le m(a)$. Define $\sigma_j=1$ for
+$d_j(P)\ge0$ and $-1$ otherwise. The convergence
+$|d_j(P)|\to m(a)$ is equivalent to all three conditions
+\begin{align*}
+ c&=a,\\
+ |P|&=\max(0,p^2-gk),\\
+ \sigma_j d_j(Q)&\longrightarrow [P,Q]_K/m(a)
+ \qquad\text{for every }Q\in\mathcal P_K .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Additivity gives $V(K,J)=g$ and the two identities
+\[
+ p^2-\ell_K(P)^2=|P|,\qquad
+ gk-\ell_K(P)^2=(p+k)V(J,K)-V(J,P).
+\]
+Both right sides are nonnegative. Therefore
+$\ell_K(P)\le m(c)\le m(a)$. Equality forces $c=a$ by uniqueness
+and is equivalent at this $c$ to the displayed area condition.
+If $\ell_K(P)=m(c)$ and $p^2=gk$, both residuals vanish.
+
+Write $M=m(a)>0$ and $h_j=\sigma_j d_j$.
+If $h_j(P)\to M$, then $\ell_K(P)=M$ by \eqref{dualupper}.
+For $Q\in\mathcal P_K$ and $t>0$ the body $P+tQ$ is a summand
+of a multiple of $K$. Hence
+\[
+ \limsup_j h_j(Q)
+ \le \frac{\sqrt{M^2+2t[P,Q]_K+t^2\ell_K(Q)^2}-M}{t}.
+\]
+Let $t\downarrow0$. The resulting upper bound is $[P,Q]_K/M$.
+For $Q+D=TK$, apply the same upper estimate to $D$ and use
+$h_j(K)\to0$ and $[P,D]_K=-[P,Q]_K$ to get the lower bound.
+Conversely, take $Q=P$ in the direction condition and use the
+area identity to get $h_j(P)\to M$. The equivalence including
+the extraction is \texttt{LX.planar}.
+\end{proof}
+
+\subsection*{Actual boundary multipliers}
+There is also a finite-stage upper estimate for actual boundary
+multipliers. For this estimate use the original two levels before
+the auxiliary linear map, with the common center chosen in the larger
+level before rescaling. Thus $K=B_j$ contains zero. Let $B=A_j$ and put
+$\lambda_j=\sqrt{e_j}((T(u)+C_j)^{-1}-(T(v)+C_j)^{-1})$.
+Before choosing $c,\beta$, fix a surface representation $\dd S$ of $K$ with support values $h$
+and linear normals $\nu$ such that
+$\int h_D(\nu)\dd S=2V(K,D)$. Normal and measure can be rescaled
+reciprocally. For any centered multiplier $\beta$ with
+\[
+ \int\beta\nu\dd S=0,\qquad \int\beta h_K\dd S=0,\qquad
+ -g\le\beta\le p,\qquad \beta\ge-k\quad\text{on }\{h_K>0\},
+\]
+one has
+\[
+ \frac{|\int\beta h_B\dd S|}{2\lambda_j}\le m(a)+o(1)
+\]
+uniformly in the tilt $c$ and the multiplier on the chosen surface.
+The surface construction uses the two graphs over a coordinate
+projection and the two end segments. The weights $p-\beta$ and
+$g+\beta$ are balanced, nonnegative and complementary. Their
+mixed-area representations give $P,J$ in \eqref{constraints}.
+Translate so that $0\in P\cap J$ and $P+J=(p+g)K$.
+Then $0\le h_J\le(p+g)h_K$, so $h_J=0$ where $h_K=0$.
+On positive supports, $p-\beta\le p+k$. Integration against $h_J$
+establishes the third constraint. Moreover
+\[
+ \int\beta h_B\dd S/(2\lambda_j)=p\,d_j(K)-d_j(P).
+\]
+By the finite-stage bounds in \texttt{LH.finite}, for every $\eta>0$
+and all sufficiently large $j$, one has $|d_j(K)|\le\eta$ and
+$|d_j(P)|\le\ell_K(P)+\eta(p+g)$ simultaneously. The assertion follows
+since $p,g$ are uniformly bounded.
+The Lean proof constructs this representation and proves the uniform
+bound in \texttt{LP.surface\_exists}, \texttt{LP.Data.dual} and
+\texttt{LX.surface\_bound}.
+
+\subsection*{Uniform equality for moving tests}
+
+There is a stronger version of the direction criterion when the test
+is allowed to vary with the two observed bodies. It does not require
+a Hausdorff extraction. With the preceding notation use $K_j=B_j$,
+and take the pair before the auxiliary linear map. Thus
+$d_j(Q)=(V(A_j,Q)-V(K_j,Q))/\lambda_j$.
+
+\begin{theorem}\label{moving}
+Let $0<e_j\to0$. For every sufficiently large $j$ let
+$c_j\in(-1,1)$ and let $P_j,J_j$ satisfy \eqref{constraints} with
+$K_j$ and $(p_j,g_j,k_j)=(F(c_j),L(-c_j),F(-c_j))$.
+Write $M=m(a)$ and orient $h_j=\pm d_j$ by taking the positive
+sign when $d_j(P_j)\ge0$. Then $|d_j(P_j)|\to M$ if and only if
+\begin{align}
+ c_j&\longrightarrow a,\label{mov1}\\
+ |P_j|-\max(0,p_j^2-g_j k_j)&\longrightarrow0,\label{mov2}\\
+ \sup_{Q+D=R K_j,\ 0\le R\le4}
+ \left|h_j(Q)-\frac{[P_j,Q]_{K_j}}{M}\right|
+ &\longrightarrow0 .\label{mov3}
+\end{align}
+The last condition tests all nonempty compact convex summands in
+the indicated range. The same criterion applies to the convergence
+of $|\int\beta_j h_{A_j}\dd S_j|/(2\lambda_j)$ to $M$, using the
+summands produced from the moving multipliers above.
+\end{theorem}
+
+\begin{proof}
+Write $\ell_j=\ell_{K_j}$ and $\mathcal D_j$ for the class in
+\eqref{mov3}. It contains $P_j$ since $p_j+g_j\le 4$. For any
+$Q\in\mathcal D_j$,
+$\ell_j(Q)\le V(K_j,Q)\le R\le4$.
+For each $\eta>0$, eventually
+\[
+ |h_j(Q)|\le \ell_j(Q)+\eta R
+ \quad\text{for all } Q+D=R K_j,\ R\ge0,
+ \qquad |h_j(K_j)|\le2\eta .
+\]
+The second inequality uses $K_j+K_j=2K_j$. In particular, if
+$h_j(P_j)\to M$ then
+\[
+ h_j(P_j)-4\eta\le\ell_j(P_j)\le m(c_j)\le M .
+\]
+Hence both middle terms converge to $M$. Continuity in the interior,
+vanishing at the endpoints and uniqueness of the maximizer imply
+\eqref{mov1}. The difference in \eqref{mov2} is exactly
+$m(c_j)^2-\ell_j(P_j)^2$, proving its convergence as well.
+
+For $Q+D=R K_j$ in \eqref{mov3} put $b=[P_j,Q]_{K_j}$.
+Fix $t>0$ and write $x=\ell_j(P_j+tQ)$. Additivity and the
+square identity give
+\[
+ h_j(P_j)+t h_j(Q)\le x+\eta(4+4t),\qquad
+ x^2\le M^2+2tb+16t^2 .
+\]
+Since $2M(x-M)\le x^2-M^2$, the second inequality yields a uniform
+upper estimate on $h_j(Q)-b/M$. Apply the same estimate to $D$,
+using $[P_j,D]_{K_j}=-b$ and $h_j(Q)+h_j(D)=R h_j(K_j)$.
+It follows that
+\[
+ \left|h_j(Q)-\frac bM\right|
+ \le 8\eta+\frac{M-h_j(P_j)+\eta(4+4t)}{t}+\frac{8t}M .
+\]
+Taking an upper limit and then sending $\eta$ and $t$ to zero in
+that order proves \eqref{mov3}. Conversely \eqref{mov1} and
+\eqref{mov2} imply $\ell_j(P_j)^2\to M^2$. Substituting $Q=P_j$
+in \eqref{mov3} proves $h_j(P_j)\to M$.
+
+For the surface formulation choose $P_j,J_j$ by the complementary
+representation. The signed normalized integral equals
+$p_j d_j(K_j)-d_j(P_j)$. Its absolute value differs from
+$|d_j(P_j)|$ by at most $p_j|d_j(K_j)|\to0$. This proves both
+implications on the original sequence. The Lean entries are
+\texttt{LX.LocalEstimate.direction}, \texttt{LX.Estimates.classify},
+\texttt{LX.moving\_iff} and \texttt{LX.multiplier\_iff}.
+\end{proof}
+
+
+\clearpage
+\section{Moving comparison bodies}
+
+One geometric step in passing from normal data to admissible bodies
+works in every dimension. Use coordinates centered at an interior
+point and write $G^\circ=\{p:p(x)\le1\ (x\in G)\}$ for the polar,
+with $p$ a linear functional. Write $\rho_G$ for radial distance
+from zero. The following statement uses Euclidean angular measure.
+
+\begin{lemma}
+Let $G_j\to K$ in Hausdorff distance for compact convex bodies with
+zero in their interiors. Suppose $G_j\subset\overline B(0,R/3)$,
+$\delta_j>0$, $\delta_j\to0$, $A\ge0$, $\delta_j A<1/2$, and
+$R>0$. Let $b_j(p,x)$ be jointly continuous and, for
+$p\in G_j^\circ$, concave in $x$ on $\overline B(0,R)$ with
+$|b_j(p,x)|\le A$ there. Set
+\[
+ H_j=\{x\in\overline B(0,R):p(x)\le1+\delta_j b_j(p,x)
+                  \text{ for every }p\in G_j^\circ\}.
+\]
+For almost every direction $\omega$, assume
+$b_j(p_j,x_j)\to w(\omega)$ whenever $x_j\to\rho_K(\omega)\omega$
+and $p_j$ tends to the unique functional in $K^\circ$ taking value
+one there. Then $H_j$ are compact convex bodies with zero in their
+interiors and
+\[
+ \frac{\rho_{H_j}-\rho_{G_j}}{\delta_j}
+      \longrightarrow \rho_K w\quad\text{in } L^1(\Sph^{n-1}).
+\]
+\end{lemma}
+\begin{proof}
+The defining inequalities are closed convex constraints. Polarity gives
+$(1-\delta_j A)G_j\subset H_j\subset(1+\delta_j A)G_j$.
+Thus the ball constraint is inactive at $y_j=\rho_{H_j}(\omega)\omega$.
+By compactness of $G_j^\circ$, some constraint $q_j$ is active at
+$y_j$. Let $p_j$ support $G_j$ in the polar normalization at the
+radial endpoint on the same ray. Testing each constraint at the other
+endpoint gives
+\[
+ \rho_{G_j} b_j(q_j,y_j)\le
+ \frac{\rho_{H_j}-\rho_{G_j}}{\delta_j}
+ \le \rho_{G_j} b_j(p_j,y_j).
+\]
+The functionals are bounded by the eventual common inradius bound.
+All their cluster points support $K$ at its radial endpoint. The
+normalized supporting functional is unique almost everywhere, by
+differentiability of the gauge and polar integration. This proves
+pointwise convergence almost everywhere. The absolute bound
+$A\rho_{G_j}$ gives the asserted convergence by domination.
+These are \texttt{LZ.realize}, \texttt{LD.normal\_ae},
+\texttt{LY.variation} and \texttt{LY.construct}.
+\end{proof}
+
+For a continuous fixed correction the sequential hypothesis is
+automatic. A supplementary term $\max(0,-a_j(p))$ preserves the
+hypothesis if $\liminf_j a_j(p_j)\ge0$ along all the normal
+sequences above, almost everywhere (\texttt{LY.repair\_trace}).
+The remaining boundedness and convexity conditions must still be
+checked for the modified correction.
+
+\subsection*{Scope of the comparison}
+Theorem~\ref{trap} is a lower estimate for the full total variation
+problem. Theorems~\ref{criterion} and~\ref{moving} give equivalences for
+mixed-area and boundary tests. Neither these equivalences nor interior weak convergence
+identifies the full first-order cost of fitting an arbitrary sequence
+of densities. In particular, one needs a boundary displacement
+description compatible with varying levels, the constraints at
+facets through the vertex, and a mass-corrected recovery attaining
+the cost. These steps remain outside the verified comparison.
+In higher dimensions the preceding density estimate matches the
+power of the lower bound. Identifying the leading coefficient requires
+a sharp comparison in both directions.
+
+\begin{thebibliography}{9}
+\bibitem{sets} A. Figalli, P. van Hintum and M. Tiba,
+\emph{Sharp quantitative stability of the Brunn--Minkowski inequality},
+\href{https://arxiv.org/abs/2310.20643}{arXiv:2310.20643}.
+\bibitem{transport} A. Figalli, P. van Hintum and M. Tiba,
+\emph{Sharp stability of the Brunn--Minkowski inequality via optimal
+mass transportation},
+\href{https://arxiv.org/abs/2407.10932}{arXiv:2407.10932}.
+\end{thebibliography}
+\end{document}

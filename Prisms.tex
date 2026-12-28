@@ -1,0 +1,629 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\newcommand{\vol}[1]{\lvert #1\rvert}
+\newcommand{\ol}{\overline}
+\newcommand{\cost}{\mathcal B}
+\newcommand{\pp}{p^\star}
+\newcommand{\kk}{K_\epsilon}
+\newcommand{\B}{\mathsf B}
+\newcommand{\eps}{\epsilon}
+\newcommand{\HHH}{H(0,1,1)}
+\title[The cost of a boundary apex]{The cost of a boundary apex after minimization\\
+over all free-peak comparison densities}
+\date{}
+\begin{document}
+\begin{abstract}
+For a family of symmetrically truncated cubes we compute the exact
+first variation of the distance to the full free-peak comparison class.
+The boundary constraint strictly increases the answer over the
+unconstrained facet problem. Every asymptotically optimal comparison
+has the same first-order displacement and height shift.
+A comparison body with a small pyramid on one cut and a flat
+opposite cut attains the coefficient. We give the exact
+variance normalization and prove that small cuts are strictly
+suboptimal for the unrestricted modulus. In the three-dimensional
+log-concave case the distance formula and an explicit shortfall
+hold on the entire cut interval.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+
+We use the laws of Article 3 and the notation of Article 17. Let $n\ge2$,
+$1+ns>0$, $M_f=\sup f$, and put
+\[
+ T(y)=\int_0^y e^{-sz}\dd z,\quad
+ w(y)=e^{-y}T(y)^n,\quad J=\int_0^\infty w(y)\dd y,\quad q=(1+ns)/n .
+\]
+Write $\F(f)=\inf_g\TV(f,g)$, where $\TV=\frac12\|\cdot\|_1$
+and the infimum ranges over all admissible densities of extremal
+centered mean. Neither the height nor the location of their peaks
+is prescribed. For $0<\eps<\eta<1$ define
+\begin{align*}
+ \ell(x)&=\textstyle\sum_i x_i,\quad h_\eps=n-\eps,\quad
+ \kk=[-1,1]^n\cap\{|\ell|\le h_\eps\},\quad p=(h_\eps/n)\mathbf 1,\\
+ K&=\kk-p,\quad P=K_\eta,\quad V=\vol{\kk}=2^n-2\eps^n/n!,\\
+ A&=\eps^{n-1}/(n-1)!,\qquad S=2^{n-1}-A,\qquad \Delta=\eta-\eps.
+\end{align*}
+Let $f_d$ be any realization in the sense of \tool{BAV.Realizes},
+so in particular its superlevel sets satisfy
+\begin{equation}\label{levels}
+ \{f_d\ge M_{f_d}e^{-y}\}=T(y)K+dP\qquad (y\ge0,\ d>0).
+\end{equation}
+Such densities exist by \tool{BAV.realizes}. The origin is on the
+positive cut of $K$. This is a property of the expanding part of the
+levels, even though the top level $dP$ has interior.
+
+For $-1<c<1$ let $b_c$ be the $(1+c)/2$ quantile of $w/J$ and define
+$b_c^\star$ by
+\[
+ \int_0^{b_c^\star} w(y)\dd y+w(b_c^\star)=J(1+c)/2.
+\]
+The second left-hand side is strictly increasing from zero to $J$,
+as follows by differentiation. Use the prices of Articles 15--17,
+\[
+ p_c=\frac{2w(b_c)}{nJ},\qquad
+ \pp_c=\frac{n-1}{n}(1+s)\,
+ p_c\big(n-1,s/(1+s)\big).
+\]
+Here a price without parameters uses $(n,s)$. We write
+$H(P_1,Q,Z)=\sup_{-1<c<1}(P_1p_c+Qp_{-c}+Z\pp_{-c})$.
+
+
+\begin{theorem}\label{main}
+For every $n,s$ as above there exists $\eps_0>0$ such that for
+$0<\eps<\eps_0$ and $\eps<\eta<1$,
+\begin{equation}\label{exact}
+ \lim_{d\downarrow0}\frac{\F(f_d)}d
+ =\frac{A\Delta}{2V}\HHH
+ >\frac{A\Delta}{2V}H(0,2,0).
+\end{equation}
+The last expression is the optimized ordinary facet value.
+For any $d_j\downarrow0$, or any positive null sequence, let $g_j$ belong to the comparison class and suppose
+$\TV(f_{d_j},g_j)=\F(f_{d_j})+o(d_j)$. In the slice representation
+\begin{equation}\label{shape}
+ \{g_j\ge M_{f_{d_j}}e^{-y}\}
+ =z_j+(T(y)+a_j)W_j\quad (T(y)+a_j>0)
+\end{equation}
+of the comparison law, with $W_j$ a full-dimensional compact convex body containing zero and null slices for
+$T(y)+a_j\le0$, we have
+\[
+          a_j/d_j\longrightarrow1,\qquad z_j/d_j\longrightarrow p .
+\]
+\end{theorem}
+
+The two assertions are \tool{BBU.distance} and \tool{BBR.rigidity}.
+In particular no assumption on the direction of the displacement
+is required. The ordinary value is a benchmark obtained by
+removing the contact constraint in the facet optimization.
+The drift conclusion is necessary. It does not specify every
+possible perturbation of $W_j$.
+
+\section{The simultaneous lower bound}
+
+\subsection{Compactness before testing}
+It suffices to work on an arbitrary positive null sequence with
+$\TV(f_{d_j},g_j)\le C d_j$. Write $T_y=T(y)$. By integration of
+the levels, or \tool{BBZ.peak}, $M_{f_{d_j}}\to(VJ)^{-1}$.
+The equality characterization of the comparison class gives
+\eqref{shape}. One can pass to a subsequence such that
+$a_j/d_j\to\beta$ and $z_j/d_j\to x$.
+
+Here is the compactness argument. Integrate the symmetric differences
+of the slices with weight $e^{-y}$ and divide by $d_j$.
+Fatou's lemma on a product of two disjoint bounded positive height
+intervals gives two fixed heights $y<v$ and one subsequence with
+both slice errors $O(d_j)$. After division by $T_y,T_v$, respectively,
+each comparison slice differs from $K$ in volume of symmetric
+difference by $O(d_j)$. This uses $0\in P$ and the first variation
+of $\vol{K+\lambda P}$ at zero. Both volumes tend to $V>0$.
+
+The two normalized slices are related by a homothety of ratio
+$k_j=(1+a_j/T_y)/(1+a_j/T_v)$ and a translation
+$(T_y^{-1}-k_jT_v^{-1})z_j$. The volumes give $k_j=1+O(d_j)$.
+The triangle inequality bounds the symmetric difference of $K$
+and its image under the same affine map by $O(d_j)$. The dilates
+$K,k_jK$ are nested since $0\in K$. Translation by a vector $h$
+costs at least a constant times $\min(\|h\|,1)$ in symmetric
+difference, by slicing parallel to $h$ through an inscribed ball.
+Thus the translation is $O(d_j)$. Since $T_y^{-1}\ne T_v^{-1}$,
+both claimed scaled parameters are bounded.
+See \tool{BBZ.select}, \tool{BBZ.align}, \tool{BBZ.recorded}
+and \tool{BBZ.extract}. In particular this step does not require
+an inscribed ball centered at the marked point.
+
+\subsection{A common test over the faces}
+For each of the normals $l=\pm e_i^*,\pm\ell$ write
+\[
+ R_l=h_P(l)-l(x)-\beta h_K(l),\qquad h_D(l)=\sup_{z\in D} l(z).
+\]
+Put $m_l=S$ on coordinate faces and $m_l=A$ on the cuts. These
+are projected areas, so the Jacobian for $\ell$ is already included.
+Let $u_+=\max(u,0)$, $u_-=\max(-u,0)$ and set
+\begin{align*}
+ B_c(u)&=u_+p_{-c}+u_-p_c, &
+ B_c^\star(u)&=u_+p_{-c}+u_-\pp_c,\\
+ \cost_c(\beta,x)&=A B_c^\star(R_\ell)+\sum_{l\ne\ell}m_l B_c(R_l).
+\end{align*}
+The sign of $c$ here corresponds to adding $c$ times input volume
+minus comparison volume to the slice error. In $H$ the variable
+of maximization has the opposite sign.
+
+\begin{lemma}\label{all}
+For the extracted pair, simultaneously for all $-1<c<1$,
+$\cost_c(\beta,x)\le 2VC$. The same bound holds if
+$\TV(f_{d_j},g_j)/d_j\to C$.
+\end{lemma}
+
+\begin{proof}
+Fix a contraction factor $0<\theta<1$. Shrink each face towards
+a relative interior point $q_l$, with $q_\ell=0$. Choose pairwise
+disjoint compact prisms $A_l$ over these smaller faces, thin enough
+that $K$ is a halfspace near each prism. Their projected areas are
+$\theta^{n-1}m_l$ by \tool{BBF.exhaust}. For each fixed $y>0$ put
+\[
+ X_j=\{u:(T_y+a_j)u+z_j\in T_y K+d_jP\}.
+\]
+For a prism $A_l$ the signed difference
+$(\vol{A_l\cap X_j}-\vol{A_l\cap K})/d_j$ tends to $R/T_y$,
+where $R=\theta^{n-1}m_lR_l$.
+Indeed the new wall has signed displacement
+$(d_j h_P(l)-l(z_j)-a_j h_K(l))/(T_y+a_j)$
+in the $l$ coordinate. Subtracting a maximizing point of $d_jP$
+proves local sufficiency of this wall inequality. In coordinates
+centered at $q_l$ one must translate by $z_j+a_j q_l$.
+At the marked face the same limit for $\alpha A_\ell$ has
+the additional factor $\alpha^{n-1}$ for every $0<\alpha\le1$.
+These assertions are \tool{BBW.recenter} and \tool{BBW.projected}.
+
+Write $\mathcal D_c(U,W)=\vol{U\triangle W}+c(\vol U-\vol W)$.
+This is nonnegative and additive over disjoint regions. After the
+change of variables the contribution in a prism is
+\[
+  (1+a_j/T_y)^n\,w(y)\,
+  \mathcal D_c(A_l\cap X_j,A_l\cap W_j)/d_j .
+\]
+Summed over the prisms its integral is at most
+$2\TV(f_{d_j},g_j)/(d_j M_{f_{d_j}})$, using the full slice
+integral for the upper estimate. Indeed, the linear charge over
+all heights cancels by normalization. For finite $j$ one uses
+the original full slice cost also where $T_y+a_j\le0$.
+Only eventual pointwise comparison is needed for Fatou's lemma.
+
+The signed comparison masses
+$(\vol{A_l\cap W_j}-\vol{A_l\cap K})/d_j$ admit finite
+limits $m$ along a common further subsequence.
+In fact an escaping mass would force the integral to diverge
+by Fatou, since $\mathcal D_c$ dominates $1-|c|$ times the
+absolute volume difference. Finiteness of the face family
+allows successive extraction (\tool{BBW.projection}).
+On an ordinary face the limiting minorant is
+$w(y)(|R/T_y-m|+c(R/T_y-m))$. Its integral is at least
+$JB_c(R)$ by the quantile formula. This works at the marked
+face for $R\ge0$ as well.
+
+At the marked face with $R<0$ use
+$\alpha=\min(1,T(b_c^\star)/T_y)$. The prism contains the
+origin and is convex. We have $\alpha(A_\ell\cap W_j)
+\subset\alpha A_\ell\cap W_j$, with equality of the analogous
+sets for $K$. Testing by $-1$ in $\alpha A_\ell$ and $+1$
+in the remainder gives the minorant
+\[
+ w(y)\big\{[2\alpha^n-(1+c)]m
+          -[2\alpha^{n-1}-(1+c)]R/T_y\big\}.
+\]
+Its integral is $-JR\pp_c$ by the starred quantile identity
+of Article 17. The first coefficient integrates to zero.
+The summed limiting minorant can now be integrated, by
+\tool{BBW.star}, \tool{BBW.Quote.sum} and \tool{BBW.Quote.fatou}.
+We obtain $\theta^{n-1}J\cost_c(\beta,x)\le 2CVJ$.
+Taking $\theta\uparrow1$ proves the lemma. The further
+subsequences may depend on $c,\theta$ since $\beta,x$ were
+fixed first. The complete comparison is \tool{BBW.all\_faces},
+\tool{BBW.Fit.full} and \tool{BBR.subsequence}.
+\end{proof}
+
+
+\subsection{Joint optimization}
+Write $b=\beta-1$, $v=x-\beta p$ and $D=|b|+\sum_i|v_i|$.
+The coordinate residuals are $-b\mp v_i$ and the two cut residuals
+are $-\Delta-h_\eps b\mp\ell(v)$. Fix an interior maximizing test
+for $\HHH$, reversing the sign to fit $\cost_c$. Choose $l_0>0$
+below and $L_0<\infty$ above the three prices at this test.
+The coordinate cost is at least
+$2Sl_0\sum_i\max(|b|,|v_i|)\ge Sl_0D$.
+The two cut costs at $(1,p)$ sum to $A\Delta\HHH$.
+Each can decrease by at most $AL_0 h_\eps D$, since $h_\eps>1$.
+Consequently
+\begin{equation}\label{margin}
+ \cost_c(\beta,x)\ge A\Delta\HHH+(Sl_0-2AL_0h_\eps)D .
+\end{equation}
+The margin is positive for small $\eps$, uniformly in $\eta$.
+At $(1,p)$ every test gives at most $A\Delta\HHH$. The same
+argument for ordinary prices gives $A\Delta H(0,2,0)$ with
+the same unique pair. The ordinary maximizer is interior and
+$\pp_c>p_c$ there, giving strict separation.
+See \tool{BBX.linear\_bound}, \tool{BBX.minima} and
+\tool{BBX.persistent}.
+
+If the liminf in \eqref{exact} were smaller than the claimed value,
+choose a sequence with quotient below a fixed intermediate constant
+and then actual comparisons below that constant. Lemma~\ref{all}
+and \eqref{margin} contradict this choice. No minimizing density
+is needed. This is \tool{BBZ.distance} applied in
+\tool{BBW.infimum} and \tool{BBW.survival}. Once the upper bound is
+proved, every near minimizer has limiting quotient equal to the right
+coefficient. Every subsequence has a further subsequence as in
+Lemma~\ref{all}, with $D=0$ by \eqref{margin}. This proves the
+full drift assertion of Theorem~\ref{main}.
+
+
+\section{A matching comparison body}
+
+We now construct an upper bound with exactly the coefficient from
+the lower test. It works for every $0<\eps<\eta<1$. Fix $r,t>0$
+and write $\lambda=d\Delta$, $u=\eps+\lambda t$,
+$v=\eps+\lambda r$, taking $d$ small enough that $u,v<1$.
+For $x\in[-1,1]^n$ write $D(x)=n-\ell(x)$.
+Use the body $W$ given inside the cube by
+\begin{equation}\label{tent}
+ D(x)\ge\eps,\qquad \ell(x)\ge -h_v,\qquad
+ (u-\eps)(1-x_i)\ge\frac{\eps}{n}(u-D(x))\quad(1\le i\le n).
+\end{equation}
+It is convex and compact, contains $p$, and contains
+$K_{\max(u,v)}$. At depth $u$ the positive cut starts to taper
+toward the point $p$. The opposite cut is flat.
+
+\subsection{The two missing volumes}
+At height $y>0$ let $U=T_y$, $a=U+d$, $X=1/a$ and
+$\rho=\eps+\lambda X$. By \tool{BAV.segment\_eq} and
+\tool{BBU.actual\_level}, the input and comparison sections are
+\[
+ -Up+aK_\rho,\qquad dp+a(W-p)=-Up+aW .
+\]
+This second section will first be used with an unnormalized
+comparison. The part of $W$ with $D(x)<\rho$ has volume
+\begin{equation}\label{cap}
+ C(\rho)=
+ \frac{(\min(u,\rho)-\eps)^n}{n!}
+ \left(\frac{u}{u-\eps}\right)^{n-1}
+ +\frac{\rho^n-\min(u,\rho)^n}{n!}.
+\end{equation}
+Indeed, in the coordinates $\mathbf 1-x$ the part up to
+$w_0=\min(u,\rho)$ is the image of the positive simplex of
+total coordinate at most $u(w_0-\eps)/(u-\eps)$ under
+\[
+ h\ \longmapsto\ h+(1-\ell(h)/u)(\eps/n)\mathbf1 .
+\]
+The determinant is $1-\eps/u$. Above $u$ the slope constraints
+are automatic. Both strict and closed caps have the same volume
+by \tool{BBG.capPyrOpen\_volume} and \tool{BBG.capPyr\_volume}.
+
+The positive and negative caps are disjoint. We obtain
+\begin{align*}
+ \vol{W\setminus K_\rho}
+   &= C(\rho)+(\rho^n-\min(v,\rho)^n)/n!,\\
+ \vol{K_\rho\setminus W}
+   &= \vol{W\setminus K_\rho}
+       +[u^n+v^n-(u-\eps)u^{n-1}-2\rho^n]/n!.
+\end{align*}
+For the second line first use the first at $\rho=\max(u,v)$ to
+evaluate $\vol W$ and then subtract volumes.
+See \tool{BBU.gain}, \tool{BBU.tent\_volume} and \tool{BBU.loss}.
+
+For $x>0$ set $h=\min(1,x/t)$ and define
+\begin{align*}
+ L_-(x)&=(x-r)_++xh^{n-1}-\tfrac{n-1}{n}t h^n,\\
+ L_+(x)&=(r-x)_++\tfrac{n-1}{n}t-x+xh^{n-1}-\tfrac{n-1}{n}t h^n .
+\end{align*}
+At fixed $y$, the two differences above, divided by $\lambda$,
+tend respectively to $A L_-(1/U)$ and $A L_+(1/U)$.
+To check the conical term, the first summand of \eqref{cap}
+divided by $\lambda$ tends to $A t h^n/n$ with $x=1/U$.
+The other summand contributes $A(x-t)_+$, and
+$t h^n/n+(x-t)_+=xh^{n-1}-(n-1)t h^n/n$.
+This remains valid at the switching height. All polynomial
+increments use the continuous divided difference
+$\sum_{i=0}^{n-1}b^i\eps^{n-1-i}$ of $b^n$.
+See \tool{BBU.ratios} and \tool{BBU.coefficients}.
+
+
+\subsection{All heights and normalization}
+After multiplication by $e^{-y}a^n/d$ the two limiting functions are
+$A\Delta w(y)L_\pm(1/U)$ with the respective signs above.
+Both integrands are bounded, independently of small $d$, by
+\begin{equation}\label{int}
+ \frac{2n\Delta}{n!}(1+r+t)e^{-y}(T_y+1)^n.
+\end{equation}
+Indeed both bodies lie between $K_\eps$ and
+$K_{\max(u,v,\rho)}$. The shell volume is bounded by
+$2n[(u-\eps)+(v-\eps)+(\rho-\eps)]/n!$. Multiplication by
+$a^n$ removes the singularity since $a^n X=a^{n-1}$.
+The bound is integrable by $1+ns>0$. The verification is
+\tool{BBU.pointwise} and \tool{BBU.dominate}.
+
+For clarity, choose $\delta>0$ with $T_{-s}(\delta)=d$ and take
+the gauge with peak $M_{f_d}e^\delta$, apex $dp$ and body
+$e^{s\delta}(W-p)$. The identity
+$e^{s\delta}T_s(y+\delta)=T_s(y)+d$ gives the prescribed sections
+for $y>-\delta$. Write $h_d$ for this unnormalized function.
+The extra height interval $(-\delta,0)$ contributes at most
+$M_{f_d}\delta e^\delta d^n\vol W=o(d)$.
+Normalization preserves membership in the comparison class.
+If $I_+=\int(f_d-h_d)_+$ and $I_-=\int(h_d-f_d)_+$, then
+\[
+ \TV(f_d,h_d/\|h_d\|_1)\le
+ \tfrac12\big(I_++I_-+|I_+-I_-|\big)=\max(I_+,I_-).
+\]
+This estimate retains the leading constant because we will balance
+the two integrals. With $P_\pm(r,t)=\int_0^\infty w(y)L_\pm(1/T_y)\dd y$,
+the layer integral, \eqref{int} and $M_{f_d}\to1/(VJ)$ imply
+\[
+ \limsup_{d\downarrow0}\frac{\F(f_d)}d\le
+       \frac{A\Delta}{VJ}\max(P_+(r,t),P_-(r,t)).
+\]
+The gauge and the integration step are \tool{BBD.gauge} and
+\tool{BBD.upper\_max}. At equal integrals we use \tool{BBD.upper}.
+
+\subsection{The two optimal depths}
+Let $c_0$ be the balancing parameter for $H(0,1,1)$ and put
+\[
+ r_0=1/T(b_{-c_0}),\qquad t_0=1/T(b^\star_{-c_0}).
+\]
+Then
+\begin{equation}\label{balance}
+ r_0+\frac{n-1}{n}t_0=2q,\qquad
+ P_+(r_0,t_0)=P_-(r_0,t_0)=J\HHH/2 .
+\end{equation}
+Here is one way to see the second identity. With $Y$ distributed
+as $w/J$, let $X=1/T(Y)$ and let $R$ be independent with density
+$(n-1)z^{n-2}$ on $(0,1)$. The term
+$xh^{n-1}-(n-1)t h^n/n$ equals $\E_R(x-tR)_+$.
+Thus $(P_++P_-)/J=\E(|X-r|+|X-tR|)$, while
+$(P_+-P_-)/J=r+(n-1)t/n-2q$. The first relation in
+\eqref{balance} is precisely \tool{IDE.Balance}. At these depths
+the two absolute losses with the balancing charge attain the
+ordinary and starred quantile prices of Article 16, and the
+charges cancel. Formally \tool{BBY.choose} supplies the two
+integrals and \tool{BBU.upper} gives the upper bound.
+Together with the lower bound this proves Theorem~\ref{main}.
+
+For the limiting two-parameter objective we also have a complete
+criterion. For arbitrary $r_j$ and eventually positive $t_j$,
+\[
+ \max(P_+(r_j,t_j),P_-(r_j,t_j))\to J\HHH/2
+ \quad\Longleftrightarrow\quad
+ (r_j,t_j)\to(r_0,t_0).
+\]
+Indeed the nonnegative defects of the two charged quantile fits
+are bounded by the defect of twice the maximum. Each charged
+absolute loss is convex with a unique minimizer. Outside any fixed
+neighborhood the loss exceeds its minimum by a positive amount,
+by convexity on either side. The converse follows by continuity.
+
+Since $b^\star_{-c_0}<b_{-c_0}$, one has $t_0>r_0$.
+Even optimizing over a common depth leaves a uniform positive gap.
+See \tool{BBY.asymptotic}, \tool{BBY.ordered} and
+\tool{BBY.tied\_gap}. This criterion concerns the limiting
+objective. The argument does not interchange an arbitrary
+sequence of unbounded depths with the fixed-depth limit.
+
+\section{Variance normalization and the global problem}
+
+Let $\eg(f)=\sigma_{n,s}^2-\operatorname{Var}(-\log f(X))$ for
+$X\sim f$. Write $\M(b)=\sup_{\eg(f)\le b}\F(f)$.
+Take the realization and exact budget selection from \tool{BAV.exact\_budget} in Article 17. They satisfy
+\[
+ E=\lim_{d\downarrow0}\eg(f_d)/d^2
+ =\left(\frac{2\eps^{n-1}\Delta}{n!V}\right)^2+
+       \frac{2\eps^{n-2}\Delta^2}{n!V},\qquad
+ d(b)\sim\sqrt{b/E},\quad \eg(f_{d(b)})=b .
+\]
+In particular $n!V^2 E=2^{n+1}\eps^{n-2}\Delta^2$.
+For every sufficiently small fixed cut we obtain
+\begin{equation}\label{norm}
+ \lim_{b\downarrow0}\frac{\F(f_{d(b)})}{\sqrt b}
+ =m_n(\eps)\HHH,\qquad
+ m_n(\eps)=\frac{n\eps^{n/2}}{\sqrt{2^{n+3}n!}} .
+\end{equation}
+The parameter $\eta$ cancels. The strict premium is
+$m_n(\eps)[H(0,1,1)-H(0,2,0)]$. The coefficient increases
+strictly with $\eps$ in the range proved, and tends to zero as
+$\eps\downarrow0$. These calculations are
+\tool{BBX.cancel\_energy}, \tool{BBX.coeffs}, \tool{BBY.recover}
+and \tool{BBX.vanish}.
+
+By Article 17 the global lower limit $L_-$ is positive. Hence,
+on shrinking the allowed interval of $\eps$ if necessary, for
+every $\eta\in(\eps,1)$ there exist $\gamma>0$ and an exact
+selection for which, for all sufficiently small $b>0$,
+\[
+ m_n(\eps) H(0,2,0)\sqrt b
+ <\F(f_{d(b)})<\M(b)-\gamma\sqrt b .
+\]
+This is \tool{BBU.separation}. In particular the obstruction
+seen on a marked facet survives the full infimum, but this
+family in the small-cut range cannot give the global extremizers.
+
+\section{The entire cut interval in dimension three}
+
+The smallness hypothesis on $\eps$ can be removed for $n=3$, $s=0$.
+The following result quantifies the distinction between an optimal
+comparison for an input and an extremizer of the global modulus.
+
+\begin{theorem}\label{full}
+For $n=3$, $s=0$ and every fixed $0<\eps<\eta<1$, all conclusions
+of Theorem~\ref{main} hold. For every such pair the two finite
+optimizations have the same unique drift $(1,p)$. Exact budget
+realizations exist and satisfy \eqref{norm}. Their normalized limit
+is strictly less than $51/1000$. In particular we can achieve
+$\eg(f_{d(b)})=b$ for all sufficiently small positive $b$ with
+\begin{equation}\label{gap}
+ m_3(\eps)H(0,2,0)\sqrt b<\F(f_{d(b)})
+ <\M(b)-\frac{21}{100}\sqrt b .
+\end{equation}
+The coefficient $21/100$ is a uniform guarantee. The budget threshold
+may depend on the fixed pair.
+\end{theorem}
+
+\begin{proof}
+Let $F_k(y)=1-e^{-y}\sum_{i=0}^{k-1}y^i/i!$. Now $J=6$ and the
+two quantile distributions are $F_4$ and $F_3$. The price functions
+evaluated at their respective heights are
+\[
+ P(y)=e^{-y}y^3/9,\qquad Q(z)=e^{-z}z^2/3 .
+\]
+These formulas are \tool{BBJ.ordinary} and \tool{BBJ.star}.
+For the marked maximizing test the two heights $y,z>0$ of the
+negative residuals solve
+\[
+ F_4(y)=F_3(z),\qquad 1/y+2/(3z)=2/3.
+\]
+For the ordinary test $y=3$. The test with opposite sign needed
+on the coordinate faces has ordinary height $x$ given by
+$F_4(x)=1-F_4(y)$.
+
+The following strict inequalities will locate the heights.
+\begin{align*}
+ F_4(29/10)&< F_3(29/14),& F_3(2)&<F_4(3),\\
+ 1-F_4(29/10)&< F_4(23/5),& F_4(3)&<1/2.
+\end{align*}
+For a rational certificate, approximate $e^{-a/8}$ by its Taylor
+polynomial of degree seven with absolute error at most
+$9(a/8)^8/(8\cdot8!)$ and raise the positive endpoints to the
+eighth power. The resulting bounds, in units of $10^{-5}$, are
+\[
+\begin{array}{c|rrrrr}
+ a&2&29/14&29/10&3&23/5\\ \hline
+ \text{lower}&13533&12600&5502&4978&1005\\
+ \text{upper}&13534&12601&5503&4979&1006 .
+\end{array}
+\]
+Substitution proves the inequalities above. The balance equation
+gives $z=2y/(2y-3)$, which decreases for $y>3/2$.
+Consequently $29/10<y<3$ and $2<z<29/14$ in the marked case.
+In both cases $29/10\le x\le23/5$. These checks are
+\tool{BBK.bracket}, \tool{BBK.bounds}, \tool{BBI.cross} and
+\tool{BBI.opp}.
+
+The same table gives $P(29/10),P(23/5),Q(29/14)>108/1000$,
+$P(3)<150/1000$ and $Q(2)<181/1000$. Since $P$ and $Q$ attain
+their maxima at 3 and 2 respectively and are monotone on
+each side, take $l_0=108/1000$, $L_0=181/1000$ in \eqref{margin}.
+For $0<\eps<1$ one has
+\[
+ S\ge 7/2,\qquad 2Ah_\eps=\eps^2(3-\eps)\le 2,\qquad
+ Sl_0-2Ah_\eps L_0\ge16/1000>0 .
+\]
+Thus the proof of \eqref{exact} and the rigidity argument apply
+on the full interval, by \tool{BBL.prices}, \tool{BBI.margins},
+\tool{BBI.minima}, \tool{BBI.distance} and \tool{BBI.drift}.
+
+Finally $H(0,1,1)<331/1000$ by the maximum prices and
+$m_3(\eps)\le 3/\sqrt{384}<154/1000$. Their product is less
+than $51/1000$. By \tool{JW.Patch.three\_uniform} the unrestricted
+modulus divided by $\sqrt b$ eventually exceeds $261356/10^6$.
+The margin above $51/1000$ exceeds $21/100$. This and the strict
+premium imply \eqref{gap}. See \tool{BBI.ceiling},
+\tool{BBI.recover}, \tool{BBI.uniform\_gap} and \tool{BBI.family}.
+\end{proof}
+
+\subsection{Numerical check}
+For $\eps=1/16$ and $\eta=1/2$ the marked equation has a unique
+root in $[29/10,3]$ by the opposite monotonicities above.
+The result is
+\begin{align*}
+ 0.000788357074 &<m_3(1/16)H(0,1,1)<0.000788357075,\\
+ 0.000714567851 &<m_3(1/16)H(0,2,0)<0.000714567852 .
+\end{align*}
+The increase relative to the ordinary model is between
+$10.3264124225\%$ and $10.3264124226\%$.
+The scripts \texttt{CheckBoundary.py} and \texttt{CheckPrisms.py}
+use rational Taylor bounds for the exponential and bisection.
+These numerical checks supplement the symbolic Lean results.
+
+\section{General support differences and the remaining problem}
+\subsection{A truncation bound for general support differences}
+We record a separate estimate useful for the open approximation
+step. Let $K$ be a full-dimensional compact convex body containing
+zero, and write $h=h_K$. On differences of support functions use
+\[
+ [u,v]=\frac{V(K[n-2],u,v)}{\vol K},\qquad
+ M(u)=[h,u],\qquad Q(u)=M(u)^2-[u,u].
+\]
+Here $V(\cdot)$ denotes mixed volume extended by bilinearity.
+For $g=h_B-h_A$, $k>0$, set $f=\max(-kh,\min(g,kh))$,
+$w_\pm=(\pm g-kh)_+$, and $T_0=M(w_+)+M(w_-)$.
+Then
+\begin{equation}\label{clip}
+ Q(f)\le Q(g)+2(k+|M(g)|+T_0)T_0.
+\end{equation}
+The bodies in the differences can be chosen full-dimensional.
+
+Indeed, if $u,v$ are nonnegative differences with $uv=0$
+pointwise, then $[u,v]\ge0$. To prove this choose a common
+support function $a$ such that $a,a+u,a+v,a+u+v$ are support
+functions, by adding the two subtracted support functions.
+The pointwise minimum and maximum of the middle two are the
+first and last. After multiplying all four functions by
+$\tau>0$ and adding $h$, the smallest body is the intersection
+of the two middle bodies and the largest contains their union.
+The four-volume alternating sum is nonnegative, its constant
+and linear coefficients vanish, and the quadratic coefficient
+is $n(n-1)\vol K[u,v]$. This proves the claim.
+
+Maximum with zero is implemented by taking the convex hull of
+two bodies and subtracting their common denominator in support
+functions. This gives support differences for $w_\pm$ and $f$.
+Apply the claim to $(kh-f,w_+)$ and $(kh+f,w_-)$. It yields
+$[f,g-f]\le kT_0$. The mixed volume inequality gives $Q(g-f)\ge0$,
+and $|M(g-f)|\le T_0$. Expanding $Q(g)$ proves \eqref{clip}.
+The corresponding Lean statements are \tool{BBC.mixed\_nonneg},
+\tool{BBC.truncate} and \tool{BBC.first\_integral}.
+
+\subsection{Remaining scope}
+The lower test above exploits a finite collection of flat faces and
+a marked point in the relative interior of one face. The upper
+construction uses the exact simplex geometry of each cut.
+Inequality~\eqref{clip} controls the cost of truncation, but gives
+no approximation preserving both the marked contact data and
+the relaxed energy for an arbitrary limiting frame of Article 17.
+In dimensions at least three the unrestricted equality $L_-=L_+$,
+the value of a global sharp coefficient, and the full geometric
+classification of extremizing sequences remain open in this work.
+\end{document}

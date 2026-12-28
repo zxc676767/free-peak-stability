@@ -1,0 +1,347 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Free peaks in higher dimensions]{A variational formula for the free-peak coefficient\\ and a dual equality criterion}
+\date{}
+\begin{document}
+\begin{abstract}
+We study the local total variation modulus for near-maximal varentropy with free comparison peak. We give a proposed reduction in every dimension $n\ge2$ to a supremum of problems involving only facet areas, ridge areas, angles and two one-dimensional probability laws. The admissible perturbations shift the supporting planes independently. A separate compactness argument is needed for the global upper bound. We derive a dual criterion for extremizing sequences and an equality test on each fixed polytope. A further note gives convergent upper certificates for the variational value. No closed form in higher dimensions is assumed. This research draft depends on the companion compactness proof. Lean verifies the three-dimensional lower test independently. The general sharp upper bound remains to be formalized.
+\end{abstract}
+\maketitle
+
+\section{The coefficient}
+We use the density class and notation of \emph{Free-peak stability of varentropy in dimension at least two} (FG). Write HC for the accompanying compactness manuscript. Let $n\ge2$, $s>-1/n$, $T(y)=(1-e^{-sy})/s$ with $T(y)=y$ for $s=0$, and $L=T(+\infty)$. Put $J_i=\int_0^\infty e^{-y}T(y)^i\dd y$, $J=J_n$, $r=J_{n-1}/J=(1+ns)/n$. The deficit is $\eg=\sum_{i=1}^n(1+is)^{-2}-\operatorname{Var}_f(-\log f)$. The distance $\F$ is the infimum of half the $L^1$ distance to normalized gauges with arbitrary peak, body containing zero and vertex. Let $\M(\varepsilon)=\sup_{\eg\le\varepsilon}\F$.
+
+Let $X=T(Y)$ where $Y$ has density $e^{-y}T(y)^{n-1}/J_{n-1}$ on the positive half-line. Independently let $\xi$ have density $(n-1)\xi^{n-2}$ on $(0,1)$, and put $Z_*=\frac n{n-1}\xi X$. Both $Z=X$ and $Z=Z_*$ have mean $1/r$. For $-1<c<1$, $q_Z(c)$ is the $(1+c)/2$ quantile for the distribution weighted by $rZ$. Set
+\[
+ B_Z(c)=2\mathbb P(Z\le q_Z(c))-1,\quad
+ B=B_X,\quad A(c)=-B_X(-c),\quad A_*(c)=-B_{Z_*}(-c)
+\]
+and use the continuous endpoint values. In the interior $A_*\le A<c<B$ by the threshold argument in FG, Sections 7 and 9.
+
+Take a full-dimensional polytope $K\ni0$ with volume $V$. Index its facets by $i$, let $\nu_i,m_i,h_i$ be their outward unit normals, areas and support numbers. A ridge $ij$ is counted once, $m_{ij}$ is its $(n-2)$-volume and $\theta_{ij}\in(0,\pi)$ is the angle between the two normals. Give the facets arbitrary real velocities $w_i$. Define
+\begin{align}
+ x&=\frac{\sum_i m_i w_i}{nV},\nonumber\\
+ z&=\frac{1}{n(n-1)V}\sum_{ij}
+ m_{ij}\frac{2w_iw_j-\cos\theta_{ij}(w_i^2+w_j^2)}{\sin\theta_{ij}},
+ &Q_K(w)&=x^2-z .\label{eq:energy}
+\end{align}
+Let $\mathcal A(K)$ consist of pairs $(c,\alpha)$, $|c|\le1$, such that
+\begin{equation}\label{eq:alpha}
+ \sum_i m_i\alpha_i\nu_i=0,\quad
+ \sum_i m_i h_i\alpha_i=nVc,\quad
+ A_i(c)\le\alpha_i\le B(c),\qquad
+ A_i=\begin{cases}A&h_i>0,\\ A_*&h_i=0.\end{cases}
+\end{equation}
+The candidate constant, with no density, limit in deficit or optimization over a comparison gauge in its definition, is
+\begin{equation}\label{eq:constant}
+ \boxed{\displaystyle
+ \cC_{n,s}=\frac r2\sup_K\max_{(c,\alpha)\in\mathcal A(K)}
+ \sup_{Q_K(w)>0}
+ \frac{\sum_i m_i(\alpha_i-c)w_i}{V\sqrt{Q_K(w)}}.}
+\end{equation}
+For a simplex take the last supremum to be zero. Let $D_K$ be the symmetric matrix of $Q_K$ and $v_i=m_i(\alpha_i-c)/V$. The inner value equals $\sqrt{v^\top D_K^\dagger v}$, with $\dagger$ denoting the Moore--Penrose inverse. The equality test for a positive value is $w=\lambda D_K^\dagger v$ modulo translations and multiples of $h$, with $\lambda>0$. In particular the search at a fixed $K,c$ may be confined to the vertices of the bounded polyhedron in \eqref{eq:alpha}, since the objective after eliminating $w$ is convex. No fixed bound on the number of facets is imposed.
+
+\begin{theorem}\label{th:main}
+Subject to the compactness theorem of HC, for each $n\ge2$, $s>-1/n$,
+\[
+ 0<\lim_{\varepsilon\downarrow0}\frac{\M(\varepsilon)}{\sqrt{\varepsilon}}
+ =\cC_{n,s}<\infty .
+\]
+The same value is obtained by restricting $K$ to polytopes with rational vertices, followed by a scalar maximization and finite-dimensional optimization for each polytope. The limit is unchanged at any prescribed positive input peak. The lower bound by \eqref{eq:constant} does not use HC.
+\end{theorem}
+
+Theorem~\ref{th:eq} gives the sequence equality condition. Formula \eqref{eq:constant} is an exact variational expression if the compactness argument holds. It gives no certification that any previously proposed example, including the products of trapezoids in FG, attains the outer supremum. In dimension two FG gives a separate scalar formula.
+
+\section{Independent facet offsets}
+For all sufficiently small $a$ let $K(a)=\{p:p\cdot\nu_i\le h_i+a w_i\ \forall i\}$. Then
+\begin{equation}\label{eq:poly}
+ |K(a)|/V=1+nx a+\binom n2 z a^2+O_{K,w}(|a|^3).
+\end{equation}
+Indeed the volume derivative is the sum of areas times speeds. Within facet $i$ the ridge $ij$ moves with speed $(w_j-w_i\cos\theta_{ij})/\sin\theta_{ij}$, after identifying the facet planes by translation. Summing gives the second derivative. Any new adjacencies at a nonsimple face have vanishing limiting ridge measure. The coefficients on each side exist because all candidate vertices are affine in $a$, and the incidences and a triangulation are fixed separately for sufficiently small $a>0$ and $a<0$. For the Hessian formula and its inertia, including the nonsimple case, see Izmestiev \cite{I}. It has one positive direction and kernel given by translations. Polarizing \eqref{eq:poly} against $h$ now gives $Q_K\ge0$, with nullspace the span of $h$ and translations. Since $v$ annihilates it, the pseudoinverse formula follows by ordinary Cauchy--Schwarz on the quotient.
+
+Replace $w_i$ by $w_i+R(h_i-p_0\cdot\nu_i)$ for a fixed interior $p_0$ and sufficiently large $R$. Both the numerator and energy are unchanged, and every new $w_i$ is positive. In fact one can arrange that the velocities are the support values of a polytope $P\ni0$ such that its normal fan refines that of $K$. To see this, write $w^+$ for the positive velocities and apply the definition of $K(a)$ with $w^+$ in place of $w$. For $a>0$ sufficiently small all original facets persist by the strict inequalities at their relative interior points. Each vertex of $K(a)$ has active normals incident together at some vertex of $K$. Otherwise one could take a sequence $a\downarrow0$ with fixed active set, including $n$ independent normals, and pass to the limiting vertex, a contradiction. Hence each vertex cone lies in the corresponding normal cone of $K$. Set $P=a^{-1}K(a)$ for one such $a$ and use $w_i=w_i^++h_i/a$ from now on, recomputing $x,z$. For $t,\gamma>0$ the common refinement is the fan of $P$, so
+\[
+ K_t^\gamma=\{p:p\cdot\nu_i\le t h_i+\gamma w_i\ \forall i\}
+ = tK+\gamma P .
+\]
+By comparing coefficients in \eqref{eq:poly}, the normalized first and second mixed volumes in FG, Lemma 4.1, are precisely $x,z$. Use this family for $0\le t<L$, with the normalized density $f_\gamma$ of FG and peak $M_\gamma$. We obtain
+\begin{equation}\label{eq:var}
+ M_\gamma JV=1-nrx\gamma+O(\gamma^2),\qquad
+ \eg(f_\gamma)=Q_K(w)\gamma^2+O(\gamma^3).
+\end{equation}
+The distance computation of FG, Theorem 9.1, also applies and yields
+\begin{equation}\label{eq:fixed}
+ \lim_{\gamma\downarrow0}\F(f_\gamma)/\gamma
+ =\frac{r}{2V}\max_{\mathcal A(K)}\sum_i m_i(\alpha_i-c)w_i .
+\end{equation}
+For $Q_K(w)>0$, take $\gamma=(1-\varepsilon^{1/4})\sqrt{\varepsilon/Q_K(w)}$. This proves the lower bound in Theorem~\ref{th:main}. In particular the supremum is finite by FG, Theorem 1.1, and positive by its box examples. Affine covariance permits arbitrary input peak.
+
+\section{A trace bound on an arbitrary convex body}
+Let $K\ni0$ now have volume one and no smoothness assumption. Use the notation of HC. The measure $S_K$ on the sphere is the image of surface measure $\dd S$ on $\partial K$ by the outer normal $N$. Write $h=h_K$ and let $Q_K$ on smooth functions be the mixed-volume form
+\[
+ Q_K(W)=V(K[n-1],W)^2-V(K[n-2],W,W).
+\]
+For general volume divide the two mixed volumes by $V=|K|$ before squaring or subtracting. Write $\cE_K$ for its lower semicontinuous relaxation on $L^2(S_K)$ as in HC, (1.1). The distinction between $Q_K$ on smooth functions and the matrix form \eqref{eq:energy} on facets matters, even at a polytope.
+
+\begin{lemma}\label{lem:transfer}
+Suppose $|c|\le1$ and $\alpha$ satisfies \eqref{eq:alpha} in integral form for $S_K$, using $A_*$ on $\{h=0\}$ and $A$ elsewhere. For every $U\in L^2(S_K)$ of finite energy,
+\begin{equation}\label{eq:test}
+ \frac r2\int U(\alpha-c)\dd S_K\le \cC_{n,s}\sqrt{\cE_K(U)} .
+\end{equation}
+In this inequality one may define $\cC_{n,s}$ using rational polytopes only.
+\end{lemma}
+\begin{proof}
+We give the approximation details, including the zero-support stratum.
+
+\smallskip\noindent
+\emph{Energy at a polytope.}
+For smooth $W$ on the sphere and a polytope $P$, let $w_i=W(\nu_i)$. Then
+\begin{equation}\label{eq:graph}
+ Q_P((w_i)_i)\le Q_P(W).
+\end{equation}
+Indeed the means are identical. By the metric graph formula of Shenfeld and van Handel \cite[Theorem 5.7]{SvH}, the unnormalized mixed term with two arguments $W$ equals
+\[
+ \frac{1}{n(n-1)}
+ \sum_{ij}m_{ij}\int_0^{\theta_{ij}}(W^2-(W')^2)\dd t ,
+\]
+where $W$ is restricted to the short great-circle arc joining the adjacent normals. In the plane this is the usual angular mixed-area formula. At fixed endpoints the integral is maximized by the solution of $w''+w=0$ interpolating the endpoint values. The cross term vanishes by integration by parts and the zero-trace Poincar\'e constant is $(\theta_{ij}/\pi)^2<1$. The maximum is the ridge quotient in \eqref{eq:energy}, by evaluating $-[ww']$ at the endpoints. This proves \eqref{eq:graph}.
+
+\smallskip\noindent
+\emph{Preserving zero-support measure.}
+There are rational polytopes $P_i\ni0$ converging to $K$ with
+\begin{equation}\label{eq:strata}
+ \ind_{\{h_{P_i}>0\}}S_{P_i}\rightharpoonup \ind_{\{h>0\}}S_K,\qquad
+ \ind_{\{h_{P_i}=0\}}S_{P_i}\rightharpoonup \ind_{\{h=0\}}S_K .
+\end{equation}
+Choose a rational interior point $p$ and a number $a>0$ with $h-p\cdot\nu\ge a$. Let $\rho_i\downarrow0$ be rational and approximate $K$ by rational polytopes $D_i$ very accurately. Set $P_i=\conv(\{0\}\cup(D_i+\rho_i p))$. On the open set where $h_{D_i}+\rho_i p\cdot\nu>0$, the facets are exactly the corresponding facets of the translate. If $h\le a\rho_i/4$, then $p\cdot\nu\le h-a$, so this open set misses those normals once $\rho_i\le1$ and the support error is below $a\rho_i/4$. At fixed $\rho_i$ choose the approximant close enough also that
+\[
+ S_{D_i}(\{h\ge a\rho_i/4\})\le S_K(\{h\ge a\rho_i/4\})+1/i .
+\]
+This follows from weak continuity and the closed-set upper bound. Therefore the positive stratum has limiting upper mass at most $S_K(\{h>0\})$. On every compact subset of $\{h>0\}$ continuous tests supported there see the full limiting measure. Any limiting positive-stratum measure is thus the required restriction. Subtraction from the full area measure gives the other convergence.
+
+\smallskip\noindent
+\emph{Balance.}
+At $|c|=1$ the conclusion is immediate. Otherwise replace $\alpha$ by $(1-\epsilon)\alpha+\epsilon c$, gaining uniform slack from both endpoints on both strata. Approximate it in $L^1(S_K)$ separately on the two strata by continuous functions on the sphere clipped into the corresponding smaller intervals. Transfer to $P_i$ by \eqref{eq:strata}, using a diagonal sequence. The vector moment error and $\int h_{P_i}(\alpha_i-c)\dd S_{P_i}$ tend to zero. Correct first by subtracting a linear function of the normal, then by subtracting a constant. Indeed $\int\nu\otimes\nu\dd S_{P_i}$ converges to a positive definite matrix, $\int\nu\dd S_{P_i}=0$ and $\int h_{P_i}\dd S_{P_i}=n|P_i|$. Both corrections tend uniformly to zero, hence are permitted by the slack. The resulting measures $\alpha_i S_{P_i}$ converge weakly to the prescribed perturbed data.
+
+For a fixed smooth $W$, \eqref{eq:constant} and \eqref{eq:graph} bound the pairing on each $P_i$ by $2|P_i|\cC_{n,s}\sqrt{Q_{P_i}(W)}/r$, also at zero matrix energy since the pairing annihilates the nullspace. A smooth function is a difference of supports, so mixed-volume continuity permits passage to $K$. Let $\epsilon\downarrow0$ and then take a recovering sequence of smooth functions in the definition of $\cE_K(U)$. This proves the assertion.
+\end{proof}
+
+\subsection*{The boundary functional}
+Write $\nu=N(p)$ at almost every $p\in\partial K$. On the subset $Z=\{p:h(\nu)=0\}$ put $\xi(p)=\rho_K(p)$, where $\rho_K$ here denotes the gauge with vertex zero. Almost everywhere else on $\partial K$ the gauge equals one. On $Z$, under surface measure, the joint law of $(\nu,\xi)$ is the product of $S_K$ restricted to the zero normals and the density $(n-1)\xi^{n-2}$ on $(0,1)$. To see this, for $0<a<1$ the boundary points with $\rho_K(p)\le a$ are the points of $\partial K\cap aK$. Up to null sets these equal $a Z$. Indeed a supporting normal at such a point satisfies $h(\nu)\le a h(\nu)$, and division by $a$ gives a boundary point on the same supporting plane. Conversely the segment from zero to a point of $Z$ lies on a supporting plane. Regularity at both points holds almost everywhere as scaling preserves surface-null sets, and the unique normals agree there. Surface measure scales by $a^{n-1}$, proving the assertion without assuming that the zero set consists of facets.
+
+For $\int U\dd S_K=0$ set
+\begin{equation}\label{eq:cost}
+ I_K(U)=\inf_{b,\eta,z}\int_{\partial K}
+ \E|U(\nu)-\eta h(\nu)-z\cdot\nu-X b(p)|\dd S(p),
+ \qquad \int b\dd S=-nr\eta .
+\end{equation}
+Here $z\in\R^n$, $\eta\in\R$. Off $Z$, $b$ is any integrable function of $\nu$. On $Z$ take $b=b_0(\nu)+b_1(\nu)\xi(p)$ with integrable coefficients $b_0\ge0,\ b_1\le0$.
+Separation of a convex cone in $L^1(\dd S\otimes\mathbb P_X)$, as in FG, Section 7, gives
+\begin{equation}\label{eq:I}
+ I_K(U)=\sup_{(c,\alpha)}\int U\alpha\dd S_K,\qquad
+ \frac r2 I_K(U)\le\cC_{n,s}\sqrt{\cE_K(U)},
+\end{equation}
+where the constraints are exactly those in Lemma~\ref{lem:transfer}.
+In detail the testing function $\lambda(p,X)$ satisfies $|\lambda|\le1$,
+$\int\nu\E\lambda\dd S=0$ and $c=n^{-1}\int h\E\lambda\dd S$.
+Put $g=r\E[X\lambda]$. Eliminating $\eta$ gives $\int (g-c)b\dd S\le0$ for all permitted $b$. Thus conditionally on the normal, the mean of $g$ equals $c$ on positive normals and is at most $c$ on zero normals, where also the conditional mean of $n\xi g/(n-1)$ is at least $c$. The quantile tests of FG, Section 9, now give the stated intervals for the conditional average $\alpha$ of $\E\lambda$. Conversely use the two ordinary threshold tests at positive normals, and on zero normals mix the upper threshold test for $X$ with the lower test for $Z_*$. For the latter, $g$ is increasing in $\xi$ and its $\xi$-weighted mean is $c$, so its ordinary mean is at most $c$. The mixtures are measurable and realize all the intervals. This proves the dual formula and \eqref{eq:test} gives its upper bound.
+
+\section{From a limiting correction to true gauge bodies}\label{sec:fit}
+We give details since control of the vertex is sensitive to small changes of the normal. Take any extraction provided by HC, Theorem 1.1. We use $H_j=H_j(v)\to K$, $|K|=|H_j|=1$, and the notation
+\[
+ \delta_j=\sqrt{\eg_j},\qquad H_j(t)=(K_{j,t}-z_j)/(k_j(t+C_j)).
+\]
+Here $u,v$ are the two secant parameters of FG, $0<u<v<L$. About a fixed interior $p_0\ne0$ write $\rho_j,\rho,\rho_{j,t}$ for the radial functions of $H_j,K,H_j(t)$ and $\nu_j,\nu$ for the normals of the first two. In this section write $\chi(p)$ for the gauge $\rho_K(p)$ with vertex zero. Put $\theta=\nu\cdot\omega$ where $\omega$ is the ray direction about $p_0$, and $p=p_0+\rho(\omega)\omega$. Surface measure is $J_K\dd\omega$ with $J_K=\rho^{n-1}/\theta$. By HC, $\theta$ and $J_K$ are bounded above and below by positive constants, and
+\begin{equation}\label{eq:input}
+ \theta(\rho_{j,t}-\rho_j)/\delta_j\to(1/t-1/v)U(\nu),\qquad
+ (U(\nu)/v-h_{H_j}(\nu_j)/\delta_j)_+\to0
+\end{equation}
+in $L^1(\dd\omega)$, the former locally uniformly in $t$.
+
+\begin{lemma}\label{lem:recovery}
+For every $b$ permitted in \eqref{eq:cost}, there exist convex bodies $G_j\ni0$, $G_j\to K$, such that
+\begin{equation}\label{eq:rec}
+ \theta(\rho_{G_j}-\rho_j)/\delta_j\longrightarrow b(p)-U(\nu)/v
+ \quad\text{in }L^1(\dd\omega).
+\end{equation}
+Here all radii are taken about $p_0$.
+\end{lemma}
+\begin{proof}
+We first record a radial computation. For any $A_j\to K$ and a continuous function $d(\zeta,p)$, concave and uniformly Lipschitz in the spatial argument, let
+\[
+ T_j=\{p:p\cdot\zeta\le h_{A_j}(\zeta)+\delta_j d(\zeta,p)
+                 \text{ for all unit }\zeta\}.
+\]
+These sets are convex and bounded uniformly, by testing $\zeta=p/|p|$ and using the Lipschitz bound. They contain and are contained in homothetic copies of $A_j$ of ratios $1\mp O(\delta_j)$ about $p_0$, by the common interior ball. At a regular limiting ray all active constraint directions at either radial endpoint converge to $\nu$ since the perturbations tend to zero uniformly on bounded regions, so each limiting constraint supports $K$ at the limiting point. Testing each endpoint against the other active constraint direction bounds the radial difference divided by $\delta_j$ between the two evaluations of $d$ at the new endpoint divided by the corresponding normal components along the ray. These components are bounded away from zero. Thus
+\[
+ \theta(\rho_{T_j}-\rho_{A_j})/\delta_j\to d(\nu,p)
+\]
+almost everywhere and in $L^1$. The volume change divided by $\delta_j$ tends to $\int d(\nu,p)\dd S$ by radial integration.
+
+It suffices to treat $b=b_0(\nu)+b_1(\nu)\chi(p)$ with continuous $b_i$, $b_1\le0$ everywhere and $b_0\ge0$ wherever $h=0$. Indeed the zero stratum is closed on the normal sphere. Approximate the two coefficient functions on it by continuous functions with these signs, extending them with these signs to the sphere. On $\{h>0\}$ correct the desired sum by a continuous function supported inside that open set, added to $b_0$. Regularity of $S_K$ and the identity $\chi=1$ there give density in the required $L^1$ norm.
+
+First approximate $U$ by a continuous $W$ in $L^1(S_K)$. Apply the preceding construction to $A_j=H_j$ with
+$d_0(\zeta)=b_0(\zeta)-W(\zeta)/v$.
+Adjoin the origin by taking $P_j=\conv(T_j\cup\{0\})$. We claim
+\begin{equation}\label{eq:hull}
+ \limsup_j |P_j\setminus T_j|/\delta_j\le \|U-W\|_{L^1(S_K)}/v .
+\end{equation}
+Minkowski's first inequality and $|H_j|=1$ imply
+\[
+ |P_j|^{1/n}\le 1+\frac{\delta_j}n\int
+        \max\{d_0,-h_{H_j}/\delta_j\}\dd S_{H_j}.
+\]
+The integral of $d_0$ tends to $\int d_0\dd S_K$. For the excess use the second estimate in \eqref{eq:input}. On the radial chart,
+\[
+ (-h_{H_j}(\nu_j)/\delta_j-d_0(\nu_j))_+
+ \le (U(\nu)/v-h_{H_j}(\nu_j)/\delta_j)_+
+      +(-U(\nu)/v-d_0(\nu_j))_+ .
+\]
+The first summand tends to zero in $L^1$. The second has an integrable majorant and on the zero stratum its limit is at most $|U-W|/v$. On the positive stratum the left side vanishes eventually pointwise. Apply dominated convergence to the excess with the first summand removed and positive part taken, using also $J_{H_j}\to J_K$ a.e. This gives the claimed bound after raising to the $n$th power and subtracting the volume expansion for $T_j$.
+The two bodies converge to $K$ since $0\in K$. By inclusion and the uniform lower radius, their radial $L^1$ difference divided by $\delta_j$ is bounded in upper limit by a constant times the right side of \eqref{eq:hull}.
+
+Next use the radial construction on $A_j=P_j$ with
+$d_1(\zeta,p)=b_1(\zeta)\rho_{K+\epsilon B_2^n}(p)$, using the gauge at zero. This is concave and Lipschitz in $p$, and vanishes at zero. Thus zero stays in the new body without any further correction. On $\partial K$ these gauges tend up to $\chi$ as $\epsilon\downarrow0$ and are bounded by one. Combining the three changes, taking $W\to U$, $\epsilon\downarrow0$, and choosing a diagonal sequence gives \eqref{eq:rec}. The constants in the hull error after passage to the upper limit depend only on the limiting body, $p_0$ and $v$. All other errors tend to zero for each fixed approximation. A final diagonal argument covers general $b$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+Take any trial $b,\eta,z$ in \eqref{eq:cost} and choose $G_j$ by the lemma. Its volume is
+\[
+ |G_j|=1+\delta_j\int(b-U/v)\dd S+o(\delta_j)
+      =1-nr\eta\delta_j+o(\delta_j).
+\]
+Use the trial levels
+\[
+ z_j+k_j\delta_j z+k_j(t+C_j+\delta_j\eta)G_j
+\]
+when the size is positive, with the peak shift convention of FG, (3.2). This is the unnormalized gauge having $C'_j=C_j+\delta_j\eta$ and $F_j=k_jG_j$. The baseline mass factor $k_j^n e^{(1+ns)T_{-s}^{-1}(C_j)}$ is $1+O(\delta_j^2)$ by FG, Lemma 2.1, including the contribution above the original peak of order $C_j^{n+1}$. This identity only uses the volume-one scalar model, so no origin condition on $H_j$ is needed. The peak shift changes the factor by $1+nr\eta\delta_j+o(\delta_j)$. The mass is therefore $1+o(\delta_j)$ and can be corrected by a homothety of the gauge body with $o(\delta_j)$ cost by nesting.
+
+At fixed $t>0$ subtract $z_j$ and divide by $k_j(t+C_j)$. The extra translation and dilation of $G_j$ give a normal displacement in units of $\delta_j$ converging in $L^1$ to $(z\cdot\nu+\eta h)/t$. This follows from the same two active-normal bounds, now with continuous support displacement $(z\cdot\zeta+\eta h_{G_j}(\zeta))/(t+C_j)$ converging uniformly. Equations \eqref{eq:input} and \eqref{eq:rec} then show that the original symmetric difference at that level divided by $\delta_j$ converges to
+\[
+ t^{n-1}\int_{\partial K}|U(\nu)-z\cdot\nu-\eta h(\nu)-t b(p)|\dd S .
+\]
+The expansion of powers of radii in this calculation is valid in $L^1$, since the radii converge uniformly to $\rho$ and the scaled differences have bounded $L^1$ norm. To integrate, use FG, (3.1), for the comparison with $H_j$. The new symmetric difference from the old comparison is bounded by $O(\delta_j)(1+t^n)$, since $|G_j\triangle H_j|=O(\delta_j)$, and translations and dilations have this same bound by the common inner and outer balls. This includes an empty trial level, in which case $t+C_j=O(\delta_j)$. The scalar remainder of FG, (3.1), has integral $O(\delta_j^2)$ and the negative-$y$ tail contributes $O(C_j^{n+1}+\delta_j^{n+1})$. Integration on compact intervals followed by the tails yields
+\[
+ \limsup_j\F(f_j)/\delta_j\le r I_K(U)/2
+      \le \cC_{n,s}\sqrt{\cE_K(U)}\le\cC_{n,s}.
+\]
+The argument applies on a further extraction of any sequence of positive deficits tending to zero. Select densities within $o(\sqrt\varepsilon)$ of the supremum, use the zero-deficit classification and $\delta_j\le\sqrt{\varepsilon_j}$. Together with Section 2 this proves the theorem, including the rational restriction by Lemma~\ref{lem:transfer}.
+\end{proof}
+
+\section{Equality and how to use the formula}
+For an extraction as above define $D=(\nu\cdot\omega)\rho^2$, $p_j=1/\rho_j$. Let $\lambda_j=\lambda_j(p,X)$ be measurable tests with $|\lambda_j|\le1$, set $a_j(p)=\E\lambda_j$, $g_j(p)=r\E[X\lambda_j]$ and $c_j=n^{-1}\int h a_j\dd S$. Require $\int\nu a_j\dd S=0$. For each $j$ also require some $d_j\ge0$ with
+\[
+ \int (g_j-c_j)D\ell(\omega)\dd S+d_j\ell(-p_0)\ge0
+ \quad\text{for every support function }\ell
+\]
+of a nonempty compact convex set. Here support functions are extended homogeneously. Testing linear functions fixes $d_j$ since $p_0\ne0$. Put
+\[
+ \Psi_j=\int(g_j-c_j)U/v\dd S+
+ \delta_j^{-1}\Big(\int(g_j-c_j)D p_j\dd S+d_j\Big).
+\]
+\begin{theorem}\label{th:eq}
+Using the same compactness theorem, a sequence with $0<\eg_j\to0$ has $\F(f_j)/\sqrt{\eg_j}\to\cC_{n,s}$ if and only if every subsequence has a further extraction as above with tests satisfying
+\[
+ \cE_K(U)=1,\qquad \Psi_j\to0,\qquad
+ \int U(\nu)a_j(p)\dd S(p)\longrightarrow 2\cC_{n,s}/r .
+\]
+For deficits bounded by a budget $\varepsilon_j\downarrow0$ one must in addition have $\eg_j/\varepsilon_j\to1$, discarding finitely many initial zero terms if present.
+\end{theorem}
+The proof is given in the companion paper on dual equality. The conditions are dual certificates, not a list of extremal shapes. They involve no unknown optimal gauges. In particular equality requires equality in both inequalities \eqref{eq:I} at the limiting body. The subleading support test accounts for constraints at the vertex in the original sequence that can be lost in a Hausdorff limit.
+
+For a fixed polytope and $Q_K(w)>0$ the simpler complete test follows directly from \eqref{eq:var} and \eqref{eq:fixed}. There must exist $(c,\alpha)$ satisfying \eqref{eq:alpha} with $\sqrt{v^\top D_K^\dagger v}=2\cC_{n,s}/r$ and $w=\lambda D_K^\dagger v$, $\lambda>0$, modulo the nullspace. These conditions also suffice. Existence of such a polytope is not assumed. Taking near maximizers in \eqref{eq:constant}, then taking each perturbation small enough to make its ratio accurate within $1/j$, produces an extremizing sequence. By the compactness and upper proof, the corresponding relaxed problem over $K,U$ in \eqref{eq:I}, with volume one, mean zero and $\cE_K(U)\le1$, attains the value $2\cC_{n,s}/r$ on a limiting body. This last statement does not imply attainment at fixed positive deficit.
+
+
+\section{A three-dimensional improvement over the product construction}
+\begin{proposition}\label{prop:three}
+In the log-concave case in dimension three,
+\[
+ \liminf_{\varepsilon\downarrow0}
+ \frac{\M(\varepsilon)}{\sqrt\varepsilon}>0.261356.
+\]
+The product lower bound displayed in FG, Proposition 9.2, is less than $0.259$ for the same parameters. This comparison does not require HC.
+\end{proposition}
+\begin{proof}
+We give a single rational six-facet example. All terminating decimals below denote exact rationals. Let $a=2.74$, $b=-0.4828$, $k=0.29$, and use the polytope
+\[
+ 0\le z\le1,\qquad 0\le y\le1+bz,\qquad 0\le x\le1+az+ky .
+\]
+Write $x_+,y_+,z_+$ for the faces at the upper endpoints, and $x_-,y_-,z_-$ for those at zero. Varying the two intercepts $1$ in the upper bounds on $x,y$ to $u,v$ near $1$, respectively, gives volume
+\[
+ V(u,v)=uv+\tfrac12(av+bu)+ab/3+\tfrac k2(v^2+bv+b^2/3)
+\]
+by integration first in $x$, then $y$, then $z$. Put
+\begin{gather*}
+ V=V(1,1),\quad P=1+b/2,\quad L_0=1+a/2,\quad Q=L_0+kP,\\
+ A_0=1+k/2,\quad A_1=(1+b)(1+a+k(1+b)/2).
+\end{gather*}
+Here $L_0$ is local notation. For normals written in the order of the coordinates $x,y,z$, the area vectors of the upper faces are $P(1,-k,-a), Q(0,1,-b), A_1(0,0,1)$. The lower ones are $-P e_1,-L_0e_2,-A_0e_3$. These follow by orthogonal projection. Only the upper faces have positive support numbers, with area times support equal to $P,Q,A_1$.
+
+Fix $c=0.061$. Assign the following values of $\beta_i=\alpha_i-c$.
+\begin{align*}
+ \beta_{x_\pm}&=X_0=0.40745, &
+ \beta_{y_+}&=Y_0=-0.4297,\\
+ \beta_{y_-}&=(QY_0-kPX_0)/L_0, &
+ \beta_{z_+}&=-(PX_0+QY_0)/A_1,\\
+ \beta_{z_-}&=(A_1\beta_{z_+}-aPX_0-bQY_0)/A_0 .
+\end{align*}
+Both balance equations follow by substitution. The positive-support bounds on $\beta$ are $[-F(-c),F(c)]$ and the other bounds are $[-F_*(-c),F(c)]$, using FG notation. For these parameters
+\begin{equation}\label{eq:three}
+ F(c)>0.40746,\qquad F(-c)>0.42971,\qquad F_*(-c)>0.50742 .
+\end{equation}
+These suffice by rational arithmetic. For instance $-0.50742<\beta_{y_-}<-0.50740$ and $-0.50691<\beta_{z_-}<-0.50689$.
+
+To verify \eqref{eq:three}, $X$ has the gamma law of shape three and rate one. The variable $Z_*$ has, up to a positive scale, the gamma law of shape two by FG, Proposition 9.2. The scale cancels in $B_Z$. For shape $j=3,2$ let $P_j(t)=\sum_{i=0}^j t^i/i!$. Integration by parts shows that the size-biased upper tail is $e^{-t}P_j(t)$ and the excess at parameter $d$ is
+\[
+ 2e^{-q}q^j/j!=(1-d)q^j/(j!P_j(q)),\qquad
+ e^{-q}P_j(q)=(1-d)/2.
+\]
+The tail is strictly decreasing for positive arguments. The ratio $q^j/P_j(q)$ is increasing by division by $q^j$. In the order of \eqref{eq:three}, use the lower bounds $t=3.81951,3.52847,2.55217$ on $q$. In each case the two rational checks, with $H$ the proposed lower bound in \eqref{eq:three}, are
+\[
+ (1-d)\left(P_{10}(t/4)+\frac{12(t/4)^{11}}{11\cdot11!}\right)^4
+ <2P_j(t),\qquad H j! P_j(t)<(1-d)t^j .
+\]
+The parenthesis majorizes $e^{t/4}$ by a geometric tail bound, since $0<t/4<1$.
+
+Finally take $u=1+\sigma\gamma$, $v=1-\gamma$, $\sigma=2.493$. The normal velocities at $x_+,y_+$ are the intercept velocities divided by the lengths of the respective unnormalized normals. The remaining four velocities vanish. As in Section 2 add a null velocity before forming an actual family of densities. From the quadratic expansion of $V(u,v)$ the energy and the tested coefficient are
+\[
+ E=\left(\frac{P\sigma-Q}{3V}\right)^2-\frac{k-2\sigma}{6V},\qquad
+ \frac{PX_0\sigma-QY_0}{6V\sqrt E}>0.261356 .
+\]
+Here $E>0$, and the final comparison follows by squaring positive quantities. The factor $1/6$ uses $r=1/3$ and the convention of half the $L^1$ norm. Apply \eqref{eq:var} and \eqref{eq:fixed}. For the product lower bound in FG we can even replace the minimum in its formula by $F(c)$ and take the maximum over all $c$. Since $q^3 e^{-q}$ peaks at $q=3$, this gives at most $\sqrt{12}\cdot9e^{-3}/6<0.259$.
+\end{proof}
+
+The numerical comparison concerns the specific product bound in FG. It does not establish optimality of the six-facet example. The supplementary proof in \emph{Geometric stability at small information deficits} uses finite slabs and a signed layer integral to verify the strict lower limit directly. The Lean proof in \texttt{KMGlobal} includes the comparison with every gauge.
+\begin{thebibliography}{9}
+\bibitem{I} I. Izmestiev, \emph{The Colin de Verdi\`ere number and graphs of polytopes}, \href{https://arxiv.org/abs/0704.0349}{arXiv:0704.0349}.
+\bibitem{SvH} Y. Shenfeld and R. van Handel, \emph{The extremals of Minkowski's quadratic inequality}, \href{https://arxiv.org/abs/1902.10029}{arXiv:1902.10029}.
+\end{thebibliography}
+\end{document}

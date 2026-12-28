@@ -1,0 +1,237 @@
+% Analytical addendum to FreeGeometry.tex. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Planar equality]{Equality in the planar free-peak asymptotic bound}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a criterion for a sequence to attain the planar sharp coefficient of the analytical supplement \emph{Free-peak stability of varentropy in dimension at least two}. The criterion uses the two normalized levels, their limiting first variation and the supporting lines near the origin. On each facet through the origin only the initial subsegments whose supporting lines remain anchored to first order can contribute the extra range in the dual inequality. This argument requires independent review and has not been formally verified.
+\end{abstract}
+\maketitle
+
+\section{Geometric data of a sequence}
+Throughout, FG denotes the supplement cited in the abstract. We use its notation, assumptions and results. Fix $n=2$ and $s>-1/2$. Let $f_j$ have positive deficits $\eg_j$ tending to zero, $\del_j=\sqrt{\eg_j}$. Normalize and pass to a subsequence as in FG, Lemmas 3.1 and 5.1. In particular $K$ has area one, $0\in K$, $H_j=H_j(v)$ converges to $K$, and
+\[
+ V(U,h_K)=0,\qquad E=-V(U,U)\in[0,1],\qquad
+ \frac{h_{H_j(t)}-h_{H_j}}{\del_j}\longrightarrow (1/t-1/v)U
+ \quad\text{on }\supp S_K.
+\]
+We use also the full locally uniform convergence stated in FG, Lemma 5.1. One consequence of nesting, proved before the radial calculation in FG, Lemma 6.1, is
+\begin{equation}\label{eq:support}
+ \liminf_j \big[h_{H_j}(\nu_j)/\del_j-U(\nu)/v\big]\ge0
+ \qquad(\nu_j\to\nu\in\supp S_K).
+\end{equation}
+
+Fix a zero facet $F$ of $K$, that is, a nontrivial edge through zero. Write $\nu$ for its outward normal. On each side of zero with positive length $L_i$, use an outward pointing unit tangent $e_i$ and coordinates $p=t e_i+y\nu$, $0<t<L_i$. In these coordinates let $q_j(t)$ be the upper height of $H_j$. It is concave on the projection interval, eventually defined on every compact subinterval of $(0,L_i)$ and tends to zero uniformly there. Indeed interior points displaced slightly inward are eventually in $H_j$, and the outer bound follows by Hausdorff convergence. Its supergradients tend to zero uniformly on smaller compact intervals. Write
+\[
+ d_j(m)=\max_{p\in H_j}p\cdot(\nu-m e_i),\qquad
+ Q_j(t)=q_j(t)/\del_j-U(\nu)/v .
+\]
+The index $i$ is suppressed locally. Choose a supporting slope $m_j(t)$ at each rational $t\in(0,L_i)$, so $d_j(m_j(t))=q_j(t)-tm_j(t)$. The corrected intercepts
+\[
+ D_j(t)=d_j(m_j(t))/\del_j-U(\nu)/v
+\]
+are nondecreasing in $t$. In fact for $a<b$, $m_j(a)\ge m_j(b)$ and
+\begin{equation}\label{eq:gap}
+ a[m_j(a)-m_j(b)]\le d_j(m_j(b))-d_j(m_j(a))
+ \le b[m_j(a)-m_j(b)].
+\end{equation}
+Extract simultaneous limits $D(t)\in[0,\infty]$ on the countable set of rational points, possible by \eqref{eq:support}. Define the anchored length and the fraction for the whole facet by
+\[
+ T_i=\sup\big(\{0\}\cup\{t\in(0,L_i)\cap\mathbb Q:D(t)=0\}\big),\qquad
+ \Gamma_F=\frac{\sum_i T_i}{\sum_i L_i}.
+\]
+For $t<T_i$ every supporting slope has corrected intercept tending to zero, locally uniformly, by sandwiching between rational points. For $t>T_i$ the intercepts are locally bounded below by a strictly positive constant for large $j$. Thus the threshold on this extraction is independent of the particular supporting slopes. On every compact subinterval of $(0,T_i)$,
+\begin{equation}\label{eq:linear}
+ Q_j(t)=a_j t+o(1)
+\end{equation}
+uniformly for some real $a_j$, possibly unbounded. Indeed $Q_j(t)/t$ has derivative equal almost everywhere to minus the corrected intercept divided by $t^2$. One may take $a_j=Q_j(t_0)/t_0$ for any fixed interior point $t_0$ of the anchored interval.
+
+Let $c_0$ be the unique maximizing scalar in FG, Proposition 1.3. In what follows evaluate $A,A_*,B$ at $c_0$ and put
+\[
+ d=B-A,\qquad R=(B-A_*)/d,\qquad x=(B-c_0)/d,\qquad
+ C=r d\min\{x,\sqrt{(1-x)(R-x)}\}.
+\]
+\begin{theorem}\label{th:criterion}
+On the extracted sequence,
+\[
+ \lim_j\F(f_j)/\del_j=C
+\]
+if and only if $E=1$ and there exists a compact planar convex set $P$, possibly a segment, with the following properties.
+\begin{enumerate}
+\item $S_P=\beta S_K$ with $0\le\beta\le1$ almost everywhere on positive normals $\{h_K>0\}$, and
+\[
+ 0\le \beta(\nu_F)\le 1+\Gamma_F(R-1)
+\]
+on each zero facet.
+\item $V(K,P)=x$ and $|P|=\max\{0,(1+R)x-R\}$.
+\item $U$ is a positive multiple of $h_P-xh_K$ modulo the linear functions $\nu\mapsto z\cdot\nu$.
+\end{enumerate}
+For the original sequence, the condition must hold on every such extraction. Equivalently every subsequence must have a further extraction satisfying it.
+\end{theorem}
+The area test is the equality condition in FG, Section 7. The extra requirement is the coefficient $\Gamma_F$ in the first test. No best approximating gauge or distance enters these tests.
+
+\section{A lower test using the anchored lengths}
+As in FG, write $\dd S$ for arclength on $\partial K$, $N$ for the normal, and $S_K$ for its pushforward.
+Suppose $\alpha$ is balanced and satisfies
+\begin{equation}\label{eq:alpha}
+ \begin{gathered}
+ \int \nu\alpha\dd S_K=0,\qquad \int h_K\alpha\dd S_K=2c_0,\\
+ A\le\alpha\le B\quad(h_K>0),\qquad
+ A-\Gamma_F(A-A_*)\le\alpha(\nu_F)\le B .
+ \end{gathered}
+\end{equation}
+We show that
+\begin{equation}\label{eq:lower}
+ \liminf_j\F(f_j)/\del_j\ge \frac r2\int U\alpha\dd S_K.
+\end{equation}
+
+Choose gauges within $\del_j^2$ of the infimum, passing to the lower limit. In the notation of FG, (3.2), their parameters can be written as
+\[
+ C'_j=C_j+\del_j\eta_j,\qquad z'_j=z_j+k_j\del_j w_j,\qquad F_j=k_j G_j
+\]
+with $\eta_j,w_j$ bounded and $|G_j\triangle H_j|=O(\del_j)$. Indeed the trial error is $O(\del_j)$ by FG, Theorem 1.1, and the comparison levels $z_j+k_j(t+C_j)H_j$ have the same order of integrated error by FG, (3.1). Choose a time on each of two separated compact intervals where the level differences from these comparison sets are $O(\del_j)$. Comparing the volume ratios to power $1/2$ as in FG, Lemma 4.2, gives $C'_j-C_j=O(\del_j)$. In coordinates translated by $z_j$ and divided by $k_j$, the two gauge levels are dilates about $\del_j w_j$, while the two reference sets are dilates about zero with ratios differing by $O(\del_j)$. The uniform interior ball and translation lower bound of that lemma give $w_j=O(1)$ and then the asserted symmetric difference. In particular $G_j\to K$ in Hausdorff distance.
+
+Pass to limits $\eta,w$ and a weak limit of signed measures
+\[
+ \sigma=\lim_j \del_j^{-1}(\ind_{G_j}-\ind_{H_j})\dd p
+                   +\frac{U(N)}v\dd S .
+\]
+The limit is supported on $\partial K$ by convex convergence. Its mass is $-2r\eta$ by the mass calculation in FG, Lemma 6.1, since $\int U\dd S_K=0$. For each fixed $t>0$ translate by $-z_j$ and divide by $k_j(t+C_j)$. In these coordinates the difference of input and gauge indicators times $t/\del_j$ converges weakly to
+\[
+ (U(N)-\eta h_K(N)-w\cdot N)\dd S-t\sigma.
+\]
+For the input relative to $H_j$ this is the radial first variation of FG, Lemma 6.1, integrated against continuous test functions. For the gauge, first vary $H_j$ by the translation and dilation, then push forward the difference of $G_j$ and $H_j$. The latter converges by bounded variation since the maps tend uniformly to the identity on a fixed containing ball. Hence lower semicontinuity and Fatou give
+\begin{equation}\label{eq:weak}
+ \liminf_j\F(f_j)/\del_j\ge
+ \frac r2 \E\big\|(U(N)-\eta h_K(N)-w\cdot N)\dd S-X\sigma\big\|_{\rm var}.
+\end{equation}
+
+On $(0,T_i)$, $\sigma$ has an integrable density $b_i(t)$ for which $b_i(t)/t$ is nonincreasing. Let $g_j(t)$ be the upper boundary height of $G_j$ in the coordinates of that side. Locally, the signed displacement is
+\[
+ g_j(t)/\del_j-Q_j(t)
+ =g_j(t)/\del_j-a_jt+o(1)
+\]
+by \eqref{eq:linear}. The expression on the left is locally bounded in $L^1$ by the symmetric difference estimate, using an inward strip shared by both bodies on every compact subinterval. The main term on the right is concave, hence locally uniformly precompact as in FG, Section 8. The limiting function represents $\sigma$ on the open subsegment by vertical integration. The ratio assertion follows by concavity from $g_j(0)\ge0$ since $0\in G_j$. Finiteness of variation gives integrability on the whole open subsegment.
+
+On each zero facet take the lower threshold test of FG, Section 8, with $\xi=t/T_i$ on each anchored subsegment, and the ordinary lower threshold for $X$ on its complement. The mean over the facet and $X$ is $A-\Gamma_F(A-A_*)$. Mix with the ordinary upper threshold to give mean $\alpha(\nu_F)$. On positive normals mix the two ordinary thresholds to give $\alpha$. On an arclength-null set supporting the singular part of $\sigma$, and at exceptional boundary points, take the constant $c_0$. The resulting test $\lambda$ satisfies
+\[
+ \int_{\partial K} r\E[X\lambda]\dd\sigma\le c_0\,\sigma(\partial K).
+\]
+Indeed equality holds pointwise off the anchored parts, and on each anchored part the monotone covariance argument of FG, Section 8, applies with $b_i(t)/t$. Testing \eqref{eq:weak} proves \eqref{eq:lower}. If the geometric conditions of Theorem~\ref{th:criterion} hold, take $\alpha=B-d\beta$. Then \eqref{eq:alpha} holds and the right side of \eqref{eq:lower} equals $rd\sqrt{x^2-|P|}=C$ by equality in mixed-area Cauchy--Schwarz. This proves sufficiency.
+
+
+\section{Admissible directions for a first-order improvement}
+Let $I$ be the infimum in FG, (6.2). In the same minimization with the same mass constraint enlarge the permitted slopes to form a new infimum $I^+$. On each zero facet use the convex cone generated by the following functions, with the value at a single point immaterial.
+\begin{enumerate}
+\item The constant $1$ and the functions $-(t-u)_+$ on any one side, zero on the other, for $0\le u<L_i$.
+\item For $0<T_i<L_i$, also the positive hinge $(t-T_i)_+$ on this side, zero on the other.
+\item For $T_i=0$, also minus the indicator of this side. If every side of the facet has $T_i=0$, include only the negative constant on the whole facet in this item.
+\end{enumerate}
+All sums in the cone are finite. The first item alone contains the original choices. We need the following implication, which does not require identifying the distance along nonextremal sequences.
+\begin{lemma}\label{lem:enlarge}
+If $\F(f_j)/\del_j\to C$, then $I^+=I=2C/r$.
+\end{lemma}
+\begin{proof}
+FG, Sections 6 and 7, already give $I=2C/r$. If $I^+<I$, fix a choice with cost at most $I-\kappa$ for some $\kappa>0$. We show that a small fixed fraction $\tau>0$ of this choice can be mixed with an arbitrarily good original choice to lower the actual limiting upper bound. The positive hinge and negative indicator may need approximation in short subintervals, with error $o(\tau)$ as their lengths decrease, uniformly in sufficiently small $\tau$. The order of choices will be specified below.
+
+Use the construction of FG, (6.3). The ordinary slopes and all contributions from item 1 are treated there directly. Indeed a negative hinge on one side extends to the concave Lipschitz function $-(p\cdot e_i-u)_+$ on the plane. As in FG one may approximate the ordinary part in $L^1$ by continuous data with nonnegative values at $p=0$ on zero normals. At each zero normal the prescribed facet function from item 1 is realized exactly, by an angular cutoff equal to one there. Write these continuous data for the mixture as $b_\zeta(p)$ for $\zeta\in\Sph^1$. They may be chosen after $\tau$. Their angular variation within any band shrinking to a zero normal is $o(1)$ uniformly on a fixed ball for each fixed choice. We explain how to add the remaining terms inside such bands.
+
+Choose disjoint shrinking bands about the zero normals, of angular half-width $\omega_j$ tending to zero with
+\[
+ \big(\del_j+d_{\rm H}(H_j,K)\big)/\omega_j\to0 ,
+\]
+where $d_{\rm H}$ is Hausdorff distance. Near the chosen $\nu$ use the nonunit normal $\nu-m e_i$. Thus the constraint in FG, (6.3), before the correction to include zero, is
+\begin{equation}\label{eq:line}
+ y\le d_j(m)+mt+\del_j\sqrt{1+m^2}\,[b_\zeta(p)-U(\zeta)/v],
+ \qquad \zeta=\frac{\nu-m e_i}{\sqrt{1+m^2}} .
+\end{equation}
+Here $t=p\cdot e_i$ is signed when we consider both sides at once. To selected constraints add $\tau\del_j$ times an affine function of $t$ described below, multiplied by the coefficient of the corresponding cone generator. Elsewhere use the original constraint. Apply the correction at zero in FG, (6.3), to the resulting inequalities. Every constraint still defines a convex set. On the selected groups the unperturbed corrected intercept $d_j(m)/\del_j-U(\nu)/v$ will be bounded below by a positive constant, so for small $\tau$ the correction at zero is unnecessary there. All other constraints retain the original correction, which is $o(\del_j)$ along normals tending to $\supp S_K$ by \eqref{eq:support} and nonnegativity of $b_\zeta(0)$ at zero normals.
+
+Here and below, at a fixed interior point of the facet, constraints outside its shrinking band are irrelevant at distance $O(\del_j)$ from the nearby boundary of $H_j$. To see this, take a short subsegment about the point on the limiting facet. Its support exceeds the value at the point by at least a constant times the angular distance from $\nu$ for nearby normals. For more distant normals the gap is uniformly positive by regularity. The same estimate holds at nearby tangential coordinates on a smaller subsegment. The upper graph there differs from zero by $O(d_{\rm H}(H_j,K))$ using inner and outer homothetic bounds about an interior ball. The band choice absorbs this error and the $O(\del_j)$ perturbations. The supporting slopes at fixed interior tangential coordinates are likewise $O(d_{\rm H}(H_j,K))$, by interior difference quotients.
+
+\smallskip
+\noindent\emph{Interior break, $0<T_i<L_i$.}
+Choose rational points $0<a<T_i<b<L_i$ very close to $T_i$. Abbreviate $m_a=m_j(a), m_b=m_j(b)$. By \eqref{eq:gap}, $m_a-m_b\ge c_1\del_j$ for some $c_1>0$ for large $j$. Set $m_*=(m_a+m_b)/2$. To the constraints $m\le m_*$ in the band add the affine function $t-T_i$ in the above units. On this group
+\[
+ d_j(m)\ge d_j(m_a)+(m_a-m)a
+ \ge d_j(m_a)+c_1 a\del_j/2,
+\]
+giving the asserted positive intercept margin. For $t<a$ the lines of this group exceed the line at $m_a$ by at least $c_1\del_j(a-t)/2$. For $t>b$ the lines of the complementary group exceed the line at $m_b$ by at least $c_1\del_j(t-b)/2$. These inequalities follow by evaluation at $a$ and $b$ respectively. Fix a short buffer length $\epsilon>0$ with $a-\epsilon>0$ and $b+\epsilon<L_i$. For sufficiently small $\tau$, this perturbation therefore has effect zero for $t<a-\epsilon$ and the desired full effect for $t>b+\epsilon$, to first order. The error on the intervening interval is bounded by a constant times $\tau$ in first-order units.
+
+\smallskip
+\noindent\emph{Break at zero on just one of two sides.}
+Here $T_i=0$ and the other side has positive anchored length. Choose a small rational $b>0$ on side $i$ and a fixed $c_2>0$ such that $D_j(b)\ge c_2$ eventually. Use the group
+\[
+ m\le m_*:=m_j(b)+c_2\del_j/(2b)
+\]
+and add the constant $-1$ in the prescribed units. Its corrected intercept is at least $c_2/2$ by evaluating at $b$. For $t>b$ every supporting line of $H_j$ there has slope at most $m_j(b)$, so this negative shift takes full effect. On the other side at $t<0$, the group has slack at least $(c_2/2-o(1))\del_j$ relative to any line at a fixed anchored point of that side. Indeed the latter has corrected intercept $o(1)$ and larger slope, the latter fact following by evaluation at $b$. Thus the shift has no effect there. Only the interval $(0,b)$ incurs a possible first-order error bounded by a constant times $\tau$.
+
+\smallskip
+\noindent\emph{No anchored side.}
+Choose small positive rational points $b_i$ on all nonempty sides and a common $c_2>0$ as above. Use all lines in the band whose corrected intercept is at least $c_2/2$ and add the constant $-1$. All active lines past $b_i$ on either side are included by \eqref{eq:gap}. The negative shift takes full effect there, and only the short initial intervals have a possible error.
+
+\smallskip
+We detail why the preceding constraint comparisons yield the claimed first variations when the changes are combined. If more than one comparison applies, use the sum of all prescribed modifications. There are finitely many. On each selected group the positive margin ensures feasibility at zero for small $\tau$ even with the total modification. Each strict slack estimate above remains valid after all the modifications if their total size in units of $\del_j$ is sufficiently small. In comparing any two normals inside the band, the difference between the two continuous correction terms in \eqref{eq:line} in these units is $o(1)$, independent of whether their common limit is large. This justifies choosing $\tau$ before the original near-minimizer. For a negative constant shift, an active old constraint in the selected group gives the full decrease, since no constraint is decreased by more than this amount from that generator. If an opposite side has a positive hinge as well, its selected group has strict slack on the side of this negative shift, by the interior-break comparison. On the opposite side the negative shift itself has strict slack. If both sides have positive hinges, each has strict slack on the other side.
+
+More explicitly, for any tangential coordinates tending to a fixed interior coordinate outside the short intervals, the upper height of the new body equals the old upper height plus $\del_j$ times
+\[
+ b_\nu(p)-U(\nu)/v+\tau\,w_F(p)+o(1),
+\]
+where $w_F$ is the sum, with its fixed coefficients, from items 2 and 3. For the upper estimate test an active old line, using the slack comparisons to determine its group. For the lower estimate every old line is at least the old height, and lines in an incorrect group with a smaller modification have the strict slack just proved. The same bounds with an additional $O(\tau)$ error hold on the short intervals. In this argument the inequalities need only be tested within $O(\del_j)$ of the old boundary, where $p$ in the continuous data can be replaced by the limiting boundary point with $o(1)$ error. Indeed all modifications are bounded on a common ball, and the inner and outer homothetic bounds of FG, Lemma 6.1, still apply. These pointwise bounds use infima of inequalities and do not require continuity of the group indicators in the normal. The old graph has slopes $o(1)$ locally, so passing from vertical displacement to radial displacement divides the limiting coefficient by the normal component of the ray, just as in FG, Lemma 6.1. Away from the zero facets at regular points the new shrinking bands have no effect by uniqueness of the normal.
+
+For clarity, let $\ell$ be the total length of the exceptional intervals on the zero facets. Apply radial integration and the layer argument of FG, Lemma 6.1, to these bounds. The error in the first-order area coefficient is at most $C_1\tau\ell$, and that in the integrated first-order cost at most $C_2\tau\ell$, with constants depending on the fixed extra generators and on $K,s$. Indeed on the exceptional intervals the change in the integrand of the cost is at most $O(\tau)\E X$ per unit length. The same conclusion follows by dominated convergence for the positive part above the claimed pointwise upper bound. For each fixed choice the uniform $O(\del_j)$ radial bounds and tail estimates of that lemma apply, since all extra corrections are bounded and uniformly Lipschitz in the spatial point. Use the peak parameter given by the mass constraint for the desired slopes. The possible first-order mass error is then also $O(\tau\ell)$, removable by a homothety as there. Continuous approximation of the other data and the corresponding mass adjustment may introduce arbitrarily small additional errors.
+
+Choose the short intervals so that the total cost error including normalization, in the units of $I$, is at most $\tau\kappa/4$. Then fix $\tau\in(0,1)$ small enough for all positive margins and gap tests. Choose an original admissible fit with cost at most $I+\tau\kappa/8$, and take the continuous approximation errors in the mixture below $\tau\kappa/8$. By convexity its realized upper bound is strictly below $r I/2=C$. This contradiction proves the lemma.
+\end{proof}
+
+
+\section{Polar conditions and necessity}
+Suppose $\F(f_j)/\del_j\to C$. By Lemma~\ref{lem:enlarge} the enlarged distance equals $2C/r$. Apply the same separation argument as in FG, Section 7, to the enlarged cone. Since the distance is positive, separating the open ball of this radius centered at $U(N)$ from the cone gives a dual witness attaining the distance. Keep the notation $\lambda,\alpha,c$ of that section. The witness is also feasible for the original class. Thus equality holds throughout the final mixed-area bound of FG, Section 7. In particular $E=1$, $c=c_0$ by uniqueness, and the planar body $P$ defined by $S_P=((B-\alpha)/d)S_K$ satisfies the area, mixed-area and proportionality conditions of Theorem~\ref{th:criterion}. Its density lies in $[0,1]$ at positive normals. It remains to improve the bound at each zero facet.
+
+Write $D_i(t)=c_0-r\E[X\lambda(t,X)]$ on a side of such a facet. Testing a slope $b$ in the enlarged cone means $\int bD\dd S\ge0$, by eliminating the peak parameter in the mass constraint. Thus for
+\[
+ J_i(u)=\int_u^{L_i} (t-u)D_i(t)\dd t
+\]
+the value is nonpositive at every $u\in[0,L_i]$ by the negative hinges. If $0<T_i<L_i$, the positive hinge forces $J_i(T_i)=0$. Since $D_i$ is bounded, $J_i$ is continuously differentiable in the interior and
+\[
+ 0=J_i'(T_i)=-\int_{T_i}^{L_i} D_i(t)\dd t.
+\]
+Hence $\int_{T_i}^{L_i}tD_i(t)\dd t=0$ as well. In particular the average of $\E\lambda$ over this terminal interval is at least $A$ by the ordinary threshold comparison. On each initial interval of positive length,
+\[
+ \int_0^{T_i} tD_i(t)\dd t\le0
+\]
+by $J_i(0)\le0$ and the terminal identity, also when $T_i$ is the full side length. By the threshold comparison for $2(t/T_i)X$, the average of $\E\lambda$ there is at least $A_*$. For an unanchored side the negative indicator directly gives $\int D_i\le0$, hence average at least $A$. If no side is anchored, the negative constant gives the same conclusion averaged over the whole facet. These comparisons with inequalities instead of equality use monotonicity of the lower threshold function.
+
+The upper bound $\alpha(\nu_F)\le B$ is unchanged, by testing the positive constant on the whole facet. Combining the lower bounds gives precisely \eqref{eq:alpha}, or $\beta(\nu_F)\le1+\Gamma_F(R-1)$ for $\beta=(B-\alpha)/d$. This proves necessity and completes the criterion. The assertions for an unextracted sequence follow from subsequential compactness and the universal upper bound.
+
+\begin{remark}
+For sequences with $\eg_j\le\varepsilon_j\downarrow0$ the ratio $\F(f_j)/\sqrt{\varepsilon_j}$ tends to $C$ exactly when $\eg_j/\varepsilon_j\to1$ and the same criterion holds after discarding any finite initial segment of zero deficits. This follows by factoring the ratio and using $C>0$. The criterion concerns asymptotic equality. It neither assumes nor implies that a positive-deficit maximum is attained.
+\end{remark}
+\end{document}
+

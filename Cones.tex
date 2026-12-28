@@ -1,0 +1,492 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=256mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\newcommand{\vol}[1]{\lvert #1\rvert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pstar}{p^\star}
+\newcommand{\RF}{\mathcal R}
+\newcommand{\vp}{V_{\partial}}
+\newcommand{\vo}{V_{\rm o}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\title[Multiple contact facets]{A simultaneous boundary lower bound for free peaks\\
+at arbitrary points of a polytope}
+\date{}
+\begin{document}
+\begin{abstract}
+A marked point can belong to several facets at once. We prove
+a first-order lower bound against every free-peak comparison density
+by testing all these facets simultaneously. Coning the test prisms
+to the marked point preserves their full limiting weights. The resulting
+finite optimization has an attained dual and a unique maximizing test
+at positive value. We characterize all optimal fits and all optimizing
+sequences. A strict improvement over the ordinary facet benchmark
+survives the infimum over comparison densities whenever every ordinary
+optimal fit has a negative contact residual. We give the resulting
+bound for the unrestricted lower limit and specify the unresolved
+upper-bound problem.
+\end{abstract}
+\maketitle
+
+\section{A bound at arbitrary boundary strata}
+
+Let $n\ge2$, $1+ns>0$. Use the admissible laws and the comparison
+class of Articles 3 and 18. Thus $\F(f)$ is the infimum of
+$\TV(f,G)=\tfrac12\|f-G\|_1$ over admissible densities $G$ with
+extremal centered mean, with both peak location and peak height free.
+Write $M_f=\sup f$ and set
+\[
+ T_y=\int_0^y e^{-sz}\dd z,\qquad w(y)=e^{-y}T_y^n,\qquad
+ J=\int_0^\infty w(y)\dd y,\qquad I=(-1,1).
+\]
+Fix a full-dimensional compact polytope $K_0$, a mark $p\in K_0$,
+and an arbitrary convex body $P$ with nonempty interior. Put
+$K=K_0-p$ and $v=\vol K$. Consider any realization in the sense
+of \tool{BAV.Realizes}, with levels
+\begin{equation}\label{levels}
+ \{f_d\ge M_{f_d}e^{-y}\}=T_yK+dP\quad (d>0,\ y\ge0).
+\end{equation}
+Such densities exist by \tool{BAV.realizes}. No condition on the
+position of $P$ is imposed.
+
+Use an irredundant presentation $K=\bigcap_{i\in\cI}\{\ell_i\le h_i\}$
+with nonzero linear forms, and let $F_i=K\cap\{\ell_i=h_i\}$.
+Here $h_i\ge0$ and the contact set is $D=\{i:h_i=0\}$.
+For $\ell_i(u_i)=1$ put
+\[
+ m_i=\vol{F_i+[0,1]u_i},\qquad g_i=\max_{q\in P}\ell_i(q),\qquad
+ R_i=R_i(\beta,x)=g_i-\ell_i(x)-\beta h_i .
+\]
+The weights are positive and independent of $u_i$. Indeed, in
+coordinates $e_i=(\ell_i,L_i)$ with volume multiplier $z_i>0$,
+the sections parallel to the base of this prism are translates of
+$L_iF_i$. Thus $m_i=\vol{L_iF_i}_{n-1}/z_i$. In particular the
+forms need no unit normalization. The existence, positivity and
+independence statements are \tool{BCW.facets\_exist},
+\tool{BCU.positive}, \tool{BCU.weight} and \tool{BCU.unique}.
+
+
+For $c\in I$ define $b_c,b_c^\star$ by
+\[
+ \int_0^{b_c}w(y)\dd y=J(1+c)/2,\qquad
+ \int_0^{b_c^\star}w(y)\dd y+w(b_c^\star)=J(1+c)/2 .
+\]
+We use the prices of Article 18,
+\[
+ p_c=p_c(n,s)=\frac{2w(b_c)}{nJ},\qquad
+ \Pstar_c=\frac{n-1}{n}(1+s)p_c\big(n-1,s/(1+s)\big).
+\]
+Write $r_\pm=\max(\pm r,0)$ and $N_i(c)=\Pstar_c$ for $i\in D$,
+$N_i(c)=p_c$ otherwise. The charged and ordinary costs are
+\begin{align}
+ \B_c(\beta,x)&=\sum_i m_i\{p_{-c}(R_i)_++N_i(c)(R_i)_-\},\label{bill}\\
+ \A_c(\beta,x)&=\sum_i m_i\{p_{-c}(R_i)_++p_c(R_i)_-\}.\notag
+\end{align}
+Let $\vp=\inf_{\beta,x}\sup_{c\in I}\B_c(\beta,x)$
+and define $\vo$ analogously using $\A$.
+The fits range over $\R\times\R^n$. All outer infima here are
+attained, as proved in Section~\ref{opt}. We call a fit ordinary
+optimal if $\A_c(\beta,x)\le\vo$ for every $c\in I$.
+
+\begin{theorem}\label{main}
+For the family \eqref{levels},
+\begin{equation}\label{lower}
+ \liminf_{d\downarrow0}\frac{\F(f_d)}{d}\ \ge\ \frac{\vp}{2v}.
+\end{equation}
+The strict inequality $\vp>\vo$ holds exactly when every ordinary
+optimal fit satisfies $\ell_i(x)>g_i$ on at least one contact facet.
+Under this condition there is $\eps>0$, independent of the
+realization, such that for each realization and all sufficiently
+small $d>0$,
+\[
+          \F(f_d)\ge(\vo/(2v)+\eps)d.
+\]
+If $Q=Q(K_0,K_0,P)>0$ denotes the variance-deficit coefficient
+of Article 18, the unrestricted free-peak modulus satisfies
+\begin{equation}\label{bound}
+ \liminf_{\delta\downarrow0}
+       \frac{\M_{n,s}(\delta)}{\sqrt{\delta}}\ \ge\
+       \frac{\vp}{2v\sqrt Q}.
+\end{equation}
+\end{theorem}
+
+The Lean statements are \tool{BCW.distance}, \tool{BCQ.premium},
+\tool{BCW.survival} and \tool{BCW.global}. For \eqref{lower} the
+formal statement gives the eventual lower bound for every strictly
+smaller coefficient. The strict criterion characterizes the difference
+between the two facet values. A zero difference does not imply a
+matching upper bound for the distance in \eqref{lower}.
+
+\section{How to test all contact facets}
+
+\subsection{Extraction before choosing the test}
+Consider $d_j>0$ tending to zero and comparison laws $G_j$ such that
+$\limsup_j\TV(f_{d_j},G_j)/d_j\le C<\infty$.
+As in Article 18 we may extract one subsequence, bodies $W_j$
+containing zero, and parameters $\beta_j\to\beta$, $x_j\to x$
+such that for each fixed $y>0$ eventually
+\begin{equation}\label{slice}
+ \{G_j\ge M_{f_{d_j}} e^{-y}\}
+ =d_j x_j+(T_y+d_j\beta_j)W_j .
+\end{equation}
+
+For clarity, the step in that extraction which used $0\in P$ can be
+replaced as follows. For $u>0$ fixed and $P'=\conv(P\cup\{0\})$,
+$uK+dP'$ contains both $uK$ and $uK+dP$. The latter contains a
+translate of $uK$. The symmetric difference is therefore bounded by
+$2(\vol{uK+dP'}-\vol{uK})=O_u(d)$ by the volume polynomial.
+The two-height argument of Article 18 now applies. It selects
+two distinct heights with bounded normalized slice errors, uses
+their volume ratio to control the change of scale, and then bounds
+the translation by slicing through an interior ball of $K$.
+See \tool{BCP.size}, \tool{BCP.pair}, \tool{BCP.extract}.
+For a limsup bound one first extracts using $C+1$ and subsequently
+uses every cap $C'>C$ on that same subsequence.
+
+\subsection{Cones with disjoint interiors}
+Choose $a$ strictly inside $K$ and $q_i$ in the relative interior of
+each facet. Define the open sets
+\[
+ U_i=\left\{z:\ \frac{h_i-\ell_i(z)}{h_i-\ell_i(a)}
+ <\frac{h_j-\ell_j(z)}{h_j-\ell_j(a)},\
+ \ell_j(z)<h_j\quad\text{for every }j\ne i\right\}.
+\]
+They are disjoint. For $i\in D$ the origin satisfies all the weak
+inequalities defining $U_i$, hence $\lambda U_i\subset U_i$
+for $0<\lambda\le1$. Fix $0<\theta<1$. The contracted face
+$q_i+\theta(F_i-q_i)$ lies in $U_i$. Thicken it in direction
+$e_i^{-1}(1,0)$ by a small symmetric interval to get a compact
+prism $A_i\subset U_i$. Its projected area divided by $z_i$
+is $\theta^{n-1}m_i$.
+
+Use $V_i=A_i$ for $i\notin D$, and
+$V_i=\conv(A_i\cup\{0\})$ for $i\in D$.
+Every nonzero point of $V_i$ belongs to $U_i$. Thus any overlaps
+are confined to a single null point. On a contact window,
+$z\in K$ is equivalent to $\ell_i(z)\le0$, including at zero,
+and this equivalence persists under positive contractions.
+The projected weight $\mu_i=\vol{L_i V_i}_{n-1}/z_i$ is at
+least $\theta^{n-1}m_i$. These properties are proved in
+\tool{BCF.exhaust}, \tool{BCF.zone\_contract},
+\tool{BCW.separate}, \tool{BCW.radial}, \tool{BCH.shadow\_bound}.
+
+\subsection{The tip estimate}
+Fix $y>0$, write $u=T_y$, $r_j=u+d_j\beta_j$, and put
+$X_j=\{z:r_j z+d_j x_j\in uK+d_jP\}$.
+For a contact facet suppress the index and take $q\in P$
+with $\ell(q)=g$. The support inequality gives the necessary
+condition $\ell(z)\le d_j(g-\ell(x_j))/r_j$ for $z\in X_j$,
+once $r_j>0$. We claim that for some $L>0$ it is also sufficient
+on $V\setminus (Ld_j)V$, eventually in $j$.
+
+Indeed $A$ has a closed $\rho$-neighborhood in the region
+$\{z:\ell(z)\le0\Rightarrow z\in K\}$. Write $z=t v'$
+with $v'\in A$, $0\le t\le1$. Outside the exceptional set,
+$t>Ld_j$. The point
+\[
+     \frac{r_j}{u}v' +\frac{d_j}{ut}(x_j-q)
+\]
+
+is at distance at most
+$\abs{r_j/u-1}\sup_{A}\|v'\|+\|x_j-q\|/(uL)$
+from $v'$. Choose $L$ large, then $j$ large. The distance
+is below $\rho$, and the necessary condition makes its first
+coordinate nonpositive. Multiplication by $t$ keeps it in $K$
+since $0\in K$. Adding back $d_j q$ proves sufficiency.
+The error in any signed volume tested inside $V$, divided by $d_j$,
+is bounded by $L^n\vol V d_j^{n-1}\to0$.
+This argument is pointwise in height. No uniform choice of $L$
+near $u=0$ is required. See \tool{BCW.away}, \tool{BCW.near},
+\tool{BCW.mass\_diff} and \tool{BCW.vanishes}.
+
+\subsection{Derivative without a regularity assumption}
+Let $S=L_iV_i$ on a contact facet. The section at first
+coordinate zero is exactly $S$, since the base prism can be
+projected onto its central section inside itself, and this
+projection commutes with contraction about zero.
+Some transverse segment $[-a_0,a_0]\times\{w_0\}$ lies in
+$e_i V_i$, with $a_0>0$. For $|b|\le a_0$ all sections between
+zero and $b$ lie in $S$ and contain
+$(1-|b|/a_0)S+(|b|/a_0)w_0$ by convexity.
+The difference quotient at zero of the volume cut by
+$\ell_i\le b$ lies between $(1-|b|/a_0)^{n-1}\mu_i$ and
+$\mu_i$ for either sign of $b\ne0$. Scaling the window by
+$\alpha>0$ multiplies this derivative by $\alpha^{n-1}$.
+
+In consequence, for each $0<\alpha\le1$,
+\begin{equation}\label{signed}
+ \frac{\vol{\alpha V_i\cap X_j}-\vol{\alpha V_i\cap K}}{d_j}
+ \longrightarrow \alpha^{n-1}\mu_i R_i/u\qquad(i\in D).
+\end{equation}
+This includes arbitrarily many zero displacements, by extending
+the difference quotient at zero by the derivative. At ordinary
+facets the same formula with $\alpha=1$ follows by translating
+the prism to its center $q_i$, which adds $\beta_j q_i$ to the
+scaled displacement. The formal proof uses \tool{BCH.squeeze},
+\tool{BCH.patch\_scaled}, \tool{BCW.route}, \tool{BCW.transfer},
+\tool{BCW.projected} and \tool{BBW.projected}.
+
+\subsection{Summation over every height}
+For $c\in I$, the cost
+$\mathcal D_c(A,B)=\vol{A\triangle B}+c(\vol A-\vol B)$
+is nonnegative. The full level integral against $e^{-y}\dd y$,
+in the original space with threshold $M_{f_{d_j}}e^{-y}$ and
+$y\in\R$, is $2\TV(f_{d_j},G_j)/M_{f_{d_j}}$.
+The linear charge cancels by normalization. The sum of the local
+costs at any fixed $y>0$, for all sufficiently large $j$, is bounded
+by the full cost after including the Jacobian $r_j^n$.
+The possible common origin has zero measure. The full nonnegative
+integrand permits Fatou's lemma even at heights where the comparison
+level has not yet entered the form \eqref{slice}.
+
+Write $R=\mu_i R_i$. The normalized signed comparison volumes
+$(\vol{V_i\cap W_j}-\vol{V_i\cap K})/d_j$ may be assumed to converge
+to finite limits $M_i$ along a further common subsequence.
+
+Indeed an escaping absolute value would force divergence by
+\eqref{signed}, Fatou and $\mathcal D_c(A,B)\ge
+(1-|c|)\abs{\vol A-\vol B}$. For $i\notin D$ or $R\ge0$
+the integrated limiting minorant is
+\[
+ \int_0^\infty w(y)\{\abs{R/T_y-M_i}+c(R/T_y-M_i)\}\dd y
+ \ge J\{p_{-c}R_++p_cR_-\}
+\]
+by the quantile formula of Article 18.
+For $i\in D$ and $R<0$, take $\alpha=\min(1,T_{b_c^\star}/T_y)$.
+Test with sign $-1$ inside $\alpha V_i$ and $+1$ in the rest.
+Use $\alpha(V_i\cap W_j)\subset\alpha V_i\cap W_j$ and equality
+of the analogous sets for $K$. By \eqref{signed} this gives
+\[
+ w(y)\left[(2\alpha^n-1-c)M_i-
+ (2\alpha^{n-1}-1-c)R/T_y\right].
+\]
+The coefficient of $M_i$ integrates to zero and the remaining
+integral is $-JR\Pstar_c$ by the starred quantile identity.
+Since $M_{f_{d_j}}\to(vJ)^{-1}$ we conclude
+$\theta^{n-1}\B_c(\beta,x)\le 2Cv$.
+The pair $(\beta,x)$ was extracted before $c,\theta$ were chosen.
+Letting $\theta\uparrow1$ gives the common bound for all $c$.
+This is the content of \tool{BCD.actual}, \tool{BCW.patches}
+and \tool{BCW.full}.
+
+Taking comparisons arbitrarily close to the infimum now proves
+\eqref{lower}, since a sequence strictly below its claimed
+coefficient would yield a fit of cost strictly below $\vp$.
+For \eqref{bound}, the deficit of a realization has expansion
+$Qd^2+o(d^2)$ and is continuous down to zero. One can choose
+$d=d(\delta)\to0$ with deficit exactly $\delta$ and
+$d/\sqrt\delta\to1/\sqrt Q$ by the intermediate value theorem.
+No monotonicity is required. This is \tool{BCG.recover\_at}.
+Finally, \tool{BCW.cluster} proves that if the limsup of the
+actual comparison costs divided by $d_j$ is at most $\vp/(2v)$,
+one can extract \eqref{slice} with an optimal limiting pair.
+This is a necessary condition for saturation of the lower bound.
+
+\section{The exact finite optimization}\label{opt}
+For this section one may take arbitrary finite data
+$(\ell_i,h_i,g_i,m_i)$, $m_i\ge0$, without a geometric
+realization. Call $(c,a)$ a certificate when $c\in I$ and
+\begin{equation}\label{dualset}
+ -N_i(c)\le a_i\le p_{-c},\qquad
+ \sum_i m_i a_i\ell_i=0,\qquad \sum_i m_i a_i h_i=0 .
+\end{equation}
+
+\begin{theorem}\label{optthm}
+The two orders of optimization give the same value,
+\[
+ \vp=\min_{\beta,x}\sup_{c\in I}\B_c(\beta,x)
+    =\max_{c\in I}\min_{\beta,x}\B_c(\beta,x)
+    =\max_{(c,a)\ \text{in }\eqref{dualset}}\sum_i m_i a_i g_i .
+\]
+The ordinary cost also has an attained minimax and maximin of
+equal value. If $\vp>0$ the maximizing $c$ in the dual is unique.
+One has $\vp=0$ precisely when some fit cancels every positive-weight
+residual.
+\end{theorem}
+
+
+\begin{proof}
+Use the weighted residual vector $y=(m_iR_i)_i$. Its range is
+a closed affine space $A$. On this space the cost becomes
+$F_c(y)=\sum_i\{p_{-c}(y_i)_++N_i(c)(y_i)_-\}$.
+The price functions are continuous and strictly concave on $I$,
+positive there, and vanish in the limit at both endpoints
+(\tool{BCY.price\_mid}, \tool{BCY.negative\_mid},
+\tool{BCE.endpoints}). Strict concavity also follows from
+the strict supporting lines in \tool{YH.price\_support\_lt}
+and \tool{IDE.star\_support\_lt}. Thus $F$ is continuous,
+convex in $y$ and concave in $c$. The sublevels
+$L_c(B)=\{y\in A:F_c(y)\le B\}$ are compact convex sets, since
+each coordinate lies in $[-B/N_i(c),B/p_{-c}]$ for $B\ge0$.
+The minimum $d(c)$ exists. As an infimum of continuous functions,
+$d$ is upper semicontinuous. It lies between zero and the cost of
+any fixed fit, so its maximum $B$ is attained in $I$, also when
+$d$ is identically zero. See \tool{BCQ.compact},
+\tool{BCS.attained} and \tool{BCE.maximum}.
+
+For completeness we give the intersection argument behind
+\tool{BCM.minimax\_concave}. Write $L_c=L_c(B)$.
+If a finite intersection were empty, take a smallest such family
+and select two of its parameters $a<b$. Let $S$ be the intersection
+of the remaining sets within $A$, possibly $A$ itself.
+For every $c\in[a,b]$, $S\cap L_c$ is nonempty by minimality,
+and lies in $L_a\cup L_b$ by concavity.
+It is connected and hence meets exactly one of the two disjoint
+compact sets $S\cap L_a,S\cap L_b$. The parameters meeting each
+side form closed subsets of $[a,b]$ by compactness and continuity.
+Both are nonempty, contradicting connectedness of $[a,b]$.
+The finite intersection property within any one compact sublevel
+gives a common fit. This proves the interchange for both costs.
+See \tool{BCQ.swap}, \tool{BCQ.ordinary} and \tool{BCQ.marked}.
+
+For fixed $c$ and $d(c)>0$, separate $A$ from the open convex
+set $\{F_c<d(c)\}$. Since the latter contains zero, the separating
+linear functional can be normalized to have infimum at least
+$d(c)$ on $A$ and to be dominated by $F_c$ everywhere, by positive
+homogeneity. It annihilates the directions of $A$, and testing the
+coordinate vectors with both signs gives exactly \eqref{dualset}.
+For $d(c)=0$ use $a=0$. Conversely each certificate minorizes the
+cost at every fit. This proves the dual formula
+(\tool{BCL.support}, \tool{BCL.dual}, \tool{BCQ.dual}).
+Applied to \eqref{bound}, each single certificate gives a lower
+bound with $\sum_i m_i a_i g_i$ in place of $\vp$
+(\tool{BCW.certificate}).
+
+At any minimizing fit every dual maximizing parameter must give
+the value $\vp$. For $\vp>0$ some weighted residual is nonzero,
+so the cost at this fit is strictly concave in $c$. This gives
+uniqueness (\tool{BCQ.unique}). For $\vp=0$ use positivity of
+both prices at $c=0$, as in \tool{BCV.zero}.
+\end{proof}
+
+\section{Strictness, equality and optimizing sequences}
+Define $M(\beta,x)=\sum_{i\in D}m_i(R_i)_-$.
+The exact identity
+\[
+ \B_c-\A_c=(\Pstar_c-p_c)M
+\]
+
+has positive multiplier on $I$ by \tool{IDE.premium}.
+If $\vp=\vo$, take a minimizing marked fit and an ordinary
+maximin parameter $c_0$. At this fit
+$\vo\le\A_{c_0}\le\B_{c_0}\le\vp$, so $M=0$ and the fit
+is ordinary optimal. Conversely an ordinary optimal fit with
+$M=0$ witnesses $\vp=\vo$. Thus strictness is equivalent to
+$M>0$ at every ordinary optimal fit. For geometric data the
+weights are positive and $R_i=g_i-\ell_i(x)$ on $D$.
+This proves the criterion in Theorem~\ref{main}. Choosing
+$0<\eps<(\vp-\vo)/(2v)$ proves its strict distance claim.
+
+In fact strictness is equivalent to the existence of $\tau>0$ such
+that every fit with $\sup_c\A_c\le\vo+\tau$ satisfies $M\ge\tau$.
+For the forward implication take any maximizing parameter $c_*$ for
+the marked maximin. At these fits
+$\vp\le\B_{c_*}\le\vo+\tau+(\Pstar_{c_*}-p_{c_*})M$,
+so a sufficiently small $\tau$ works. The converse follows from
+attainment. See \tool{BCS.exact\_difference}, \tool{BCQ.equal},
+\tool{BCQ.test} and \tool{BCV.robust}.
+
+\subsection{A complete test for optimal fits}
+Fix any maximizing certificate $(c,a)$ and put
+$U=p_{-c}$, $L_i=-N_i(c)$. Let $S_c(R)$ be the scalar derivative
+of \eqref{bill} at fixed residuals. More explicitly, set
+$q=(1+ns)/n$, $A_c=1/T_{b_c}$,
+$A^\star_c=\frac{n-1}{n}(1+s)A_c(n-1,s/(1+s))$ and
+$A_{ic}=A_c^\star$ on $D$, $A_c$ elsewhere. Then
+\[
+ S_c(R)=\sum_i m_i\{(q-A_{-c})(R_i)_+
+                         +(A_{ic}-q)(R_i)_-\}.
+\]
+The derivative follows from the supporting lines at nearby parameters
+and continuity of their slopes (\tool{BCJ.derivative}).
+The balance equations give an exact nonnegative remainder
+\begin{equation}\label{rema}
+ \B_c-\vp=\sum_i m_i\{(U-a_i)(R_i)_++(a_i-L_i)(R_i)_-\}.
+\end{equation}
+Consequently a fit is optimal precisely when $S_c(R)=0$ and, for
+each $i$ of positive weight,
+\[
+ R_i>0\ \Longrightarrow\ a_i=U,\qquad
+ R_i<0\ \Longrightarrow\ a_i=L_i .
+\]
+Indeed \eqref{rema} gives equality at $c$ exactly under the sign
+conditions. Stationarity is equivalent to maximality there by
+concavity and $c\in I$. See \tool{BCR.decomposition},
+\tool{BCJ.stationary} and \tool{BCQ.classify}.
+
+\begin{theorem}\label{sequence}
+A sequence of fits with residuals $R^j$ satisfies
+$\sup_{t\in I}\B_t(\beta_j,x_j)\to\vp$ if and only if
+$S_c(R^j)\to0$ and for every $i$ of positive weight,
+\[
+ a_i<U\ \Longrightarrow\ (R_i^j)_+\to0,\qquad
+ a_i>L_i\ \Longrightarrow\ (R_i^j)_-\to0 .
+\]
+No convergence or boundedness of the fit parameters is assumed.
+\end{theorem}
+
+
+\begin{proof}
+At $c$, convergence of the cost to $\vp$ is equivalent to the
+one-sided conditions by \eqref{rema}. It implies boundedness of
+the weighted residuals by positivity of both prices. For optimizing
+fits every cluster point of these vectors maximizes the test at
+$c$, in the sense that its cost at any $t$ is at most its cost at
+$c$. Its scalar derivative there vanishes. By continuity in the
+weighted residual vector the entire derivative sequence tends to
+zero. Conversely the supporting line gives
+$\B_t\le\B_c+2|S_c(R^j)|$ for all $t\in I$, proving sufficiency.
+The Lean version \tool{BCQ.asymptotic} uses eventual uniform
+upper bounds $\vp+\eps$ for all $\eps>0$, with the opposite
+inequality automatic from the certificate. See also
+\tool{BCR.asymptotic} and \tool{BCK.slope\_iff}.
+\end{proof}
+
+\section{Scope of the result}
+Theorem~\ref{sequence} classifies fits in the finite optimization.
+For actual densities \tool{BCW.cluster} supplies a necessary
+subsequential condition. Sufficiency would require constructing
+convex comparison bodies realizing the simultaneous first variations
+and the height normalization without extra error. The construction
+for truncated cubes in Article 18 handles a special family.
+Even a matching construction for every fixed polytope would still
+leave the uniform reduction of arbitrary near-extremal inputs to
+recovery data, with control of the variance energy. The unrestricted
+global limit, its sharp coefficient and the full shape classification
+in dimensions at least three remain open in this work.
+\end{document}

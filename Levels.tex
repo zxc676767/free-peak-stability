@@ -1,0 +1,612 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=246mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\newcommand{\J}{\mathcal J}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ddp}{\delta_j}
+\newcommand{\ww}{\mathrm d\tau}
+\newcommand{\nuu}{\ell}
+\newcommand{\TVd}{D_{\rm free}}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\vol}[1]{\lvert #1\rvert}
+\title[All-height comparison for free peaks]{All-height comparison for free peaks\\and a local boundary lower bound}
+\date{}
+\begin{document}
+\begin{abstract}
+For every sequence of $s$-concave laws with positive varentropy deficit
+tending to zero, we construct on a subsequence genuine comparison laws
+whose normalized total variation tends to the marked angular price times
+the secant factor. The proof controls the true sections even when their
+common affine frame has its origin outside a section. We bound the ratio
+of the upper and lower coefficients of the unrestricted modulus by the
+optimal multiplier in a one-variable price comparison. A gap requires a
+boundary point with positive contact measure on a body which fails strict
+convexity. On cut cubes we realize every sufficiently small deficit and
+obtain a strictly increased local price for a specified range of apex
+drifts. The global sharp constant remains undetermined.
+\end{abstract}
+\maketitle
+
+\section{The comparison theorem}
+
+This article supplies the first missing implication in the last section
+of Article 16. We work in dimension $n\ge3$, $1+ns>0$. For a law in the
+class of Article 3 write $M_f=\sup f$,
+$K_f(y)=\{f\ge M_f e^{-y}\}$ and
+$\eg(f)=\sigma_{n,s}^2-\operatorname{Var}(-\log f(X))$ with $X\sim f$.
+The distance $\TVd(f)$ is the infimum of $\TV(f,g)=\frac12\int|f-g|$
+over all comparison laws with the extremal centered mean.
+Their peaks are unrestricted. Write $\M(\epsilon)$ for the supremum of
+this distance under $\eg(f)\le\epsilon$, and $L_-,L_+$ for the lower
+and upper limits of $\M(\epsilon)/\sqrt\epsilon$ at zero from the right.
+
+Put $T(y)=\int_0^y e^{-st}\dd t$, $J=\int_0^\infty e^{-y}T(y)^n\dd y$,
+$q=(1+ns)/n$. Take the fixed secant heights $0<u<v$ of Article 16,
+$U=T(u)$, $V=T(v)$, $\lambda=2UV/(V-U)$ and $k=-(U+V)/(V-U)$.
+For an aligned trace $F$ on a unit-volume body $K$ we use the radial
+measure $\ww=\rho_K^n\dd\sigma$, the normalized supporting functional
+$\ell_\omega$, the relaxed energy $\cE$, and the marked price $\J_p$
+of Article 16. In particular the optimal residual and correction satisfy
+\begin{equation}\label{eq:mark}
+ R=F-\beta-\ell_\omega(x),\qquad
+ \int L\ww=-nq\beta,\qquad
+ \J_p=\int \E\left|\frac{R}{T(y)}-L\right|\ww ,
+\end{equation}
+where $y$ has density $e^{-y}T(y)^n/J$ on $(0,\infty)$.
+The correction on the supporting planes through $p$ is the constrained
+one of Article 16. The unmarked price is denoted by $\J$.
+
+\begin{theorem}\label{th:all}
+Let $0<\eg(f_j)=\ddp^2\to0$. After extraction there are aligned data
+$K,F$, a limiting mark $p\in K$ and genuine comparison densities $g_j$
+such that
+\[
+ \lambda^2\cE\le1,\qquad
+ \lim_j\frac{\TV(f_j,g_j)}{\ddp}=\frac{\lambda}{2}\J_p,\qquad
+ \limsup_j\frac{\TVd(f_j)}{\ddp}\le\frac{\lambda}{2}\J_p .
+\]
+Here the convergence for the constructed laws gives an upper bound
+on the infimum. The construction does not require $p$ to be an
+interior point.
+\end{theorem}
+The proof occupies the next three sections. The Lean statements are
+\tool{BAG.gauge}, \tool{BAG.sequence} and \tool{BAG.extraction}.
+They retain the exact energy budget, including its saturation criterion.
+
+
+\section{True sections and the affine frame}
+
+Interpolate the \emph{volume radius} $\vol{K_{f_j}(y)}^{1/n}$
+at $u,v$ by $\kappa_j(T(y)+C_j)$. Put $b_j=M_{f_j}^{1/n}\kappa_j$.
+Eventually $\kappa_j>0$, $C_j\ge0$, $C_j\to0$, $b_j^n\to1/J$.
+Suppress the subscript $j$ on the frame variables where convenient.
+Use the volume preserving linear map $e$, translations $o,w$ and
+interior origin $z$ from \tool{BAH.near\_input}. Set
+\[
+ l=T(y)+C,\qquad \alpha=\frac{V-T(y)}{V-U}\frac{U+C}{l},\qquad
+ Y_j(y)=\frac{e K_{f_j}(y)}{\kappa l}+o-z-(2\alpha-1)w .
+\]
+Thus $Y_j(v)=A_j$, $Y_j(u)=B_j$ with the orientation of Article 16.
+Write $H_j=(A_j+B_j)/2$. These three bodies converge to $K$,
+$\vol{A_j}=\vol{B_j}=1$, $\vol{H_j}=1+O(\ddp^2)$.
+Use $P_D=\rho_D^n$ for a convex body containing zero in its interior.
+
+\begin{lemma}\label{lem:read}
+For each fixed $y>0$, eventually $0\in\operatorname{int}Y_j(y)$ and
+\[
+ \frac{P_{Y_j(y)}-P_{H_j}}{n\ddp}
+   \longrightarrow \rho_K^n\left(k+\frac{\lambda}{T(y)}\right)F
+            \quad\text{in }L^1(\sigma).
+\]
+In particular $\vol{H_j\sym A_j}+\vol{H_j\sym B_j}=O(\ddp)$.
+\end{lemma}
+
+\begin{proof}
+Write $Y=Y_j(y)$, $A=A_j$, $B=B_j$. For $0\le\alpha\le1$
+we have $(1-\alpha)A+\alpha B\subset Y$.
+For $\alpha>1$ we have $(1-\alpha^{-1})A+\alpha^{-1}Y\subset B$.
+For $\alpha<0$ interchange $A,B$ and replace $\alpha$ by $1-\alpha$.
+These inclusions follow from concavity in $T$ after division by the
+secant and the affine shifts. Their Lean proofs are
+\tool{BAP.slice\_mix}, \tool{BAP.inner} and \tool{BAP.exterior}.
+
+The scalar comparison gives $\vol Y=1+O_y(\ddp^2)$. In the
+exterior case the interpolation fraction in the second inclusion
+is bounded away from zero at fixed $y$. Thus $Y$ is uniformly
+bounded, and any Hausdorff limit is contained in $K$ by testing
+the inclusion against each supporting functional. Volume forces
+equality. In particular the moving body eventually contains the
+origin in its interior, as proved in \tool{BAP.beyond\_center}.
+
+Let $r_\alpha=(1-\alpha)\rho_A+\alpha\rho_B$.
+The inclusions on each ray give $P_Y\ge r_\alpha^n$ inside and
+$P_Y\le r_\alpha^n$ outside. In the latter case $r_\alpha$ is
+positive since it majorizes the actual radius.
+The aligned radial first variation and the factorization of a
+difference of powers give
+\[
+ \frac{r_\alpha^n-P_A}{n\ddp}\longrightarrow
+       2\alpha_0\rho_K^n F,\qquad
+ \alpha_0=\frac{V-T(y)}{V-U}\frac{U}{T(y)}
+\]
+in $L^1$, by \tool{BAP.strong\_radius} and \tool{BAP.line\_power}.
+Its integral tends to zero by centering. The integral with $P_Y$
+in place of $r_\alpha^n$ tends to zero by the volume estimate.
+The one-sided ordering turns the difference of integrals into an
+$L^1$ estimate. The midpoint calculation has $\alpha=1/2$.
+Subtract it and use $2\alpha_0-1=k+\lambda/T(y)$.
+At $u,v$ the same conclusion gives the symmetric differences
+by radial integration. See \tool{BAP.pointwise\_full} and
+\tool{BAG.ends}.
+\end{proof}
+
+
+\section{Moving the peak}
+
+Write $r=(U+C)/(V+C)$,
+$Z=o-z+(1+r)w/(1-r)$ and $\lambda_C=2(U+C)(V+C)/(V-U)$.
+Apply Article 16 to this actual sequence of centers with $a=\lambda$.
+There are bodies $D_j\to K$ containing $Z_j$ and satisfying
+\[
+ \frac{P_{D_j}-P_{H_j}}{n\ddp}\longrightarrow
+       \rho_K^n(kF+\lambda L),\qquad
+ \frac{\vol{D_j}-1}{\ddp}\longrightarrow-\lambda nq\beta .
+\]
+The first limit is in $L^1(\sigma)$. In particular
+$\vol{D_j\sym H_j}=O(\ddp)$.
+
+The exact logarithmic peak shift is
+\begin{equation}\label{eq:shift}
+ d=-\frac{\log(b_j^n J\vol{D_j})}{1+ns},
+ \qquad C'=T_{-s}(d).
+\end{equation}
+To estimate $d$, put $d_0=T_{-s}^{-1}(C)$. The mass of the
+secant profile on $y\ge0$ differs from one by $O(\ddp^2)$.
+Its full shifted mass $b_j^n J e^{(1+ns)d_0}$ also differs
+from one by $O(\ddp^2)$, since the omitted fraction is $O(C^{n+1})$
+and $C^{n+1}=O(\ddp^2)$. See \tool{BAQ.amount\_eq} and
+\tool{BAQ.amount\_limit}. Taking logarithms and using $nq=1+ns$
+gives
+\[
+ d\to0,\qquad (d-d_0)/\ddp\to\lambda\beta,\qquad
+ (C'-C)/\ddp\to\lambda\beta
+\]
+by \tool{BAQ.shift\_limit}. Replacing $d_0$ by $C$ in the
+second limit would require a separate smallness estimate.
+
+Take the gauge with body $e^{-1}(D_j-Z)$, scale $\kappa e^{sd}$
+and apex
+\[
+ e^{-1}\big[\kappa\{\lambda_C w+\ddp\lambda x+(C'-C)Z\}\big].
+\]
+Here $e^{-1}$ denotes the inverse linear map. Zero belongs to the
+body, possibly on its boundary. Normalization follows from
+\eqref{eq:shift} and gives peak $M_{f_j}e^d$.
+At threshold $M_{f_j}e^{-y}$, the radius factor relative to $\kappa$
+is $e^{sd}T(y+d)=T(y)+C'$ for $y>-d$.
+The frame sends this comparison section to
+\begin{equation}\label{eq:fit}
+ W_j(y)=\frac{\ddp\lambda}{l}x+\frac{T(y)+C'}{l}D_j .
+\end{equation}
+Indeed $2\alpha-1=\lambda_C/l-(U+V+2C)/(V-U)$.
+This identity cancels both $w$ and $Z$ exactly.
+For $y<-d$ set $W_j(y)=\varnothing$. The single height $-d$
+has no effect on the integral. See \tool{BAQ.exists\_matches}
+and \tool{BAH.below}.
+
+At fixed $y>0$ the first variation of the translation and dilation
+in \eqref{eq:fit} is
+\[
+ \frac{P_{W_j(y)}-P_{D_j}}{n\ddp}
+   \longrightarrow \rho_K^n\frac\lambda{T(y)}(\beta+\ell_\omega(x))
+   \quad\text{in }L^1(\sigma)
+\]
+by \tool{BAQ.fit\_strong}. Subtracting from Lemma~\ref{lem:read},
+including the variation of $D_j$, proves
+\begin{equation}\label{eq:actual}
+ \frac{\vol{Y_j(y)\sym W_j(y)}}{\ddp}\longrightarrow
+     \lambda\int |R/T(y)-L|\ww .
+\end{equation}
+This is \tool{BAG.at\_height}. The cancellation of $kF$ is needed
+for the stated residual.
+
+
+\section{The two ends of the height integral}
+
+The next estimate does not assume $0\in Y$. It avoids division by
+a vanishing interpolation fraction in the small-height tail.
+
+\begin{lemma}\label{lem:hull}
+Suppose $A,B$ have unit volume with $0$ interior to both, and
+$H=(A+B)/2$. If $Y$ is a convex body and either $A\cap B\subset Y$
+or $h_Y\le(1-\alpha)h_A+\alpha h_B$ on the dual space, then
+\[
+ \vol{Y\sym H}\le \big|\vol Y-1\big|
+   +3(1+|2\alpha-1|)^n
+             \big(\vol{H\sym A}+\vol{H\sym B}\big).
+\]
+\end{lemma}
+\begin{proof}
+In the first case $\vol{A\setminus Y}\le\vol{A\setminus B}$.
+Use the volume discrepancy to bound $\vol{Y\sym A}$ and then the
+triangle inequality. In the second case put $D=\conv(H\cup Y)$.
+At a normalized supporting functional of $H$ write
+$h_A=1+t$, $h_B=1-t$. Thus $|t|\le1$. Put $a=|2\alpha-1|$.
+The corresponding radial values obey
+\[
+ \rho_D\le(1+a|t|)\rho_H,\quad
+ \rho_A\le(1+t)\rho_H,\quad \rho_B\le(1-t)\rho_H .
+\]
+The smaller support gives
+$P_H|t|\le |P_H-P_A|+|P_H-P_B|$.
+The chord bound $(1+a|t|)^n-1\le((1+a)^n-1)|t|$
+now controls $P_D-P_H$. Integrating gives
+\[
+ \vol D-\vol H\le (1+a)^n
+            \big(\vol{H\sym A}+\vol{H\sym B}\big).
+\]
+Use $\vol{Y\sym H}\le2\vol D-\vol Y-\vol H$ and
+$\vol H-1\le\vol{H\sym A}$. The radial and volume steps are
+\tool{BAD.radial\_gain} and \tool{BAD.level\_bound}.
+\end{proof}
+
+For the true sections one of the two alternatives always holds by
+the inclusions above. When $0\le C\le1$, uniformly over $y>0$,
+\[
+ l(1+|2\alpha-1|)
+   \le \left(2+\frac{2(V+1)(U+1)}{V-U}\right)(1+T(y)).
+\]
+This absorbs the entire $n$th power in Lemma~\ref{lem:hull}.
+The comparison bodies $D_j$ contain a ball of fixed radius about
+the chart origin. As $|C'-C|=O(\ddp)$, the body in
+\eqref{eq:fit} and $D_j$ lie in $(1+C_1\ddp/l)D_j$ for some
+fixed $C_1$. Subtract the two inner volumes from twice the larger
+volume. After multiplication by $l^n$ the difference of powers
+is bounded by $C_2\ddp(1+T(y))^n$. If $y<-d$ then
+$l\le |C-C'|$, which gives the same bound for the empty section.
+Consequently \tool{BAD.all\_heights} gives
+\[
+ l^n\vol{Y_j(y)\sym W_j(y)}
+ \le l^n\big|\vol{Y_j(y)}-1\big|+C_3\ddp(1+T(y))^n .
+\]
+
+Write $G_j(y)$ for the original symmetric difference at threshold
+$M_{f_j}e^{-y}$ multiplied by $M_{f_j}e^{-y}/\ddp$.
+For $y>0$ the exact multiplier in the frame is
+$e^{-y}b_j^nl^n/\ddp$. Hence by \tool{BAG.control}
+\[
+ 0\le G_j(y)\le C_4 e^{-y}(1+T(y))^n+R_j(y),\quad
+ R_j(y)=\frac{e^{-y}}{\ddp}
+     \left| M_{f_j}\vol{K_{f_j}(y)}-b_j^nl^n\right|.
+\]
+The first term is integrable because $1+ns>0$.
+By \tool{BAH.residue\_bound},
+$\int_0^\infty(1+y^2)R_j(y)\dd y=O(\ddp)$.
+At fixed $y>0$, $R_j(y)\to0$ by the scalar volume estimate.
+Apply dominated convergence after clipping to the fixed envelope.
+The error in the integral is at most $\int R_j$.
+For $y<0$ only a higher comparison peak can contribute. Its
+unnormalized cap mass is $O(\ddp^2)$ by \tool{BAH.cap\_bound},
+since $(C')_+\le C+O(\ddp)$.
+
+Finally $\int_\R G_j=2\TV(f_j,g_j)/\ddp$.
+Equations \eqref{eq:actual} and \eqref{eq:mark} give the limit
+$\lambda\J_p$ by Fubini. Integrability and passage to the limit
+are \tool{BAQ.fubini} and \tool{BAH.trial}. The energy inequality
+follows from \tool{OW.boundary} and $\lambda^2=$ \tool{OT.constant}
+evaluated at $s,u,v$. This proves Theorem~\ref{th:all}.
+
+
+\section{The unrestricted coefficients}
+
+Use the prices $p_c,p_c^*$ of Article 16, for $-1<c<1$.
+Here $p_c=2e^{-b_c}T(b_c)^n/(nJ)$ at the $(1+c)/2$ quantile
+of the height law. The starred price is the ordinary price
+in dimension $n-1$ with parameter $s/(1+s)$ multiplied by
+$(n-1)(1+s)/n$. Define
+\begin{align*}
+ H(P,Q,Z)&=\sup_c\{Pp_c+Qp_{-c}+Zp^*_{-c}\},\\
+ H_0(P,N)&=H(P,N,0),\\
+ \Gamma(t)&=\frac{H(1-t,0,t)}{H_0(1-t,t)},\qquad
+ \Gamma_{n,s}=\max_{0\le t\le1}\Gamma(t).
+\end{align*}
+The masses are the integrals of $R_+$ on all rays, $R_-$ off
+contact, and $R_-$ on contact, respectively. Denote by $M_*$
+the maximum of $p^*_c$.
+
+\begin{theorem}\label{th:ratio}
+For every $n\ge3$, $1+ns>0$,
+\[
+  0<L_-\le L_+<\infty,\qquad
+  1\le L_+/L_-\le\Gamma_{n,s}<M_*/p_0,\qquad \Gamma_{n,s}>1.
+\]
+The number $\Gamma_{n,s}$ is the smallest multiplier in
+$H(P,Q,Z)\le\Gamma_{n,s}H_0(P,Q+Z)$ for all nonnegative triples.
+For positive total mass, equality in this scalar inequality is
+equivalent to $Q=0$ and $\Gamma(Z/(P+Z))=\Gamma_{n,s}$.
+\end{theorem}
+
+\begin{proof}
+Both scores are continuous by boundedness of the prices and
+the denominator is at least $p_0>0$. Moving $Q$ to $Z$ increases
+the numerator strictly if $Q>0$, by testing at its old maximizer
+and using $p_c^*>p_c$. Homogeneity now gives optimality and
+the equality conditions, including attainability in the scalar
+problem. At $t=1$ the numerator exceeds the denominator.
+If $t<1$ the numerator is strictly below $M_*$, since its optimizer
+is interior and the ordinary price there is strictly smaller
+than the starred price. At $t=1$ the denominator strictly exceeds
+$p_0$ by the ordinary score gap. This proves the strict upper
+estimate. The Lean arguments are \tool{BAQ.scalar},
+\tool{BAQ.least\_factor} and \tool{BAQ.factor\_lt}.
+
+Choosing an unmarked minimizing pair yields $\J_p\le\Gamma_{n,s}\J$.
+For $\cE>0$ put $C_0=\J/(2\sqrt{\cE})$ and
+$C_p=\J_p/(2\sqrt{\cE})$, where $\vol K=1$.
+Take a sequence whose distance divided by the square root of the
+deficit tends to $L_+$. Such a sequence exists by the definition
+of the supremum and the local bound, as detailed in \tool{BAQ.critical}.
+By \tool{BAQ.range}, $0<L_-\le L_+$.
+Apply Theorem~\ref{th:all}. Energy zero would imply $\J_p=0$,
+which is impossible. The unmarked recovery theorem
+\tool{YG.global\_lower} gives the final inequality in the following chain.
+\begin{equation}\label{eq:chain}
+ L_+\le\lambda\J_p/2\le C_p\le\Gamma_{n,s} C_0
+       \le \Gamma_{n,s} L_- .
+\end{equation}
+This is \tool{BAR.global\_ratio}. No attainment by a convex body
+of the worst scalar ratio is used.
+\end{proof}
+
+There is also a dual test for the scalar maximizers.
+Let $c,d$ be the respective balancing parameters at $t$ for
+the numerator and denominator. Put $\Gamma=\Gamma_{n,s}$.
+Then $t$ maximizes the ratio exactly when
+\[
+ t>0,\quad p^*_{-c}=\Gamma p_{-d},\quad
+ p_c\le\Gamma p_d,\quad t<1\ \Longrightarrow\ p_c=\Gamma p_d.
+\]
+Indeed the dual covering condition \tool{BAQ.factor\_dual}
+gives, for each $c$, some $d'$ for which both price coordinates
+are bounded by the corresponding ordinary ones multiplied by
+$\Gamma$. To see this, let $z<0$ maximize the ordinary price. Consider the
+two excesses $p_c-\Gamma p_{d'}$ and $p^*_{-c}-\Gamma p_{-d'}$
+on $[z,-z]$. The first is nonpositive at $z$, the second at
+$-z$, by the pure mass tests. Unless an endpoint already works,
+the two excesses agree somewhere in between. Every such $d'$
+balances an ordinary weight, so the corresponding weighted mean
+of the two excesses is nonpositive. Equality in the weighted
+sum forces $d'=d$ by uniqueness and forces equality in every
+coordinate of positive weight. The converse follows by summation.
+See \tool{BAQ.maximal\_mass}.
+
+\section{Equality tests and the boundary obstruction}
+
+In any frame from Theorem~\ref{th:all} with positive energy set
+$E_j=(\TV(f_j,g_j)-\TVd(f_j))/\ddp\ge0$. Then
+\begin{equation}\label{eq:loss}
+ C_p-\TVd(f_j)/\ddp=C_p(1-\lambda\sqrt{\cE})+E_j+o(1).
+\end{equation}
+Thus convergence of the distance quotient to $C_p$ is equivalent
+to $\lambda^2\cE=1$ and $E_j\to0$. By the budget theorem the
+first condition means that the height energy densities converge
+to their prescribed limiting profile in $L^1$ and the offset
+cost tends to zero. These are the two clauses of \tool{BAR.Spent}.
+The equivalence is \tool{BAR.equality}. It tests saturation of
+this frame's comparison bound. It does not identify which frames
+are globally extremal.
+
+For a frame extracted from a sequence realizing $L_+$,
+\eqref{eq:chain} is saturated throughout exactly when both
+conditions just given hold, $C_0=L_-$ and
+$\J_p=\Gamma_{n,s}\J$. In the angular equality, every ordinary
+minimizer also minimizes the marked problem, has $Q=0$, $Z>0$
+and has maximizing mass fraction. Conversely, one common
+minimizer with the scalar equality suffices. These assertions
+follow by equality in successive inequalities, as formalized in
+\tool{BAQ.peak\_eq\_iff}, \tool{BAQ.saturation} and
+\tool{BAR.maximal\_eq}.
+
+If some ordinary minimizer has $R\ge0$ on contact almost everywhere,
+then $C_p=C_0$. In a frame realizing the upper limit this forces
+$L_+=L_-=C_0$ and both losses in \eqref{eq:loss} vanish in the
+limit. This applies in particular to an interior mark, to a strictly
+convex body, or to contact of zero spherical measure.
+Consequently a gap $L_-<L_+$ forces a boundary mark, positive
+contact measure and failure of strict convexity in every such
+extracted frame. See \tool{BAR.critical\_frame},
+\tool{BAR.clear\_limit} and \tool{BAR.gap\_shape}.
+
+
+\section{A boundary family with exact budgets}
+
+Let $0<\epsilon<\eta<1$, $\ell(y)=\sum_i y_i$,
+$h_\epsilon=n-\epsilon$,
+\[
+ K_\epsilon=[-1,1]^n\cap\{|\ell|\le h_\epsilon\},\qquad
+ p_\epsilon=(h_\epsilon/n)\mathbf1,\quad
+ K=K_\epsilon-p_\epsilon,\quad P=K_\eta.
+\]
+We now use the boundary origin. In particular $0\in\partial K$.
+The parameter $\epsilon$ in this section describes the shape,
+and the deficit budget is denoted by $b$.
+
+\begin{theorem}\label{th:cut}
+There are normalized laws $f_t$, $t>0$, with
+$K_{f_t}(y)=T(y)K+tP$ at every $y\ge0$. Put
+$D=n!\vol{K_\epsilon}$ and
+\[
+ E=\left(\frac{2\epsilon^{n-1}(\eta-\epsilon)}{D}\right)^2+
+      \frac{2\epsilon^{n-2}(\eta-\epsilon)^2}{D}.
+\]
+Then $\eg(f_t)/t^2\to E>0$. There is a selection $t(b)\to0$
+with $\eg(f_{t(b)})=b$ for all sufficiently small $b>0$
+and $t(b)/\sqrt b\to1/\sqrt E$.
+\end{theorem}
+
+\begin{proof}
+The expanding Minkowski sections define a law by layer
+reconstruction, with peak set $tP$. Translating $K_\epsilon$ by
+$-p_\epsilon$ changes each level by a translation, so its volume
+and all information moments are unchanged. These are
+\tool{BAV.realizes} and \tool{BAV.marked\_laws}.
+The two removed simplices each have volume $\epsilon^n/n!$.
+For $0\le r\le1$ the Minkowski interpolation is
+$K_{\epsilon+r(\eta-\epsilon)}$. For the reverse inclusion, a point in the smaller
+body needs no decomposition. At a point $x$ above its upper cut
+put $d=n-\ell(x)$ and $v=(\mathbf1-x)/d$. The two points
+$\mathbf1-(d-r(\eta-\epsilon))v$ and
+$\mathbf1-(d+(1-r)(\eta-\epsilon))v$ have the required weighted
+average. Their depths are at least $\epsilon$ and $\eta$,
+respectively, and both are below $2$, which verifies the cube
+constraints and the opposite cut. Reflect for the lower cut. The exact decomposition is
+\tool{BAV.segment\_eq}. Thus for $a,b\ge0$, $a+b>0$,
+\[
+ \vol{aK_\epsilon+bK_\eta}
+ =2^n(a+b)^n-\frac{2}{n!}(a\epsilon+b\eta)^n .
+\]
+Substitution of the first two mixed coefficients in the variance
+expansion gives the displayed $E$ by \tool{BAV.energy\_eq}.
+The error function is continuous for $t>0$. At
+$t=\sqrt{2b/E}$ its value is greater than $b$ for small $b$,
+and it is smaller than $b$ sufficiently near zero. The intermediate
+value theorem in this shrinking interval gives an exact selection.
+Its asymptotic follows from the quadratic limit. No monotonicity
+is required. See \tool{BAV.exact\_budget}.
+\end{proof}
+
+
+\section{Testing one contact facet against true laws}
+
+The following estimate is deliberately local. Its charge uses
+the sign $c$ of the starred quantile, the negative of the
+balancing parameter on a negative contact residual.
+
+\begin{theorem}\label{th:wall}
+Let $f_t$ be as above, $t_j>0$ tending to zero and $-1<c<1$.
+There is $q_A>0$ independent of the comparison sequence with
+the following property. Suppose the comparison laws $g_j$ have,
+for each fixed $y>0$, eventually
+\[
+ \{g_j\ge M_{f_{t_j}}e^{-y}\}=t_j Z_j+r_j(y)W_j,\qquad
+ Z_j\to Z,\qquad r_j(y)\to T(y),
+\]
+where $W_j$ are compact convex and contain zero.
+If $\ell(Z)>h_\eta$ and
+$2\TV(f_{t_j},g_j)/(M_{f_{t_j}}t_j)\le C$ eventually, then
+\[
+  q_A(\ell(Z)-h_\eta)p_c
+  <q_A(\ell(Z)-h_\eta)p_c^*\le C .
+\]
+\end{theorem}
+
+\begin{proof}
+Choose coordinates $e$ of absolute determinant $z>0$ whose
+first coordinate is $\ell$. In a small closed prism
+$A=e^{-1}([-a,a]\times F)$, with $F$ a closed ball of radius
+$a>0$ about zero, $K$ agrees with the halfspace $\ell\le0$
+even in a neighborhood of $A$. This uses $p_\epsilon$ in the
+relative interior of the positive cut. See \tool{BAV.patch}.
+For any convex $W\ni0$ and $0<b\le1$,
+\[
+ \vol{bA\cap W}\ge b^n\vol{A\cap W},\qquad
+ \vol{bA\cap K}= b^n\vol{A\cap K}.
+\]
+The first assertion is the inclusion $b(A\cap W)\subset bA\cap W$.
+For $D_b(X)=2\vol{bA\cap X}-(1+c)\vol{A\cap X}$, testing with
+$-1$ inside $bA$ and $+1$ on the rest of $A$ gives
+\begin{align*}
+ &\vol{(A\cap X)\sym(A\cap W)}
+            +c(\vol{A\cap X}-\vol{A\cap W})\\
+ &\quad\ge D_b(W)-D_b(X)\\
+ &\quad\ge D_b(K)-D_b(X)
+      +(2b^n-1-c)(\vol{A\cap W}-\vol{A\cap K}).
+\end{align*}
+These inequalities are \tool{BAP.wall\_test} and
+\tool{BAP.wall\_lower}. Their left side is nonnegative and
+additive on disjoint windows by the coefficients $1+c,1-c$
+of the two set differences, see \tool{BAT.assembly}.
+
+In the frame of $W_j$ the input becomes
+$X_j=\{x:r_j(y)x+t_j Z_j\in T(y)K+t_j P\}$.
+For fixed $y>0$, in $A$ membership eventually reduces exactly
+to $\ell(x)\le t_j(h_\eta-\ell(Z_j))/r_j(y)$.
+Necessity follows from support. For sufficiency subtract $t_jp_\eta$
+from $r_j(y)x+t_jZ_j$ and divide by $T(y)$. Uniformly on $A$
+the result approaches $x$ and lies in the required halfspace.
+Consequently
+\[
+ \frac{\vol{bA\cap X_j}-\vol{bA\cap K}}{t_j}
+ \longrightarrow b^{n-1}\frac{\vol F}{z}\frac{h_\eta-\ell(Z)}{T(y)}.
+\]
+See \tool{BAP.model\_probe}. The charged layer cost on the whole
+space, divided by $t_j$ and weighted by $e^{-y}$, has integral
+over $y>0$ at most $C$. Indeed the signed volume term has integral
+zero over the full real axis by normalization, and the cost is
+nonnegative everywhere. In the frame the Jacobian is $r_j(y)^n$
+by \tool{BAT.pull\_price}. A bounded integral allows extraction of
+one positive height and a subsequence with bounded cost there.
+Since $1-|c|>0$, this bounds
+$(\vol{A\cap W_j}-\vol{A\cap K})/t_j$ by the preceding prism
+limit and the cost. Pass to a further subsequence with a finite
+limit for this number. This is \tool{BAP.projection}.
+
+Take $b=b(y)=\min(1,T(b_c^*)/T(y))$ for the starred threshold
+of \tool{ICZ.bStar}, and put $C_i(y)=e^{-y}T(y)^i(2b(y)^i-1-c)$.
+Splitting the integral at $b_c^*$ and using
+$(e^{-y}T(y)^n)'=ne^{-y}T(y)^{n-1}-(1+ns)e^{-y}T(y)^n$
+gives $\int_0^\infty C_n=0$ and $\int_0^\infty C_{n-1}=Jp_c^*$
+by \tool{BAP.charge\_zero} and \tool{BAP.charge\_price}.
+Fatou's lemma applied to the nonnegative full cost cancels the
+unknown comparison mass and gives the claim with
+$q_A=J\vol F/z$. Strictness uses \tool{IDE.premium}.
+The final implications are \tool{BAT.window\_lower} and
+\tool{BAT.cut\_price}.
+\end{proof}
+
+For example the drift $Z=p_\epsilon$ satisfies the strict inequality
+on $\ell(Z)$. The theorem compares the two local prices on a
+single patch. It does not prove a strict increase of the infimum
+over all laws. In particular it gives no positive lower bound by
+itself for $\ell(Z)\le h_\eta$. A full recovery argument needs
+control of arbitrary near-optimal comparison parameters and the
+combined tests on the remaining faces, or a sharper upper bound
+eliminating the need for marked recovery. The unrestricted
+identity $L_-=L_+$, the sharp coefficient and the classification
+of all maximizing shapes are open in this work.
+
+\end{document}

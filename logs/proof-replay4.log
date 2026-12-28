@@ -1,0 +1,3 @@
+Compiler helper omitted by Lean replay: Planar.OP.penalty._unsafe_rec
+Compiler helper omitted by Lean replay: Planar.OP.divided._unsafe_rec
+KERNEL REPLAY OK | modules 387 | safe declarations 2174 | theorem declarations 1633 | kernel additions 2174 | repeated proofs checked under fresh names 11

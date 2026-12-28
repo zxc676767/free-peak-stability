@@ -1,0 +1,649 @@
+% Independent analytical supplement to Section 6. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Free-peak stability]{Free-peak stability of varentropy in dimension at least two}
+\date{}
+\begin{document}
+\begin{abstract}
+For fixed $n\ge2$ and $s>-1/n$ we obtain a square-root modulus when the comparison peak can vary.
+In dimension two a scalar maximization gives the sharp coefficient, with matching constructions by trapezoids.
+The planar argument accounts for facets passing through the gauge vertex. A finite variational formula gives the exact first-order distance for fixed polytopal Minkowski perturbations in every dimension $n\ge2$.
+The Lean supplement proves square-root order in every dimension considered here and the optimized planar lower bound. The sharp comparison still requires independent review.
+\end{abstract}
+\maketitle
+
+\section{Formulation and results}
+As in the main text, let $\psi(t)=(1-st)^{1/s}$ on $0\le t<L$, where $L=1/s$ if $s>0$ and $L=\infty$ otherwise. Use $\psi(t)=e^{-t}$ at $s=0$ and zero outside the admissible nonnegative range, including at infinity.
+Write $T(y)=(1-e^{-sy})/s$ with $T(y)=y$ at zero parameter, and put
+\[
+ J_i=\int_0^\infty e^{-y}T(y)^i\dd y
+   =\frac{i!}{\prod_{j=1}^i(1+js)},\qquad
+ J=J_n,\quad r=J_{n-1}/J.
+\]
+The gauge of a convex body $K\ni0$ is
+$\rho_K(x)=\inf\{t\ge0:x\in tK\}$, possibly infinite. The origin may be a boundary point. For an upper semicontinuous $s$-concave probability density $f$ on $\R^n$, define
+\[
+ \eg(f)=\sum_{j=1}^n(1+js)^{-2}-\operatorname{Var}_f(-\log f),
+ \quad \F(f)=\inf_{K\ni0,\ z\in\R^n}
+ \TV\left(f,\frac{\psi(\rho_K(\cdot-z))}{J|K|}\right).
+\]
+Here $|K|$ is volume, $\TV$ is half the $L^1$ distance, and
+$\M(\varepsilon)=\sup_{\eg(f)\le\varepsilon}\F(f)$.
+An invertible affine change of variables preserves both quantities when the corresponding Jacobian is included in the densities. Thus a prescribed peak of $f$ makes no difference.
+
+Let $X$ have distribution
+\begin{equation}\label{eq:X}
+ \E F(X)=J_{n-1}^{-1}\int_0^\infty e^{-y}T(y)^{n-1} F(T(y))\dd y,
+ \qquad \E X=1/r.
+\end{equation}
+Let $m$ be the median of its size-biased law $rX\dd\mathbb P$, and $Q=r\E|1-X/m|$.
+\begin{theorem}\label{th:general}
+For each $n\ge2$ and $s>-1/n$,
+\[
+ 0<\frac Q2\sqrt{n(n-1)\cdot 2\lfloor n/2\rfloor}
+ \ \le\ \liminf_{\varepsilon\downarrow0}\frac{\M(\varepsilon)}{\sqrt{\varepsilon}}
+ \ \le\ \limsup_{\varepsilon\downarrow0}\frac{\M(\varepsilon)}{\sqrt{\varepsilon}}
+ <\infty .
+\]
+Moreover $\F(f)=0$ if and only if $\eg(f)=0$, equivalently $f$ is a gauge density. The estimates persist at every prescribed input peak. Proposition~\ref{prop:prod} below gives a strictly stronger lower bound by products of trapezoids.
+\end{theorem}
+
+For the planar result take $n=2$ in \eqref{eq:X}. Put $X_*=2UX$ for $U$ uniform on $(0,1)$ independent of $X$. For $Z=X$ or $X_*$, let $q_Z(c)$ be the $(1+c)/2$ quantile of the size-biased law of $Z$, for $-1<c<1$. Define
+\[
+ B_Z(c)=2\mathbb P\{Z\le q_Z(c)\}-1,\quad
+ B(c)=B_X(c),\quad A(c)=-B_X(-c),\quad A_*(c)=-B_{X_*}(-c).
+\]
+All three functions have continuous endpoint values $\pm1$ at $\pm1$.
+\begin{theorem}[Planar coefficient]\label{th:plane}
+For $n=2$ the sharp coefficient is given by
+\begin{equation}\label{eq:answer}
+ \lim_{\varepsilon\downarrow0}\frac{\M(\varepsilon)}{\sqrt{\varepsilon}}
+ =r\max_{-1\le c\le1}\min\left\{ B(c)-c,\ 
+       \sqrt{(c-A(c))(c-A_*(c))}\right\}.
+\end{equation}
+The proof below gives an asymptotically sharp family for the maximizing $c$. The term $X_*$ comes from allowing an approximating facet through the origin to tilt.
+\end{theorem}
+
+\begin{proposition}[Unique scalar maximizer]\label{prop:unique}
+Let $F(c)=B(c)-c$, $H(c)=c-A(c)$, $H_*(c)=c-A_*(c)$ and $G=\sqrt{HH_*}$. The maximizer in \eqref{eq:answer} is the unique $c\in(-1,1)$ satisfying one of the following three conditions.
+\begin{itemize}
+\item $F<G$ and $q_X(c)=1/r$, the latter being equivalent to $F'=0$.
+\item $G<F$ and $G'=0$.
+\item $F=G$ and $\min(F',G')\le0\le\max(F',G')$.
+\end{itemize}
+All quantities are evaluated at $c$. The derivatives are given by
+\[
+ B_Z'(c)=\frac{1}{r q_Z(c)},\qquad
+ G'(c)=\frac{G(c)}2\left(
+ \frac{1-B_X'(-c)}{H(c)}+\frac{1-B_{X_*}'(-c)}{H_*(c)}\right).
+\]
+\end{proposition}
+\begin{proof}
+Both distributions have continuous strictly increasing cumulative functions on the interiors of their interval supports, including after size bias. For $c_1<c_2$ in $(-1,1)$, divide the ordinary mass between $q_Z(c_1)$ and $q_Z(c_2)$ by the size-biased mass there. This yields the difference quotient of $B_Z$, bounded between the two endpoint values of $1/(r q_Z)$. Continuity gives the derivative. Its strict decrease proves strict concavity. Thus $F,H,H_*$ are strictly concave, vanish at both endpoints and are positive inside. Since the geometric mean is concave and strictly increasing in each positive argument, $G$ is strictly concave on the interior as well. Taking the minimum preserves strict concavity for this finite pair, as seen by testing the active branch at an interior convex combination. Consequently the maximum is interior and unique. At a tie of the two values the left derivative of the minimum is the larger derivative and the right derivative the smaller. The tests express the necessary and sufficient one-sided slope condition.
+\end{proof}
+
+We give details of the limiting argument. The construction is a statement about a local supremum. It makes no assertion of exact attainment at a positive deficit.
+
+\section{A scalar secant with first-order error in the deficit}
+Normalize $M=\max f=1/J$. Let $K_t=\{f\ge M\psi(t)\}$ for $0<t<L$, $a(t)=|K_t|^{1/n}$. These bodies are nested and
+\[
+ K_{\theta u+(1-\theta)v}\supset\theta K_u+(1-\theta)K_v,\quad 0\le\theta\le1 .
+\]
+Thus $a$ is concave and increasing in the weak sense. Write $t=T(y)$ when integrating in $y$.
+The lifted law of the main text has density $p=e^{-y}a(t)^n/J$ on $y>0$.
+Its mean is $B_0-d$, and its variance is $W-\eg$, with
+\[
+ B_0=\sum_{j=0}^n(1+js)^{-1},\qquad W=\sum_{j=0}^n(1+js)^{-2}.
+\]
+For the moment comparisons below write $q(y)=(y-B_0)^2-W$.
+The two roots $y_-<y_+$ are strictly positive. Put $u=T(y_-)$ and $v=T(y_+)$.
+Work along a sequence $0<\eg\to0$ and set $\del=\sqrt{\eg}$.
+By the strictness and matching results of Sections 3 and 6, $d\to0$.
+Section 5 gives $p\to e^{-y}t^n/J$ in $L^1$.
+Because $a(t)/t$ is nonincreasing, it follows that $a(t)/t\to1$ uniformly on compact subintervals of $(0,L)$.
+
+Let $\ell(t)=k(t+C)$ be the secant to $a$ at $u,v$. Eventually $k>0$, $C\ge0$, $k\to1$ and $C\to0$. Let $p_\ell=e^{-y}\ell(t)^n/J$, $Z=\int p_\ell$. For $p_\ell/Z$ denote the corresponding mean and variance deficits by $d_\ell,\eg_\ell$.
+\begin{lemma}\label{lem:sec}
+We have
+\begin{align}
+ \Delta:=\int_0^\infty |q|\,|p-p_\ell|\dd y
+ &=\eg-d^2-Z\eg_\ell+Zd_\ell^2
+ \le (1+o(1))\eg,\label{eq:sec}\\
+ \int_0^\infty(1+y^2)|p-p_\ell|\dd y+|Z-1|+C^{n+1}
+ &=O(\eg).\label{eq:sec2}
+\end{align}
+On every fixed compact subinterval of $(0,L)$, $a-\ell=O(\eg)$ uniformly.
+\end{lemma}
+\begin{proof}
+The sign of $a-\ell$ is opposite to that of $q$ away from the roots, with zeros allowed.
+Integrating $-q(p-p_\ell)$ gives the identity. On a fixed slightly enlarged interior interval surrounding $u,v$, both radii are bounded above and below, so $|a^n-\ell^n|$ is comparable to $|a-\ell|$. On $[u,v]$ concavity bounds the maximum of $a-\ell$ by three times its minimum on the middle third, by the two chords through its maximizer. Outside $[u,v]$, $\ell-a$ is nondecreasing away from the adjacent endpoint. Integrating over a fixed interval farther out on that side controls its value at every fixed interior point. These observations give a uniform $O(\Delta)$ bound on every compact subinterval. On the complement of a compact interval around both roots, $1+y^2\le C'|q(y)|$. Thus the integral in \eqref{eq:sec2}, $|Z-1|$ and $|d-d_\ell|$ are all $O(\Delta)$. Since $d,d_\ell\to0$, the error $Zd_\ell^2-d^2$ is $o(\Delta)$, with the bound interpreted as zero when $\Delta=0$. The flat-top expansion in Section 6 gives $\eg_\ell\sim K_{n,s}C^{n+1}$ for $C>0$, with positive coefficient, and zero when $C=0$. Absorption proves the claims.
+\end{proof}
+
+\section{A common family of homothetic approximants}
+Put $H_t=(K_t-z)/(k(t+C))$ and use $H=H_v$, $D=H_u$. We first choose the translation $z$.
+\begin{lemma}\label{lem:rough}
+A choice of $z$ gives
+\begin{equation}\label{eq:rough}
+ |D\triangle H|=O(\del),\qquad
+ |K_t\triangle(z+k(t+C)H)|
+ \le C_1\del(1+t^n)+|a(t)^n-\ell(t)^n|.
+\end{equation}
+Also $|\conv(H\cup\{0\})\setminus H|=O(\del)$.
+\end{lemma}
+\begin{proof}
+Before translating, the two normalized bodies have volume one. Their Minkowski half-sum is contained, up to translation, in a normalized intermediate level by level concavity, using weights proportional to $1/(u+C)$ and $1/(v+C)$ for the original levels. Its volume is at most $1+O(\eg)$ by Lemma~\ref{lem:sec}. Theorem 1.3 of \cite{FvHT} with equal volumes and parameter $1/2$ puts the two normalized bodies within symmetric difference $O(\del)$ after translation. Since $(u+C)^{-1}-(v+C)^{-1}\ne0$, this relative translation is realized by some $z$.
+
+For $u\le t\le v$, $H_t$ contains $D\cap H$. For $t>v$,
+\[
+ H\supset \lambda H_t+(1-\lambda)D,\qquad
+ \lambda=\frac{(v-u)(t+C)}{(t-u)(v+C)} .
+\]
+For $t<u$ exchange $H,D$ and take $\lambda=(v-u)(t+C)/((v-t)(u+C))$.
+To see the resulting estimates choose polar coordinates about a point in the interior of $D\cap H$. On each ray in the first inclusion the radius of any point of $H_t$ is bounded by
+$\rho_H+(1-\lambda)(\rho_H-\rho_D)/\lambda$.
+Where $\rho_H>\rho_D$, the excess of its $n$th power over $\rho_H^n$ is bounded by
+$\lambda^{-n}(\rho_H^n-\rho_D^n)$ by expansion around $\rho_D$.
+This works even if the polar center lies outside $H_t$.
+Integrating gives $|H_t\setminus H|\le\lambda^{-n}|H\setminus D|$. The exchanged bound and the triangle inequality apply on the other side.
+Using $|A\triangle B|\le2|A\setminus B|+\big||A|-|B|\big|$ and multiplying by $k^n(t+C)^n$ proves \eqref{eq:rough}.
+
+Write $h_F$ for the support function and $S_F$ for the surface area measure of a body $F$. Nesting implies $(u+C)h_D\le(v+C)h_H$. Consequently
+\[
+ (-h_H)_+\le\frac{u+C}{v-u}(h_H-h_D)_+
+             \le\frac{u+C}{v-u}(h_H-h_{D\cap H}).
+\]
+The right side has $S_H$ integral $O(\del)$ by the mixed-volume formula and Minkowski's first inequality, since $|D\cap H|=1-O(\del)$.
+For $H^+=\conv(H\cup\{0\})$, $h_{H^+}-h_H=(-h_H)_+$.
+Another application of Minkowski's first inequality yields $|H^+|^{1/n}\le 1+O(\del)$.
+\end{proof}
+
+At height $M e^{-y}$ a gauge with peak $M e^\tau$ has level
+\begin{equation}\label{eq:level}
+ z+(t+C')F,\qquad C'=(e^{s\tau}-1)/s,\quad F=e^{-s\tau}K,
+\end{equation}
+when $y>-\tau$, and empty level when $y<-\tau$.
+Use $C'=\tau$ at $s=0$. Its mass is $MJ e^{(1+ns)\tau}|F|$. These statements follow from $T(y+\tau)=e^{-s\tau}(t+C')$.
+The layer formula for $2\TV$ integrates the volume of the symmetric difference at each height against $M e^{-y}\dd y$ on the full real line. The negative-$y$ contribution for $C'\ge0$ small is $O((C')^{n+1})$ for bounded $|F|$. If $C'<0$, the formal comparison for $0<y<-\tau$ is replaced by an empty gauge level.
+
+Take $C'=C$ and $F=kH^+$. By \eqref{eq:sec2} and \eqref{eq:rough}, the $L^1$ error and hence the mass error are $O(\del)$. Scaling $F$ about zero to restore mass one changes the density in $L^1$ by exactly the absolute mass error, by nesting. This proves the upper estimate in Theorem~\ref{th:general}. The case $\eg=0$ follows from Section 6.
+
+For the converse at zero distance, take any sequence of gauges converging to $f$ in $L^1$. A subsequence of level bodies converges in symmetric difference at almost every $y>0$ and at almost every negative $y$. Thus the peak shifts $\tau_j$ cannot have a negative limit point bounded away from zero. Nor can they have a positive limit point, finite or infinite, bounded away from zero. Indeed for fixed $0<y_1<y_2$ the volumes converge to positive finite limits. If $\tau_j$ has a positive limit or diverges to $+\infty$, the ratios of the gauge volume at a sufficiently small fixed negative $y$ to that at $y_1$ stay positive by \eqref{eq:level}, contradicting the vanishing negative levels. Hence $\tau_j\to0$. The volume normalization then gives $a(t)^n=t^n$ at almost every level, hence throughout by continuity. The lifted law gives $\eg=0$.
+
+
+\section{Minkowski perturbations and a general lower test}
+For this section the input peak may vary. Let $K$ be a convex polytope of positive volume $V$ containing $0$ and $P$ another compact convex polytope, possibly lower-dimensional. Set
+\[
+ K_t=tK+\gamma P,\qquad
+ x=\frac{V(K[n-1],P)}{V},\qquad
+ z_2=\frac{V(K[n-2],P,P)}{V},\qquad \gamma>0 .
+\]
+Here $V(\cdot)$ with multiple arguments denotes mixed volume. These are nested levels satisfying the required inclusion. More explicitly use the cost $\inf\{t\ge0:\xi\in K_t\}$ and normalize the density by layer integration. At $t=0$ take $K_0=\gamma P$. The cost has a closed convex epigraph, and the density has the required concavity, including when the cost is infinite off the positive set. Denote this probability density by $f_\gamma$.
+\begin{lemma}\label{lem:exp}
+As $\gamma\downarrow0$,
+\[
+ M_\gamma=(JV)^{-1}(1-nrx\gamma+O(\gamma^2)),
+ \qquad \eg(f_\gamma)=\gamma^2(x^2-z_2)+O(\gamma^3).
+\]
+\end{lemma}
+\begin{proof}
+The mixed-volume polynomial for $|K_t|/V$ starts with
+$t^n+nx\gamma t^{n-1}+\binom n2 z_2\gamma^2 t^{n-2}$.
+For $p_i=e^{-y}T(y)^i/J_i$, the mean is $\sum_{j=0}^i r_j$ and the variance is $\sum_{j=0}^i r_j^2$, where $r_j=1/(1+js)$. Thus
+$\int q p_n=\int q p_{n-1}=0$ and $\int q p_{n-2}=2r_{n-1}r_n$.
+Since $J_{i-1}/J_i=1/(ir_i)$, the normalized lifted mean has deficit $x\gamma+O(\gamma^2)$, and the integral of $q$ against the normalized lift is $z_2\gamma^2+O(\gamma^3)$. Use $\int q p=-\eg+d^2$.
+\end{proof}
+
+Write $N(\xi)$ for the outward unit normal at a regular point of $\partial K$ and $\dd S=\dd\HH^{n-1}|_{\partial K}$. The surface area measure $S_K$ on the sphere is its image under $N$.
+\begin{lemma}[A lower test for every approximating gauge]\label{lem:test}
+Suppose $\TV(f_\gamma,g_\gamma)=O(\gamma)$ for gauges $g_\gamma$.
+Along a subsequence there are $\eta\in\R$, $z\in\R^n$, and a finite signed measure $\sigma$ supported on $\partial K$ with $\sigma(\partial K)=nrV(x-\eta)$ such that
+\begin{equation}\label{eq:measure}
+ \liminf_{\gamma\downarrow0}\frac{\TV(f_\gamma,g_\gamma)}{\gamma}
+ \ \ge\ \frac r{2V}
+ \E\,\big\|(h_P(N)-\eta h_K(N)-z\cdot N)\dd S-X\sigma\big\|_{\rm var}.
+\end{equation}
+The norm here is the full variation mass. The subsequence may be taken along an original lower limit.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:level} relative to $M_\gamma$ and denote the gauge parameters by $C_\gamma,z_\gamma,F_\gamma$. On two disjoint fixed compact level intervals separated by a positive distance in $(0,L)$, select a time in each at which the symmetric difference is $O(\gamma)$. Both gauge levels must be nonempty. For these times $t_1<t_2$, their volume ratio to the power $1/n$ satisfies
+\[
+ \lambda=\frac{t_2+C_\gamma}{t_1+C_\gamma}=\frac{t_2}{t_1}+O(\gamma).
+\]
+It follows that $C_\gamma=O(\gamma)$. The gauge levels are related by dilation of ratio $\lambda$ about $z_\gamma$. Since $|K_{t_i}\triangle t_iK|=O(\gamma)$ and $0\in K$, the symmetric difference of $t_2K$ with its translate by $(1-\lambda)z_\gamma$ is $O(\gamma)$. A convex body containing a fixed positive-radius ball has translation difference bounded below by a positive constant times the minimum of one and the translation length, by lines parallel to the translation through the middle half of that ball. Thus $z_\gamma=O(\gamma)$, and
+$|F_\gamma\triangle K|=O(\gamma)$ by the first comparison.
+Convergence in symmetric difference to a convex body implies Hausdorff convergence for convex bodies. Indeed every compact inner homothetic copy is eventually included by separation and the positive cap volumes. A point at any fixed positive distance outside the body would generate an external region of uniformly positive volume by taking its convex hull with an inner ball.
+
+After extraction, $C_\gamma/\gamma\to\eta$, $z_\gamma/\gamma\to z$ and
+$\gamma^{-1}(\ind_{F_\gamma}-\ind_K)\dd\xi\to\sigma$ weakly as signed measures on a fixed compact ball.
+The supports in the limit lie on $\partial K$. Normalization in \eqref{eq:level} and Lemma~\ref{lem:exp} give the stated mass.
+For each fixed $t>0$, divide the spatial coordinates by $t$. Against any continuous function on a ball containing the rescaled levels, the rescaled indicator difference, multiplied by $t/\gamma$, converges weakly to
+\[
+ (h_P(N)-\eta h_K(N)-z\cdot N)\dd S-t\sigma .
+\]
+For the $F_\gamma-K$ part this follows by the change of variables and bounded variation. For the two variations of $K$ itself it is the elementary first variation on its facets. Indeed a translation and homothety move the supporting plane by the normal displacement shown, and adding $(\gamma/t)P$ moves it by $(\gamma/t)h_P$. On the relative interior of each facet away from its edges by more than a constant times $\gamma$, the displaced plane is attained by translating that facet by a point of $P$ maximizing the normal coordinate. The remaining edge neighborhoods in the boundary strip have volume $O_t(\gamma^2)$. The same argument works for degenerate $P$.
+Lower semicontinuity of variation mass and Fatou's lemma in the layer formula prove \eqref{eq:measure}.
+\end{proof}
+
+For Theorem~\ref{th:general}, use $K=[-1,1]^n$, $P=\prod_i[-a_i,a_i]$, $a_i=1+v_i$, with $\lfloor n/2\rfloor$ entries $v_i=1$, the same number $-1$ and any remaining entry zero. Then
+\[
+ x=1,\qquad x^2-z_2=\frac{\sum v_i^2}{n(n-1)}.
+\]
+Test the signed measure in \eqref{eq:measure} against $\sgn(v_i)\sgn(1-X/m)$ on the relative interiors of the two facets normal to the $i$th coordinate, taking zero elsewhere. The $\sigma$ term vanishes by the size-biased median, the translation cancels on opposite faces and the peak term cancels across coordinates. Since the two facets together have area $V$, this gives
+\[
+ \liminf_{\gamma\downarrow0}\frac{\F(f_\gamma)}{\gamma}
+ \ge\frac Q2\sum_i |v_i|.
+\]
+Here and below one can choose gauges within $\gamma^2$ of the infimum by definition, and the upper bound already proved ensures the required $O(\gamma)$ error.
+In this box example the bound is attained to first order. Take $C_\gamma=\gamma$, center zero and gauge body $F_\gamma$ with half-widths $1+\gamma v_i/m$. Its mass is $1+O(\gamma^2)$, so normalization by a common homothety costs $O(\gamma^2)$. At each fixed $t$ the difference of half-widths divided by $\gamma$ converges to $v_i(1-t/m)$, and the first-order contributions of distinct facet pairs add. The symmetric difference divided by $\gamma$ is bounded by a constant times $1+t^n$ by expanding a telescoping sum of products of widths. This proves the upper bound by dominated convergence. To pass to every small deficit threshold $\varepsilon$, take $\gamma=(1-\varepsilon^{1/4})\sqrt{\varepsilon/(x^2-z_2)}$ in Lemma~\ref{lem:exp}. This completes Theorem~\ref{th:general}.
+
+\section{Compactness of the planar angular variation}
+Take $n=2$ and return to $M=1/J$. We use support functions on the unit circle with their usual angular parameter and the continuous symmetric form on $H^1(\Sph^1)$
+\begin{equation}\label{eq:mixed}
+ V(g,h)=\frac12\int_0^{2\pi}(gh-g'h')\dd\theta .
+\end{equation}
+For planar support functions this is mixed area, and $h_K+h_K''=S_K$ in distributions. These identities follow for polygons by summing edge lengths and extend by convex approximation, or by smoothing support functions on the circle. Thus $2V(g,h_K)=\int g\dd S_K$. We use the standard support and mixed-volume facts in \cite{Schneider}.
+The form has one positive direction, kernel the linear functions $\nu\mapsto z\cdot\nu$, and is negative on harmonics of order at least two. On the $V$-orthogonal complement of a support function $h_K$ with $|K|>0$, $-V$ is positive semidefinite by this decomposition.
+
+\begin{lemma}\label{lem:tangent}
+Along a subsequence with $\eg_j\to0$ through positive values, after volume-preserving linear changes of coordinates there are a convex body $K\ni0$, $|K|=1$, and $U\in H^1(\Sph^1)$ such that
+\[
+ V(U,h_K)=0,\qquad 0\le E=-V(U,U)\le1.
+\]
+For $H_j(t)$ from Lemma~\ref{lem:rough}, $H_j=H_j(v)$ converges to $K$ in Hausdorff distance, and
+\begin{equation}\label{eq:pert}
+ v_j(t)=\frac{h_{H_j(t)}-h_{H_j}}{\del_j}
+ \ \longrightarrow\ (1/t-1/v)U
+ \quad\text{on }\supp S_K .
+\end{equation}
+On every compact time interval inside $(0,L)$ the functions $v_j$ have a subsequential uniform limit on the full circle, whose restriction is \eqref{eq:pert}. For fixed $t$ convergence to this full limit also holds weakly in $H^1$.
+\end{lemma}
+\begin{proof}
+Use John's ellipsoid to normalize the width and inradius of $H_j$ above and below by absolute constants by an area-preserving linear map. The uniform bound on $|\conv(H_j\cup\{0\})|$ and the inradius imply that $H_j$ lies in a common ball even without a further translation. The convex selection theorem and Lemma~\ref{lem:rough} give a limiting body $K$ containing zero, of area one. Every $H_j(t)$ converges to this same body, uniformly on compact time intervals, by the symmetric difference estimate and the convex convergence argument given earlier.
+
+On each such interval we have
+\[
+ |H_j(t)|=1+O(\del_j^2),\quad
+ V(H_j(t),H_j)=1+O(\del_j^2),\quad |H_j(t)\triangle H_j|=O(\del_j).
+\]
+For the middle estimate the lower bound is Minkowski's inequality and the upper bound follows by including the half-sum in the corresponding normalized level and using Lemma~\ref{lem:sec}.
+It follows that $|V(v_j(t),v_j(t))|=O(1)$ and $V(v_j(t),h_{H_j})=O(\del_j)$.
+On removal of the first Fourier harmonics these estimates imply a uniform $H^1$ bound. Indeed write the high-frequency part of $g=v_j(t)$ as $g_2$, the constant as $g_0$, and decompose $h=h_{H_j}$ similarly. On the high-frequency space $\|\cdot\|_-=\sqrt{-V(\cdot,\cdot)}$ is equivalent to the $H^1$ norm. Since $\pi h_0^2-\|h_2\|_-^2=1$ and $h_0$ is bounded,
+\[
+ \sqrt\pi\,|g_0|\le\frac{\|h_2\|_-}{\sqrt\pi h_0}\|g_2\|_-+O(\del_j)
+\]
+with coefficient uniformly below one. Use the bound on $V(g,g)$.
+The first harmonics describe a translation. Subtracting $\del_j$ times this translation from $H_j(t)$ leaves Hausdorff error $O(\del_j)$ from $H_j$ by the one-dimensional Sobolev embedding. The resulting area difference in symmetric difference is $O(\del_j)$ by the uniform inradius and diameter. The translation lower bound from Lemma~\ref{lem:test} therefore bounds the first harmonics as well.
+
+In the variable $w=1/(t+C_j)$ the support functions $h_{H_j(t)}$ are concave pointwise. This follows by multiplying the level inclusion by the appropriate positive weight, or by writing the perspective $w h_{K_{1/w-C_j}}$. The compact-interval bounds above imply equicontinuity in $w$ on smaller intervals. In angle they give a uniform H\"older bound of order $1/2$. A diagonal extraction yields continuous full limits $v(t)$ locally uniformly, weakly in $H^1$ for each fixed $t$. Weak convergence of the surface area measures and the estimates imply $\int v(t)\dd S_K=0$.
+The limits are pointwise concave in $1/t$. Every concavity difference is nonnegative continuous with zero $S_K$ integral. Thus each is zero on $\supp S_K$, and $v(v)=0$ yields the claimed linear dependence there.
+
+On each complementary arc of $\supp S_K$ extend $U$ as the solution of $U''+U=0$ with its given endpoint values. To justify this construction start with $v(t)/(1/t-1/v)$ for any $t\ne v$. Complementary arcs have lengths uniformly below $\pi$ since $S_K$ is balanced and not supported on antipodes. The Dirichlet Poincar\'e inequality on each arc gives strict positivity of $-V$ on zero-trace differences, uniformly relative to their $H^1$ norm. The harmonic replacement is $V$-orthogonal there to those differences. Summing the bounds proves the extension is in $H^1$, and that it minimizes $-V$ among extensions. In particular
+\[
+ -V(v(t_1)-v(t_2),v(t_1)-v(t_2))\ge (1/t_1-1/t_2)^2 E.
+\]
+Orthogonality to $h_K$ is unchanged by the extension.
+
+It remains to bound $E$. By concavity and Lemma~\ref{lem:sec} the functions
+\[
+ l_j(t)=\frac{a_j(t)/k_j-t-C_j}{\del_j^2}
+\]
+converge along a further subsequence locally uniformly to a concave function $l$ vanishing at $u,v$. In fact $l(t)+E/(2t)$ is concave. To see this write $t=\theta t_1+(1-\theta)t_2$ and $\lambda_j=\theta(t_1+C_j)/(t+C_j)$. The normalized level contains the Minkowski interpolation of $H_j(t_1),H_j(t_2)$ with weights $\lambda_j,1-\lambda_j$. Its area is at least
+\[
+ \lambda_j|H_j(t_1)|+(1-\lambda_j)|H_j(t_2)|
+ -\lambda_j(1-\lambda_j)\del_j^2 V(v_j(t_1)-v_j(t_2),v_j(t_1)-v_j(t_2)).
+\]
+Subtract one and divide by $\del_j^2$. Weak lower semicontinuity of $-V$ under weak $H^1$ convergence follows from compactness in $L^2$. Using $|H_j(t)|=(1+\del_j^2 l_j(t)/(t+C_j))^2$ yields
+\[
+ l(t)-\theta l(t_1)-(1-\theta)l(t_2)
+ \ge\frac E2\left(\frac{\theta}{t_1}+\frac{1-\theta}{t_2}-\frac1t\right).
+\]
+Let $p(t)$ be the affine interpolant of $1/t$ at $u,v$. The secant sign rule for $l+E/(2t)$ gives
+$-2t q(y)l(t)\ge E q(y)(1-tp(t))$.
+By Fatou's lemma in \eqref{eq:sec},
+\[
+ 1\ge \int_0^\infty -2t q(y)l(t)\,\frac{e^{-y}}{J}\dd y
+ \ge E\int_0^\infty q(y)(1-tp(t))\,\frac{e^{-y}}J\dd y=E.
+\]
+The last identity is the three reference moment identities of Lemma~\ref{lem:exp} with $n=2$.
+\end{proof}
+
+
+\section{Fitting a free-peak gauge at first order in the plane}
+Use the body $K$ and function $U$ of Lemma~\ref{lem:tangent}, with $\dd S$ denoting arclength on its boundary. Call a facet through the origin a zero facet. On such a facet let $\xi$ be the distance from the origin divided by the length of the half-facet on that side of the origin. Ignore sides of length zero. Under normalized arclength, $\xi$ is uniform on $(0,1)$. There are at most two zero facets. Except on them and a set of arclength zero, $h_K(N)>0$. Indeed all normals with $h_K=0$ are supporting normals at the origin. The interior of their angular cone exposes only the origin.
+
+On the other boundary points allow a slope correction $b$ given by any integrable function of the normal. On each zero facet independently allow
+\[
+ b=b_0+b_1\xi,\qquad b_0\ge0,\quad b_1\le0.
+\]
+These restricted choices suffice for the upper estimate. For $z\in\R^2,\ \eta\in\R$ impose
+\begin{equation}\label{eq:mass}
+ \int_{\partial K} b\dd S=-2r\eta .
+\end{equation}
+Define the cost
+\begin{equation}\label{eq:cost}
+ \mathcal I(U)=\inf_{z,\eta,b}\int_{\partial K}
+ \E |U(N)-\eta h_K(N)-z\cdot N-Xb|\dd S .
+\end{equation}
+
+\begin{lemma}\label{lem:fit}
+For the extracted subsequence of Lemma~\ref{lem:tangent},
+\[
+ \limsup_j \F(f_j)/\del_j\le r\,\mathcal I(U)/2.
+\]
+\end{lemma}
+\begin{proof}
+First take $b=b_\nu(p)$ on the boundary, with $\nu=N(p)$, given by continuous functions of $(\nu,p)\in \Sph^1\times\R^2$ that are concave and uniformly Lipschitz in $p$, with $b_\nu(0)\ge0$ whenever $h_K(\nu)=0$. Their boundary restrictions approximate every allowed choice in $L^1(\dd S)$. In detail, on each zero facet extend its $\xi$ to a nonnegative convex piecewise linear function of the tangential coordinate on the whole plane, zero at zero, with the prescribed slopes on nonempty halves. Multiply the corresponding affine function of $\xi$ by a nonnegative continuous angular cutoff equal to one at the facet normal. Use disjoint cutoffs. The arclength outside the zero facets picked up by these terms tends to zero with their angular supports. Away from the closed zero-normal set, approximate the remaining slope function by continuous functions compactly supported there, using regularity of the finite measure $S_K$. Such approximants need not themselves belong to the restricted class. The parameter $\eta$ is adjusted by \eqref{eq:mass} and converges to its prescribed value. The costs converge by $\E X<\infty$.
+
+For these continuous choices put $H_j=H_j(v)$ and define $\widetilde H_j$ by the inequalities for all $\nu\in\Sph^1$
+\begin{equation}\label{eq:wulff}
+ p\cdot\nu\le h_{H_j}(\nu)+\del_j[b_\nu(p)-U(\nu)/v]+d_j(\nu),
+ \qquad
+ d_j(\nu)=\big(-h_{H_j}(\nu)-\del_j[b_\nu(0)-U(\nu)/v]\big)_+ .
+\end{equation}
+This is a closed convex set containing zero. Comparing any two fixed levels $t_1<t_2$ by nesting gives
+\[
+ (t_2-t_1)h_{H_j}\ge\del_j\big[(t_1+C_j)v_j(t_1)-(t_2+C_j)v_j(t_2)\big].
+\]
+Thus $h_{H_j}\ge-O(\del_j)$ uniformly and $d_j=O(\del_j)$.
+For $\nu_j\to\nu\in\supp S_K$ the same bound and \eqref{eq:pert} imply $\liminf h_{H_j}(\nu_j)/\del_j\ge U(\nu)/v$. Consequently $d_j(\nu_j)=o(\del_j)$, since at positive support it vanishes eventually.
+The sets in \eqref{eq:wulff} are uniformly bounded by taking $\nu=p/|p|$ and using the uniform Lipschitz bound. On that bounded ball the right side differs from $h_{H_j}$ by $O(\del_j)$. Using a common interior ball of $H_j$, a homothetic contraction of ratio $1-O(\del_j)$ about its center lies in $\widetilde H_j$, and a corresponding expansion contains it. In particular these are convex bodies.
+
+Here are details of the volume computation for possibly nonsmooth $K$. Choose a fixed interior point $p_0$ of $K$ and take radial coordinates $p=p_0+\rho\omega$. For almost every $\omega$, the limiting boundary point $p$ is regular, with unique outer normal $\nu$ belonging to $\supp S_K$. This follows from almost everywhere differentiability of convex graphs, the Lipschitz radial parametrization and its Lipschitz inverse, and the definition of surface area measure. The radial functionals of $H_j$ and $\widetilde H_j$ differ by $O(\del_j)$ uniformly. At extremal radii select an active normal for each body, using compactness of the circle. Both normals converge to $\nu$ by \eqref{eq:wulff} and uniqueness, and $\nu\cdot\omega$ is bounded below by a positive constant by the interior ball. Testing each boundary point against the other set's active constraint bounds the radial difference from both sides. Explicitly, if $\rho_j,\widetilde\rho_j$ are the two radii and $\nu_j,\widetilde\nu_j$ the respective active normals, set $p_j=p_0+\widetilde\rho_j\omega$ and
+$G_j(\zeta)=b_\zeta(p_j)-U(\zeta)/v+d_j(\zeta)/\del_j$.
+Then
+\[
+ \frac{G_j(\widetilde\nu_j)}{\widetilde\nu_j\cdot\omega}
+ \le\frac{\widetilde\rho_j-\rho_j}{\del_j}
+ \le\frac{G_j(\nu_j)}{\nu_j\cdot\omega}.
+\]
+The common limit is $(b_\nu(p)-U(\nu)/v)/(\nu\cdot\omega)$.
+Since $\dd S=\rho\,\dd\omega/(\nu\cdot\omega)$ on this radial graph, dominated convergence gives
+\[
+ |\widetilde H_j|=1+\del_j\int_{\partial K}(b-U(N)/v)\dd S+o(\del_j)
+ =1-2r\eta\del_j+o(\del_j).
+\]
+
+Choose $C'_j=C_j+\eta\del_j$, the corresponding $\tau'_j$ in \eqref{eq:level}, vertex $z_j+k_j\del_j z$, and body $F_j=k_j\widetilde H_j$ in that equation. For $C'_j=C_j$ and $\widetilde H_j=H_j$, the mass would be $1+O(\eg_j)$ by \eqref{eq:sec2} and the $O(C_j^3)$ contribution above the input peak. The peak shift changes the mass factor by $1+(1+2s)\eta\del_j+o(\del_j)$, where $1+2s=2r$. Hence the actual mass is $1+o(\del_j)$. Correct it by a homothety of the body at cost $o(\del_j)$.
+
+Fix $t>0$. After subtracting $z_j$ and dividing by $k_j(t+C_j)$, the input level has normal displacement from $H_j$, in units $\del_j$, converging to $(1/t-1/v)U$ on regular normals by the same radial sandwich applied to $v_j(t)$. In this sentence normal displacement denotes radial displacement multiplied by $\nu\cdot\omega$. The trial level has normal displacement converging to $b-U/v+(\eta h_K+z\cdot\nu)/t$, by \eqref{eq:wulff} after the small translation and dilation. Indeed one substitutes $(p-\del_j z/(t+C_j))/(1+\eta\del_j/(t+C_j))$ for $p$ there and multiplies through by the denominator.
+The symmetric difference of the original levels, divided by $\del_j$, therefore converges to
+\[
+ t\int_{\partial K}|U(N)-\eta h_K(N)-z\cdot N-t b|\dd S.
+\]
+For the layer integration, \eqref{eq:rough} controls the difference from the unperturbed comparison level with an integrable multiple of $\del_j(1+t^2)$ and a scalar remainder of integral $O(\eg_j)$ under $e^{-y}\dd y$. The new comparison changes the old one by at most $O(\del_j)(1+t^2)$, using the uniform ball bounds and the dilation and translation sizes. When $t+C'_j\le0$ the old comparison has area $O(\del_j^2)$. Above the original peak the total contribution is $O(C_j^3+\del_j^3)$. Integration first on compact intervals and then over the tails proves the lemma.
+\end{proof}
+
+\section{Planar duality and mixed area}
+The dual description of \eqref{eq:cost} uses a measurable function $\lambda=\lambda(p,X)$, $|\lambda|\le1$, and a real $c$. Put
+\[
+ \alpha(N)=\E\lambda,\qquad g(N)=r\E[X\lambda]
+\]
+on ordinary normals, where we may average over the points of each facet with that normal. On zero facets use the same notation $\alpha$ for the mean over the whole facet and let $g$ be the unaveraged function of its points. The dual constraints are
+\begin{align}
+ &\int \nu\alpha(\nu)\dd S_K(\nu)=0,\qquad
+ \int h_K\alpha\dd S_K=2c,\label{eq:balance}\\
+ &g=c\quad S_K\text{-almost everywhere on }\{h_K>0\},\label{eq:station}\\
+ &\int_F g\dd S\le c|F|,\qquad
+ \int_F \xi g\dd S\ge c|F|/2\quad\text{on each zero facet } F.\label{eq:wall}
+\end{align}
+Here $|F|$ means length. The cost is the supremum of $\int U\alpha\dd S_K$ over these constraints. Indeed eliminate $\eta$ by \eqref{eq:mass} and view the cost as the distance in $L^1(\dd S\otimes\mathbb P_X)$ from $U$ to the convex cone of $\eta h_K+z\cdot N+Xb$. The distance to the closure is the same. Separation of this cone from open balls, and $L^1$ duality, give the unit ball of its polar. Testing all translations gives the vector equation. Taking $c=\frac12\int h_K\alpha\dd S_K$, testing the slopes gives exactly \eqref{eq:station} and \eqref{eq:wall}. In particular $|c|\le1$.
+
+For $Z=X$ or $X_*$, the maximum of $\E\lambda$ for $|\lambda|\le1$ and $r\E[Z\lambda]=c$ is $B_Z(c)$, even if extra randomness is allowed. Take $\lambda=\sgn(q_Z(c)-Z)$ and integrate the pointwise sign comparison after subtracting $Z/q_Z(c)$ times the constraint. The minimum is $-B_Z(-c)$. These extrema are strictly above and below $c$ for $|c|<1$, by strict monotonicity of the size bias. Also $A_*\le A$ by using a function of $X$ alone for $X_*$. In \eqref{eq:wall}, the first test gives $\alpha\le B(c)$ and the second gives $\alpha\ge A_*(c)$ by averaging over the facet and using $2\xi X$. Thus
+\begin{equation}\label{eq:range}
+ A\le\alpha\le B\quad(h_K>0),\qquad A_*\le\alpha\le B\quad(h_K=0)
+\end{equation}
+almost everywhere, suppressing $c$ in the notation. At $c=\pm1$ both ranges reduce to singletons and the dual value is zero.
+
+For $|c|<1$ define
+\[
+ d=B-A,\qquad R=\frac{B-A_*}{d},\qquad x=\frac{B-c}{d}.
+\]
+Here $0<x<1$, and in fact $R>1$. For strictness, the threshold optimizer for $X$ cannot agree almost surely with the threshold optimizer for $2\xi X$, because their conditional signs differ on a positive-probability set for any interior quantile.
+By balance and the planar Minkowski existence theorem, the measure
+\[
+ S_P=\frac{B-\alpha}{d}S_K
+\]
+is the surface area measure of a planar convex compact set $P$, possibly a segment. A balanced measure concentrated on antipodes corresponds to a segment of the indicated length. The zero measure is assigned to a point. In the plane the surface measure is Minkowski additive, and uniqueness holds up to translation. Since $S_P\le R S_K$, write $K=P/R+Y$ for another compact convex set $Y$. Translate the summands oppositely so each contains the origin, possible since $0\in K$. Then $h_Y=0$ where $h_K=0$. We have $V(K,P)=x$. On $\{h_K>0\}$, \eqref{eq:range} gives
+$S_Y\ge (1-1/R)S_P$, hence
+\[
+ |Y|\ge(1-1/R)V(Y,P),\qquad
+ |P|\ge(1+R)x-R
+\]
+by expansion. Cauchy--Schwarz for $-V$ on $h_K^\perp$ now gives
+\begin{align*}
+ \int U\alpha\dd S_K
+ &=-2dV(U,h_P-xh_K)
+ \le 2d\sqrt{E(x^2-|P|)}\\
+ &\le 2d\sqrt E\min\{x,\sqrt{(1-x)(R-x)}\}\\
+ &=2\sqrt E\min\{B-c,\sqrt{(c-A)(c-A_*)}\}.
+\end{align*}
+Together with Lemmas~\ref{lem:tangent} and \ref{lem:fit}, this proves the upper bound in \eqref{eq:answer}. The sequential argument applies to the supremum by selecting inputs within $o(\sqrt{\varepsilon})$ of it, discarding the zero-deficit case, and using $\sqrt{\eg}\le\sqrt{\varepsilon}$.
+
+
+\section{Matching trapezoids}
+Fix $|c|<1$ with the preceding $d,R,x$. In this section $V=|K|$ need not be one. Take
+\[
+ K=\{(p,q):0\le q\le1,\quad 0\le p\le1+(u-1)q\},\qquad V=(1+u)/2 .
+\]
+The following choices satisfy $V(K,P)=xV$ and $x^2-|P|/V=\min\{x^2,(1-x)(R-x)\}$.
+\begin{itemize}
+\item If $x\le R/(1+R)$, put $u=x/(1-x)\le R$, and $P=[0,u]\times\{0\}$. The mixed area is $u/2$ by the two horizontal facets.
+\item If $x>R/(1+R)$, take $u>R$ and $h=(u-R)/(u-1)$. Choose $u$ so that $(u+h)/(1+u)=x$, possible by continuity between $R$ and infinity. Take
+\[
+ P=\{(p,q):0\le q\le h,\quad 0\le p\le R+(u-1)q\}.
+\]
+The top edge has length $u$, the bottom edge length $R$, and each other edge has length $h$ times the corresponding length for $K$. Hence $2V(K,P)=u+h$ and $|P|/V=h(u+R)/(1+u)=(1+R)x-R$.
+\end{itemize}
+Set $\alpha=B-d\,\dd S_P/\dd S_K$ on the facet normals of $K$. It is balanced, $\int h_K\alpha\dd S_K=2cV$. The value on the top is $A$, the two side values are in $[A,B]$, and the bottom value lies in $[A_*,B]$.
+
+Apply Lemma~\ref{lem:test} to $tK+\gamma P$.
+On the open bottom edge $\{(\xi,0):0<\xi<1\}$ the measure $\sigma$ has a density $b(\xi)$ with $b(\xi)/\xi$ nonincreasing. Indeed on each compact subinterval, the lower boundary of $F_\gamma$ is a convex graph $q_\gamma(\xi)$ converging uniformly to zero by convex convergence. Since $0\in F_\gamma$, $q_\gamma(0)\le0$. The functions $b_\gamma=-q_\gamma/\gamma$ are concave with bounded local $L^1$ norms by $|F_\gamma\triangle K|=O(\gamma)$. The local $L^1$ bound for concave functions implies compactness in the topology of uniform convergence on smaller intervals. For clarity, select four separated subintervals, two on each side of a smaller interval. In each there is a point with absolute value bounded by the integral divided by its length. Interpolating the inner pair bounds the function from below. The two outer secants give upper and slope bounds. The resulting local limit $b$ represents $\sigma$ there by integration in the vertical direction. Concavity and $b_\gamma(0)\ge0$ give the ratio property. Since $\sigma$ has finite variation, $b$ is integrable over $(0,1)$. Possible masses at the endpoints are left unrestricted.
+
+To test \eqref{eq:measure}, choose $\lambda$ on the top and open sides as functions of $X$ with $\E\lambda=\alpha$ and $r\E[X\lambda]=c$, using convex combinations of the two threshold tests. At vertices use the constant $c$. On the open bottom use a convex combination of the upper threshold test for $X$ and
+\[
+ \lambda_*(\xi,X)=\sgn(2\xi X-q_{X_*}(-c))
+\]
+with coefficients chosen so the mean over the bottom equals its $\alpha$. This is possible by the interval $[A_*,B]$. Then
+$D(\xi)=c-r\E[X\lambda(\xi,X)]$ is nonincreasing and $\int_0^1 \xi D(\xi)\dd\xi=0$.
+The monotone functions $b(\xi)/\xi$ and $D(\xi)$ have nonnegative covariance for the probability density $2\xi$ on $(0,1)$, by integrating their pairwise differences. Thus $\int_0^1 D b\dd\xi\ge0$. This proves
+\[
+ \int_{\partial K}r\E[X\lambda]\dd\sigma\le c\,\sigma(\partial K)
+\]
+even with singular parts at the vertices or on the other edges.
+Testing with $\lambda$ and using the mass of $\sigma$ therefore gives
+\begin{align*}
+ \liminf_{\gamma\downarrow0}\F(f_\gamma)/\gamma
+ &\ge \frac{r}{2V}
+ \left[\int h_P\alpha\dd S_K-2\eta cV-2cV(x-\eta)\right]\\
+ &= r d\left(x^2-\frac{|P|}{V}\right).
+\end{align*}
+Divide by the square root of the leading deficit coefficient in Lemma~\ref{lem:exp}. One obtains
+\[
+ rd\sqrt{x^2-|P|/V}=r\min\{B-c,\sqrt{(c-A)(c-A_*)}\}.
+\]
+The continuous expression vanishes at the endpoints and is positive inside. Take a maximizing $c$ and use the small adjustment of $\gamma$ from Section 4 to obtain the lower bound in Theorem~\ref{th:plane}.
+
+
+\section{A finite variational formula for fixed polytopal perturbations}
+Return to the notation of Section 4, with $n\ge2$. For each facet $F$ of $K$, let $\nu_F$ be its outward unit normal, $m_F=\HH^{n-1}(F)$, $h_F=h_K(\nu_F)$ and $U_F=h_P(\nu_F)-x h_F$. Let $\xi$ be independent of $X$ with density $(n-1)\xi^{n-2}$ on $(0,1)$. Here the functions $B,A,A_*$ of Section 1 use \eqref{eq:X} in dimension $n$ and the modified variable
+\[
+ Z_*= \frac{n}{n-1}\xi X,\qquad A_*(c)=-B_{Z_*}(-c).
+\]
+Define $\Lambda(K,P)$ as the maximum of $\sum_F m_F U_F\alpha_F$ under
+\begin{equation}\label{eq:finite}
+ \begin{gathered}
+ -1\le c\le1,\qquad
+ \sum_F m_F\alpha_F\nu_F=0,\qquad
+ \sum_F m_F h_F\alpha_F=nVc,\\
+ A_F(c)\le\alpha_F\le B(c),\qquad
+ A_F(c)=
+ \begin{cases} A(c)&\text{if }h_F>0,\\ A_*(c)&\text{if }h_F=0.\end{cases}
+ \end{gathered}
+\end{equation}
+This is a linear program at fixed $c$, followed by a scalar maximization. The feasible set for the joint problem is compact and contains $\alpha_F=c$ for every $c$.
+
+\begin{theorem}\label{th:poly}
+For the normalized density with levels $tK+\gamma P$,
+\[
+ \lim_{\gamma\downarrow0}\frac{\F(f_\gamma)}{\gamma}
+ =\frac{r}{2V}\Lambda(K,P).
+\]
+Consequently
+\[
+ \liminf_{\varepsilon\downarrow0}
+ \frac{\M(\varepsilon)}{\sqrt{\varepsilon}}
+ \ \ge\
+ \sup_{K,P:\,x^2>z_2}\frac{r\Lambda(K,P)}{2V\sqrt{x^2-z_2}},
+\]
+where the supremum runs over the polytopes in Section 4. The latter bound is sharp for $n=2$ by the matching trapezoids.
+\end{theorem}
+\begin{proof}
+On a facet $F$ with $h_F=0$ use the gauge $\xi_F(p)=\inf\{a\ge0:p\in aF\}$ in its hyperplane, for $p\in F$. Under normalized surface measure on $F$, $\xi_F$ has the law of $\xi$ by homothety. More precisely, polar coordinates about zero in the hyperplane disintegrate this measure over rays with positive terminal radius $\rho(\omega)$, with conditional law $(n-1)\xi^{n-2}\dd\xi$ for $p=\xi\rho(\omega)\omega$. This holds even at a boundary origin. The angular weight is proportional to $\rho(\omega)^{n-1}$, using counting measure on the two directions if $n=2$.
+
+First we obtain the lower bound. For gauges within $\gamma^2$ of the infimum, take $\sigma$ as in Lemma~\ref{lem:test}. On the relative interior of each zero facet it has an integrable density $b$. On almost every ray as above,
+\[
+ \xi\longmapsto b(\xi\rho(\omega)\omega)/\xi
+ \quad\text{is nonincreasing}.
+\]
+Indeed over each compact subset of the relative interior the upper boundary of $F_\gamma$ in direction $\nu_F$ is a concave graph $\gamma b_\gamma$ for small $\gamma$. There is a uniform inward strip below this graph on each such compact subset, by interior inclusion and Hausdorff convergence to $K$. Thus $|F_\gamma\triangle K|=O(\gamma)$ gives locally bounded $L^1$ norms of $b_\gamma$. These imply local uniform boundedness. For the lower bound use the mean over a ball with fixed small radius about the point and concavity. For the upper bound interpolate between the point and a surrounding ball on which the lower bound is uniform, and integrate over the ball of half the radius. Concavity on a slightly larger compact neighborhood now bounds slopes. A locally uniform subsequential limit represents $\sigma$ there by integrating the graphs. It is integrable by finiteness of the variation of $\sigma$. At zero the upper boundary height is nonnegative since $0\in F_\gamma$. Concavity from zero to any interior point proves the ratio property, first for each $b_\gamma$ and then for the limit. Rays lying wholly in the relative boundary can be discarded.
+
+For $|c|<1$ and any feasible $\alpha_F$, use threshold tests as in Section 8. On positive facets use mixtures of the two tests for $X$, with mean $\alpha_F$ and $r\E[X\lambda]=c$. On each zero facet mix the upper test for $X$ with
+\[
+ \sgn\left(\frac{n}{n-1}\xi_F(p) X-q_{Z_*}(-c)\right)
+\]
+to realize the prescribed mean after averaging over that facet. The same mixture works on each ray. Use $\lambda=c$ off the union of relative facet interiors. Then $D=c-r\E[X\lambda]$ on a zero facet is nonincreasing in $\xi$ and has mean zero for the density $n\xi^{n-1}$ by the size-biased threshold. Positive covariance with $b/\xi$ under this last density shows that $\int_F D b\dd S\ge0$. Fubini applies by integrability of $b$. Hence $\int r\E[X\lambda]\dd\sigma\le c\,\sigma(\partial K)$. Testing \eqref{eq:measure}, balance eliminates $z$ and the mass of $\sigma$ cancels the $\eta$ term, leaving precisely $r\sum m_F U_F\alpha_F/(2V)$. At $c=\pm1$ the value is zero.
+
+For the reverse bound allow a real parameter $\theta$, a vector $z\in\R^n$ and the following corrections $b_F$. They are arbitrary constants on positive facets and
+\[
+ b_F=b_{F,0}+b_{F,1}\xi_F,\qquad b_{F,0}\ge0,\quad b_{F,1}\le0
+\]
+on zero facets. Impose $\sum_F\int_F b_F\dd S=-nrV\theta$. Every such choice gives
+\begin{equation}\label{eq:polyupper}
+ \limsup_{\gamma\downarrow0}\frac{\F(f_\gamma)}{\gamma}
+ \le\frac{r}{2V}\sum_F\int_F
+ \E |U_F-\theta h_F-z\cdot\nu_F-Xb_F(p)|\dd S(p).
+\end{equation}
+To prove this, extend $\xi_F$ to a finite convex piecewise linear function on $\R^n$ by
+\[
+ \max\big(\{0\}\cup\{p\cdot\nu_G/h_G:h_G>0\}\big).
+\]
+On $F$ this equals its gauge, since all homogeneous constraints of $K$ are already satisfied there and $F$ is the intersection with the supporting hyperplane through zero. Thus each extended $b_F$ is concave and Lipschitz. The corrected body is
+\[
+ H_\gamma=\{p:p\cdot\nu_F\le h_F+\gamma b_F(p)\ \text{for every facet }F\}.
+\]
+It contains zero for small $\gamma$, is convex, and lies between homothetic copies of $K$ of ratios $1\pm O(\gamma)$ about a fixed interior point. Indeed the $b_F$ are bounded above so the sets are uniformly bounded, and within a common ball all offsets are $O(\gamma)$.
+For fixed $t>0$, with $\eta=x+\theta$, the trial levels are
+$\gamma z+(t+\gamma\eta)H_\gamma$ as in \eqref{eq:level}. Their first-order normal displacements from $tK$ at $tp$, $p\in\operatorname{relint} F$, are
+\[
+ \gamma\,[z\cdot\nu_F+\eta h_F+t b_F(p)]+o_t(\gamma).
+\]
+This follows by solving the single active facet constraint there, since all others have strict slack and the correction is Lipschitz. Equivalently, in radial coordinates from an interior point of $tK$ the radial displacement divided by $\gamma$ converges to this coefficient divided by the normal component of the ray. The denominator is uniformly positive for fixed $t$, the displacements are uniformly $O_t(\gamma)$, and the lower-dimensional faces represent a null set of rays. The input displacement has coefficient $h_P(\nu_F)$ by Lemma~\ref{lem:test}. Radial integration as in Lemma~\ref{lem:fit}, with area element $\rho^{n-1}\dd\omega/(\nu_F\cdot\omega)$, therefore gives the first-order symmetric difference. The same argument gives $|H_\gamma|=V-nrV\gamma\theta+o(\gamma)$. By $1+ns=nr$ and Lemma~\ref{lem:exp}, the trial mass is $1+o(\gamma)$ and can be corrected by homothety at cost $o(\gamma)$.
+
+For dominated convergence the uncorrected levels differ from $tK$ in Hausdorff distance by $O(\gamma)(1+t)$, and similarly for the input levels. Their outer parallel volumes bound each symmetric difference by $O(\gamma)(1+t^n)$ by the Steiner formula and the uniform enclosing ball of radius $O(1+t)$. If the gauge level is empty, $t=O(\gamma)$ and the input volume is $O(\gamma^n)$. The contribution above the input peak is $O(\gamma^{n+1})$. Layer integration proves \eqref{eq:polyupper}.
+
+Finally minimize the right-hand cost as in Section 7. Eliminating $\theta$ by the mass constraint and applying $L^1$ separation gives the same balance conditions as \eqref{eq:finite}, where $\alpha_F$ is the facet average of $\E\lambda$. For $g=r\E[X\lambda]$ the average of $g$ on positive facets must equal $c$. On zero facets its average is at most $c$, and the average of $\xi_F g$ is at least $(n-1)c/n$. These are exactly the polar conditions for the two allowed slope signs. The threshold comparison for $X$ and $Z_*$ implies the intervals of \eqref{eq:finite}. Conversely the mixtures used in the lower test satisfy these conditions. In particular $D$ has nonnegative ordinary mean on a zero facet since it is nonincreasing with zero mean under size bias. Thus the infimum of the cost without its prefactor is $\Lambda(K,P)$. This completes the fixed-pair formula. The general lower bound follows by the adjustment of $\gamma$ after Lemma~\ref{lem:test}.
+\end{proof}
+
+
+\begin{proposition}[Product lower bound]\label{prop:prod}
+For the dimension-$n$ functions used in \eqref{eq:finite}, put
+\begin{gather*}
+ F(c)=B(c)-c,\quad F_*(c)=B_{Z_*}(c)-c,\quad
+ G(c)=\sqrt{F(-c)F_*(-c)},\\
+ Q_n^+=r\max_{-1\le c\le1}\min\{F(c),G(c)\}.
+\end{gather*}
+Then $Q_n^+>Q$ and
+\[
+ \liminf_{\varepsilon\downarrow0}\frac{\M(\varepsilon)}{\sqrt{\varepsilon}}
+ \ge\frac{Q_n^+}{2}\sqrt{n(n-1)\,2\lfloor n/2\rfloor}.
+\]
+The maximum defining $Q_n^+$ is attained at a unique negative $c$. In every dimension this point is the maximizer $c_F$ of $F$ if $F(c_F)\le G(c_F)$, and otherwise the unique crossing $F=G$ between $c_F$ and zero. In particular the same rule evaluates the planar sharp coefficient.
+\end{proposition}
+\begin{proof}
+First, $q_X(0)>1/r$. Indeed under size bias $X=T(Y)$ where $Y$ has density proportional to $e^{-y}T(y)^n$. This density has its mode at $y_0$ with $T(y_0)=1/r$. Its logarithmic derivative is strictly convex because
+\[
+ (\log T)'''(y)=\frac{s^3 e^{sy}(e^{sy}+1)}{(e^{sy}-1)^3}>0
+\]
+for $s\ne0$, and the value is $2/y^3$ at $s=0$. Thus the log density at $y_0+t$ exceeds that at $y_0-t$ for $0<t<y_0$, by integrating the sum of the two reflected logarithmic derivatives. This proves the strict median inequality, also for dimension one.
+
+The same inequality holds for $Z_*$. In fact integrating the conditional density of $\xi X$ at $t$ gives
+\[
+ \frac{(n-1)t^{n-2}}{J_{n-1}}\int_t^L(-\psi'(x))\dd x
+ =\frac{(n-1)t^{n-2}\psi(t)}{J_{n-1}}.
+\]
+It follows by substitution that $(1+s)\xi X$ has the law in \eqref{eq:X} with dimension $n-1$ and parameter $s/(1+s)$. Positive rescaling preserves the comparison of the size-biased median with the ordinary mean. Thus $F'(0),F_*'(0)<0$ by the proof of Proposition~\ref{prop:unique}, which applies unchanged in all dimensions. The same proof gives strict concavity of the functions, and $F_*(0)>F(0)$ by strictness of the threshold comparison with independent nonconstant $\xi$. Consequently $G(0)>F(0)$ and $G$ is strictly increasing for $c\le0$. These facts give the stated maximizer and $Q_n^+>rF(0)=Q$, the last identity following from $r\E[X\sgn(1-X/m)]=0$.
+
+At the maximizing $c$, set $d=B-A$, $R=(B-A_*)/d$, $x=(B-c)/d$. Use the pair $(K_0,P_0)$ of Section 8 with these scalar values, so that
+\[
+ E_0=x^2-|P_0|/|K_0|=\min\{x^2,(1-x)(R-x)\}.
+\]
+Take $k=\lfloor n/2\rfloor$ identical Cartesian factors $(K_0,P_0)$ and, when $n$ is odd, append the interval pair $([-1,1],[-x,x])$. For their product pair $(K,P)$, compare coefficients in
+\[
+ |K+\lambda P|/|K|
+ =(1+2x\lambda+(x^2-E_0)\lambda^2)^k(1+x\lambda)^{n-2k}.
+\]
+Its normalized first mixed volume is $x$, and $x^2-z_2=2kE_0/(n(n-1))$. For the facets arising from each planar factor use the corresponding $\alpha$ from Section 8. Use $c$ on both interval facets if present. A product facet has the area of its generating facet multiplied by the volumes of all other factors. Thus the vector balance and peak constraint in \eqref{eq:finite} follow factorwise, as do the range conditions. Each planar factor contributes $2dE_0$ to the objective divided by $V$, and the optional interval contributes zero. Theorem~\ref{th:poly} therefore gives the claimed lower bound.
+\end{proof}
+
+
+\subsection*{A numerical enclosure in the log-concave plane}
+For $n=2,\ s=0$ we have $r=1/2$. The density of $X$ is $xe^{-x}$ on $x>0$, while $X_*/2$ has density $e^{-x}$ there by conditioning on $X$. For $j=1,2$, let $t_j(c)>0$ solve
+\[
+ 1-2e^{-t_j(c)}\sum_{i=0}^j t_j(c)^i/i!=c .
+\]
+Size bias gives $F(c)=t_2(c)^2 e^{-t_2(c)}$ and
+$F_*(c)=2t_1(c)e^{-t_1(c)}$. The script \texttt{CheckPlanar.py}
+uses rational intervals and gives
+\begin{align*}
+ -0.109803770739 &< c_{\rm opt} < -0.109803770737,\\
+ 0.258656004807 &< Q_2^+ < 0.258656004809,\\
+ 0.246594146292 &< Q < 0.246594146293 .
+\end{align*}
+It brackets the quantiles in $[0,4]$ by bisection. For $e^t$ on that interval the Taylor polynomial of degree 60 is a lower bound and adding $4/57$ times its last term gives an upper bound by a geometric series. Inverting gives bounds for $e^{-t}$. The opposite signs of $F^2-G^2$ at the two endpoints and monotonicity on the bracket locate the optimizer. This calculation checks the value of the scalar expression separately from the geometric reduction.
+
+\section{Equality information and scope}
+At zero deficit the classification in Theorem~\ref{th:general} is exact. In the planar upper estimate all the inequalities in the final mixed-area comparison have explicit equality tests. For a nonzero extremizing limit and an optimal dual witness, one must have $E=1$, a maximizing $c$ in \eqref{eq:answer}, and $U$ a positive multiple of $h_P-xh_K$ modulo linear functions. Indeed equality in the Cauchy--Schwarz inequality on the quotient by the linear kernel gives precisely this last condition. In the first branch $x^2\le(1-x)(R-x)$ one must have $|P|=0$. In the second branch one must have
+\[
+ \int_{\{h_K>0\}}h_Y\,\dd(S_K-S_P)=0.
+\]
+At the tie both tests are required. These conditions are necessary in the limiting upper comparison. For a sequence criterion one must also account for the positions of the approximating support lines at zero facets, as discussed separately in \emph{Equality in the planar free-peak asymptotic bound}. A dual witness exists for the cone distance by separation, and the matching constructions above avoid any assumption of compactness of a family of optimal gauges.
+
+Theorem~\ref{th:general} determines the exponent in dimension at least three. Proposition~\ref{prop:prod} improves its lower bound. The sequel on higher dimensions gives a variational formula for the sharp coefficient using a separate compactness argument. The planar proof uses both the uniform compactness of bounded sets of angular $H^1$ functions and the exact additivity of planar surface measures. Higher-dimensional surface area measures do not obey this linear addition formula. The same proof does not transfer.
+
+\begin{thebibliography}{9}
+\bibitem{FvHT}
+A. Figalli, P. van Hintum and M. Tiba,
+\emph{Sharp quantitative stability of the Brunn--Minkowski inequality},
+Theorem 1.3, \href{https://arxiv.org/abs/2310.20643v1}{arXiv:2310.20643v1} (2023).
+\bibitem{Schneider}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+second expanded edition, Encyclopedia of Mathematics and its Applications 151,
+Cambridge University Press, 2014.
+\end{thebibliography}
+\end{document}
+

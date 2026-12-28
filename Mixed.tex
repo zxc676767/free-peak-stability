@@ -1,0 +1,576 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=256mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\F}{D_{\mathrm{free}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\newcommand{\TEST}{\mathcal T}
+\newcommand{\vol}[1]{\lvert #1\rvert}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pstar}{p^\star}
+\newcommand{\RF}{\mathcal R}
+\newcommand{\vp}{V_{\partial}}
+\newcommand{\vo}{V_{\rm o}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\poly}{C_{\mathrm{pol}}}
+\newcommand{\FEE}{\mathcal J}
+\newcommand{\brac}[1]{\left[#1\right]}
+\newcommand{\ww}{w_0}
+\newcommand{\lin}{\mathcal L}
+\newcommand{\mix}{\mathcal D}
+\newcommand{\reach}{\mathcal S}
+\title[The sharp free-peak modulus]{The sharp free-peak modulus in arbitrary dimension\\
+and the limits of extremizing densities}
+\date{}
+\begin{document}
+\begin{abstract}
+We give the leading constant as a supremum over pairs of
+full-dimensional polytopes with one marked point. The same finite
+models characterize all limiting marked bodies. The upper bound
+comes from perturbing the facet areas of an auxiliary polytope,
+testing the resulting mixed area derivative first against the
+perturbation and then against a bounded truncation of a limiting
+velocity. This closes the transfer proposed in Article 20, including
+the case of a boundary mark. We also give necessary and sufficient
+conditions for equality along sequences.
+\end{abstract}
+\maketitle
+
+\section{An exact constant}
+Fix $n\ge2$, $1+ns>0$. Throughout, a body is compact, convex and has
+nonempty interior in $\R^n$. Let $f$ be an upper semicontinuous
+$s$-concave probability density. Thus on the convex positivity set
+$f^s$ is concave for $s>0$, $\log f$ is concave for $s=0$, and $f^s$
+is convex for $s<0$. With $X$ distributed according to $f$, put
+\[
+ H_f=\log(\|f\|_\infty/f(X)),\quad
+ \mu=\sum_{i=1}^n(1+is)^{-1},\quad
+ \Sigma=\sum_{i=1}^n(1+is)^{-2},\quad
+ \eg(f)=\Sigma-\operatorname{Var}H_f.
+\]
+Let $\F(f)$ be the infimum of $\frac12\int|f-g|$ over densities
+of the same class with $\E H_g=\mu$, allowing the maximum of $g$
+to vary, and write $\M(\eps)=\sup_{\eg(f)\le\eps}\F(f)$.
+
+For a body $A$ let $h_A$ be its support function. Write
+$\lin_A(X)$ and $D^2_A(X)$ for the first two derivatives at zero
+of the volume polynomial $\vol{A+tX}$. Put
+\[
+ \mix_A(X,Y)=\tfrac12\{D^2_A(X+Y)-D^2_A(X)-D^2_A(Y)\},\qquad
+ \ww=n(n-1),
+\]
+\[
+ Q_A(X,Y)=\frac{\lin_A(X)\lin_A(Y)}{(n\vol A)^2}
+            -\frac{\mix_A(X,Y)}{\ww\vol A}.
+\]
+We use the bilinear extension to differences of supports, write
+$Q_A(g)=Q_A(g,g)$ and identify bodies with their supports inside $Q$.
+In particular $Q_A(A,g)=0$.
+
+For polytopes $A,X$, mark $z\in A$ and take the irredundant
+facet inequalities $\ell_i\le h_i$ of $A-z$. Use
+$m_i=\vol{F_i+[0,1]u_i}$, $\ell_i(u_i)=1$, on its facets $F_i$.
+For $-1<c<1$ define
+\[
+ T_y=\int_0^y e^{-st}\dd t,\qquad
+ w(y)=e^{-y}T_y^n,\qquad J=\int_0^\infty w,\qquad
+ \int_0^{b_c}w=J(1+c)/2.
+\]
+Use $p_c=p_c(n,s)=2w(b_c)/(nJ)$ and
+$p_c^*=\frac{n-1}{n}(1+s)p_c(n-1,s/(1+s))$.
+Let $N_i(c)=p_c$ for $h_i>0$ and $N_i(c)=p_c^*$ for $h_i=0$.
+With $t_\pm=\max(\pm t,0)$, set
+\begin{equation}\label{price}
+ \vp(A,z;X)=\min_{\beta,x}\sup_{-1<c<1}
+  \sum_i m_i\{p_{-c}(R_i)_+ +N_i(c)(R_i)_-\},
+ \quad R_i=h_X(\ell_i)-\beta h_i-\ell_i(x).
+\end{equation}
+The minimum is attained by the saddle theorem of Article 19.
+
+\begin{theorem}\label{global}
+For each $n,s$ as above the following limit exists and is strictly
+positive and finite.
+\begin{equation}\label{rate}
+ \lim_{\eps\downarrow0}\frac{\M(\eps)}{\sqrt\eps}
+ = C_{n,s}:=\sup_{A,z,X}\frac{\vp(A,z;X)}
+                  {2\vol A\sqrt{Q_A(X)}}.
+\end{equation}
+The supremum ranges over pairs of polytopes and $z\in A$ with
+$Q_A(X)>0$. Allowing arbitrary bodies $X$ gives the same value.
+\end{theorem}
+
+The Lean statement is \tool{BEZ.sharp}, with dimension parameter
+$m=n-2$. There is no prescribed number of facets. This variational
+value is exact even if a maximizing finite pair does not exist.
+For fixed $A,z$ approximate $X$ by enclosing polytopes and intersect
+them with the supporting halfspaces of $X$ in the finitely many
+directions $\ell_i$. These intersections still converge to $X$,
+keep every reading and preserve \eqref{price}. Continuity of $Q$
+proves the last assertion by \tool{BEJ.fixed} and \tool{BEJ.supremum}.
+At zero energy the price vanishes by \tool{BDP.zero}.
+Article 20 gives the lower bound, even at every sufficiently small
+exact deficit along each fixed positive-energy path. It gives
+positivity by using two different cuts of a cube.
+
+\subsection{The normals of one polytope suffice}
+There is a further reduction of \eqref{rate}. Fix $A,z$ as above
+and replace any test $X$ of positive ratio by
+\[
+ X^\sharp=\{x:\ell_i(x)\le h_X(\ell_i)\ \text{for every }i\}.
+\]
+These normals positively span, so $X^\sharp$ is a bounded polytope.
+It contains $X$, hence has interior, and each displayed support
+reading stays fixed even when a row becomes redundant. Thus the
+entire function of $c,\beta,x$ in \eqref{price} is unchanged,
+as is $\lin_A(X)$. For $t>0$ the polynomial
+$\vol{A+t X^\sharp}-\vol{A+tX}$ is nonnegative, with zero constant
+and linear terms. Its second derivative at zero is nonnegative.
+Consequently $Q_A(X^\sharp)\le Q_A(X)$ by \tool{BEJ.nested\_energy}.
+If the new energy were zero then \tool{BDP.zero} would force the
+original numerator to vanish. This proves that the new ratio is at
+least the old one. Since $C_{n,s}>0$, the supremum is unchanged
+when only positive ratios and intersections with these same facet
+normals are used (\tool{BEJ.envelope\_supremum}). For a fixed base
+one may therefore optimize over a finite vector of offsets.
+
+\section{A common price and one perturbation scale}
+We use the extraction and budget theorems of Articles 16--20.
+Take an aligned limiting trace $F\in L^2(\dd\sigma)$, on a body
+$K$ of volume one with $0\in\operatorname{int} K$, and $p\in K$.
+Here $\sigma$ denotes spherical area. Write $E$ for its relaxed
+energy and $\FEE_p$ for the optimized limiting price. Our target is
+\begin{equation}\label{bound}
+ \FEE_p\le 2C_{n,s}\sqrt E .
+\end{equation}
+
+Use the simultaneous recovery of \tool{BDN.aligned}. It gives
+unit-volume polytopes $A_j\to K$ containing zero in their interiors,
+and differences $g_j$ of supports. Their normalized readings
+$g_j(\ell_{A_j}(\omega))$ tend to $F$ in $L^2(\sigma)$,
+$Q_{A_j}(g_j)\to E$. Here the normal at the radial point
+$\rho_A(\omega)\omega$ is normalized by $h_A(\ell_A)=1$.
+With $\epsilon_j\to0$ from that recovery put
+$z_j=(1+\epsilon_j)p$, $P_j=\conv(A_j\cup\{z_j\})$.
+Mark a normal on $A_j$ if $\ell_{A_j}(p)\ge 1-\epsilon_j$,
+on $P_j$ if $\ell_{P_j}(z_j)=1$. Along almost every ray both
+indicators eventually agree with that of $C_p=\{\ell_K(p)=1\}$.
+
+\subsection{The minimum of the integral}
+For either marking $C$ define $I_A(g,c)$ by minimizing over $(\beta,x)$
+the integral
+\[
+ \int \rho_A^n
+ \{p_{-c}r_++N_C(c)r_-\}\dd\sigma,\qquad
+ r=g(\ell_A)-\beta-\ell_A(x).
+\]
+On a marked ray use $N_C(c)=p_c^*$ and otherwise $p_c$.
+Use $F$ in place of $g(\ell_K)$ on the limiting body. Minimizing
+the supremum over $c$ gives $\FEE_p$ there. On $P_j$ the cone
+identity and absorption of $\beta z_j$ in the translation yield
+$I_{P_j}(h_X,c)\le\vp(P_j,z_j;X)$. By \tool{BEP.fixed\_price}
+we can fix $c\in(-1,1)$ whose minimum on $K$ equals $\FEE_p$.
+The choice is made before varying the input to the minimum.
+
+\begin{lemma}\label{inf}
+At this $c$, $J_j=I_{A_j}(g_j,c)\to\FEE_p$, and for every finite $R$,
+\[
+ I_{A_j}(h_X,c)-I_{P_j}(h_X,c)\longrightarrow0
+ \quad\text{uniformly for bodies } X\text{ of diameter at most }R .
+\]
+\end{lemma}
+\begin{proof}
+Translate $X$ to contain zero. Both old and new normals are bounded
+by a common inner radius estimate and converge almost everywhere.
+For a varying $X_j$ in the fixed ball, the difference of its two
+support readings is bounded by $R\|\ell_{A_j}-\ell_{P_j}\|$.
+The same comparison works against the limiting normals. For $g_j$
+use the $L^2$ approximation instead. The cost is Lipschitz in its
+residual. Errors from the radial weights and markings vanish by
+dominated convergence after replacing the reading by the limiting
+one or by the uniformly bounded reading on $K$.
+
+These estimates hold uniformly on compact sets of fit parameters
+by subsequence compactness (\tool{BEO.Flow.uniform}).
+To see that compact sets suffice, consider first the zero input.
+Its limiting cost is continuous, positively homogeneous, and
+positive off zero by nondegeneracy of the affine fit. Uniformity
+on a sufficiently large sphere bounds every sublevel of fixed
+height inside the sphere, also on the moving bodies. The change
+from zero input is uniformly bounded in absolute value independently
+of the fit. Comparison with the zero fit thus confines all minimizers
+to one ball (\tool{BEO.Flow.barrier}, \tool{BEO.Flow.minimizers}).
+Taking minima gives the two assertions by \tool{BEP.pair}.
+\end{proof}
+
+\subsection{Choosing the step before the test body}
+On $A=A_j$ use normalized facet covectors $\ell_i$ and weights
+$m_i$ so that $\sum m_i=n$. For the artificial marking take dual
+coefficients $-N_i(c)\le\alpha_i\le p_{-c}$ realizing $J_j$.
+They have zero weighted total and zero vector moment. In particular,
+writing $\Lambda(f)=\sum m_i\alpha_i f(\ell_i)$, we have
+$\Lambda(g_j)=J_j$, $\Lambda(h_X)\le I_A(h_X,c)$ for every $X$.
+Choose a fixed $M>0$ dominating their absolute values.
+For $0<\tau M\le1/2$ solve the discrete area problem of Article 20,
+with weights $(1-\tau\alpha_i)m_i$ and unchanged covectors.
+Let $X$ be the solution, $b=\vol X$, $z=\lin_A(X)/n$. Then
+\begin{equation}\label{drift}
+ 0\le z-b,\quad 1-n\tau M\le b\le1,\quad
+ |z-1|\le 2n(z-b),\qquad \tau\Lambda(h_X)=n(z-b).
+\end{equation}
+Indeed $b^{1/n}\le z$, $b^{(n-1)/n}\le1$ and
+$(1-\tau M)z\le b$ by the mixed volume inequality, the cost
+competitor $A$ and integration against $h_X$ after translation.
+For $u=b^{1/n}$, $u^{n-1}\ge1-\tau M\ge1/2$.
+Use $1-u^n\le n(1-u)$ and
+$z-b\ge u(1-u^{n-1})$ to obtain the bounds. The identity is
+Euler's volume formula on $X$ subtracted from $\lin_A(X)$.
+See \tool{BEH.estimate} and \tool{BEH.charge}.
+
+As $\tau_j\to0$, the solutions can be translated so that
+$X_j\to K$ and $0\in\operatorname{int}X_j$. The first mixed
+volumes and the volumes tend to one. Boundedness up to translation
+and equality in the limiting first mixed volume inequality give
+the conclusion, including selection along the full sequence
+(\tool{BEA.sequence}). Consequently one has $r_j\to0$, $r_j\ge0$,
+with $|h_{X_j}(\ell)-1|\le r_j$ for \emph{every}
+$h_{A_j}(\ell)=1$ eventually, by \tool{BEI.uniform}.
+
+For bodies contained in a common bounded neighborhood of $K$
+of volume at least $1/2$, the difference of square roots
+$\sqrt{Q_{P_j}(X)}-\sqrt{Q_{A_j}(X)}$ tends uniformly to zero.
+Otherwise take a Hausdorff convergent subsequence. The limit has
+interior by the volume bound and both energies have the same
+limit by continuity. Together with Lemma~\ref{inf}, this allows
+a positive null sequence $\tau_j$ so slow that both errors are
+at most $\tau_j^2$ eventually, with $\tau_j M\le1/2$ throughout.
+The estimates therefore apply to the subsequently chosen $X_j$.
+See \tool{BEQ.choose\_scale} and \tool{BEQ.Control.bridge}.
+
+\section{The mixed derivative as a facet sum}
+\begin{lemma}\label{atomic}
+For $A,X$ as in \eqref{drift}, there is a common finite family of
+distinct covectors $\ell_i$ normalized on $A$ with weights $a_i,b_i,d_i$
+representing $\lin_A,\lin_X,\mix_A(X,\cdot)$ on support functions.
+With $q=1/(n-1)$ one has
+\[
+ d_i\ge0,\qquad d_i\ge (n-1)a_i(b_i/a_i)^q\quad (a_i>0).
+\]
+The old facet weights extend by zero, so $b_i=(1-\tau\alpha_i)a_i$
+on the common family.
+\end{lemma}
+\begin{proof}
+We detail how the scalar polynomial derivative and the geometric
+face derivatives are identified. Write $P_{A,X}(t)=\vol{A+tX}$,
+and let $t_j=1/(j+2)$. The polynomials in $u$
+\[
+ R_j(u)=\frac{P_{A+t_j X,Y}(u)-P_{A,Y}(u)}{t_j}
+\]
+have degree at most $n$ and converge for $0\le u\le1$ to
+$\lin_{A+uY}(X)$. Interpolation at $n+1$ fixed points gives
+convergence of coefficients and of derivatives, also evaluated at
+arguments tending to zero. Hence $R'_j(0)$ and
+$(R_j(t_j)-R_j(0))/t_j$ have the same limit. The second expression
+is
+\[
+ \frac{P_{A,X+Y}(t_j)-P_{A,X}(t_j)-P_{A,Y}(t_j)+\vol A}{t_j^2}.
+\]
+Its finite limit forces the linear coefficient of the numerator
+to vanish and equals the quadratic coefficient $\mix_A(X,Y)$.
+This proves \tool{BEM.derivative} without assuming an interchange
+of derivatives of area measures.
+
+Use the common fan of $A+tX$, $t>0$. Its facet areas, in coordinates
+with transverse coordinate $\ell_i$, have right derivatives $d_i$
+at zero. Indeed each exposed face is the sum of the corresponding
+faces with the second scaled by $t$. Translate to the common
+kernel and apply the volume polynomial there. Degenerate endpoints
+are allowed by continuity. The two endpoint families represent
+$\lin_A$ and $\lin_X$ by passage to the limit in the first
+variation, reversing the fan for the second endpoint.
+The preceding scalar argument now identifies the finite sum of
+the derivatives against $h_Y$. At zero initial area nonnegativity
+of the derivative is immediate. At positive initial area the
+Brunn--Minkowski lower bound for the section is
+$(a_i^q+t b_i^q)^{n-1}$. Differentiation at zero proves the bound.
+This is \tool{BEM.atoms}.
+
+Finally the common and original lists can have different sizes.
+On their normalized union every real function is a difference of
+support functions restricted to the list. Indeed constants come
+from $h_A$, linear readings from translations, and the space is
+closed under maxima by convex hulls after writing both functions as
+differences with the same subtracted support. Negation also gives minima.
+Interpolate each pair using separation by linear readings and
+take finite minima and maxima. This proves \tool{BEN.interpolate}.
+Testing equality of functionals on individual indicator functions
+now proves equality of corresponding masses including absent
+rows, by \tool{BEN.surface} and \tool{BEN.transport}.
+\end{proof}
+
+\subsection{Two consequences of the same estimate}
+Set $\nu_i=d_i/(n-1)$. Then $\sum_i\nu_i=nz$ by the radial
+identity for $Q$. The signed row
+$(z-q\tau\alpha_i)a_i-\nu_i$ has total zero. Its positive
+part is bounded by $(|z-1|+(\tau M)^2)a_i$ since
+$(1-x)^q\ge1-qx-x^2$ for $x<1$. For any difference of supports
+$f$ with $|f|\le k$ on the normalized common list, this gives
+\begin{equation}\label{pair}
+ \left|\frac{\ww}{\tau} Q_A(X,f)-\Lambda(f)\right|
+ \le \frac{2k\ww}{\tau}\bigl(|z-1|+(\tau M)^2\bigr)
+\end{equation}
+by $\sum_i a_i=n$. See \tool{BEN.pairing}.
+Write $a'=n(z-b)/\tau^2$, $d=\sqrt{Q_A(X)}/\tau$.
+First apply \eqref{pair} to $h_X-h_A$ with $k=r_j$ and divide
+by $\tau$. By \eqref{drift}, \tool{BER.self\_test} gives
+\begin{equation}\label{self}
+ 0\le a'\le I_A(h_X,c)/\tau,\qquad
+ \ww d^2\le a'+2r_j\ww(2+M^2)(1+a').
+\end{equation}
+The occurrence of $a'$ in the error is important.
+No boundedness of $d$ or $a'$ has been assumed.
+
+For a fixed integer $k>0$ let $f$ be $g_j$ clipped between
+$-kh_A$ and $kh_A$. Its two discarded tails are positive parts
+of differences of supports, hence differences of supports themselves.
+Let $T_{j,k}$ be the integral of their sum against the normalized
+facet weights divided by $n$. The lost pairing is at most
+$nMT_{j,k}$ by \tool{BEN.clip}. Now
+$\Lambda(h_X)\le Mn r_j$ by balance. Using \eqref{drift} gives
+$|z-1|\le 2\tau Mn r_j$. By \tool{BEM.cauchy}, the bilinear
+pairing is bounded by the product of the two square roots, also
+when one vanishes. Consequently \tool{BER.tail\_test} yields
+\begin{equation}\label{tail}
+ J_j\le nMT_{j,k}
+      +2k\ww(2Mn r_j+\tau_j M^2)
+      +\ww d_j\sqrt{Q_{A_j}(f)} .
+\end{equation}
+Here and below a subscript $j$ on $a',d$ restores the sequence.
+This error uses only $r_j\to0$ for each fixed $k$.
+
+\section{Two limits and the sharp upper bound}
+At each fixed cutoff the integral limits of \tool{BEU.tests} are
+\[
+ T_{j,k}\to T_k=\langle (|F|-k)_+\rangle,\qquad
+ Q_{A_j}(f)\le v_{j,k}\to
+ V_k=E+2(k+|\langle F\rangle|+T_k)T_k,
+\]
+where $\langle H\rangle=n^{-1}\int \rho_K^n H\dd\sigma$.
+Indeed the cone formula and convergence of readings give the mean
+and tail limits. The energy estimate for differences of supports in
+Article 18 gives the displayed upper sequence by using the corresponding
+moving mean, tail and untruncated energy. Since
+$k(|F|-k)_+\le |F|^2\ind_{\{|F|>k\}}$, $kT_k\to0$ and $V_k\to E$.
+This construction bounds the clipped energies from above. It
+requires no convergence of their actual values.
+
+By the common step choice and \eqref{self},
+\[
+ a'_j\le \vp(P_j,z_j;X_j)/\tau_j+\tau_j
+ \le 2\vol{P_j} C_{n,s}(d_j+\tau_j)+\tau_j
+\]
+eventually, also at zero energy. Substitution into \eqref{self}
+bounds a fixed positive quadratic in $d_j$ by an affine function
+with bounded coefficients. Thus $d_j,a'_j$ are bounded.
+Every accumulation point $d$ of $d_j$ satisfies
+$\ww d^2\le 2C_{n,s}d$, so $\ww d\le2C_{n,s}$, including $d=0$.
+At fixed $k$ pass to the limit in the upper estimate
+\eqref{tail} with $v_{j,k}$ in place of the clipped energy. We obtain
+\[
+ \FEE_p\le nM T_k+2C_{n,s}\sqrt{V_k}.
+\]
+Only now let $k$ tend to infinity, proving \eqref{bound}.
+The full construction is \tool{BER.limit}, \tool{BER.join}
+and \tool{BER.tests}; the final passage uses \tool{BDZ.transfer}.
+In particular the test-existence hypothesis of the previous
+article has been discharged.
+
+\begin{proof}[Conclusion of Theorem~\ref{global}]
+Let $u<v$ be the two roots $\mu+1\pm\sqrt{\Sigma+1}$ and put
+$L=2T_u T_v/(T_v-T_u)$. From a positive-deficit sequence attaining
+the upper limit, extract the frame of Article 20. Its full height
+budget gives $L^2 E\le1$. Its true comparison sequence gives
+$\limsup\F(f_j)/\sqrt{\eg(f_j)}\le L\FEE_p/2$ on this extraction.
+By \eqref{bound} this is at most $C_{n,s}$. Combined with the
+lower bound, the unrestricted limit follows by \tool{BEZ.global}.
+\end{proof}
+
+\section{Asymptotic equality}
+A frame for $(f_j)$ consists of an aligned unit-volume trace
+$(K,F)$ at scale $\delta_j=\sqrt{\eg(f_j)}$, a point $p\in K$,
+the full height budget of Article 16, and admissible comparisons
+$g_j$ with $\TV(f_j,g_j)/\delta_j\to L\FEE_p/2$.
+The exact hypotheses are in \tool{BEK.Frame}, \tool{OP.Aligned}
+and \tool{OW.Budget}. An aligned trace uses two unit-volume bodies
+approaching $K$, their midpoint and the limiting normalized
+support difference at the midpoint normals. The displacement
+is divided by $2\delta_j$; the midpoint volume excess and the
+integrated radial loss are $O(\delta_j^2)$. The comparisons need
+not be assumed optimal.
+
+\begin{theorem}\label{equality}
+Let $\eg(f_j)>0$ tend to zero. Then
+$\F(f_j)/\delta_j\to C_{n,s}$ if and only if every subsequence
+has a further subsequence admitting a frame such that
+\begin{equation}\label{sat}
+ E>0,\qquad \frac{\FEE_p}{2\sqrt E}=C_{n,s},\qquad
+ L^2 E=1,\qquad
+ \frac{\TV(f_j,g_j)-\F(f_j)}{\delta_j}\longrightarrow0 .
+\end{equation}
+Equivalently, every available frame on every such subsequence
+satisfies these conditions. The third condition is equivalent in
+a frame to convergence in $L^1$ of the height expenditure to the
+sharp profile times $E$, with the offset cost tending to zero.
+The latter two convergences hold along the entire extremizing
+sequence with $E=L^{-2}$.
+\end{theorem}
+\begin{proof}
+Every subsequence admits a further extraction by \tool{BEK.extract}.
+On a frame the limiting comparison cost is bounded by
+$L C_{n,s}\sqrt E\le C_{n,s}$. Since $C_{n,s}>0$, equality for the
+original distance forces all equalities in \eqref{sat}. Conversely
+these equalities give convergence of the distance on the extraction.
+Apply the subsequence criterion for convergence and the equality
+part of the height budget, \tool{BAR.Spent}. The same criterion
+applied to the two nonnegative errors gives the entire-sequence
+assertion. See \tool{BEZ.extremal\_iff}, \tool{BEK.extremal\_iff}
+and \tool{BEK.criterion}.
+\end{proof}
+For external budgets $\eps_j>0$ tending to zero and
+$\eg(f_j)\le\eps_j$, equality with denominator $\sqrt{\eps_j}$
+requires in addition $\eg(f_j)/\eps_j\to1$. This follows by factoring
+the quotient at positive deficits and using positivity of the
+constant. Individual zero deficits are allowed by
+\tool{BEK.budget\_iff}; they cannot persist along an extremizing
+subsequence. An extremal frame exists by \tool{BEK.attained}. Thus $C_{n,s}$
+is also the \emph{maximum} of $\FEE_p/(2\sqrt E)$ over aligned
+unit-volume traces of positive energy and marks in their bases:
+\eqref{bound} gives one inequality and the attained frame gives
+the other.
+
+\section{Which marked limits occur?}
+Write $U_y(f)$ for the superlevel body at
+$\|f\|_\infty e^{-y}$ dilated about zero to volume one, $y>0$.
+Normalize $\vol K=1$ and $0\in\operatorname{int}K$.
+The prescribed mark $p$ may be on the boundary. Define $\reach$
+to consist of the limits $(K,p)$ of $(A_j,z_j)$ in Hausdorff and
+Euclidean distance, respectively, where both $A_j,X_j$ are
+polytopes, $z_j\in A_j$, $Q_{A_j}(X_j)>0$ and the quotients
+in \eqref{rate} tend to $C_{n,s}$. Only the bases and the marks
+are required to converge.
+
+\begin{theorem}\label{shape}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $(K,p)\in\reach$.
+\item There is an extremizing sequence for Theorem~\ref{equality}
+and there are volume-preserving linear isomorphisms $e_j$ and
+vectors $o_j\to p$ with
+$e_j U_y(f_j)+o_j\to K$ for $y=u,v$.
+\item There is such a sequence with a mode at zero, with $e_j$
+the identity and $o_j=p$ at every positive height. The unnormalized
+levels converge to $T_y(K-p)$ for every $y\ge0$. Under the same
+normalization as any fixed positive level the entire set of modes
+converges to $\{p\}$ and contains $p$ at each step.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For necessity, carry out compactness in the prescribed coordinates.
+The normalized midpoint stays bounded, and the two-level estimate
+gives the quadratic volume bound. These are the inputs to
+\tool{BEL.good} and \tool{LU.fixed\_compactness}. By continuity of
+the midpoint operation any extracted limit is $K$. The opposite
+translations $\pm w_j$ aligning the two bodies tend to zero:
+both the original and the aligned lower level converge to $K$,
+so subtraction of their support readings gives convergence
+against every linear functional (\tool{BEJ.shift}). The exact
+nesting anchor in these coordinates is
+\[
+ (1-a_j)^{-1}\{o_j+w_j+a_j(w_j-o_j)\},
+ \qquad a_j\to T_u/T_v<1,
+\]
+where $a_j$ is the ratio of the two volume radii.
+Thus the mark in the resulting frame is $p$.
+By \eqref{sat} its model is extremal.
+
+If all positive-energy ratios for bases and marks in some
+neighborhood of $(K,p)$ were at most $C'<C_{n,s}$, one could
+replace $C_{n,s}$ by $\max(0,C')$ in the proof of \eqref{bound}.
+Indeed the tests on the enlarged polytopes stay in the neighborhood
+eventually, and zero energy still costs zero. This contradicts
+$E>0$ and \eqref{sat}. Shrink the neighborhood and approximate
+the test bodies by polytopes. See \tool{BEY.local\_bound},
+\tool{BEG.necessary} and \tool{BEJ.shape\_iff}.
+
+Conversely, for each finite pair use the true recovery path
+of Article 20, translating the perturbing body to contain zero.
+Its raw levels are $T_y(A_j-z_j)+dX_j$. Choose the step $d_j>0$
+so that the positive deficit tends to zero, the error in the
+quotient is at most $1/(j+1)$ and $d_j\sup_{x\in X_j}\|x\|\to0$.
+The fixed-path theorem permits all three requirements at once.
+This last bound works at every height without choosing a countable
+set of heights. At positive heights the volume radii tend to $T_y$.
+At height zero the peak body shrinks to zero. This gives the
+third assertion by \tool{BEL.realize}, and the second follows.
+The equivalences are \tool{BEZ.classification} and
+\tool{BEZ.all\_heights}.
+\end{proof}
+
+\subsection{Positions on a fixed extremal trace}
+The optimal marks form a compact extreme subset of $K$:
+if an interior point of a segment in $K$ belongs to it, both
+endpoints do. A point $q\in K$ is optimal precisely when there
+is an optimal extreme point $z$ with $C_q\subseteq C_z$ and some
+optimal fit at $q$ whose integrated negative residual on $C_z$
+equals that on $C_q$. Indeed enlarging the contact set increases
+only the negative charge. Apply the equality criterion for this
+increase and the extreme-point reduction of \tool{BEK.geometric}.
+Either the ordinary price is already extremal and every position
+works, or $K$ is not strictly convex and every optimal position
+is on the boundary with a contact set of positive measure and
+a strict premium (\tool{BEK.dichotomy}).
+
+One may require $X_j$ in the definition of $\reach$ to be
+an intersection using just the facet normals of $A_j$. Indeed,
+drop the initial segment up to which a quotient could vanish and
+use $X_j^\sharp$ term by term. The new ratios lie between the old
+ones and $C_{n,s}$, with identical bases and marks. This proves
+\tool{BEJ.envelope\_shape\_iff}.
+
+Theorem~\ref{shape} is a variational classification entirely in
+terms of finite geometric tests. It leaves open a description by
+named bodies or a bound on the number of facets needed for exact
+attainment. The status paragraphs of Article 20 describe the earlier
+stage of the proof.
+\end{document}

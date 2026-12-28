@@ -1,0 +1,12 @@
+ℹ [3998/5103] Replayed LPCenter
+info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
+ℹ [4593/5103] Replayed XWTangent
+info: .\.\.\.\XWTangent.lean:38:4: Try this: ring_nf
+ℹ [4925/5683] Replayed XSFlow
+info: .\.\.\.\XSFlow.lean:41:4: Try this: abel_nf
+ℹ [5027/5683] Replayed YBTranslate
+info: .\.\.\.\YBTranslate.lean:56:6: Try this: ring_nf
+ℹ [5308/5683] Replayed BBWPatches
+info: .\.\.\.\BBWPatches.lean:22:28: Try this: ring_nf
+info: .\.\.\.\BBWPatches.lean:22:28: Try this: ring_nf
+Build completed successfully.

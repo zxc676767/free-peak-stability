@@ -1,0 +1,338 @@
+% Compile twice with pdfLaTeX. Analytical companion to FreeGeometry.tex.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[width=155mm,height=237mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eg}{\mathfrak e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\del}{\delta}
+\newcommand{\En}{\mathcal E}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\bd}{\partial}
+\newcommand{\tr}{\operatorname{tr}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title[Compactness for second mixed volumes]{Compactness and the second mixed volume\\ for varying level bodies}
+\date{}
+\begin{document}
+\begin{abstract}
+We give an all-dimensional compactness argument for the normalized level sets in the free-peak problem. A Neumann estimate supplies strong compactness on radial charts. To identify the limit on possibly singular normal images, we perturb the surface area measure, use the mixed determinant inequality, and truncate the normalized support variations. The resulting lower bound uses the relaxation of the second mixed volume at a single limiting body. This analytical argument requires independent review and has not been formally verified.
+\end{abstract}
+\maketitle
+\section{Statement and normalization}
+
+Write FG for the companion \emph{Free-peak stability of varentropy in dimension at least two}. We use its notation, its scalar secant lemma, and its rough geometric comparison, without using its special planar argument. We work in $\R^n$, $n\ge2$. Write $h_A$ for a convex body's support function, $N_A$ for its outward normal at regular points, and $S_A$ for the pushforward of arclength or surface measure $\dd S$ by $N_A$. For bodies $A$ of volume one put
+\[
+ M_A(g)=V(A[n-1],g)=\frac1n\int g\dd S_A,\qquad
+ Q_A(g,f)= M_A(g)M_A(f)-V(A[n-2],g,f).
+\]
+Here $V$ denotes mixed volume, extended by linearity to differences of support functions. These include smooth functions on $\Sph^{n-1}$, by adding a sufficiently large constant. Put $Q_A(g)=Q_A(g,g)$. The form is positive semidefinite. Indeed for smooth positively curved $A$ and smooth $g$, apply the Aleksandrov--Fenchel inequality to $h_A+\varepsilon g$ and $A$ with fixed arguments $A[n-2]$ for small $|\varepsilon|$. The inequality reduces to $\varepsilon^2Q_A(g)\ge0$. Approximate all bodies in $A,g$ by smooth positively curved bodies and use mixed-volume continuity. Standard mixed-volume and surface area facts are recalled in \cite{Schneider}.
+
+For $U\in L^2(S_A)$ define
+\begin{equation}\label{eq:relax}
+ \En_A(U)=\inf\left\{\liminf_i Q_A(g_i):\
+       g_i\in C^\infty(\Sph^{n-1}),\quad
+       g_i\to U\text{ in }L^2(S_A)\right\}.
+\end{equation}
+Both linear functions $\nu\mapsto z\cdot\nu$ and $h_A$ can be added without changing the energy, by translation invariance, $Q_A(h_A)=0$ and smooth approximation. Thus $\sqrt{\En_A}$ is an extended seminorm by the triangle inequality for $\sqrt{Q_A}$ and diagonal approximation. We do not assume that a general nonsmooth $A$ admits a classical differential operator on its normals.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$, $s>-1/n$. Take a sequence with positive deficits $\eg_j\to0$, normalized as in FG, Sections 2 and 3. Put $\delta_j=\sqrt{\eg_j}$, and use the bodies
+\[
+ H_j(t)=\frac{K_{j,t}-z_j}{k_j(t+C_j)},\qquad H_j=H_j(v)
+\]
+of FG, Lemma 3.1. After volume-preserving linear maps and extraction,
+$H_j\to K$ in Hausdorff distance, $|K|=1$ and $0\in K$. There is a single $U\in L^2(S_K)$ with
+\begin{equation}\label{eq:bounds}
+ \int U\dd S_K=0,\qquad \En_K(U)\le1.
+\end{equation}
+Fix $p_0\in\operatorname{int}K$. For rays $p_0+\rho\omega$, $\omega\in\Sph^{n-1}$, denote the radii of $H_j(t),H_j,K$ by $\rho_{j,t},\rho_j,\rho$ and the normals of $H_j,K$ at their radial endpoints by $\nu_j,\nu$. Then
+\begin{align}
+ (\nu\cdot\omega)\frac{\rho_{j,t}-\rho_j}{\delta_j}
+   &\longrightarrow (1/t-1/v)U(\nu),\label{eq:rad}\\
+ \frac{(h_{H_j(t)}-h_{H_j})(\nu_j)}{\delta_j}
+   &\longrightarrow (1/t-1/v)U(\nu).\label{eq:supp}
+\end{align}
+Both convergences hold in $L^1(\dd\omega)$ locally uniformly in $0<t<L$. In particular
+\begin{equation}\label{eq:vertex}
+ \int_{\Sph^{n-1}}\big(U(\nu)/v-h_{H_j}(\nu_j)/\delta_j\big)_+\dd\omega\to0 .
+\end{equation}
+The same limits hold for the radial surface element of $H_j$ in place of $\dd\omega$.
+\end{theorem}
+The notation with a fixed ray center is used throughout. The proof works for any such choice. The limiting trace identifies a signed surface variation, independent of the choice of polar coordinates as explained below.
+
+\section{Compactness of smooth variations}
+Convex bodies inside a fixed ball and containing a common ball about $p_0$ have uniformly bi-Lipschitz radial maps from the unit ball, sending $r\omega$ to $p_0+r\rho_A(\omega)\omega$. This follows from the Lipschitz bound on the gauge of $A-p_0$ and its positive lower bound on the sphere. Their outer normals satisfy $\nu_A\cdot\omega\ge c>0$ on regular rays. On the sphere the radial surface density is
+\[
+ J_A(\omega)=\frac{\rho_A(\omega)^{n-1}}{\nu_A(\omega)\cdot\omega}.
+\]
+It is bounded above and below by positive constants. Under Hausdorff convergence to a body containing $p_0$ in its interior, $\rho_A$ converges uniformly while the normals and $J_A$ converge almost everywhere, since any limit of supporting normals is supporting at the limiting point, which is regular for almost every ray. The area formula and the bi-Lipschitz radial parametrizations justify these statements for nonsmooth bodies.
+
+For $|A|=1$ abbreviate $h=h_{A-p_0}$, so that $h\ge c>0$ and $M_A(h)=1$. The following bounds are uniform over bodies between the two fixed balls.
+\begin{lemma}\label{lem:reilly}
+For every difference of support functions $g$ we have
+\[
+ \inf_{b\in\R^n}\|g-M_A(g)h-b\cdot\nu\|_{L^2(S_A)}
+ \le C Q_A(g)^{1/2}.
+\]
+If $A_j\to A$ are smooth bodies of volume one with positive curvature and $g_j$ are smooth with
+\[
+ \sup_j\big(Q_{A_j}(g_j)+\int|g_j|\dd S_{A_j}\big)<\infty,
+\]
+then $g_j(\nu_{A_j}(\omega))$ are relatively compact in $L^2(\dd\omega)$.
+\end{lemma}
+
+\begin{proof}
+First suppose $A$ is smooth with positive curvature and $g$ smooth. Subtract $M_A(g)h$ from $g$, which leaves $Q_A$ unchanged, and put $f=g\circ N_A$ after this subtraction. Thus $\int_{\partial A}f\dd S=0$. Write $\II$ for the positive shape operator and $H=\tr\II$. The second mixed volume formula gives
+\begin{equation}\label{eq:second}
+ n(n-1)Q_A(g)=\int_{\partial A}
+ \left(\langle\II^{-1}\nabla_{\partial A} f,\nabla_{\partial A} f\rangle-H f^2\right)\dd S .
+\end{equation}
+Indeed in normal coordinates write $D h=\nabla^2_{\Sph}h+h\,\mathrm{Id}$, so $D h=\II^{-1}$. The variation of $\det D h$ in direction $g$ is $\tr((D h)^{-1}Dg)\det D h$. Multiply by $g$, integrate and use that $D h$ is Codazzi and hence its cofactor is divergence-free. This gives \eqref{eq:second} since $\nabla_{\bd A} f=\II\nabla_{\Sph}g$. The cofactor identity follows by differentiating its alternating multilinear formula, using $\nabla_i(Dh)_{jk}=\nabla_j(Dh)_{ik}$.
+
+Solve $\Delta\phi=0$ in $A$ with $\bd_\nu\phi=f$ by the classical smooth Neumann theorem. The integrated Euclidean Reilly identity \cite[Section 6]{KM} gives
+\[
+ -\int_A|\nabla^2\phi|^2=
+ \int_{\bd A}\big(H f^2-2\langle\nabla_{\bd A}f,\nabla_{\bd A}\phi\rangle
+       +\langle\II\nabla_{\bd A}\phi,\nabla_{\bd A}\phi\rangle\big)\dd S .
+\]
+Completing the square bounds the integral of $|\nabla^2\phi|^2$ by $n(n-1)Q_A(g)$. After subtracting a constant vector $b$, $\nabla\phi-b$ pulled back to the unit ball has $H^1$ norm bounded by $C Q_A(g)^{1/2}$ by Poincar\'e and uniform bi-Lipschitz control. Its trace has bounded $L^2$ norm, and bounded families of such traces are relatively compact in $L^2$ by the trace theorem and compactness of $H^{1/2}\hookrightarrow L^2$ on the sphere. Taking the dot product with the normal gives the first estimate.
+
+For the sequence in the second assertion the subtracted means are bounded. So are the vectors $b_j$, since $\int|b\cdot\nu|\dd S_A\ge c|b|$ by the area of the orthogonal projection of the inner ball and the Cauchy projection formula. The almost everywhere convergence of normals and the compact trace estimate now give compactness of the original scalar traces. Finally smooth approximation of $A$ and of both supports defining $g$ proves the first estimate in general, using continuity of mixed volumes and weak continuity of area measures. The same projection bound keeps the correcting vectors bounded in this approximation.
+\end{proof}
+
+For later use, the closure of smooth functions in the seminorm $\sqrt{Q_A}$, after quotienting its null space, is a Hilbert space $\mathcal H_A$. Smooth approximation and mixed volume continuity put every difference of support functions in this space. By Lemma~\ref{lem:reilly} the map that takes $g$ to the $L^2(S_A)$-orthogonal projection of $g$ off
+\[
+ \mathcal L_A=\{a h+b\cdot\nu:a\in\R,\ b\in\R^n\}
+\]
+extends to a bounded map $T_A:\mathcal H_A\to L^2(S_A)$. Here and throughout $\nu$ denotes the spherical argument when integrating against $S_A$. In particular the energy in \eqref{eq:relax} vanishes precisely on $\mathcal L_A$. If $T_A Y$ differs from $U$ by an element of $\mathcal L_A$, then $\En_A(U)\le\|Y\|^2$: approximate $Y$ by smooth functions, subtract their projections onto $\mathcal L_A$, and add the prescribed element. Occurrences of $h$ can be approximated by smooth supports with arbitrarily small errors in both norms at each step.
+
+
+\section{Perturbing the area measure as a dual test}
+For $A$ as in the preceding section, let $\alpha$ be a bounded measurable function of the normal with
+\begin{equation}\label{eq:balance}
+ \int\nu\alpha\dd S_A=0,\qquad \int h\alpha\dd S_A=0 .
+\end{equation}
+For all sufficiently small $\tau>0$ solve the classical Minkowski problem
+\begin{equation}\label{eq:pert}
+ S_{B_\tau}=(1+\tau\alpha)S_A
+\end{equation}
+and choose the Steiner point of $B_\tau$ to be zero. The measure is balanced and not supported in a great subsphere. We use Minkowski existence, uniqueness up to translation, and continuity of the inverse area measure map at such data \cite{Schneider}. For smooth positive densities we also use smooth regularity \cite{CY}. In dimension two this follows directly from $h''+h=\dd S_B/\dd\theta$ in the angular coordinate. The mixed area measure $S(A[n-2],B)$ is normalized by
+$\int f\dd S(A[n-2],B)=nV(A[n-2],f,B)$.
+
+\begin{lemma}\label{lem:dual}
+Set $D_\tau=(h_{B_\tau}-h_A)/\tau$. Uniformly for the indicated body bounds and a fixed bound on $\|\alpha\|_\infty$,
+\begin{align}
+ Q_A(D_\tau)&=O(1),\qquad M_A(D_\tau)=O(\tau),\label{eq:qtest}\\
+ \left\|S(A[n-2],B_\tau)-
+          (1+\tau\alpha/(n-1))S_A\right\|_{\mathrm{var}}&=O(\tau^2).
+ \label{eq:areatest}
+\end{align}
+The variation norm is total mass of the absolute measure. Consequently for every difference of support functions $g$,
+\begin{equation}\label{eq:ident}
+ \left|\int g\alpha\dd S_A + n(n-1)Q_A(g,D_\tau)\right|
+       \le C\tau\|g\|_\infty .
+\end{equation}
+At a fixed $A$ it follows that, for each $Y\in\mathcal H_A$,
+\begin{equation}\label{eq:Riesz}
+ -n(n-1)\langle Y,D_\tau\rangle_{\mathcal H_A}
+     \longrightarrow\int (T_A Y)\alpha\dd S_A.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Abbreviate $B=B_\tau$, $b=|B|$, $m=M_A(h_B)$. By \eqref{eq:balance} and \eqref{eq:pert},
+$V(B[n-1],A)=1$, whence $b\le1$. Also $m\ge b^{1/n}\ge b$. By $h_B\ge0$ the identity
+\[
+ b=m+\frac{\tau}{n}\int h_B\alpha\dd S_A
+\]
+implies $m\le2$ for small $\tau$. Put $a=m-b\ge0$. The mixed-volume inequalities give
+\[
+ 0\le Q_A(h_B)=m^2-V(A[n-2],B,B)\le m^2-b^{2/n}
+ \le (m+b)(m-b)\le 3a .
+\]
+Since the integrand paired with $\alpha$ can be modified by elements of $\mathcal L_A$, Lemma~\ref{lem:reilly} yields
+$a\le C\tau\sqrt a$, hence $a=O(\tau^2)$. An upper bound $m\le1+O(\tau^2)$ follows immediately. We need also a uniform lower bound near one. Indeed $b$ stays away from zero by compactness and inverse area measure continuity: along any sequence $\tau_j\downarrow0$ the bodies $A_j$ have a Hausdorff convergent subsequence with full-dimensional limit, and \eqref{eq:pert} gives this limit's area measure in the weak limit. Thus $b\to1$ uniformly. Since $b^{1/n}-b\le a$ and the derivative of $b^{1/n}-b$ at one is negative, $1-b=O(\tau^2)$ and $m=1+O(\tau^2)$. This proves \eqref{eq:qtest}.
+
+The local determinant inequality gives
+\begin{equation}\label{eq:agm}
+ S(A[n-2],B)\ \ge\ (1+\tau\alpha)^{1/(n-1)} S_A .
+\end{equation}
+For smooth positively curved data the ratio on the left relative to $S_A$ is $\tr((D h_A)^{-1}D h_B)/(n-1)$, while the right side is the geometric mean of those positive eigenvalues. To pass to general data, approximate $A$ by smooth positively curved bodies, rescaled to unit volume. Approximate $\alpha$ by smooth functions in $L^1(S_A)$ with uniform supremum bound. For each fixed approximation, enforce the two conditions in \eqref{eq:balance} at the approximating bodies by subtracting a constant and a linear function. First correct the vector equation using invertibility of $\int\nu\otimes\nu\dd S_A$ by full dimensionality. Then subtract a constant to correct the scalar equation, using $\int h\dd S_A=n$ and $\int\nu\dd S_A=0$. Weak continuity and the $L^1$ approximation make both corrections tend to zero along a diagonal. The approximations may be chosen so the corrected area measures multiplied by $1+\tau\alpha$, and by its $1/(n-1)$ power, converge weakly to the two indicated limits, using a countable dense set of tests. Smooth Minkowski regularity, inverse continuity and continuity of mixed area measures thus yield \eqref{eq:agm}.
+
+Integrating the positive difference in \eqref{eq:agm} against $h$ gives $nm-n+O(\tau^2)=O(\tau^2)$ by \eqref{eq:balance} and Taylor expansion. Since $h$ is uniformly positive, the variation mass of the difference has the same bound. Expanding the power again gives \eqref{eq:areatest}. By the definitions of $M_A,Q_A$ this gives \eqref{eq:ident} with the displayed sign. At fixed $A$, \eqref{eq:ident} for smooth $g$ yields \eqref{eq:Riesz} on a dense subspace. The uniform estimate \eqref{eq:qtest} and boundedness of $T_A$ extend the limit to the whole space.
+\end{proof}
+
+\section{Lower semicontinuity on varying bodies}
+\begin{lemma}\label{lem:lsc}
+Let $A_j$ be smooth positively curved bodies of volume one converging to $A$, and let $g_j$ be smooth functions with bounded $Q_{A_j}(g_j)$. Suppose $g_j(\nu_j(\omega))\to W(\omega)$ in $L^2(\dd\omega)$ for the radial normals $\nu_j$ of $A_j$. Then for some $U\in L^2(S_A)$
+\[
+ W(\omega)=U(\nu_A(\omega))\quad\text{a.e.},\qquad
+ \En_A(U)\le\liminf_j Q_{A_j}(g_j).
+\]
+\end{lemma}
+\begin{proof}
+First assume also $\sup_j\|g_j\|_\infty<\infty$. Pass to a subsequence realizing the lower limit $E$. By Cauchy--Schwarz for $Q_{A_j}$, mixed volume continuity and a diagonal extraction there is $Y\in\mathcal H_A$, $\|Y\|\le\sqrt E$, with
+\begin{equation}\label{eq:proj}
+ Q_{A_j}(g_j,f)\longrightarrow\langle Y,f\rangle_{\mathcal H_A}
+\end{equation}
+for every fixed difference of supports $f$. In detail, extract first on the rational span of support functions of polytopes with rational vertices. Uniform approximation of each support by those polytopes and continuity of all mixed terms imply that
+$\lim_{i}\limsup_j Q_{A_j}(f_i-f)=0$
+for such approximations, justifying passage to each $f$. This dense span yields a bounded linear functional in the Hilbert norm. The same argument works if the test is a fixed linear combination of supports of bodies varying with $j$ and converging in Hausdorff distance.
+
+We now test on the \emph{spatial} boundary of $A$. Take any bounded function $\alpha(\omega)$ satisfying
+\[
+ \int \nu_A(\omega)\alpha(\omega) J_A(\omega)\dd\omega=0,\qquad
+ \int h(\nu_A(\omega))\alpha(\omega) J_A(\omega)\dd\omega=0 .
+\]
+We may take Borel representatives. For each $j$, the smooth strictly convex Gauss map identifies the radial sphere bijectively with the normal sphere. Regard $\alpha(\omega)$ as a function $\alpha_j$ of $\nu_j(\omega)$, correcting by a linear function and then a constant as in the preceding proof. The corrections go uniformly to zero by dominated convergence. Write $\bar\alpha\, S_A$ for the pushforward of $\alpha J_A\dd\omega$ by $\nu_A$. Thus $\bar\alpha$ is bounded and balanced in the sense of \eqref{eq:balance}; $\alpha_j S_{A_j}$ converge weakly to $\bar\alpha S_A$. For fixed small $\tau$, the bodies in \eqref{eq:pert} at $A_j,\alpha_j$ converge to those at $A,\bar\alpha$. Apply \eqref{eq:ident} at $A_j$, pass to the limit by \eqref{eq:proj}, then send $\tau\downarrow0$ by \eqref{eq:Riesz}. The uniform supremum assumption controls the error $O(\tau)$ in the first limit. This gives
+\[
+ \int W\alpha J_A\dd\omega=\int (T_A Y)\bar\alpha\dd S_A
+ =\int (T_A Y)(\nu_A(\omega))\alpha(\omega)J_A(\omega)\dd\omega .
+\]
+Bounded functions with the stated moment constraints are dense in their $L^2$ subspace, by truncation and the same finite-dimensional corrections. Hence $W-(T_A Y)\circ\nu_A$ belongs to $\mathcal L_A\circ\nu_A$. This proves both claims, including constancy of the trace along normal fibers, by the last paragraph of Section 2.
+
+It remains to remove the supremum assumption. Write $h_j=h_{A_j-p_0}$, $z_j=g_j/h_j$. The support-coordinate formula underlying \eqref{eq:second}, now without centering, gives
+\begin{align}
+ Q_{A_j}(g_j)
+ &=\frac1{n(n-1)}\int h_j^2
+   \langle(Dh_j)^{-1}\nabla_{\Sph} z_j,\nabla_{\Sph} z_j\rangle\dd S_{A_j}
+ \notag\\
+ &\qquad +M_{A_j}(g_j)^2-\frac1n\int g_j^2/h_j\dd S_{A_j}.
+ \label{eq:clip}
+\end{align}
+Indeed expand the integrated gradient form for $g_j=h_j z_j$ and group the remaining terms as $-V(A_j[n-2],h_j,h_jz_j^2)$. Replace $g_j$ by $g_{j,m}=h_j m\tanh(z_j/m)$. The first term cannot increase. The remaining two terms differ from their original values by a quantity tending to zero uniformly in $j$ as $m\to\infty$, since strong $L^2$ convergence on the radial chart gives uniform integrability of the squares there and $J_{A_j},h_j,h_j^{-1}$ are uniformly bounded. For fixed $m$ the new functions have a common supremum bound and their radial traces converge strongly in $L^2$ to
+\[
+ h(\nu_A)m\tanh\big(W/(m h(\nu_A))\big).
+\]
+They therefore have limiting traces $U_m\circ\nu_A$ with $\En_A(U_m)\le E+o_m(1)$. As $m\to\infty$ these converge to $W$ in $L^2(J_A\dd\omega)$. Pullback from $L^2(S_A)$ is isometric, hence has closed range. The conclusion follows by lower semicontinuity of \eqref{eq:relax}, immediate by diagonal approximation.
+\end{proof}
+
+
+\section{Application to the normalized levels}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By FG, Lemma 3.1, $|H_j|=1$ and $|\conv(H_j\cup\{0\})|=1+O(\delta_j)$. John's ellipsoid gives volume-preserving linear maps after which each $H_j$ contains a ball of fixed radius and has uniformly bounded diameter. The hull bound places all these balls in a fixed bounded set, by taking a cone from zero to the central disk of each ball. After extraction the bodies converge to a convex body $K$ of volume one containing zero. By FG, Lemmas 2.1 and 3.1, uniformly on compact subintervals of $0<t<L$,
+\begin{equation}\label{eq:shape}
+ |H_j(t)|=1+O(\delta_j^2),\qquad
+ |H_j(t)\triangle H_j|=O(\delta_j).
+\end{equation}
+Thus $H_j(t)\to K$ in Hausdorff distance uniformly on these subintervals. Indeed any failure gives a sequence of convex bodies whose symmetric difference from $K$ tends to zero without Hausdorff convergence, impossible by inner inclusion and the convex hull argument of FG, Lemma 4.2.
+
+Set $w_j(t)=(t+C_j)^{-1}$. As a function of $w=w_j(t)$ the set $H_j(t)$ is concave in the sense of Minkowski inclusion. This follows by multiplying the original inclusion of levels by $w/k_j$ (the translation term is linear in $w$). Fix a compact subinterval of $(0,L)$ and its two endpoints $t_1,t_2$. Put $A_j=H_j(t_1)$, $B_j=H_j(t_2)$ and
+\[
+ P_j(\lambda)=(1-\lambda)A_j+\lambda B_j,\qquad
+ w_j(t_{\lambda,j})=(1-\lambda) w_j(t_1)+\lambda w_j(t_2).
+\]
+For $0\le\lambda\le1$ the body $P_j(\lambda)$ is contained in $H_j(t_{\lambda,j})$. Brunn--Minkowski and \eqref{eq:shape} imply $|P_j(\lambda)|=1+O(\delta_j^2)$. The polynomial
+\[
+ p_j(\lambda)=\delta_j^{-2}(|P_j(\lambda)|-1)
+\]
+has bounded coefficients, since its degree is at most $n$ and it is uniformly bounded on $[0,1]$. Extract a limit polynomial $p$, with convergence of all derivatives.
+
+Write $\rho_{A_j},\rho_{B_j},\rho_{P_j(\lambda)}$ for the radial functions about $p_0$. Then uniformly in $\lambda$,
+\begin{equation}\label{eq:chord}
+ \rho_{j,t_{\lambda,j}}=(1-\lambda)\rho_{A_j}+\lambda\rho_{B_j}
+                      +o_{L^1}(\delta_j).
+\end{equation}
+In fact the left side dominates $\rho_{P_j(\lambda)}$, which dominates the chord. The integral of the difference of the $n$th powers between the two extremes is
+$O(\delta_j^2)+O(\int|\rho_{A_j}-\rho_{B_j}|^2\dd\omega)$ by Taylor's inequality and \eqref{eq:shape}. The latter integral is $o(\delta_j)$ since the differences converge uniformly to zero and have $L^1$ norm $O(\delta_j)$ by symmetric difference. All radial functions stay between positive constants, yielding \eqref{eq:chord} and the same conclusion for $\rho_{P_j(\lambda)}$.
+
+We analyze a derivative at any fixed $0<\lambda<1$. In this derivative calculation alone replace both endpoints by smooth positively curved approximations within $o(\delta_j^2)$ in Hausdorff distance. The changes of radii and volumes of the interpolants are uniformly $o(\delta_j^2)$ by the common inner and outer ball bounds. The volume polynomials still converge after scaling, including their derivatives, and the chord estimate for the interpolants persists. Use tildes for these smooth approximants. With
+\[
+ g_j=(h_{\widetilde B_j}-h_{\widetilde A_j})/\delta_j,\quad
+ D_j=\widetilde P_j(\lambda),\qquad D_j^0=|D_j|^{-1/n}D_j ,
+\]
+mixed-volume differentiation gives
+\[
+ M_{D_j^0}(g_j)=O(\delta_j),\qquad
+ Q_{D_j^0}(g_j)\longrightarrow -p''(\lambda)/(n(n-1)).
+\]
+The first derivative of $|\widetilde P_j|$ is $n\delta_j V(D_j[n-1],g_j)$, and the second is $n(n-1)\delta_j^2 V(D_j[n-2],g_j,g_j)$, which explains the constants.
+
+At a radial endpoint with outer normal $\zeta_j$, the derivative of the radial function of $\widetilde P_j$ at $\lambda$ equals
+\[
+ \delta_j\,g_j(\zeta_j)/(\zeta_j\cdot\omega).
+\]
+For example the radius is the minimum of
+$(h_{\widetilde P_j}(\zeta)-p_0\cdot\zeta)/(\zeta\cdot\omega)$
+over directions with positive denominator. Active denominators are uniformly positive, and uniqueness of the active normal gives the derivative by the two supporting inequalities. The radius is concave in the interpolation parameter. Subtract the chord of its endpoint radii. The resulting nonnegative concave function vanishes at both endpoints and has derivative at $\lambda$ bounded in absolute value by its value there divided by $\min(\lambda,1-\lambda)$. Hence
+\begin{equation}\label{eq:velocity}
+ \frac{g_j(\zeta_j)}{\zeta_j\cdot\omega}
+      -\frac{\rho_{B_j}-\rho_{A_j}}{\delta_j}
+     \longrightarrow0\quad\text{in }L^1(\dd\omega).
+\end{equation}
+In applying the preceding lemmas to $D_j^0$ we can dilate about $p_0$ rather than about zero: translation leaves $Q,M,S$ unchanged, and the radial normals then stay $\zeta_j$.
+
+By \eqref{eq:velocity} the radial $L^1$ norms of $g_j(\zeta_j)$ are uniformly bounded. Lemmas~\ref{lem:reilly} and \ref{lem:lsc} give a strongly convergent subsequence in $L^2(\dd\omega)$ with limit $W_{12}(\nu)$, satisfying
+\begin{equation}\label{eq:pbound}
+ \int W_{12}\dd S_K=0,\qquad
+ \En_K(W_{12})\le -p''(\lambda)/(n(n-1)).
+\end{equation}
+The mean assertion follows from the first derivative bound by convergence of the radial surface elements. In particular
+$(\nu\cdot\omega)(\rho_{B_j}-\rho_{A_j})/\delta_j\to W_{12}(\nu)$ strongly in $L^1$ on this subsequence.
+
+Apply this argument first on the interval $[u,v]$ of FG at $\lambda=1/2$, and write $W_{12}=(1/v-1/u)U$. Equation \eqref{eq:chord} proves \eqref{eq:rad} on that interval. On any larger compact interval, including both $u$ and $v$, apply \eqref{eq:chord} at $u,v$ and invert the resulting two linear equations for the two endpoint radii. The coefficients converge to those of affine interpolation in $1/t$ and the determinant is bounded away from zero for each fixed larger interval. This proves \eqref{eq:rad} locally uniformly on the full open interval. No further extraction is required. Any other choice of fixed interior center yields the same $U$: along any subsequence the compactness proof with the new center yields a further limit, and for every continuous spatial test $\varphi$ the signed differences
+\[
+ \delta_j^{-1}\int\varphi(\mathbf{1}_{H_j(t)}-\mathbf{1}_{H_j})\dd x
+ \longrightarrow (1/t-1/v)\int_{\partial K}\varphi\, U(N_K)\dd S
+\]
+by radial integration, uniform convergence of the radii and the uniform $L^1$ bounds. Uniqueness of this signed measure at $t\ne v$ identifies the limits.
+
+For arbitrary distinct $t_1,t_2$ the same argument at any fixed interior $\lambda$ yields \eqref{eq:pbound} with $W_{12}=(1/t_2-1/t_1)U$ by \eqref{eq:velocity} and \eqref{eq:rad}. For each extracted polynomial $p$ this proves
+\[
+ p''(\lambda)\le -n(n-1)(1/t_2-1/t_1)^2 E,\qquad E=\En_K(U).
+\]
+The further subsequence used to prove this bound may depend on $\lambda$, since the right side and the polynomial are already fixed.
+
+To bound $E$, extract a locally uniform limit $l$ of the concave functions $l_j(t)=(a_j(t)/k_j-t-C_j)/\delta_j^2$ from FG, Lemma 2.1. They are locally bounded and vanish at $u,v$. Since
+$|H_j(t)|=(1+\delta_j^2 w_j(t)l_j(t))^n$, the function
+$F(w)=nw\,l(1/w)$ is above $p$ at $w=(1-\lambda)/t_1+\lambda/t_2$ with equality at the two endpoints. The preceding second derivative bound implies that
+$F(w)+n(n-1)E w^2/2$ is concave, since it lies above every chord. Equivalently, by the perspective transformation, $l(t)+(n-1)E/(2t)$ is concave. Let $P(t)$ interpolate $1/t$ affinely at $u,v$. Taking the secant at those two points and using the sign of $q(y)$ from FG, Section 2, gives
+\[
+ -nq(y)t^{n-1}l(t)\ge
+ \tfrac12 n(n-1)E\,q(y)t^{n-2}(1-tP(t)),\qquad t=T(y).
+\]
+Fatou's lemma in FG, equation (2.1), bounds the integral of the left side against $e^{-y}\dd y/J$ by one. The integral on the right equals $E$: the $t^{n-1}$ and $t^n$ terms vanish, and
+$\int q(y)t^{n-2} e^{-y}\dd y/J=2/(n(n-1))$ by the exponential moment identities in FG, Lemma 4.1. This proves \eqref{eq:bounds}.
+
+Finally evaluate $h_{H_j(t)}$ at the supporting normal $\nu_j$ of $H_j$ by testing the point on the same ray. Then
+\[
+ (h_{H_j(t)}-h_{H_j})(\nu_j)
+       \ge (\nu_j\cdot\omega)(\rho_{j,t}-\rho_j).
+\]
+The integral of the left side against $J_{H_j}\dd\omega$ is $O(\delta_j^2)$ locally uniformly in $t$ by the first derivative at zero of the volume polynomial for the endpoints $H_j,H_j(t)$. All bounds on the polynomial are uniform for such endpoints. The right side divided by $\delta_j$ converges in $L^1$ by \eqref{eq:rad} and bounded almost everywhere convergence of the normal factors. Its integral after this division tends to zero by $\int U\dd S_K=0$ and convergence of the surface densities. These statements are uniform on compact time intervals since the limiting family in \eqref{eq:rad} consists of bounded scalar multiples of a single integrable function. Positivity of the difference proves \eqref{eq:supp}. Now nesting at $u,v$ yields
+\[
+ h_{H_j}(\nu_j)\ge\frac{u+C_j}{v-u}
+      (h_{H_j(u)}-h_{H_j})(\nu_j),
+\]
+and \eqref{eq:vertex} follows.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CY}
+S.-Y. Cheng and S.-T. Yau,
+\emph{On the regularity of the solution of the $n$-dimensional Minkowski problem},
+Comm. Pure Appl. Math. 29 (1976), 495--516,
+\href{https://doi.org/10.1002/cpa.3160290504}{doi:10.1002/cpa.3160290504}.
+\bibitem{KM}
+A. V. Kolesnikov and E. Milman,
+\emph{Local $L^p$-Brunn--Minkowski inequalities for $p<1$},
+\href{https://arxiv.org/abs/1711.01089}{arXiv:1711.01089}.
+\bibitem{Schneider}
+R. Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory},
+second expanded edition, Cambridge University Press, 2014.
+\end{thebibliography}
+\end{document}
+
