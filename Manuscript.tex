@@ -36,6 +36,10 @@
 \setlength{\emergencystretch}{1.2em}
 \raggedbottom
 \title[Convex order and information content]{Convex order, varentropy and Gaussian limits\\ for information content}
+% Before submission, enter each actual author's name and check the disclosure below.
+% \author{...}
+% \address{...}
+% \email{...}
 \date{}
 \makeatletter
 \@ifundefined{subjclassname@2020}{%
@@ -45,20 +49,29 @@
 \keywords{Log-concavity, information content, varentropy, R\'enyi entropy, moment spaces, total variation}
 \begin{document}
 \begin{abstract}
-For $s$-concave densities on $\R^n$, $s>-1/n$, we bound the
-information content in convex order at a prescribed entropy and peak.
-The extremizers are truncated and flat-top densities. Without a
-prescribed entropy, centered information is dominated in convex order
-by a centered sum of independent exponentials. We determine the
-entropy--varentropy region, solve a constrained moment problem for
-level volumes, and obtain sharp total variation stability at a fixed
-peak. For log-concave vectors, varentropy asymptotic to $n$ forces a
-central limit theorem. For every smaller positive limiting ratio we
-construct a single log-concave process whose standardized information
-has a non-Gaussian subsequential limit. This resolves two conjectures
-stated in D.~Li's dissertation. The negative-power extension
-proposed by Fradelizi, Li and Madiman holds in dimensions one and
-two and fails in every dimension at least three.
+For $s$-concave probability densities on $\R^n$ with $s>-1/n$, we
+determine the least and greatest information laws in convex order
+at fixed entropy and peak. Truncation gives the lower law and a
+flat top gives the upper law. We give a crossing proof of the
+centered comparison implied by Wu's quantile contraction.
+We determine the joint
+range of entropy and varentropy at fixed peak, characterize the
+endpoints under multiple moment constraints and prove sharp total
+variation bounds for stability at fixed peak.
+
+For log-concave vectors we revisit Kravatskiy's Gaussian limit
+criterion and counterexamples to two conjectures of Dongbin Li.
+For $v=\Var(-\log f(X))>0$ in dimension $n$ we bound the normal
+approximation error for standardized information in Kolmogorov
+distance by $C(n^{-1/2}+1-v/n)$ and show that both orders are optimal.
+For each $0<\beta<1$ we construct one log-concave process with
+$v_n=\beta n$ at every prefix and a non-Gaussian subsequential limit
+of standardized information.
+For $s>0$, the extension of normalized Laplace
+log-concavity proposed by Fradelizi, Jiange Li and Madiman holds in
+dimensions one and two and fails in every dimension at least three.
+We explain how the corresponding centered exponential moment
+bound in all dimensions also follows from known inequalities.
 \end{abstract}
 \maketitle
 \section{Introduction}
@@ -68,8 +81,9 @@ full-dimensional densities and identify densities agreeing almost
 everywhere. The dimension $n$ is a positive integer. Write
 $x_+=\max(x,0)$ and $|K|$ for Lebesgue volume.
 
-Let $X$ have density $f$ on $\R^n$, let $M=\|f\|_\infty$, and use natural
-logarithms. The random variable
+Let $X$ have an $s$-concave probability density $f$ on $\R^n$ with
+$s>-1/n$ as defined in Section~\ref{sec:profile}. Write
+$M=\|f\|_\infty$ and use natural logarithms. The random variable
 \[
  Y=\log\frac{M}{f(X)}
  \quad\text{has mean}\quad m=h(f)+\log M
@@ -99,7 +113,7 @@ the given $m$, the attainable variances form precisely the interval
  \boxed{\quad m-(a-m)d\ \le\ v\ \le\ n-m\,r_n(c).\quad}
 \end{equation}
 At $m=0$ only $v=0$ occurs, and at $m=n$ only $v=n$ occurs.
-For any prescribed $M>0$, both boundaries are attained at that peak.
+For every prescribed $M>0$ the entire interval is attained at that peak.
 \end{theorem}
 
 For example, in dimension one the upper bound is $2m-m^2$.
@@ -128,7 +142,8 @@ to the formulation. The entropy deficit controls this distance linearly.
 For the varentropy deficit the exponent varies with dimension.
 
 \begin{theorem}[Log-concave stability]\label{thm:summary}
-The optimal constant $C_{n,0}$ in $D(f)\le C_{n,0}(n-m)$ satisfies
+For log-concave $f$, the optimal constant $C_{n,0}$ in
+$D(f)\le C_{n,0}(n-m)$ satisfies
 $C_{n,0}\sim\sqrt{\pi/(8n)}$ as $n\to\infty$. For each fixed $n$,
 \begin{equation}\label{eq:logstab}
  \sup_{f:\,n-v\le\varepsilon}D(f)
@@ -158,10 +173,18 @@ entropy-constrained and centered comparisons for general $s$.
 Our proof first adds independent exponential noise, then uses the
 structure of the last crossing to remove it.
 
-Theorem~\ref{thm:clt} determines exactly which limits of $v/n$ in
-$(0,1]$ suffice for a universal Gaussian limit in the log-concave
-case, including consistent marginals of one process. This addresses
-Conjectures~8 and~9 as stated in \cite{Li}. Theorem~\ref{thm:negative}
+Kravatskiy \cite{KraCLT,KraEq} identifies the threshold for a
+universal Gaussian limit in terms of $v/n$ and refutes Conjectures~8
+and~9 of \cite{Li}. Section~\ref{sec:clt} gives two quantitative
+consequences of those arguments and an alternative proof using
+auxiliary coordinates. We make no priority claim for the threshold,
+counterexamples or rates in Theorem~\ref{thm:clt}.
+Theorem~\ref{thm:linearclt} improves the cube-root error to a
+linear dependence on $1-v/n$ by testing individual quantile
+displacements. Matching examples separate the two error scales.
+Theorem~\ref{thm:prefixclt} enforces the variance identity
+simultaneously for every prefix of one process.
+Theorem~\ref{thm:negative}
 and Proposition~\ref{prop:two} determine in which dimensions the
 normalized Laplace-transform inequality of \cite{FLM} extends
 through the entire negative-power range. In the plane,
@@ -171,33 +194,64 @@ minimizing profile is piecewise affine with at most one interior knot.
 
 \subsection*{Context and organization}
 Bobkov and Madiman \cite{BM} bounded entropy in terms of the peak.
-Fradelizi, Madiman and Wang \cite{FMW} proved the sharp log-concave
-varentropy bound, also obtained by Nguyen and Wang independently as
-recounted there. Fradelizi, Li and Madiman \cite{FLM} treated
+The sharp log-concave varentropy bound was obtained independently
+by Nguyen and by Wang. See Fradelizi, Madiman and Wang
+\cite[Secs.~1--2]{FMW} for the history and a proof. Fradelizi, Li and Madiman \cite{FLM} treated
 $s$-concavity, including sharp comparisons of R\'enyi entropies.
-Li \cite[Thm.~3.2.2]{Li} characterized equality in the entropy
-bound and gave criteria for homogeneity using varentropy with
-additional hypotheses. Han \cite{Han} gave sharp bounds for individual integral functionals
-under a peak constraint and general convexity assumptions. Our question
-concerns the joint range when further entropies are fixed.
+For log-concave densities, Dongbin Li \cite[Thm.~3.2.2]{Li}
+characterized equality in the entropy bound and gave criteria for
+homogeneity using varentropy with additional hypotheses.
+Kravatskiy \cite{KraEq} proves the full equality characterization
+for log-concave varentropy by a quantile contraction for the lifted
+variable. Both centered comparisons in \eqref{eq:centered} for
+$s=0$ follow from this contraction and the exponential tail identity.
+We give a proof by crossings and explain how the contraction
+argument itself adapts to $s>-1/n$.
 
-We use exponential lifting, which also occurs in sampling algorithms
-\cite{KV}. The two-crossing criterion for convex order is classical,
-see e.g.\ \cite[Thm.~2.2]{MM}. In particular, Yu
-\cite[Secs.~3.2--3.4]{Yu} uses comparison of level volumes with
-log-affine models and matched moments. In
-Sections~\ref{sec:profile} and \ref{sec:region} we match a logarithmic
-height moment at fixed peak, compare both edges, and pass from
-lifted to original information laws. Section~\ref{sec:moment} treats multiple constraints.
+Wu \cite[Twin comparisons]{Wu} proves the stronger quantile
+contraction for the original information for every $s>-1/n$.
+There $V$ is our $Y$, $V_*$ is $Y_0$ and the layer variable is our
+$Z$. This implies Theorem~\ref{thm:centered} and gives the variance
+equality profile. For $s=0$ Wu \cite[Sharp envelopes]{Wu} also uses
+the two families in \eqref{eq:splines}, fixing information variance
+and optimizing the variance of the logarithm of a randomized
+volume rank. In Theorem~\ref{thm:order} we fix the mean information
+relative to the peak and compare the entire information laws.
+
+Han \cite[Thm.~1]{Han}
+gave sharp bounds for individual integral functionals under a peak
+constraint and general convexity assumptions. We ask for their
+joint range with further entropy constraints. For comparisons of
+varentropy under stochastic order assumptions on the density values
+in one dimension, see Di Crescenzo, Paolillo and Su\'arez-Llorens
+\cite{DPS}.
+
+The exponential lift also occurs in sampling algorithms
+\cite{KVold,KV}. The two-crossing criterion for convex order is
+classical \cite{KN}, see also \cite[Thm.~2.2]{MM}. A closely related use of level volumes is
+Yu's comparison with log-affine models \cite[Thms.~3.2.6 and 3.3.2]{Yu}.
+Indeed, if $U$ is uniform on $(0,1)$ and independent of $X$, the
+random height $A=Uf(X)$ has density $t\mapsto|\{f>t\}|$ and
+$-\log(A/M)=Y-\log U$. Matching a moment of $A$ differs from matching
+its logarithmic moment. Moreover, convex order of heights does not in
+general pass through a negative logarithm. In
+Sections~\ref{sec:profile} and \ref{sec:region} we match the
+logarithmic moment at fixed peak and compare both boundary laws.
+A tail monotonicity condition in Lemma~\ref{lem:remove} permits
+removal of the independent exponential noise.
+
+Section~\ref{sec:moment} treats multiple constraints.
 The comparison by sign changes is related to the moment problem of
-Eskenazis, Nayar and Tkocz \cite{ENT} and to the classical theory of
+Eskenazis, Nayar and Tkocz \cite[Thms.~7 and 25]{ENT} and to the classical theory of
 Chebyshev systems \cite{KS,DS}. For the joint range problem on
 finite alphabets, see Harremo\"es \cite{Har}. For a symmetric log-concave function with
 peak one and level radius $R$, the spatial moments in \cite{ENT} are
 proportional to $\int_0^\infty e^{-t}R(t)^{p+1}\dd t$. Here the power
 of $R$ is fixed by dimension, while the weights vary with the entropy
 orders. Our proof uses a first variation in the cone of concave
-profiles. Sections~\ref{sec:tv} and \ref{sec:varstab} give the two
+profiles. In dimension one the moment theorem reduces to the
+classical principal representations, as detailed after its proof.
+Sections~\ref{sec:tv} and \ref{sec:varstab} give the two
 stability bounds for the full range $s>-1/n$.
 
 \section{Level volumes and exponential lifting}\label{sec:profile}
@@ -213,9 +267,9 @@ at and beyond $L$. The positive set of an $s$-concave density is
 convex. On that set $f^s$ is concave if $s>0$ and convex if $s<0$,
 and $\log f$ is concave if $s=0$.
 
-A positive superlevel set of positive volume is compact: it is
-closed, convex and has finite volume, and an unbounded convex set
-with interior has infinite volume. Such a level exists by countable
+Every positive superlevel set of positive volume is compact.
+It is closed, convex and of finite volume, whereas an unbounded
+convex set with interior has infinite volume. Such a level exists by countable
 exhaustion. The maximum of $f$ is finite and attained on that compact
 set. Interpolating any maximizer with a positive-volume lower level
 by $s$-concavity shows that every level strictly below the maximum
@@ -259,8 +313,8 @@ the intersection, and the inclusion gives convexity by approximation
 from larger levels. The function $M\psi(V)$ is upper semicontinuous
 since each positive superlevel is closed. For $s>0$, a point
 belonging to no level below $L$ carries density zero.
-Layer integration gives $\int M\psi(V)=\int p_R=1$. The peak is $M$
-since all positive levels have positive volume.
+Layer integration gives $\int M\psi(V)=\int p_R=1$. The value at zero
+is $M$, and $|K_t|>0$ for every $0<t<L$ gives essential supremum $M$.
 \end{proof}
 
 \subsection*{The reference law}
@@ -274,9 +328,10 @@ using $T'(y)=1-sT(y)$, gives
  \E e^{-uZ_0}&=\prod_{j=0}^n\frac{1+js}{1+js+u}\qquad(u\ge0).
  \label{eq:laplace}
 \end{align}
-Indeed, replacing $1$ by $1+u$ in the exponential, each reduction of
-the power $j$ contributes $j/(1+u+js)$. The boundary terms vanish
-since $s>-1/n$. Hence $Z_0$ is a sum of independent exponentials,
+In fact, writing $J_j(u)=\int_0^\infty e^{-(1+u)y}T(y)^j\dd y$,
+we have $J_0(u)=(1+u)^{-1}$ and
+$(1+u+js)J_j(u)=jJ_{j-1}(u)$ for $1\le j\le n$.
+The boundary terms vanish since $s>-1/n$. Hence $Z_0$ is a sum of independent exponentials,
 with rates $1+js$, $0\le j\le n$. Use the notation
 \begin{equation}\label{eq:constants}
  \mu=\sum_{j=1}^n(1+js)^{-1},\quad
@@ -291,14 +346,18 @@ $Y_0\eqd\lambda(U)$ where
 \end{equation}
 This follows directly by differentiating the level volumes $t^n/J$.
 
-Finally $p_R/p_0=J(R(T)/T)^n$ is nonincreasing. The density $p_R$
-therefore crosses $p_0$ at most once, from above, so $m\le\mu$ with
-equality only for $R=R_0$. The other endpoint $m=0$ forces $Y=0$
-almost surely, hence a uniform density on a convex body. These
-observations also follow from comparison with the constant profile
-$R=1$. In particular all polynomial moments below are finite. Indeed
-$R(t)\le R(t_0)\max(1,t/t_0)$ for any interior $t_0$, and
-$e^{-y}(1+T(y))^n$ has an exponential tail since $1+ns>0$.
+As $R$ is concave and $R(0+)\ge0$, the ratio $R(t)/t$ is
+nonincreasing. Monotonicity of $R$ then gives
+$R(t)\le R(t_0)\max(1,t/t_0)$ for each $t_0\in(0,L)$.
+The condition $1+ns>0$ ensures exponential decay of
+$e^{-y}(1+T(y))^n$. Thus $Z$ and $Y$ have finite moments of all orders.
+
+Now $p_R/p_0=J(R(T)/T)^n$ is nonincreasing. Unless $R=R_0$,
+continuity and equal mass force a crossing from above at some $u$,
+so $\int_0^\infty(y-u)(p_R-p_0)\dd y<0$ and $m<\mu$.
+At the opposite endpoint, $m=0$ forces $Y=0$ almost surely.
+Thus $\{f=M\}$ carries all the mass and is a convex body of volume
+$1/M$. This is the uniform law, with constant profile $R=1$.
 
 \section{The two boundary laws}\label{sec:region}
 
@@ -324,11 +383,12 @@ summand. The last hypothesis controls the sign after this removal.
 Let $A,C$ be integrable nonnegative variables with equal means, and
 let $E$ be an independent standard exponential. Suppose the density
 difference $\Delta=p_{C+E}-p_{A+E}$ has successive weak signs
-$+,-,+$ separated by $0\le u_1<u_2$. Suppose also that
+$+,-,+$ almost everywhere on the intervals separated by
+$0\le u_1<u_2$. Suppose also that
 $y\mapsto e^y\Delta(y)$ has a nondecreasing version on $(u_2,\infty)$.
-Then $A\cx C$ and $A+E\cx C+E$. If $\Delta$ does not vanish almost
-everywhere, both comparisons are strict for every strictly convex
-test with finite expectations.
+Then $A\cx C$ and $A+E\cx C+E$. If $\Delta$ is nonzero on a set
+of positive measure, both comparisons are strict for every strictly
+convex test with finite expectations.
 \end{lemma}
 \begin{proof}
 Set $K(u)=\int_u^\infty(y-u)\Delta(y)\dd y$. Subtracting the line
@@ -376,7 +436,7 @@ for $R_\pm$. For $s>-1/n$ and $0<m<\mu$ one has
  Y_-\cx Y\cx Y_+,\quad Z_-\cx Z\cx Z_+,\quad
  \Var Z_- -1\le v\le\Var Z_+ -1 .
 \end{equation}
-Every variance between the two endpoints occurs. For a strictly convex
+At any fixed peak $M>0$, every variance between the two endpoints occurs. For a strictly convex
 test function with finite expectations, equality on either side holds
 exactly for the corresponding normalized profile in \eqref{eq:splines}.
 The same characterization holds for variance.
@@ -427,11 +487,16 @@ the equality in the inclusion forces it to be affine by interpolation.
 Equivalently $K_t=(z_0-cz_1)+(t+c)(H+z_1)$. For $t<u$, nesting
 gives $\frac{t+c}{u+c}(H+z_1)\subset H+z_1$.
 Iteration and closedness give $0\in H+z_1$.
-The statements concern closed positive levels and
-determine the densities up to null sets.
+These formulas extend to $K_0$ by intersection. In particular the
+two equality families have closed levels $z+\min(t,a)H$ and
+$z+(t+c)H$, respectively, with $0\in H$ and the scale of $H$
+fixed by normalization. Conversely either family of levels gives
+the corresponding equality by \eqref{eq:R}.
 \end{remark}
 
 \subsection*{Evaluation in the log-concave case}
+Both conditional gamma representations here occur also in
+\cite[The joint range for log-concave densities]{Wu}.
 For $R_-$ the variable $Y$ is a $\mathrm{Gamma}(n,1)$ variable
 conditioned to be at most $a$, by \eqref{eq:ref} and truncation.
 Integrating by parts once and twice yields
@@ -503,8 +568,9 @@ Independence gives
    =\frac{M^{1-q}}{q}\int_{\R^n}f^q .
 \end{equation}
 Thus at fixed $m$ the same two models simultaneously minimize and
-maximize $\E e^{(1-q)Y}$ for all admissible $q\ne1$. For the R\'enyi
-gap
+maximize $\E e^{(1-q)Y}$ for all admissible $q\ne1$. Set
+$h_q(f)=(1-q)^{-1}\log\int f^q$ for $q\ne1$ and $h_1=h$.
+For the R\'enyi gap
 \[
  h_q(f)+\log M=\frac{\log(q\,\E e^{(1-q)Z})}{1-q}
 \]
@@ -519,7 +585,8 @@ For every $s>-1/n$,
 If $d=\mu-m>0$, both comparisons are strict for strictly convex
 tests with finite expectations, and
 \begin{equation}\label{eq:strictbound}
- \sigma^2-v\ \ge\ \int_0^d (d-y)^2 p_0(y)\dd y>0 .
+ \sigma^2-v\ \ge\ \E[(d-Y_0)_+^2]
+ \ \ge\ \int_0^d (d-y)^2 p_0(y)\dd y>0 .
 \end{equation}
 \end{theorem}
 \begin{proof}
@@ -539,14 +606,60 @@ separators $d\le u_1<u_2$. The first separator may be a jump at $d$.
 Beyond the second, the difference of the bases is nonnegative and
 nondecreasing. Factoring again proves the required tail monotonicity.
 The lemma followed by translation gives \eqref{eq:centered}.
-Finally, as the lifted means agree,
+Test $Y+d\cx Y_0$ with $x\mapsto(x-d)_+^2$ to obtain
+$\E Y^2\le\E[(Y_0-d)_+^2]$. Since $\E(Y_0-d)=m$,
 \[
- \sigma^2-v=\int_{\R}(y-u_1)(y-u_2)\Delta(y)\dd y.
+ \sigma^2-v=\E[(Y_0-d)^2]-\E Y^2\ge\E[(d-Y_0)_+^2].
 \]
-The integrand is nonnegative everywhere up to null sets, and its
-integral over $(0,d)$ is at least the right side of
-\eqref{eq:strictbound}.
+Couple $Z_0=Y_0+E$ with $E\ge0$ to bound the last expression below
+by $\E[(d-Z_0)_+^2]$. This proves \eqref{eq:strictbound} since
+$p_0$ is positive on $(0,d)$.
 \end{proof}
+
+\smallskip\noindent
+\textit{Relation to quantile contraction.}
+Wu's result \cite[Twin comparisons]{Wu} gives $Y\eqd T_*(Y_0)$
+for a nondecreasing $1$-Lipschitz map $T_*$. The reference law
+$e^{-y}\dd(T(y)^n)/J$ is precisely that of $Y_0$ for both signs of
+$s$. Hence $Q_{Y_0}-Q_{Y+d}$ is nondecreasing with integral zero.
+Integrating over initial quantile intervals proves $Y+d\cx Y_0$.
+Adding a common independent exponential gives the other comparison.
+The strictness and deficit estimate follow as above, since for
+$d>0$ the supports have different lower endpoints.
+
+For comparison, the following route starts with
+\cite{KraEq}. For $s=0$ the contraction below is proved there.
+For general $s$ extend the formula for $T$ to real arguments.
+On $y>\max(0,c)$ the sign of $p_R(y)-p_0(y-c)$ is the sign of
+\[
+ R(t)-(e^c/J)^{1/n}\big(T(-c)+e^{sc}t\big),\qquad t=T(y).
+\]
+This uses the affine identity for $T(y-c)$. Extend the densities
+by zero off their supports. For $c<0$ the full sign pattern is
+$-,+,-$ with possibly absent pieces, by concavity and the negative
+sign on $(c,0)$. For $c>0$ it is $+,-$ since the second base
+vanishes at $y=c$. At $c=0$ use monotonicity of $R(t)/t$.
+Thus $F_Z(y)-F_{Z_0}(y-c)$ can never be positive and then negative,
+by integration and equal mass. If $Q_Z-Q_{Z_0}$ increased between two
+probability levels, a shift strictly between those two differences
+would give just such signs at the two shifted reference quantiles.
+Consequently the increasing transport from $Z_0$ to $Z$ is
+$1$-Lipschitz.
+
+Write $S=Z+d$, $G=Z_0$, $A=Y+d$ and $C=Y_0$. Then $S\eqd H(G)$
+for an increasing contraction $H$. Since $S,G$ have the same mean
+and $Q_G-Q_S$ is nondecreasing, $S\cx G$ by the integrated
+quantile criterion. For a standard exponential $E$ independent of $X$,
+\[
+ \E(X-u)_+=\E(X+E-u)_+-\Prob(X+E>u).
+\]
+If $\Prob(S>u)\ge\Prob(G>u)$, this and $S\cx G$ give the desired
+positive-part comparison for $A,C$. Otherwise there is an $a>u$
+with $\Prob(G>a)=\Prob(S>u)$ and $H(a)=u$, by positivity of the
+lifted densities on the interiors of their half-line supports.
+Now $(H(G)-u)_+\le(G-a)_+$. Subtracting the equal tails gives
+$\E(A-u)_+\le\E(C-a)_+\le\E(C-u)_+$. This proves $A\cx C$
+without asserting contraction of the unlifted quantiles.
 
 \begin{corollary}[Separation in high dimension]\label{cor:separation}
 Fix $0<\theta<1$. At $m=\theta n$ let $v_-(n),v_+(n)$ be the
@@ -558,7 +671,8 @@ log-concave endpoints in Theorem~\ref{thm:log}. As $n\to\infty$,
  \frac{\theta(1-\theta)}{\sqrt{2\pi}}\,n^{3/2}
  \exp\{-n[-\theta-\log(1-\theta)]\}.\label{eq:upperlimit}
 \end{align}
-For every sequence of upper extremizers $f_n$ one has $D(f_n)\to1$.
+For every sequence of log-concave densities $f_n$ with $m=\theta n$,
+in particular every sequence of upper extremizers, $D(f_n)\to1$.
 Consequently no bound $D(f)\le\omega(n-v)$ with
 $\omega(u)\to0$ as $u\downarrow0$ can hold uniformly over $n$.
 \end{corollary}
@@ -586,9 +700,10 @@ $e^{-c_n}c_n^{n+1}\sim e^{-d}d^{n+1}$ since
 $(n+1)\log(c_n/d)=o(1)$. Substitution in $n-v_+(n)=\theta n\,r_n(c_n)$
 and Stirling's formula prove \eqref{eq:upperlimit}.
 
-For any comparison gauge at the same peak, the lifted means are
-$n+1$ and $\theta n+1$, and the two lifted variances are at most
-$n+1$. By Chebyshev's inequality their probabilities below the
+For an arbitrary log-concave $f_n$ of mean parameter $\theta n$
+and a comparison gauge at the same peak, the lifted means are
+$\theta n+1$ and $n+1$. Both lifted variances are at most $n+1$
+by Theorem~\ref{thm:centered}. By Chebyshev's inequality their probabilities below the
 midpoint of these means differ by at least
 $1-8(n+1)/((1-\theta)^2 n^2)$. The layer lower bound in
 Lemma~\ref{lem:projection} finishes the proof.
@@ -606,7 +721,8 @@ at most $j$ distinct zeros. Assume that
  \int_0^L(1+t)^n|\eta_i(t)|w(t)\dd t<\infty
  \quad(0\le i\le k).
 \]
-For nonnegative nondecreasing concave functions $R$ put
+We identify profiles by pointwise equality on $(0,L)$.
+For nonnegative nondecreasing concave functions $R$ on this interval put
 \[
  I_i(R)=\int_0^L \eta_i(t)R(t)^n w(t)\dd t.
 \]
@@ -619,13 +735,15 @@ where $0<a_1<\cdots<a_q<L$, $b_j>0$ and $\alpha,\beta\ge0$.
 
 \begin{theorem}[Constrained moments]\label{thm:moment}
 Fix any feasible values of $I_0=1,I_1,\ldots,I_{k-1}$, $k\ge1$.
-The possible values of $I_k$ form a compact interval. Each endpoint
-has a unique realizing profile, a spline of index at most $k$. If the
+The possible values of $I_k$ form a compact interval. A feasible
+profile realizes an endpoint if and only if it is a spline of index
+at most $k$. Each endpoint has a unique realizing profile. If the
 interval has positive length, both indices equal $k$, one spline
 having $\beta=0$ and the other $\beta>0$. The two profiles are
 independent of the choice of the last test function completing the
-system, up to interchange. A singleton range is equivalent to a
-unique feasible profile of index at most $k-1$.
+system, up to interchange. The range is a singleton if and only if
+some feasible spline has index below $k$, in which case it is the
+only feasible profile.
 \end{theorem}
 
 \begin{proof}
@@ -641,8 +759,9 @@ image. In particular, the last-coordinate range is compact, being
 the projection of a closed slice of that image. A nonzero profile is positive throughout the open interval.
 
 \smallskip\noindent\textit{A supporting first variation.}
-For any $0\le h\le k$ write $J_h=(I_0,\ldots,I_h)$. For the
-moment allow arbitrary normalization. At $R$ with $I_0(R)=1$ let
+For $0\le h\le k$ write $J_h=(I_0,\ldots,I_h)$. In this step
+admissibility of $S$ requires only nonnegativity, monotonicity and
+concavity, with no moment or mass constraint. At $R$ with $I_0(R)=1$ let
 $\mathcal C_h$ be the closed convex cone generated by the vectors
 \[
  DJ_h(R)[S-R]=
@@ -650,7 +769,7 @@ $\mathcal C_h$ be the closed convex cone generated by the vectors
 \]
 for all admissible $S$. We show two facts. If
 $\mathcal C_h=\R^{h+1}$, then $J_h(R)$ is interior to the full
-image and $R$ admits arbitrarily close strictly concave profiles
+image and $R$ admits locally uniformly convergent strictly concave approximants
 with the same $J_h$. Otherwise there exist real $c_i$, not all zero,
 such that with $\phi=\sum_{i=0}^h c_i\eta_i$ and $g=\phi R^{n-1}w$,
 \begin{equation}\label{eq:dual}
@@ -670,8 +789,10 @@ and add). For a right inverse $P$ of $A$, set
 \[
  \mathcal F(x)=J_h\big(R+\textstyle\sum_j x_j(S_j-R)\big).
 \]
-The integral formula defines a polynomial for all real $x$. The
-implicit function theorem solves
+The linear growth bound and the integrability assumptions make each
+coefficient in the polynomial expansion absolutely integrable, so
+$\mathcal F$ extends to all real $x$ with $D\mathcal F(0)=A$.
+The implicit function theorem solves
 $\mathcal F(\tau b+Pz)=J_h(R)$ near zero with $z(0)=0$ and $z'(0)=0$,
 since $AP$ is the identity and $Ab=0$. For small $\tau>0$ the
 coefficients $x_j(\tau)=\tau b_j+o(\tau)$ are all positive and sum
@@ -696,8 +817,10 @@ Every admissible profile has a representation
 \end{equation}
 with $\alpha=R(0+)$, $\beta=R'_+(L-)$ understood as the limiting
 right slope, and $\nu=-R''$ in the distributional sense. Indeed the
-right derivative equals $\beta+\nu((t,L))$ and integration proves
-the formula. Set
+right derivative equals $\beta+\nu((t,L))$. Integrate first from
+$\delta$ to $t$ for $0<\delta<t$ and then send $\delta$ down to
+zero by monotone convergence. Tonelli's theorem yields the formula
+even when $\nu$ has infinite mass near zero. Set
 \[
  H(a)=\int_0^L\min(t,a)g(t)\dd t.
 \]
@@ -736,7 +859,7 @@ none, by monotonicity. These losses concern distinct intervals unless
 $q=0$, in which case both endpoint coefficients cannot vanish.
 Writing $e_0,e_L$ for the indicators of positive first and last
 signs, the number of changes equals twice the number of positive
-runs minus $e_0+e_L$. It is bounded by
+runs minus $(e_0+e_L)$. It is bounded by
 \[
  2(q+1)-\big[e_0+2\ind_{\{\alpha=0\}}(1-e_0)\big]
          -\big[e_L+2\ind_{\{\beta=0\}}(1-e_L)\big]\le j.
@@ -752,8 +875,9 @@ determinant on ordered tuples has fixed nonzero sign. Its integral
 against $(R^n-S^n)w$ cannot vanish. The same determinant with $k$
 separators shows, when $j=k$, that the sign of $I_k(R)-I_k(S)$ is
 strict and depends only on the last sign and the orientation of the
-system: the coefficient of $\eta_k$ is a nonzero determinant of the
-initial segment with fixed sign.
+system. Indeed the coefficient of $\eta_k$ is a nonzero determinant
+of the initial segment with fixed sign. Thus any feasible spline of
+index at most $k$ realizes an endpoint, uniquely.
 
 Let $D$ be the compact range of $I_k$ in the prescribed fiber.
 At any boundary value of $D$ in $\R$, the corresponding $J_k$
@@ -767,7 +891,7 @@ profile in the fiber. In particular it has a unique realizing profile.
 
 \smallskip\noindent\textit{Excluding isolated endpoints.}
 If a boundary spline $S$ has index $k$, its cone $\mathcal C_{k-1}$
-must be full: a proper cone would give index at most $k-1$.
+must be full, since a proper cone would give index at most $k-1$.
 Apply the full-cone construction to $R=S$ and $h=k-1$. The profiles
 $R_\tau$ preserve all prescribed moments and cannot equal $S$, since
 a finite spline has an affine subinterval. Strict extremality gives
@@ -787,7 +911,7 @@ interchange.
 
 \begin{remark}[The linear case]
 For $n=1$ this is a principal-representation result in the classical
-theory \cite{KS,DS}. To see the reduction let
+theory \cite{KS}, see also \cite[Lemma~2.1]{DS}. To see the reduction let
 $F_i(a)=\int_0^L\min(t,a)\eta_i(t)w(t)\dd t$.
 Use $F_i/F_0$ with continuous endpoint values $F_i'(0)/F_0'(0)$ and
 $F_i(L)/F_0(L)$, compactifying an infinite endpoint. By
@@ -807,8 +931,10 @@ requires a further argument, supplied above.
 Fix $n,s,M$ and any feasible list of $\ell$ R\'enyi entropies at
 distinct finite orders $q_i>\max(0,-ns)$, allowing Shannon entropy at
 order one. At a further distinct admissible finite order, the possible
-entropies form a closed interval. Each endpoint determines a unique
-normalized level profile of index at most $\ell+1$. The same two
+entropies form a compact interval. A feasible density attains an
+endpoint precisely when its normalized profile is a spline of index
+at most $\ell+1$. Each endpoint determines a unique such profile,
+equivalently a unique law of $Y$. The same two
 profiles give the endpoints at every further order, possibly in
 reversed order. More precisely, in a nondegenerate fiber take $S$
 to be the endpoint profile with $\beta=0$ in \eqref{eq:spline}.
@@ -831,8 +957,11 @@ identically. Divide by one of the exponentials, differentiate
 $1+\deg P_b$ times to remove its polynomial, and apply Rolle's theorem
 and induction. This argument also proves independence. Integrability
 is precisely ensured by the stated order restriction. Apply
-Theorem~\ref{thm:moment} with $k=\ell+1$, followed by the monotone
-conversion to entropy and Lemma~\ref{lem:profile}.
+Theorem~\ref{thm:moment} with $k=\ell+1$, followed by the strictly
+monotone conversion to entropy and Lemma~\ref{lem:profile}.
+The profile determines the law of $Y$ as in Theorem~\ref{thm:order}.
+Conversely, lifting this law determines the continuous density
+$p_R$ on $(0,\infty)$ and hence the profile by \eqref{eq:lift}.
 
 To check the orientation in \eqref{eq:sign}, use the determinant
 above with nodes as rows and tests as columns, and write $b_i=1-q_i$,
@@ -857,9 +986,10 @@ For instance, with Shannon entropy and one other order fixed, the
 two nondegenerate endpoint types are, up to scaling,
 $u+\min(t,a)$ and $bt+\min(t,a)$ with $u,b>0$, each with its own
 knot. One may also prescribe the first several ordinary moments of
-$Y$: the corresponding moments of $Z$ are obtained by an invertible
-triangular transformation, and the polynomial block of the preceding
-proof then has higher degree.
+$Y$. Indeed $\E Z^j=j!\sum_{i=0}^j\E Y^i/i!$ by independence.
+This is an invertible triangular transformation. The polynomial
+block at exponent zero then has higher degree, with Shannon entropy
+already fixed by the first moment.
 
 \section{Projection and the sharp entropy bound}\label{sec:tv}
 
@@ -872,8 +1002,20 @@ Remark~\ref{rem:geometry}. Define
  \TV(f,g)=\tfrac12\int |f-g|,\qquad d=\mu-m .
 \]
 
+The distance here is between densities in the original space,
+with a common peak value. The quadratic Wasserstein estimate in
+\cite{KraEq} compares centered scalar laws after the exponential lift.
+Quantitative Pr\'ekopa--Leindler and Borell--Brascamp--Lieb results
+such as \cite{FHT} use the deficit in a functional interpolation
+inequality. Here the deficits are those of entropy and varentropy.
+Wu \cite[the overlap estimate and its proof]{Wu} gives the
+scalar total variation identity for decreasing rearrangements.
+Here we attain this lower bound in the original space by one
+convex gauge with a prescribed peak and vertex.
+
 \begin{lemma}[Exact projection]\label{lem:projection}
-For each $f$ the infimum is attained and
+For each $f$ the infimum is attained, with the vertex at any chosen
+mode of $f$, and
 \begin{equation}\label{eq:projection}
  D(f)=\tfrac12\int_0^\infty |p_R(y)-p_0(y)|\dd y .
 \end{equation}
@@ -883,9 +1025,11 @@ Layer integration writes $2\TV(f,g)$ as the integral of the volumes
 of symmetric differences of corresponding level bodies with weight
 $M e^{-y}\dd y$. Each volume is at least the absolute difference of
 volumes, which gives the lower bound. For equality, translate a mode
-of $f$ to zero. The bodies $K_t/t$ decrease under inclusion, and
-$J(R(t)/t)^n$ is continuous with mean one under the law of $T(Z_0)$.
-Choose $t_*$ where the ratio equals one. Then $K=K_{t_*}/t_*$
+of $f$ to zero. Convexity and $V(0)=0$ give $K_u/u\subseteq K_t/t$
+for $0<t<u<L$. The function $J(R(t)/t)^n$ is continuous on $(0,L)$
+and has mean one under the law of $T(Z_0)$, since at $t=T(y)$ it
+equals $p_R(y)/p_0(y)$. Thus it equals one at some $t_*\in(0,L)$.
+Then $K=K_{t_*}/t_*$
 satisfies the volume requirement, and $K_t$ contains $tK$ below $t_*$
 and is contained in $tK$ above $t_*$. Equality holds at every level.
 \end{proof}
@@ -896,7 +1040,10 @@ For $0<a<L$ put
  b(a)=aF(a)^{-1/n},\qquad
  d_a=\mu-\E[\lambda(U)\mid U\le a].
 \end{equation}
-Set $b(0)=J^{1/n}$ and $d_0=\mu$ by continuity. For finite $L$,
+Set $b(0)=J^{1/n}$ and $d_0=\mu$ by continuity, since
+$F(a)\sim a^n/J$ at zero. We have $d_a>0$ for $0\le a<L$ by
+strict increase of $\lambda$ and full support of $U$ on $(0,L)$.
+For finite $L$,
 $b(a)<L$ because the average of the strictly decreasing function
 $\psi$ against $t^{n-1}\dd t$ on $(0,a)$ exceeds its average on
 $(0,L)$.
@@ -906,14 +1053,21 @@ For every $s>-1/n$, the best constant in $D(f)\le C_{n,s}d$ is
 \begin{equation}\label{eq:C}
  C_{n,s}=\max_{0\le a<L}\frac{1-F(b(a))}{d_a}.
 \end{equation}
-Each maximizing parameter gives equality for a truncated gauge density,
-with the uniform law understood at zero. For $n>1$ these are all
-equality profiles with $d>0$. In dimension one the other possibilities
-are normalized mixtures of the reference and a single maximizing
-truncated profile at the level of the lifted densities.
+Equality with $d=0$ holds precisely for $f\in\cG_M$. For $d>0$ it
+holds if and only if, for a maximizing $a$ and $0<\theta\le1$,
+\[
+ p_R=\theta p^{[a]}+(1-\theta)p_0,\qquad
+ \theta=1\ \text{if } n>1.
+\]
+Here $p^{[a]}$ is the lifted density of the normalized truncated
+profile proportional to $\min(t,a)$ for $a>0$, and $p^{[0]}$ is
+the lift of the uniform law. Every listed profile occurs at every
+prescribed positive peak.
 \end{theorem}
 \begin{proof}
-The law of $V(X)$ has a possible atom $R(0+)^n$ at zero. On $(0,L)$
+The law of $V(X)$ has a possible atom $R(0+)^n$ at zero, by
+continuity of volume along the decreasing levels as $t\downarrow0$.
+On $(0,L)$
 it is $\psi(t)\dd(R(t)^n)$, hence has density relative to $U$ given by
 \begin{equation}\label{eq:lr}
  J\left(\frac{R(t)}t\right)^{n-1}R'_+(t).
@@ -924,7 +1078,8 @@ decreasing likelihood ratio, the law is a probability mixture of the
 laws of $U$ conditioned on $U\le a$, $0\le a\le L$. In detail, write $\ell$ for \eqref{eq:lr} and
 $a(u)=\sup\{t:\ell(t)>u\}$, with empty supremum zero. As $U$ has a
 density, each initial interval may be closed at its upper endpoint.
-Use the mixing measure
+The cutoff is nonincreasing in $u$, hence measurable. Use $F(L)=1$
+also for $L=\infty$. The mixing measure is
 \[
  R(0+)^n\,\delta_0+\int_0^\infty F(a(u))\,\delta_{a(u)}\dd u .
 \]
@@ -960,8 +1115,10 @@ This proves existence of the maximum. Convexity of total variation
 and Lemma~\ref{lem:projection} give the bound, and the single models
 give sharpness.
 
-Equality with $d>0$ requires maximizing parameters away from $L$
-and equality in the integral triangle inequality. The crossing
+The case $d=0$ follows from Section~\ref{sec:profile}.
+For equality with $d>0$, almost every component with $a<L$
+must maximize \eqref{eq:C}, and the integral triangle inequality
+must be an equality. The crossing
 location $b(a)$ is strictly increasing because $F(a)/a^n$ is strictly
 decreasing. Two distinct support points below $L$ give opposite
 strict signs on an open interval of levels, also for all parameters
@@ -969,8 +1126,10 @@ in sufficiently small neighborhoods, which makes the inequality
 strict. Hence the only possible mixture combines one maximizing
 parameter with $L$. If both weights are positive, $R(t)$ above the
 knot has the form $(A t^n+B')^{1/n}$ with $A,B'>0$. Its second
-derivative is strictly positive for $n>1$. For $n=1$ this mixture
-does give a concave profile and equality.
+derivative is strictly positive for $n>1$. For $n=1$ mixing lifted
+densities mixes the radii linearly, preserving concavity. In all
+listed cases both the distance and the deficit are $\theta$ times
+the truncated values. Lemma~\ref{lem:profile} gives realization.
 \end{proof}
 
 \begin{theorem}[Many dimensions]\label{thm:asym}
@@ -992,7 +1151,7 @@ gives a standard normal limit for both $(Y_0-\mu)/\sigma$ and
 $(Z_0-B)/\sqrt W$. Both families are uniformly integrable in first
 moment by their bounded second moments.
 
-For the upper bound put $G=p_R/p_0$. Since $G$ is decreasing,
+For the upper bound put $G=p_R/p_0$. Since $G$ is nonincreasing,
 $D(f)=\tfrac12\E|G(Z_0)-1|$ and $d=-\Cov(Z_0,G(Z_0))$. Decompose $G$
 into initial-interval indicators by its level sets and apply the
 triangle inequality to the centered indicators. With $H$ denoting
@@ -1047,6 +1206,11 @@ For the reference density $p_0$ and constants in
 \]
 Positivity follows by expanding the square of the sum of the $n+1$
 positive exponential means. The maximum occurs at $T(y)=n/(1+ns)$.
+
+For $s=0$ the equality classification in the next theorem is
+already in \cite{KraEq}. Wu \cite{Wu} gives the equality profile
+for general $s$. The quantitative question concerns the
+leading constant in the distance to the fixed-peak family.
 
 \begin{theorem}[Sharp local modulus]\label{thm:stab}
 For fixed $n\ge1$ and $s>-1/n$ one has $v\le\sigma^2$, with equality
@@ -1114,7 +1278,7 @@ and continuity of the matched mean. Together with the endpoint cases, these fact
 equality assertion of Theorem~\ref{thm:stab}.
 
 \begin{lemma}\label{lem:comparison}
-For fixed $n,s$ and small $d>0$,
+For fixed $n,s$ and every $0<d<\mu$, with $c>0$ matched by $d(c)=d$,
 \begin{equation}\label{eq:strong}
  \TV(p_R,p_c^+)\le C\,d^{2/3}\big(e-e(c)\big)^{1/3},
 \end{equation}
@@ -1128,7 +1292,8 @@ mean give the identity
  \int_0^\infty |(y-u_1)(y-u_2)H(y)|\dd y
   =-\int_0^\infty y^2 H(y)\dd y=e-e(c).
 \end{equation}
-We claim $\sup_y H(y)_+\le C d$. First,
+We claim $\sup_{y>0} H(y)_+\le C d$. It suffices to consider small
+$d$, since $p_R(y)=\E[e^{Y-y}\ind_{\{Y\le y\}}]\le1$. First,
 $\TV(p_R,p_0)\le C_{n,s}d$ by Theorem~\ref{thm:linear}.
 Since $p_R/p_0$ is nonincreasing, its deviation from one at a fixed
 $y>0$ is bounded by this distance divided by the smaller of the two
@@ -1152,8 +1317,8 @@ Integrate $H_+$ within distance $\rho>0$ of either separator and use
 \[
  \TV(p_R,p_c^+)=\int H_+\le 4 C\rho d+\rho^{-2}\big(e-e(c)\big).
 \]
-Optimizing in $\rho$ yields \eqref{eq:strong}, including equality by
-a limit if the right side vanishes.
+If $e=e(c)$, \eqref{eq:product} gives $H=0$ almost everywhere.
+Otherwise take $\rho=((e-e(c))/d)^{1/3}$ to get \eqref{eq:strong}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:stab}]
@@ -1170,8 +1335,10 @@ The triangle inequality, Lemma~\ref{lem:projection} and
 The error is lower order for every $n\ge1$. For the reverse bound use
 the flat-top family with $e(c)=\varepsilon$, which exists for small
 $\varepsilon$ by continuity between $0$ and
-$(2\varepsilon/K_{n,s})^{1/(n+1)}$, by \eqref{eq:flat}. Apply
-\eqref{eq:flat} and realize the profile at the prescribed peak.
+$(2\varepsilon/K_{n,s})^{1/(n+1)}$, by \eqref{eq:flat}. Thus
+$c\sim(\varepsilon/K_{n,s})^{1/(n+1)}$ and $D(c)\sim A_{n,s}c$.
+Realize this profile at the prescribed peak. These witnesses also
+exclude every upper bound of order $o(\varepsilon^{1/(n+1)})$.
 \end{proof}
 
 At $s=0$, $J=n!$, $B=W=n+1$, $K_{n,0}=1/(n-1)!$ and
@@ -1179,14 +1346,42 @@ $A_{n,0}=n^ne^{-n}/n!$. This proves \eqref{eq:logstab}, and
 Theorem~\ref{thm:asym} proves the remaining assertion of
 Theorem~\ref{thm:summary}.
 
+\smallskip\noindent
+\textit{An alternative estimate using Wu's contraction.}
+Couple $X=Y_0$ and $Y=T_*(X)$ as in \cite{Wu}. Put
+$h(x)=x-T_*(x)$ and $a=\E(X-\mu)_+>0$. Both $h$ and $T_*$
+are nondecreasing. Then $\E h(X)=d$ and
+\[
+ e=\Cov(X+Y,h(X))\ge\Cov(X,h(X))
+ \ge a\,\E|h(X)-h(\mu)|.
+\]
+For the last bound write the covariance as
+$\E[|X-\mu|\,|h(X)-h(\mu)|]$. On each side of $\mu$ the two
+factors are comonotone. Each side contributes $a$ to
+$\E|X-\mu|$, so conditional positive correlation gives the claim.
+Hence $\E|h(X)-d|\le 2e/a$. Translates of a standard exponential
+by $u,v$ have total variation $1-e^{-|u-v|}\le|u-v|$.
+Condition on $X$ and use Lemma~\ref{lem:projection} to get
+\[
+ \big|D(f)-\TV(\cL(Z_0-d),\cL(Z_0))\big|\le 2e/a ,
+ \qquad D(f)\le A_{n,s}d+2e/a .
+\]
+Here $\cL$ denotes law, and the last inequality follows from
+unimodality of $p_0$. The sharp conversion from $e$ to $d$
+uses $e\ge e(c)$ in Theorem~\ref{thm:order} and the
+asymptotics in Lemma~\ref{lem:flat}.
+
 \subsection*{Allowing the comparison peak to vary}
 Let $D_*(f)$ be the infimum of $\TV(f,g)$ over all normalized
 gauge densities $g$ of the same parameter $s$, with free vertex,
 convex body and peak. Put
 $\mathcal M_{n,s}(\varepsilon)=\sup_{e(f)\le\varepsilon}D_*(f)$,
-where $e(f)=\sigma^2-v(f)$. We record here the conclusions of the
-accompanying supplements. They use the same pointwise density convention
-as the main text, allowing the origin on the boundary of the gauge body.
+where $e(f)=\sigma^2-v(f)$. Equivalently the comparison class consists
+of $s$-concave densities $g$ with mean information relative to their
+own peak equal to $\mu$, by Section~\ref{sec:profile} and
+Remark~\ref{rem:geometry}. The following results are from the
+supplements in the repository. No free-peak estimate is needed for
+the proofs in this paper.
 
 In all dimensions $D_*(f)=0$ exactly for the gauge densities. For
 flat-top examples with $c\downarrow0$ one has
@@ -1196,20 +1391,25 @@ sharp asymptotic result
  \mathcal M_{1,s}(\varepsilon)
    =\tfrac{1+s}{2}\varepsilon+o(\varepsilon).
 \]
-The result holds even with a prescribed positive input peak. The proof
-and a necessary and sufficient concentration condition on the curvature
-of the level intervals appear in \emph{The sharp free-peak modulus for
-varentropy on the line}, Theorems 1.1 and 6.1. Its Proposition 2.1 also
-determines the least $D_*$ at prescribed small $D$ in every dimension.
+The result holds even with a prescribed positive input peak. See
+\texttt{FreePeak.pdf}, Theorems~1.1 and 6.1, for the proof and a
+necessary and sufficient concentration condition on the curvature
+of the level intervals. Proposition~2.1 there gives, in every
+dimension,
+\[
+ \inf_{D(f)=u}D_*(f)
+ \sim\frac{u^{n+1}}{(n+1)J A_{n,s}^{\,n+1}}\qquad(u\downarrow0).
+\]
 
-In dimensions $n\ge2$ the order is $\sqrt{\varepsilon}$. Different
-widths in different directions give an error that a change of peak
-cannot remove. See \emph{Free-peak stability of varentropy in dimension
-at least two}, Theorems 1.1 and 1.2, for the estimates and a formula
-for the planar coefficient. The planar equality criterion is treated in
-\emph{Equality in the planar free-peak asymptotic bound}. The companion
-papers on higher dimensions propose a variational formula for the
-global coefficient, two-sided approximation and a dual equality test.
+For every $n\ge2$, \texttt{Mixed.pdf}, Sections~1, 5 and 6, shows
+that $\mathcal M_{n,s}(\varepsilon)/\sqrt{\varepsilon}$ tends to a
+positive finite constant. The constant is a supremum over pairs of
+full-dimensional polytopes with a marked point in the first polytope
+and positive energy. The supplement characterizes asymptotic equality
+and describes the limiting marked bodies by approximation with such
+pairs. In dimension two see \texttt{Height.pdf}, Theorem~1.1 and
+Section~4, for a scalar optimization formula and a criterion for
+asymptotic equality.
 
 \section{Gaussian limits for information content}\label{sec:clt}
 
@@ -1218,7 +1418,7 @@ $v(X)=\Var I(X)$. Let $H(X)=(I(X)-\E I(X))/\sqrt{v(X)}$ when
 $v(X)>0$. The normalization removes every additive constant in
 the log density.
 
-Li \cite[Sec.~3.3, Conjectures 8 and 9, pp.~75--76]{Li} asks
+Dongbin Li \cite[Sec.~3.3, Conjectures 8 and 9, pp.~75--76]{Li} asks
 whether $v(X)=\beta n$ for a fixed $\beta>0$ forces an
 $O_\beta(n^{-1/2})$ normal approximation in Kolmogorov distance,
 and whether $v(X^{(n)})/n\to\beta>0$ suffices for a central limit
@@ -1226,10 +1426,31 @@ theorem along prefixes of one log-concave process. The quantitative
 question also appears as Conjecture~4 on p.~12 of \cite{Li},
 attributed there to joint work with Madiman (reference~[68] in
 that dissertation). Madiman's publication list \cite{MadList}
-includes a closely matching joint project under \emph{In Preparation}.
-We use the statements in the publicly available dissertation.
+lists a related joint project under \emph{In Preparation}.
+Our conclusions concern the two statements as printed in the
+dissertation, independently of any later formulation.
 The example on p.~76 with $v(X)=1$ illustrates
 the need for a variance hypothesis. Its ratio $1/n$ tends to zero.
+
+\paragraph{Relation to the two notes of Kravatskiy.}
+Kravatskiy \cite{KraCLT} already gives the finite-dimensional
+counterexample in the second assertion below and a single process with
+$v(X^{(n)})/n\to\beta$ and a non-Gaussian subsequential limit.
+That proof uses conditioned exponentials and fills vacant positions
+with uniform coordinates. We include the finite-dimensional
+argument for completeness. In the third assertion we use a fixed number of
+auxiliary coordinates after each conditioned coordinate and adjust
+their information variances to cancel the exact quadratic term in
+the prefix estimate. This gives an $O_\beta(\sqrt n)$ error for
+all prefixes and zero error at every block end.
+The qualitative limit in the first assertion appears in \cite{KraEq}.
+Wu's unlifted contraction \cite{Wu} gives the coupling estimate
+below as well, by nonnegative covariance of the transport with
+the identity minus the transport.
+The rates in the first and third assertions, though not stated in
+that form in the two notes, follow by short adaptations explained
+after the proof. We include our proofs to exhibit the role of
+unlifted convex order and a different choice of process.
 
 Write $\Phi$ for the standard normal cdf and
 $D_{\rm K}(U)=\sup_t|\Prob(U\le t)-\Phi(t)|$.
@@ -1248,8 +1469,10 @@ In particular, $v/n\to1$ suffices for asymptotic normality.
 such that in \emph{every} sufficiently large dimension $n$ one can
 choose $X$ with $v(X)=\beta n$ and $D_{\rm K}(H(X))\ge c_\beta$.
 \item For each fixed $0<\beta<1$ there is a single log-concave
-probability on $\R^{\mathbb N}$ with absolutely continuous finite-dimensional
-projections whose first $n$ coordinates $X^{(n)}$ satisfy
+probability on $\R^{\mathbb N}$ with the product topology for which
+every continuous linear surjection onto $\R^k$, $k\ge1$, has an
+absolutely continuous image law. The first $n$ coordinates $X^{(n)}$
+satisfy $v(X^{(n)})>0$ and
 \[
  v(X^{(n)})=\beta n+O_\beta(\sqrt n).
 \]
@@ -1269,8 +1492,9 @@ Consequently
 \]
 For $v=v(X)>0$ we also have
 $\E(H(X)-B'/\sqrt n)^2=2(1-\sqrt{v/n})\le2(1-v/n)$, since
-$\E[AB']=v$. By Berry--Esseen the Kolmogorov distance of
-$B'/\sqrt n$ to the standard normal is at most $C_0/\sqrt n$.
+$\E[AB']=v$. Applying Berry--Esseen to the sum of $n$ independent
+centered standard exponentials, we bound the Kolmogorov distance of
+$B'/\sqrt n$ to the standard normal by $C_0/\sqrt n$.
 For any $u>0$, compare the cdf of $H(X)$ at $t$ with that of
 $B'/\sqrt n$ at $t\pm u$, allowing the exceptional event
 $|H(X)-B'/\sqrt n|>u$. Chebyshev's inequality and the bound on the
@@ -1279,7 +1503,7 @@ $C_0/\sqrt n+u/\sqrt{2\pi}+2(1-v/n)/u^2$. Take $u=(1-v/n)^{1/3}$
 when $v<n$, and let $u\downarrow0$ at equality.
 
 \smallskip\noindent
-\textit{An independent counterexample to Conjecture 8.}
+\textit{The finite-dimensional counterexample \cite{KraCLT}.}
 Let $\xi_i$ be independent standard exponentials, $S_n=\sum_{i=1}^n\xi_i$,
 $U_n=(S_n-n)/\sqrt n$, and $G$ a standard normal. For $t>-\sqrt n$
 condition on $U_n\le t$. The resulting density is proportional to
@@ -1315,7 +1539,7 @@ $c_\beta=1-\Phi(B_\beta)>0$. This contradicts the proposed rate
 even without imposing consistency between different dimensions.
 
 \smallskip\noindent
-\textit{Conjecture 9. A block and its information.}
+\textit{A conditioned block for Conjecture 9.}
 Use the same construction with $n=N$ and $t=0$. Put
 $A_N=\{S_N\le N\}$ and write $\E_N,\Var_N$ for conditional moments.
 Define $\delta_N=1-\Var_N(S_N)/N$. Then
@@ -1338,6 +1562,8 @@ $d_N=O(\sqrt N)$ by convergence of conditional first moments.
 
 \smallskip\noindent
 \textit{The marginal density at an arbitrary prefix.}
+We use the same conditional gamma ratio argument as \cite{KraCLT},
+keeping the finite-block quantity $\delta_N$ throughout.
 For $1\le k\le N$, integration over the last $N-k$ coordinates
 gives the information of the first $k$ under the conditioned law:
 \[
@@ -1350,7 +1576,12 @@ under the unconditioned law, we have
  \le\frac{\sup_{0\le x\le1}x(\log x)^2}{\inf_{N\ge1}\Prob(A_N)}
  <\infty,
 \]
-using the continuous value zero at $x=0$. For $1\le k<N$,
+using the continuous value zero at $x=0$. Here $P_k>0$ almost surely
+under the conditional law, and $\Prob(A_N)\to1/2$ with every term
+positive. The information is strictly increasing in $S_k$ on
+$(0,N)$, where the conditional density of $S_k$ is positive.
+Hence it has strictly positive variance, including when $k=N$.
+For $1\le k<N$,
 $S_k/S_N$ is independent of $S_N$ and has law
 $\mathrm{Beta}(k,N-k)$, by the change of variables from two independent
 gamma sums to ratio and total. Conditioning preserves this independence.
@@ -1374,17 +1605,18 @@ Consequently
 with an absolute constant. For $k=N$ the remainder is zero.
 
 \smallskip\noindent
-\textit{Balancing every prefix.}
+\textit{Balancing the variance at every prefix.}
 Fix an integer $r$ with $r\beta>1$ and $r(1-\beta)>2$. Immediately
 after coordinate $i$ of the conditioned block insert $r-1$ auxiliary
 coordinates, independent of each other and of the entire conditioned
 block, each with density
 \[
- \frac{\exp(-x^{1/b_i})}{\Gamma(1+b_i)}\ind_{\{x\ge0\}},
+ \frac{\exp(-x^{1/b_i})}{\Gamma(1+b_i)}\quad(x\ge0),
  \qquad
  b_i=\frac{r\beta-1+\delta_N(2i-1)/N}{r-1}.
 \]
-Indeed the numerator is strictly between $r\beta-1>0$ and
+The density is zero on $x<0$. The numerator defining $b_i$ is
+strictly between $r\beta-1>0$ and
 $r\beta+1<r-1$. Thus $0<b_i<1$ and each density is log-concave.
 The substitution $u=x^{1/b_i}$ shows that each information variable
 is $\mathrm{Gamma}(b_i,1)$ plus a constant. The auxiliary variables
@@ -1397,13 +1629,17 @@ the first $rk$ coordinates is $r\beta k+O(\sqrt k)$ and that of the
 full block is exactly $r\beta N$. A prefix ending inside group $k$
 has the same first $k$ original coordinates and omits fewer than $r$
 independent auxiliaries. Its error from $\beta$ times its length is
-$O_\beta(1+\sqrt k)$.
+$O_\beta(1+\sqrt k)$. Each nonempty prefix has positive information
+variance since it contains a nonempty marginal of the conditioned
+block and the auxiliary contributions are independent of it.
 
 At the block end the sum of the auxiliary information variables,
 apart from a constant, is gamma of shape $(r\beta-1+\delta_N)N$.
 After centering and dividing by the square root of its shape it
 converges to a standard normal, by splitting off the integer part
-as a sum of exponentials. Independence and \eqref{eq:half} give the
+as a sum of exponentials. The centered remainder has variance less
+than one, so it vanishes after this scaling. Independence and
+\eqref{eq:half} give the
 following limit for standardized block information:
 \begin{equation}\label{eq:nonnormal}
  \frac{-|G|+\sqrt{2/\pi}+\sqrt{r\beta-1+2/\pi}\,G'}{\sqrt{r\beta}},
@@ -1419,16 +1655,20 @@ Concatenate independent blocks of sizes $rN_j$ with
 $N_j=2^{2^j}$, $j\ge1$. Every finite prefix has a log-concave density,
 by product closure and Pr\'ekopa's marginal theorem \cite{Prekopa}.
 The same holds for every finite coordinate projection. More generally,
-a continuous linear surjection from the product space to $\R^k$
-factors through finitely many coordinates, by continuity at zero.
-Its law therefore has a density as well. For compact
+a continuous linear surjection to $\R^k$ sends some basic neighborhood
+of zero into the unit ball. It therefore vanishes on the subspace
+where the finitely many constrained coordinates are zero, by scaling.
+It factors through a finite prefix, on which an invertible linear
+change of coordinates makes the map a projection. Its law thus has
+a log-concave density as well. For compact
 sets $A,B$ in the product space, the cylinders
 $\pi_k^{-1}\pi_k C$ decrease to $C$ for each of $C=A,B,(1-t)A+tB$,
 where $\pi_k$ is projection onto the first $k$ coordinates. This
 follows from compactness, since a point agreeing with a member of
 $C$ on every finite prefix must belong to $C$. The finite-dimensional
 log-concavity inequalities thus pass to the limit, and inner regularity
-gives log-concavity of the process law.
+gives log-concavity of the process law, with outer measure on the
+Minkowski combination if needed.
 
 The information of a prefix adds across the independent blocks.
 All completed blocks have the exact variance rate $\beta$, so only
@@ -1456,9 +1696,382 @@ constant times $\sum_{i<j}N_i^{3/2}/N_j^{3/2}=o(1)$. Thus the extra
 hypothesis fails even before tilting.
 \end{remark}
 
+\paragraph{Obtaining the rates from the earlier arguments.}
+Write $U=I(X)+\log\|f_X\|_\infty$, $S=U+E$, $N=n+1$ and
+$\delta=(n-v)/N$. By \cite{KraEq} the centered lifts $S$ and
+$\mathrm{Gamma}(N,1)$, divided after centering by $\sqrt N$,
+admit a coupling with mean squared error at most $\delta$.
+Comparison of cdfs at $x\pm h$, Chebyshev's inequality and the
+Berry--Esseen theorem thus give normal approximation error
+$O(N^{-1/2}+h+\delta/h^2)$ for the lift centered and divided by $\sqrt N$.
+Take $h=\delta^{1/3}$, or let $h\downarrow0$ for $\delta=0$.
+By the exponential memoryless property,
+\[
+ 0\le F_U(a)-F_S(a)=\Prob(U\le a<S)
+ \le\frac{\Prob(a<S\le a+1)}{1-e^{-1}}.
+\]
+The last probability is bounded by twice the lift error plus
+$O(N^{-1/2})$. The shift by one and the scale change
+$\sqrt{v/N}$ cost $O(N^{-1/2}+\delta)$ against the normal cdf if
+$v\ge n/2$, by boundedness of $\Phi'$ and $x\Phi'(x)$.
+For smaller $v$ the asserted bound is trivial.
+
+For the process, combine the moving cutoff and the placement
+rule of \cite{KraCLT}. Write $b(a)=\Var(G\mid G\le a)$ for
+standard normal $G$ and choose $a>1$ with $b(a)>(1+\beta)/2$.
+Indeed $b(a)\to1$ and $b'(a)=\lambda[(a+\lambda)(a+2\lambda)-1]>0$
+there, where $\lambda=\Phi'(a)/\Phi(a)$. For a sum $T$ of $m$
+independent standard exponentials set $K_m=\lfloor mb(a)/\beta\rfloor$.
+Choose $a_m\to a$ so that, for $A=\{T\le m+a_m\sqrt m\}$,
+$\Var(T\mid A)=\beta K_m$. Such cutoffs exist for all large $m$
+by continuity and conditional moment convergence at the endpoints
+of each sufficiently small fixed neighborhood of $a$.
+Put $d_m=1-\beta K_m/m$, $h_m(j)=j-d_mj^2/m$.
+The beta ratio formula used in \cite{KraCLT} gives conditional
+variance $h_m(j)+O(j/\sqrt m)$ for the sum of $j$ coordinates,
+since $\E[T^2\mid A]=m(m+1)+O(m^{3/2})$ by Cauchy--Schwarz.
+The marginal log-probability correction has uniformly bounded
+second moment by the same tail estimate as in that note, since
+$\inf_m\Prob(A)>0$. Thus the prefix information variance is
+$h_m(j)+O(\sqrt j)$, with no error at $j=m$.
+
+Place active coordinate $j$ at $\lfloor h_m(j)/\beta\rfloor$
+and fill the gaps with independent uniforms. The increments of
+$h_m$ are between $1-2d_m>\beta$ and one for large $m$.
+The positions increase strictly with bounded gaps and end at
+$K_m$. Moving the first active coordinate to position one
+ensures positive variance on all nonempty prefixes, since the
+active prefix density is nonconstant. Independent blocks growing
+so fast that all previous lengths sum to $o(m)$ give the third
+assertion, with a standardized truncated normal limit at block ends.
+
+\subsection*{Linear dependence on the variance deficit}
+
+A second use of the monotone coupling avoids taking a cube root.
+The key is to charge the displacement of a single quantile to a
+covariance, then to evaluate that covariance against a gamma law.
+
+\begin{theorem}[Normal approximation and both optimal orders]\label{thm:linearclt}
+For every log-concave density in dimension $n\ge1$ with $v=v(X)>0$,
+write $d=1-v/n$. There is an absolute $C_0$ such that
+\[
+ D_{\rm K}(H(X))\le C_0(n^{-1/2}+d).
+\]
+At $d=0$ there are examples in every dimension $n\ge16$ with
+distance at least $1/(1024\sqrt{2\pi n})$.
+There exist absolute $a,C>0$, $d_0\in(0,1]$ and $n_0$ such that for
+every $n\ge n_0$ and every $0<d<d_0$ there is an example with
+$v=n(1-d)$ and distance at least $3ad-C/\sqrt n$.
+Hence neither term admits a uniform replacement of smaller order.
+The best numerical constant $C_0$ remains open.
+\end{theorem}
+
+\begin{proof}
+\textit{A quantile estimate.}
+We may use the upper semicontinuous version of the density, since
+changing its values on the null boundary of its convex support does
+not affect the information law.
+Use $U,S,N$ as above, with $E$ independent of $U$, and let
+$G\sim\mathrm{Gamma}(N,1)$. Couple
+$A=G-N$ and $B\eqd S-\E S$ by a common uniform rank on $(0,1)$.
+In this coupling $A,B$ and $D=A-B$ are all nondecreasing functions
+of rank, by the lifted contraction of \cite{KraEq}, also proved in
+Section~\ref{sec:region}. In particular $\E D=0$ and
+\[
+ \E[AD]=\Var A-\Var B-\Cov(B,D)\le n-v ,
+\]
+since $\Var B=v+1$ and increasing functions of the same variable
+have nonnegative covariance.
+
+Fix a rank $u\in(0,1)$ with corresponding quantiles $x,y$ of $A,B$.
+For $a\le b$ put $R_{a,b}(z)=(z-a)_+-(z-b)_+$. We claim
+\begin{equation}\label{eq:rankcost}
+ \E[A R_{\min(x,y),\max(x,y)}(A)]\le \E[AD].
+\end{equation}
+Suppose $y<x$. Put $W=D-R_{y,x}(A)$, so $\E W\le0$.
+On $\{A\le y\}$ we have $W=D$. If $y<A<x$, the rank is below
+$u$ and $B\le y$, giving $W=y-B\ge0$. On $\{A>x\}$ monotonicity
+gives $D\ge x-y$ and again $W\ge0$. The level $A=x$ is null.
+If $\Prob(A\le y)>0$, let $m=\E[A\mid A\le y]\le\min(y,0)$.
+On the lower event the conditional covariance of $A$ and $D$
+is nonnegative. On the complement $(A-m)W\ge0$ pointwise
+almost surely. Thus $\E[AW]\ge m\E W\ge0$.
+If the lower event is null then $W=0$ almost surely.
+For $x<y$, reverse the rank and apply the same argument to $-A,-B$,
+using $R_{-y,-x}(-z)=y-x-R_{x,y}(z)$ and $\E A=0$.
+Equality of the two quantiles is immediate.
+
+\smallskip\noindent
+\textit{A gamma identity.}
+For an independent standard exponential $E'$,
+$G+E'\sim\mathrm{Gamma}(N+1,1)$ has density $s/N$ times that of $G$.
+Consequently
+\[
+ \E[A R_{a,b}(A)]
+ =N\E[R_{a,b}(A+E')-R_{a,b}(A)]
+ =N\Prob(a<A+E'\le b).
+\]
+For the last equality, at fixed $z$ the expected increment of
+$(z-t)_+$ on adding $E'$ equals $\Prob(z+E'>t)$, by direct
+integration. The centering in both terms is $N$.
+
+The cdf of $A$ differs from $\Phi(\cdot/\sqrt N)$ by
+$O(N^{-1/2})$ uniformly, by Berry--Esseen for exponentials.
+The same holds for $A+E'$ by conditioning on $E'$ and using the
+bounded normal density. Apply \eqref{eq:rankcost} and the gamma
+identity to the interval between $x$ and $y$. This gives
+\[
+ \big|\Phi(y/\sqrt N)-\Phi(x/\sqrt N)\big|
+ \le (n-v)/N+O(N^{-1/2}).
+\]
+Since $F_A(x)=u$, we have the same bound for
+$|\Phi(y/\sqrt N)-u|$, with a possibly different absolute constant.
+For $u<F_B(t)$ the quantile $y$ is at most $t$, giving an
+upper bound on $u$. For $u>F_B(t)$ it is greater than $t$,
+giving a lower bound on $u$. Taking the corresponding one-sided
+limits gives
+\[
+ \sup_t |F_B(t)-\Phi(t/\sqrt N)|\le (n-v)/N+O(N^{-1/2}).
+\]
+At ranks zero and one only the nontrivial side is needed.
+
+\smallskip\noindent
+\textit{Removing the exponential.}
+The memoryless estimate above gives
+$F_S(t)\le F_U(t)\le 2F_S(t+1)-F_S(t)$, including at atoms of $U$.
+Taking $t=\E U+z\sqrt v$ and using $\E S=\E U+1$ now bounds
+$|\Prob(H(X)\le z)-\Phi(z\sqrt{v/N})|$ by $O(n^{-1/2}+d)$.
+For $v\ge n/2$ we have $1/2\le\sqrt{v/N}\le1$ and
+$1-\sqrt{v/N}\le d+1/N$. Boundedness of $z\Phi'(z)$ controls
+the remaining scale change. For $v<n/2$ use $D_{\rm K}\le1$.
+
+\paragraph{Sharp order at zero deficit.}
+For $n\ge16$ the product of $n$ rate-one exponentials has $v=n$ and
+\[
+ D_{\rm K}(H(X))\ge\frac{1}{1024\sqrt{2\pi n}} .
+\]
+Put $b=n^{-1/2}$, $G(t)=\exp(-t^2/2)$,
+$E(t)=(1+bt)_+^n\exp(-t/b)$ and $h=(\int_\R E)^{-1}$.
+Let $F$ be the cdf of the centered, standardized $\mathrm{Gamma}(n,1)$.
+For $t>-1/b$, $E(t)+bE'(t)=E(t)/(1+bt)$ is proportional to the
+density of this law. Since $E$ vanishes at the left endpoint and
+at infinity, the normalizing multiplier is $h$. Thus for every $t$,
+\[
+ F(t)=h\int_{-\infty}^t E(x)\dd x+hbE(t).
+\]
+For $t>-1/b$ the derivative of $\log(E/G)$ is $bt^2/(1+bt)$.
+On $|t|\le1/4$ this is at most $b/8$. Since $E(0)=G(0)=1$
+and both logarithms are nonpositive, $|E-G|\le b/32$ there.
+Thus $E(\pm 1/4)\le32/33+b/32\le63/64$.
+The two adjacent quarter-interval integrals of $G$ agree, and
+each changes by at most $b/128$ on replacing $G$ by $E$.
+Consequently
+\[
+ 2F(0)-F(-1/4)-F(1/4)\ge hb/64 .
+\]
+The same difference vanishes for the normal cdf, giving distance
+at least $hb/256$. To bound $h$, put $K=\sqrt{2\pi}$.
+We have $hK/2\le1$ because $E\ge G$ on the positive half-line.
+The derivative formula gives $(E-G)t\ge0$ everywhere. Also
+$h\int tE(t)\dd t=b$, by integrating $t h(E+bE')$ and using
+the zero mean of the standardized gamma.
+On $|t|\le1/2$ the same derivative estimate gives $|E-G|\le b$.
+Off that interval $|E-G|\le 2t(E-G)$. Hence
+$|1-hK|\le h\int|E-G|\le (2+2/K)b\le3/4$,
+so $h\ge1/(4K)$. This rules out a uniform $o(n^{-1/2})$
+replacement of the dimension term at zero deficit.
+The cdf formula with $E\le1$ and $h\le2/K$ also gives
+\[
+ \sup_x|F(x)-\Phi(x)|\le h\int |E-G|+|hK-1|+hb\le(4+6/K)b .
+\]
+
+% Verified in Z7DTail.lean, Z7DGap.lean and Z7DOptimal.lean.
+\paragraph{Sharp order for small positive deficits.}
+There are
+absolute constants $a,d_0,C>0$ such that in every sufficiently
+large dimension, for \emph{each} $0<d<d_0$, one can arrange
+\[
+ v(X)=n(1-d),\qquad D_{\rm K}(H(X))\ge 3ad-C/\sqrt n .
+\]
+Take $a=\phi(1)/8$ with $\phi=\Phi'$, $C=4+6/\sqrt{2\pi}$
+and fix $L\ge1$ with $aL^2\ge1$.
+As in \cite{KraCLT}, let $S$ be the sum of $n$ independent
+standard exponentials and condition their vector on $U\le t$,
+where $U=(S-n)/\sqrt n$. The conditional density is log-concave,
+being proportional to $e^{-S}$ on a simplex and zero outside.
+The information is $S$ plus a constant. The variance $b_n(t)=\Var(U\mid U\le t)$
+is continuous on $[L,\infty)$ and tends to one at infinity.
+Moreover $b_n(L)$ tends to the variance
+$b_*=1-(L+\lambda)\lambda<1$ of the standard normal truncated
+above at $L$, where $\lambda=\phi(L)/\Phi(L)$. This follows from
+the central limit theorem and uniform integrability of $U^2$,
+since $\E U^4=3+6/n$. Set $d_0=(1-b_*)/2$.
+For all large $n$, $b_n(L)<1-d_0$. For each $0<d<d_0$ the
+intermediate value theorem now gives $t=t(n,d)\ge L$ with $b_n(t)=1-d$.
+
+Write $h=-\E[U\mid U\le t]$. For the density $g$ of $S$,
+$(sg(s))'=(n-s)g(s)$. Integrating this identity against $1$
+and $s-n$ up to $q=n+\sqrt n\,t$ gives
+\[
+ h=\frac{qg(q)}{\sqrt n\,\Prob(U\le t)}>0,\qquad
+ \E[U^2\mid U\le t]=1-(n^{-1/2}+t)h .
+\]
+Hence $d=(n^{-1/2}+t+h)h$. Since $\E U=0$,
+\[
+ t\,\Prob(U>t)\le \E[U\ind_{\{U>t\}}]=h\Prob(U\le t)\le h,
+ \qquad \Prob(U>t)\le d/t^2\le ad .
+\]
+The zero-deficit calculation gives $D_{\rm K}(U)\le C/\sqrt n$.
+The cdf of the standardized conditional information at one is
+$\Prob(U\le\sqrt{1-d}-h\mid U\le t)$, at most
+$\Phi(\sqrt{1-d})+C/\sqrt n+ad$ since
+$\Prob(A\mid U\le t)\le\Prob(A)+\Prob(U>t)$ for every event $A$.
+Finally
+$\Phi(1)-\Phi(\sqrt{1-d})\ge\phi(1)(1-\sqrt{1-d})\ge4ad$.
+This proves the stated estimate and rules out any uniform
+replacement of $d$ by $o(d)$, even along prescribed deficits
+tending to zero with $\sqrt n\,d\to\infty$.
+
+\end{proof}
+
+\subsection*{One process with exact variance at every prefix}
+
+The preceding process in Theorem~\ref{thm:clt} controls fluctuations
+of the variance around a line. We now prescribe every increment
+of that variance. The dependence within each block will survive
+normalization at the block ends.
+
+\begin{theorem}[Exact variance at every prefix]\label{thm:prefixclt}
+For every $0<\beta<1$ there exists a single log-concave probability
+on $\R^{\mathbb N}$ with the product topology such that every
+continuous linear surjection onto a finite-dimensional Euclidean
+space has an absolutely continuous log-concave image law and
+\[
+ v(X^{(n)})=\beta n\qquad(n\ge1).
+\]
+Along a strictly increasing subsequence, $H(X^{(n)})$ converges
+in law to a centered distribution of variance one with strictly
+positive third moment. In particular the full sequence cannot
+converge in law to a standard normal. No stationarity is assumed.
+\end{theorem}
+
+\begin{proof}
+\textit{A common latent coordinate.}
+For $0<\beta<1$ put $c=\sqrt\beta$, $\gamma=(1-c^2)/2$ and $p=c/(1-c)$.
+Fix $D\ge1$ so large that
+\[
+ \frac6D\le\min(c^2/2,\gamma),\qquad D^{-1}\le p .
+\]
+For each integer $m\ge1$, a block of length $m+1$ starts with
+$X=1-\exp(-(1-c)E)$, where $E$ is standard exponential.
+Its density on $[0,1)$ is $(1-x)^p/(1-c)$, so its information
+is $cE+\log(1-c)$. Put
+\[
+ d=(D\sqrt m)^{-1},\quad R(x)=1+dx,\quad
+ L=\log R(X),\quad C=\Cov(E,L),\quad V=\Var L .
+\]
+Use zero-based indices $i=0,\ldots,m-1$. Define
+\[
+ a_i=c^2-2c\gamma C-(2i+1)\gamma^2 V .
+\]
+Since $0\le L\le d$, $|C|\le 2d$ and $V\le d^2$. Hence
+$|a_i-c^2|\le4d+2md^2\le6/D$, so $a_i\ge c^2/2$ and
+$a_i+\gamma\le1$.
+
+Take independent $G_i\sim\mathrm{Gamma}(a_i,1)$, independent
+of $E$, and set
+\[
+ Y_i=R(X)^\gamma G_i^{a_i}.
+\]
+For any $0\le k\le m$ the density of $X,Y_0,\ldots,Y_{k-1}$ is
+\[
+ \frac{(1-x)^p}{(1-c)R(x)^{k\gamma}}\,
+ \prod_{i<k}
+ \frac{\exp\{-(y_i/R(x)^\gamma)^{1/a_i}\}}{\Gamma(1+a_i)}
+\]
+on $[0,1)\times[0,\infty)^k$, zero elsewhere. Indeed, conditionally
+on $X=x$, the substitution $g=(y/R(x)^\gamma)^{1/a_i}$ gives
+$g^{a_i-1}\dd g=\dd y/(a_i R(x)^\gamma)$, and
+$a_i\Gamma(a_i)=\Gamma(1+a_i)$. To check log-concavity, the second derivative in $x$
+of $p\log(1-x)-k\gamma\log R(x)$ is
+$-p/(1-x)^2+k\gamma d^2/R(x)^2\le0$,
+since $k\gamma d^2\le D^{-2}\le p$.
+For $a=a_i$ put $t=R(x)^{\gamma/(1-a)}$, concave in $x$.
+Then $(y/R(x)^\gamma)^{1/a}=t(y/t)^{1/a}$ is convex in $(x,y)$.
+Indeed the perspective on the right is jointly convex in $(t,y)$
+and nonincreasing in $t>0$ for each $y\ge0$.
+The inequalities extend to $x=0$ and $y=0$ by continuity,
+and the positive set is convex.
+
+The centered information of this prefix is
+\[
+ c(E-1)+k\gamma(L-\E L)+\sum_{i<k}(G_i-a_i).
+\]
+Its variance is
+\[
+ c^2+2kc\gamma C+k^2\gamma^2V+\sum_{i<k} a_i=(k+1)\beta .
+\]
+Thus one choice of the shapes calibrates every nonempty prefix
+of the same block.
+
+\smallskip\noindent
+\textit{The block limit.}
+As $m\to\infty$, $L/d\to X$ in $L^2$ by bounded convergence,
+since $0\le L/d\le X\le1$. Hence $C\to0$,
+$mV\to\Var(X)/D^2$, and $\sqrt m(L-\E L)\to(X-\E X)/D$
+in $L^2$. In particular
+\[
+ m^{-1}\sum_{i<m}a_i
+ \longrightarrow b=c^2-\gamma^2\Var(X)/D^2\ge c^2/2 .
+\]
+The sum of the $G_i$ has gamma shape $\sum_{i<m}a_i$, so after
+centering and division by $\sqrt m$ it tends in distribution to
+$\sqrt b\,Z$, $Z$ standard normal. For noninteger shapes separate
+the integer part and use that the remaining centered gamma has
+variance at most one. By independence, the centered block information
+divided by $\sqrt{\beta(m+1)}$ therefore tends in law to
+\[
+ \frac{\gamma}{cD}(X-\E X)+\frac{\sqrt b}{c} Z
+\]
+with $Z$ independent of $X$. The limiting law has variance
+$(\gamma^2\Var(X)/D^2+b)/c^2=1$.
+The distribution of $X$ is beta with shapes $1,r$ where $r=(1-c)^{-1}>1$.
+Integration gives
+$\E X^j=j!/\prod_{i=1}^j(r+i)$ for $j=1,2,3$, hence
+$\E(X-\E X)^3=2r(r-1)/((r+1)^3(r+2)(r+3))>0$.
+Thus the third centered moment of the limit is
+$(\gamma/(cD))^3\E(X-\E X)^3>0$.
+
+\smallskip\noindent
+\textit{The process.}
+Concatenate independent blocks of lengths $\ell_j=2^{2^{j+1}}$,
+$j\ge0$, and put $n_j=\sum_{i\le j}\ell_i$. Independence and the
+prefix calculation give information variance $\beta n$ for every
+positive integer $n$. At $n_j$ the centered contribution of earlier
+blocks divided by $\sqrt{\beta n_j}$ has variance
+$1-\ell_j/n_j\to0$ and thus tends to zero in $L^2$.
+Since $\ell_j/n_j\to1$, the standardized information converges
+along these endpoints to the displayed non-Gaussian law.
+
+All finite prefixes have log-concave densities by the block
+calculation and independence. A continuous linear surjection onto
+$\R^k$ factors through a finite prefix, since a basic neighborhood
+mapped into the unit ball restricts only finitely many coordinates
+and the map vanishes on the subspace where those coordinates are zero.
+A linear change of variables and Pr\'ekopa's theorem \cite{Prekopa}
+give a log-concave density for the image law.
+For compact $A,B$ and $0<t<1$, the cylinders
+$\pi_n^{-1}(\pi_n K)$, with $\pi_n$ the first $n$ coordinates,
+decrease to $K$ for each of $K=A,B,(1-t)A+tB$ by compactness.
+Applying finite-dimensional log-concavity to $\pi_n A,\pi_n B$
+and passing to the limit gives log-concavity on compact sets.
+Inner regularity extends this to Borel sets with outer measure
+on the combination if needed.
+\end{proof}
+
 \section{The negative-power boundary}\label{sec:negative}
 
-For $s>0$, Fradelizi, Li and Madiman \cite[Prop.~4.2 and
+For $s>0$, Fradelizi, Jiange Li and Madiman \cite[Prop.~4.2 and
 Rem.~4.3]{FLM} prove log-concavity of
 \[
  \mathcal L_f(\alpha)=
@@ -1602,7 +2215,8 @@ exhibit the extra term that has to be controlled in the plane.
 
 For a fixed finite $s>0$ use the following notation.
 Set $\Omega=\{f>0\}$ and $g=(f/M)^s$ for an $s$-concave density $f$.
-The volume of $\Omega$ is finite. Indeed $R(t)$ in Section~\ref{sec:profile} grows at most
+The volume of $\Omega$ is finite and positive. Indeed $R(t)$ in
+Section~\ref{sec:profile} grows at most
 linearly and $0<t<1/s$, so the volumes of the positive superlevels
 are uniformly bounded. Their union is $\Omega$.
 For $U$ uniform on $\Omega$, set $X_*=g(U)\in(0,1]$ and
@@ -1611,7 +2225,9 @@ For $U$ uniform on $\Omega$, set $X_*=g(U)\in(0,1]$ and
 \]
 Concavity of $g$ on $\Omega$ implies the Minkowski inclusion for its
 superlevels. Thus $D$ is concave by Brunn--Minkowski and is
-nonincreasing by nesting. Since $D(0+)=1$ and $D(1-)\ge0$, we have
+nonincreasing by nesting. Extend it by $D(0)=D(0+)=1$ and
+$D(1)=D(1-)=\Prob(X_*=1)^{1/n}$, using continuity of probability
+on monotone sequences of sets. Thus
 \[
  1-t\le D(t)\le1,\qquad \Prob(X_*<t)\le1-(1-t)^n\le nt .
 \]
@@ -1635,7 +2251,7 @@ In the plane put, for $q>0$,
 \]
 The bracket in the integral lies in $[0,t]$, so $0\le m_*(f;q)\le1$.
 Derivatives are taken with $f$ fixed. The constraint on $m_*$
-is imposed at the evaluation point only. The sharp comparison below
+is imposed at the evaluation point only. The sharp determinant comparison below
 concerns $0<q\le1$.
 
 \begin{proposition}[The two lower dimensions and a sharp planar bound]\label{prop:two}
@@ -1667,9 +2283,10 @@ except for the $r=0$ models, for which $\log\mathcal L_f$ is affine
 on its full domain.
 \end{proposition}
 \begin{proof}
-For $q>1$ use \cite[Prop.~4.2]{FLM}. It suffices to prove
-$(\log P)''\le0$ on $0<q<1$, since $P$ is positive and analytic on
-$q>0$, so the second derivative of its logarithm is continuous at one.
+For $q>1$ use \cite[Prop.~4.2]{FLM}. To prove log-concavity it
+therefore suffices to show $(\log P)''\le0$ on $0<q<1$.
+Positivity and analyticity of $P$ on $(0,\infty)$ ensure continuity
+of this second derivative at one.
 
 \smallskip\noindent
 \textit{Negative powers.}
@@ -1731,16 +2348,18 @@ zero and $j=0,1,2$. At $a=0$ the functions and these derivatives vanish.
 Put $x=-\log a$ for $0<a\le1$. Direct differentiation gives
 \begin{align*}
  -\dot F_q(a)/a^q&=x(1-q)(1+q(1-a))+a+2q(1-a)\ge1+q(1-a),\\
- \ddot F_q(a)/a^q&=x^2(1-q)(1+q(1-a))+2x(a+2q(1-a))-2(1-a)\ge0 .
+ \ddot F_q(a)/a^q&=x^2(1-q)(1+q(1-a))+2x(a+2q(1-a))-2(1-a) .
 \end{align*}
 For the first line use $x\ge1-a$ and $1+q(1-a)\ge1$.
 For the second, the expression is a quadratic in $q$ with
 leading coefficient $-x^2(1-a)\le0$.
-At $q=1$ it equals $2x(2-a)-2(1-a)\ge0$. At $q=0$ it equals
+At $q=1$ it equals $2x(2-a)-2(1-a)\ge2(1-a)^2$. At $q=0$ it equals
 $x^2+2xe^{-x}-2(1-e^{-x})$, zero at $x=0$ with derivative
-$2x(1-e^{-x})\ge0$. Concavity in $q$ proves the bound between
-these endpoints, strictly if $0<a<1$ since both endpoint values
-are then positive. For the other term we have
+$2x(1-e^{-x})\ge0$. Interpolating these two bounds yields
+\[
+ \ddot F_q(a)\ge 2q a^q(1-a)^2\qquad(0\le a\le1).
+\]
+For the other term we have
 \begin{align*}
  -\dot G_q(a)
  &=\tfrac12 a^{1+q}\big[q(1-q)x-(1-2q)\big]
@@ -1945,11 +2564,16 @@ For $-1<p<0$, integration by parts on $(0,1)$ and $(1,\infty)$ gives
 The jump at one accounts for $c^3$. Multiplying by
 $\prod_{j=1}^3(p+j)/3!$ gives precisely $P_{3,c}(p)$, positive on
 $(-1,0)$. Thus \eqref{eq:midpoint} violates the proposed log-concavity
-on the interior of the positivity interval. The dimension classification
+on the interior of the positivity interval. Indeed for $p>0$,
+ordinary integration by parts in
+$p\int_0^1t^{p-1}\phi(t)\dd t$ gives the same right-hand side,
+and $P_{3,c}(0)=(1+c)^3=\phi(0)$. The normalized transform is
+positive throughout $(-1,\infty)$, so the lower endpoint is $-1$.
+The dimension classification
 above concerns densities in Remark~4.3 of \cite{FLM}. It does not
 classify all real concavity parameters in the Mellin problem.
 The counterexample does not conflict
-with the power-mean monotonicity in \cite[Cor.~6.3]{FLM}.
+with the power-mean monotonicity in \cite[Cor.~6.3]{FLM} (Corollary~6.1 on arXiv).
 
 The separate proposed extension of the \emph{centered exponential
 moment bound} in \cite[Rem.~4.8]{FLM} (Remark~4.7 on arXiv) holds.
@@ -1961,17 +2585,52 @@ gives
 \]
 For $\alpha>0$ one can first extend the convex exponential linearly
 by its tangent beyond a cutoff and then use monotone convergence.
-For $\alpha\le0$ both tests are bounded on the relevant half-lines.
-The reference moment is finite by \eqref{eq:laplace} and the
-independent exponential representation of $Y_0$.
+For $\alpha\le0$ the test is bounded on the supports of both centered
+variables. The reference moment is finite by \eqref{eq:laplace} and
+the independent exponential representation of $Y_0$. Thus the
+strictness assertion of Theorem~\ref{thm:centered} applies for
+$\alpha\ne0$. Equality holds exactly when $\alpha=0$ or $m=\mu$.
+The range is best possible uniformly over densities since the
+reference law contains an independent exponential of rate $1+s$.
+
+This upper bound also follows from prior results. Set
+$B(p)=\log(C_n(p)\E X_*^p)$ and $p_0=1/s$.
+On $\overline\Omega$ the function $g$ is still concave.
+Approximate any endpoint outside $\Omega$ from within and use
+nonnegativity there and upper semicontinuity at the interpolated
+point. The boundary is null.
+Positive-power concavity \cite[Prop.~4.2]{FLM} and $B(0)=0$
+give the tangent bound at $p_0$ for $p\ge0$. Berwald monotonicity
+of $B(p)/p$ across zero
+\cite[Cor.~6.3]{FLM}, \cite[Cor.~1.4 in the preprint]{LP}
+gives, for $-1<p<0$,
+\[
+ B(p)\le pB'(0)\le B(p_0)+(p-p_0)B'(p_0).
+\]
+Indeed $B'(0)\ge B'(p_0)$ and $B(p_0)-p_0B'(p_0)\ge0$.
+Here $B'(p_0)=s(\mu-m)$, using
+$X_*^{p_0}=f(U)/M$ and uniform $U$ on $\Omega$.
+Substitution of $p=(1-\alpha)/s$ gives exactly the displayed
+moment bound. This argument uses a supporting line at a positive
+power and does not require concavity at negative powers.
 \end{remark}
 
 \subsection*{Sharp control of the auxiliary remainder}
-Write $R_q(r)=qr^3+[q^2+(1-q)^2]r^4/4$. At fixed $(q,r)$
-the bound \eqref{eq:planarsharp} is already attained. We now retain
-one more moment, $H=m_*(f;q)-m_*(f;q+1)$. First we determine the
-best quadratic bound on $W$. We then solve the two-constraint problem
-for $\Delta$.
+Write $R_q(r)=qr^3+[q^2+(1-q)^2]r^4/4$. At fixed
+$0<q\le1$ and $0\le r\le1$, the bound \eqref{eq:planarsharp}
+is already attained. We now retain
+one more moment, $H=m_*(f;q)-m_*(f;q+1)$. The auxiliary
+problem for $W$ makes sense for every $q>0$. The determinant
+comparison will still require $0<q\le1$.
+
+For the remainder of this section let $\rho,\pi$ be the probability
+measures on $(0,1)$ with respective densities $qt^{q-1}$ and
+$(q+1)t^q$. Write $\rho h,\pi h$ for integration. We now use
+$\alpha=q/(q+1)$, so $\dd\pi=(t/\alpha)\dd\rho$, and set
+$h_a(t)=(1-a/t)_+$ for $0\le a<1$. For planar profiles the
+strict distribution function of $A_1$ is
+$z(t)=1-u(t)=(1-D(t))/t$ on $(0,1)$. We retain
+$C=\overline{\Omega}$ and $S_t=\{g\ge t\}$ for $0<t\le1$.
 
 \begin{proposition}[Sharp auxiliary inequality]\label{prop:auxsharp}
 Let $A_1,A_2$ be independent copies of any $[0,1]$-valued variable,
@@ -1997,16 +2656,14 @@ and remaining mass $1-\lambda(1-\xi)$ at one.
 \end{proposition}
 
 \begin{proof}
-Let $\rho,\pi$ be the probability measures on $(0,1)$ with densities
-$qt^{q-1}$ and $(q+1)t^q$, respectively. Write $\rho h,\pi h$ for
-integration and $\alpha=q/(q+1)$. Layer integration, valid also
+Layer integration, valid also
 with endpoint atoms, gives
 \[
  \rho z=1-r,\quad \pi z=1-r+H,\quad
  W=\pi(z^2)-(\rho z)^2 .
 \]
-Indeed the minimum has survival $(1-z)^2$. Put $h_x(t)=(1-x/t)_+$
-for $0\le x<1$. From $\int_\xi^1 t^{q-2}\dd t=1/q$ and
+Indeed the minimum has survival $(1-z)^2$.
+From $\int_\xi^1 t^{q-2}\dd t=1/q$ and
 $\xi^{q-1}=1/q$ (also at $q=1$),
 \[
  \rho h_\xi=1-\xi/\alpha,\qquad
@@ -2037,7 +2694,7 @@ write $C=\overline\Omega$, $l=1-\lambda(1-\xi)$.
 All levels through height $\xi$ equal $C$ by volume. Above $\xi$,
 rescale the height interval to $[0,1]$ and apply the level-set
 argument in Proposition~\ref{prop:two}, including its singleton case.
-Thus $S_t=y+D(t)(C-y)$ for a point $y\in C$. Equivalently
+Thus $S_t=y+D(t)(C-y)$ for a unique $y\in C$. Equivalently
 \[
  g(x)=\xi+(1-\xi)\min\left\{1,
        \frac{1-\rho_{C-y}(x-y)}{1-l}\right\}\quad (x\in C),
@@ -2067,9 +2724,17 @@ refinement for $0<q\le1$. With $J=q C_qH^2/2$,
  \Delta_f(q)\ge R_q(r)+J\big[2B_q+J+(1-q)r^2\big].
 \end{equation}
 Indeed $P'-B_q\ge qW/2\ge J$ and $E_3\ge(1-q)r^2J$.
-This comparison is strict for $H>0$ by $E_2>0$. In particular
-sharpness in \eqref{eq:auxsharp} does not imply sharpness of
-the added term in \eqref{eq:easygain}.
+For $r>0$ the right-hand side of \eqref{eq:easygain} can in fact
+be increased by $q^2(1+q)H^2/r$. Indeed the bound for $\ddot F_q$
+and Cauchy--Schwarz give
+\[
+ r^2-P''\ge\E\ddot F_q(A_1)
+   \ge 2q\,\E[A_1^q(1-A_1)^2]\ge 2qH^2/r .
+\]
+Also $P\ge q(q+1)/2$ since $X_*^{q-1}\ge1$. Multiplying yields
+the stated extra contribution from $E_2$. In particular,
+\eqref{eq:easygain} is strict for $H>0$, even when
+\eqref{eq:auxsharp} is an equality.
 
 \subsection*{A comparison with two prescribed moments}
 The two moments of $z$ agree with those of each comparison function
@@ -2085,7 +2750,7 @@ and continuous on $(0,1)$ with
 $\int_0^1 Z(t)t^{q-1}\dd t=\int_0^1 Z(t)t^q\dd t=0$.
 Suppose $Z$ is nondecreasing on $(0,b)$ and $tZ(t)$ is convex
 on $[b,1]$ with terminal value at most zero (using the left limit).
-For a locally absolutely continuous $w$ integrable against
+For a continuous $w$ on $(0,1)$ integrable against
 $t^{q-1}\dd t$, put
 \[
  A(t)=qt^{-q}\int_0^t w(s)s^{q-1}\dd s .
@@ -2105,18 +2770,17 @@ by orthogonality to affine functions (multiply by $t$ minus a
 point of sign change). Let $\beta\in(b,1)$ be the first zero
 after $b$.
 
-We have $w=A+tA'/q$, with $A'$ locally absolutely continuous.
-For $s\ge b$ the function
+Continuity of $w$ gives $A\in C^1(0,1)$ and $w=A+tA'/q$.
+For $b\le s<t<1$ put $L(s)=(w(s)-A(b))/(s-\alpha b)$.
+By convexity of $A$ and monotonicity of $A'$,
 \[
- L(s)=\frac{w(s)-A(b)}{s-\alpha b}
+ L(s)\le A'(s)/\alpha,\qquad
+ w(t)-w(s)\ge (t-s)A'(s)/\alpha\ge (t-s)L(s).
 \]
-is nondecreasing. Indeed, almost everywhere,
-\[
- (s-\alpha b)^2 L'(s)=A(b)-A(s)+(s-b)A'(s)
-                +s(s-\alpha b)A''(s)/q\ge0.
-\]
-The tangent inequality is strict for $s>b$ if $A$ is strictly
-convex there. Put $m=L(\beta)$ and
+Indeed the first inequality uses $A(s)-A(b)\le(s-b)A'(s)$,
+and the second uses $A(t)-A(s)\ge(t-s)A'(s)$ and $A'(t)\ge A'(s)$.
+Thus $L(t)\ge L(s)$, strictly for $b<s<t<1$ if $A$ is strictly
+convex on $(b,1)$. Put $m=L(\beta)$ and
 $\ell(t)=A(b)+m(t-\alpha b)$. Then $Z(w-\ell)\le0$ on $(b,1)$,
 strictly on $(b,\beta)$ in the strict case. Also
 $m\ge L(b)=A'(b)/\alpha$. For $0<t\le b$,
@@ -2163,7 +2827,9 @@ in \eqref{eq:exactgain} strictly exceeds the right side of
 
 \begin{proof}
 \textit{Matching the moments.}
-We have $0<H<r<1$. The displayed ratio is the mean of $1-t$
+We have $0<H<r<1$ since $H>0$ requires positive mass in $(0,1)$
+for $A_1$. Here $p$ denotes a slope, independent of the earlier
+power variable. The displayed ratio is the mean of $1-t$
 under a truncated power density. It is continuous and strictly
 decreasing from one to zero: the denominator diverges as $b\downarrow0$
 while $\int_b^1 t^{q-1}\dd t$ stays bounded. For $0\le p<1$,
@@ -2228,7 +2894,10 @@ $\chi+qt\chi'x>0$, since $0<q\le1$ and $tx<1-t$.
 For the second it is at least
 $2\chi(1+x)+t\chi'(qx^2-2x)>0$:
 the possible loss is bounded by $qt\chi x^2/(1-t)<\chi x$.
-Both averages are strictly convex, proving \eqref{eq:threesigns}.
+On compact subintervals of $(0,1)$ both $\chi$ and $I$ are
+absolutely continuous, hence so is $A'$ by the displayed formula.
+Thus $A''>0$ almost everywhere implies strict convexity in both
+cases, proving \eqref{eq:threesigns}.
 
 \smallskip\noindent
 \textit{Comparing the determinants.}
@@ -2289,9 +2958,10 @@ second interval that same argument with a single point of the top
 level gives the displayed sets and forces a unique peak $y$.
 Concavity across $b$ gives the required inclusion.
 
-Conversely the inclusion implies $y\in B$. In each direction the
-support functions satisfy $(1-b)h_C+b h_{\{y\}}\le h_B\le h_C$.
-Thus the levels are nested. Their support functions are affine
+Conversely the inclusions give
+$(1-b)h_C+b h_{\{y\}}\le h_B\le h_C$ in each direction.
+Consequently $h_{\{y\}}\le h_B$, so $y\in B$ and the levels are nested.
+Their support functions are affine
 on each interval, and the inclusion makes the slope nonincreasing
 at $b$. This gives the superlevel inclusions for concavity across
 both intervals. The sets are closed and vary continuously, so
@@ -2299,8 +2969,12 @@ $g(x)=\sup(\{t\in(0,1]:x\in S_t\}\cup\{0\})$ has exactly these positive
 superlevels. Their areas give $D_+$ and their union has closure $C$.
 
 \begin{proposition}[The other endpoint for $W$]\label{prop:otherW}
-With the hypotheses of Theorem~\ref{thm:twogap} and $H>0$, put
-$d=1-r$ and $h_a(t)=(1-a/t)_+$. Choose $a\in(0,1)$ by
+Fix $s>0$, $q>0$ and a feasible pair $(r,H)$ for planar
+$s$-concave densities. For $H=0$ the only attainable value of $W$
+is zero, with precisely the affine profiles of
+Proposition~\ref{prop:two}. For $H>0$ put $d=1-r$.
+Then $qH<d$ and there is a unique $a\in(0,1)$ satisfying the first
+equation below. Define $z_-$ and $D_-$ accordingly.
 \[
  \frac{\pi h_a}{\rho h_a}=\frac{d+H}{d},
  \qquad z_-=\frac{d}{\rho h_a}\,h_a,\qquad D_-(t)=1-tz_-(t) .
@@ -2310,8 +2984,15 @@ Then $D_-$ is admissible and
  \min W=\pi(z_-^2)-d^2
 \]
 under the same two constraints, with equality precisely at $D_-$.
+All such densities are given by the gauge formula in the proof of
+Proposition~\ref{prop:auxsharp} with $\xi$ replaced by $a$ and
+$\lambda=d/(\rho h_a)$, allowing the center to lie on the boundary.
 \end{proposition}
 \begin{proof}
+If $H=0$, Proposition~\ref{prop:auxsharp} gives an endpoint law,
+so $u(t)=r$ and $W=0$. Suppose $H>0$. Then $0<r<1$ and
+$d+H=\pi z<d/\alpha$, since $t<1$ almost surely under $\rho$
+and $\rho z=d>0$. This proves $qH<d$.
 The left side of the equation for $a$ is the mean of $t/\alpha$
 under the probability proportional to $h_a\dd\rho$. It increases
 continuously from $1$ to $1/\alpha$: for $a'>a$ the likelihood
@@ -2320,22 +3001,27 @@ so its covariance with $t$ is strictly positive. The target is
 strictly between the limits by $H>0$ and $\pi z<d/\alpha$.
 Write $\lambda=d/(\rho h_a)$. If $\lambda(1-a)>1$, then
 $t(z-z_-)$ is nonnegative up to $a$, convex thereafter and
-negative at one. This permits at most one sign change, contradicting
-the two matching moments. Hence $D_-$ is admissible by the construction
+strictly negative near one. This permits at most one sign change,
+contradicting the two matching moments as in Lemma~\ref{lem:prefix}.
+Hence $D_-$ is admissible by the construction
 in Proposition~\ref{prop:auxsharp} with $a$ in place of $\xi$.
 Expanding and using $\pi(z-z_-)=\rho(z-z_-)=0$ gives
 \[
  W-W_-=\pi\big((z-z_-)^2\big)
        +2\lambda\int_0^a(a/t-1)z(t)\dd\pi(t).
 \]
-Continuity gives the asserted uniqueness.
+The contact integral is nonnegative. Equality forces $z=z_-$
+almost everywhere by the square term and then everywhere on $(0,1)$
+by continuity. The gauge classification follows from the same
+level-set argument, which works for every knot $a\in(0,1)$.
 \end{proof}
 
 
 \begin{corollary}[Optimal coefficient at a fixed $r$]\label{cor:rsharp}
-Fix $0<q\le1$ and $0<r<1$. Write
+Fix $s>0$, $q>0$ and $0<r<1$. Consider only planar $s$-concave
+densities with $m_*(f;q)=r$. Write
 $d_a=\rho h_a$, $e_a=\pi h_a$, $N_a=\pi(h_a^2)$.
-Let $y$ solve $d_y/(1-y)=1-r$, and put $a_*=\min(y,\xi_q)$.
+Let $y\in(0,1)$ solve $d_y/(1-y)=1-r$, and put $a_*=\min(y,\xi_q)$.
 The largest coefficient in $W\ge C_q(r)H^2$ at this $r$ is
 \[
  C_q(r)=\frac{N_{a_*}-d_{a_*}^2}{(e_{a_*}-d_{a_*})^2}.
@@ -2351,6 +3037,9 @@ because $h_a(t)/(1-a)$ decreases pointwise, strictly for $a<t<1$.
 By Proposition~\ref{prop:otherW} the admissible minimizing profiles
 at fixed $r$ and varying $H>0$ are parametrized by $0<a\le y$:
 this is exactly the condition $(1-r)(1-a)\le d_a$.
+Conversely each such $a$ gives an admissible profile with
+$H=(1-r)(e_a/d_a-1)>0$ and
+$W=(1-r)^2(N_a/d_a^2-1)$.
 Put $E=e_a/d_a$ and $Q=N_a/d_a^2-1$, with primes here denoting
 $a$-derivatives. Since $N_a=e_a-ad_a/\alpha$ and
 $N_a'=2(e_a'-ad_a'/\alpha)$ by differentiation inside the integral,
@@ -2361,10 +3050,14 @@ $Q'=2E'/d_a$. Thus
  \qquad d_a+a/\alpha-1
     =a\left(\frac1q-\int_a^1 t^{q-2}\dd t\right).
 \]
-The strict increase of $E$ proved above gives strict decrease of
-the ratio up to $\xi_q$ and strict increase thereafter (integrate
-the derivative on each subinterval). This yields $a_*$ and the
-threshold follows from $d_\xi=1-\xi/\alpha$.
+Here $E'>0$ on $(0,1)$. In fact $\alpha E'$ is the covariance
+of $t$ and $-1/(t-a)$ under the probability proportional to
+$h_a\dd\rho$ on $(a,1)$. The pole is integrable because $h_a$
+vanishes linearly at $a$, and both functions are strictly increasing.
+Thus $Q/(E-1)^2$ decreases strictly up to $\xi_q$ and increases
+strictly thereafter. This gives $a_*$. Its value is $C_q$ exactly
+when $y\ge\xi_q$, and the threshold follows from
+$d_\xi=1-\xi/\alpha$.
 \end{proof}
 
 For example, at $q=r=1/2$ and $H=1/4$ one obtains
@@ -2395,11 +3088,64 @@ maximize a distortion risk measure on $[0,1]$ at fixed first and
 higher moment. For the second moment and the distortion $u^\alpha$,
 their optimizer has a quantile of the form
 $\min(1,\max(0,c_1 u^{\alpha-1}-c_2))$ in the reversed variable.
-This accounts for the clipped reciprocal shape after $u=t^{q+1}$.
-Here the constraints fix $\E Y$ and the distorted integral.
-We have proved admissibility under concavity of $D$, computed
-the uniform coefficient in \eqref{eq:auxsharp}, and used the
-opposite endpoint for the derivative comparison \eqref{eq:exactgain}.
+In fact the scalar optimization in Proposition~\ref{prop:otherW}
+can be recovered from their theorem once admissibility is known.
+For $H>0$, write $z_-=\lambda h_a$ and $m_0=r-H$.
+The candidate $Y_-=1-z_-(V)$ has reversed quantile
+\[
+ \min(1,\max(0,1-\lambda+\lambda a u^{\alpha-1})).
+\]
+Its continuous part is nontrivial, so $m_0^2<T_-=\E Y_-^2<m_0$.
+For these moments the displayed quantile is the unique optimizer
+in law in \cite[Thm.~2.2]{CRV}, with parameters
+$\eta_2=\alpha/(\lambda a)$, $\eta_1=(\lambda-1)\eta_2$.
+The distorted integral equals
+$\int_0^1\Prob(Y>x)^\alpha\dd x$, hence is concave under mixtures
+of laws. For $Y_-$ it equals $r<m_0^\alpha$ by strict Jensen.
+If a competitor had the same mean and distorted integral but
+$T<T_-$, mix its law with the Bernoulli law of mean $m_0$ until
+the second moment reaches $T_-$. The resulting distorted integral
+would exceed $r$, a contradiction. Equality follows by uniqueness
+and continuity of the profiles. At fixed $(r,H)$ the objectives
+$W$ and $T$ differ by a constant.
+
+This also gives a route to the uniform coefficient
+in \eqref{eq:auxsharp}. For an arbitrary law with $H>0$,
+choose $a$ by the same ratio equation, using
+$qH<1-r$ from $1-x^q>qx^q(1-x)$ on $(0,1)$.
+If necessary mix the law of $A_1$ with an atom at one, replacing
+$z$ by $\theta z$ for small $\theta>0$. This multiplies
+$1-r,H,\lambda$ by $\theta$ and $W$ by $\theta^2$, leaving $a$
+unchanged and making $\theta\lambda(1-a)\le1$.
+The scalar argument now applies. Divide out the scaling and minimize
+the quotient of Corollary~\ref{cor:rsharp} over $0<a<1$.
+The direct proof above additionally identifies the remainder.
+The geometric admissibility and density classification require
+separate arguments. Theorem~\ref{thm:twogap} uses the opposite
+endpoint of $W$ to minimize the derivative determinant.
+
+\section*{Supplementary material and computational tools}
+The \href{https://github.com/zxc676767/free-peak-stability}{public repository}
+contains the twenty supplements, the Lean~4 project and its verification
+logs. The file \texttt{Coverage.md} indexes numbered results
+and gives line numbers in the accompanying \texttt{Manuscript.tex}.
+For Theorems~\ref{thm:linearclt} and~\ref{thm:prefixclt}, see
+\texttt{Section7.md} and the statement and definition exports
+\texttt{logs/section7-statements.log} and
+\texttt{logs/section7-definitions.log}. The earlier exports are
+\texttt{logs/statements.log} and \texttt{logs/definitions.log}.
+Lean checks the formal statements and proofs. Their correspondence
+with the text was reviewed separately. Some formal proofs use
+different arguments. Historical comparisons, priority assessments
+and alternative derivations are outside the scope of this check.
+The supplementary results discussed at the end of
+Section~\ref{sec:varstab} are indexed separately.
+The final supplement is \texttt{Mixed.pdf}, article~21
+in \texttt{Research.pdf}.
+
+OpenAI's generative AI tools, including Codex, were used extensively
+in developing mathematical arguments, drafting and revising the text,
+and writing and testing the Lean formalizations.
 
 \begin{thebibliography}{99}
 \bibitem{AAGJV}
@@ -2411,7 +3157,7 @@ See \href{https://arxiv.org/abs/1706.01499}{arXiv:1706.01499}.
 
 \bibitem{BM}
 S.~G. Bobkov and M. Madiman,
-\href{https://arxiv.org/abs/1006.2883}{The entropy per coordinate of a random vector is highly constrained under convexity conditions},
+\href{https://doi.org/10.1109/TIT.2011.2158475}{The entropy per coordinate of a random vector is highly constrained under convexity conditions},
 \emph{IEEE Trans. Inform. Theory} \textbf{57} (2011), 4940--4954.
 
 \bibitem{CRV}
@@ -2425,16 +3171,28 @@ H. Dette and K. Schorning,
 for nonlinear regression models and principal representations of
 moment spaces}, \emph{Ann. Statist.} \textbf{41} (2013), 1260--1267.
 
+\bibitem{DPS}
+A. Di Crescenzo, L. Paolillo and A. Su\'arez-Llorens,
+\href{https://doi.org/10.1007/s00184-024-00947-3}{Stochastic comparisons,
+differential entropy and varentropy for distributions induced by
+probability density functions}, \emph{Metrika} \textbf{88} (2025), 43--59.
+
 \bibitem{ENT}
 A. Eskenazis, P. Nayar and T. Tkocz,
 \href{https://doi.org/10.1016/j.aim.2018.06.014}{Sharp comparison of moments and the log-concave moment problem},
-\emph{Adv. Math.} \textbf{334} (2018), 389--416.
+\emph{Adv. Math.} \textbf{334} (2018), 389--416. Numbering as in \href{https://arxiv.org/abs/1801.07597}{arXiv:1801.07597}.
+
+\bibitem{FHT}
+A. Figalli, P. van Hintum and M. Tiba,
+\href{https://arxiv.org/abs/2501.04656}{Sharp quantitative stability
+for the Pr\'ekopa--Leindler and Borell--Brascamp--Lieb inequalities},
+arXiv:2501.04656.
 
 \bibitem{FLM}
 M. Fradelizi, J. Li and M. Madiman,
 \href{https://doi.org/10.1214/20-EJP416}{Concentration of information content for convex measures},
 \emph{Electron. J. Probab.} \textbf{25} (2020), paper no.~20, 1--22. See also
-\href{https://arxiv.org/abs/1512.01490}{arXiv:1512.01490}
+\href{https://arxiv.org/abs/1512.01490v4}{arXiv:1512.01490v4}
 with different numbering.
 
 \bibitem{FMW}
@@ -2444,7 +3202,8 @@ in \emph{High Dimensional Probability VII}, Progr. Probab. \textbf{71},
 Springer, Cham, 2016, 45--60.
 
 \bibitem{Gardner}
-R.~J. Gardner, The Brunn--Minkowski inequality,
+R.~J. Gardner,
+\href{https://doi.org/10.1090/S0273-0979-02-00941-2}{The Brunn--Minkowski inequality},
 \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{39} (2002), 355--405.
 
 \bibitem{GM}
@@ -2457,7 +3216,8 @@ See \href{https://arxiv.org/abs/2005.13839}{arXiv:2005.13839}.
 Y. Han, \href{https://arxiv.org/abs/2001.06085}{Constrained functional
 value under general convexity conditions with applications to
 distributed simulation}, \emph{2020 IEEE International Symposium on
-Information Theory (ISIT)}, 2020.
+Information Theory (ISIT)}, 2020,
+\href{https://doi.org/10.1109/ISIT44484.2020.9174301}{2199--2204}.
 
 \bibitem{Har}
 P. Harremo\"es,
@@ -2473,10 +3233,28 @@ S. Karlin and A. Novikoff,
 S. Karlin and W.~J. Studden, \emph{Tchebycheff Systems: With
 Applications in Analysis and Statistics}, Interscience, New York, 1966.
 
+\bibitem{KVold}
+Y. Kook and S.~S. Vempala,
+\href{https://doi.org/10.1145/3717823.3718202}{Sampling and integration
+of logconcave functions by algorithmic diffusion},
+in \emph{Proceedings of the 57th Annual ACM Symposium on Theory of
+Computing}, 2025, 924--932.
+See \href{https://arxiv.org/abs/2411.13462}{arXiv:2411.13462}.
+
 \bibitem{KV}
 Y. Kook and S.~S. Vempala,
-\href{https://arxiv.org/abs/2606.12694}{A unified complexity bound for logconcave sampling},
-arXiv:2606.12694, 2026.
+\href{https://arxiv.org/abs/2606.12694v1}{A unified complexity bound for logconcave sampling},
+arXiv:2606.12694v1, 2026.
+
+\bibitem{KraCLT}
+A. Kravatskiy,
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/cb3b22901371a3603cd2ac927da185cb4f94df72/results/probability-and-statistics/li-logconcave-information-content-central-limit/note.tex}{Truncated exponential blocks refute two information-content central limit conjectures (2023)},
+\emph{MathNotSlop}, GitHub research note, 23 December 2026.
+
+\bibitem{KraEq}
+A. Kravatskiy,
+\href{https://github.com/alexlegeartis/MathNotSlop/blob/cb3b22901371a3603cd2ac927da185cb4f94df72/results/probability-and-statistics/li-varentropy-equality-gamma-contraction/note.tex}{Equality and stability in the sharp log-concave varentropy bound (2023)},
+\emph{MathNotSlop}, GitHub research note, 23 December 2026.
 
 \bibitem{LP}
 D. Langharst and E. Putterman,
@@ -2491,13 +3269,15 @@ Ph.D. dissertation, University of Delaware, 2023.
 \bibitem{MadList}
 M. Madiman, \href{https://mokshaymadiman.wordpress.com/publications/}{\emph{Publications}},
 section \emph{In Preparation}, item~2, D. Li and M. Madiman,
-\emph{A CLT for information content}, consulted 24 December 2026.
+\emph{A CLT for information content}, accessed 28 December 2026.
 
 \bibitem{MM}
 A. Marsiglietti and J. Melbourne,
 \href{https://arxiv.org/abs/2205.08293v4}{Concentration inequalities
 for log-concave sequences}, \emph{Int. Math. Res. Not. IMRN}
-\textbf{2026} (2026), no.~4, rnag023. Numbering as in arXiv:2205.08293v4.
+\textbf{2026} (2026), no.~4,
+\href{https://doi.org/10.1093/imrn/rnag023}{rnag023}.
+Numbering as in arXiv:2205.08293v4.
 
 \bibitem{Pap}
 N. Papadatos,
@@ -2519,6 +3299,11 @@ arXiv:2210.07712v3, 2023.
 V. Strassen,
 \href{https://doi.org/10.1214/aoms/1177700153}{The existence of probability measures with given marginals},
 \emph{Ann. Math. Statist.} \textbf{36} (1965), 423--439.
+
+\bibitem{Wu}
+S. (Yoyo) Wu,
+\href{https://github.com/yoyo-wu98/mathematical-monographs/blob/dd6a6281cb3c3d1175391d6fd423193672fb5563/papers/01_volume_rank_profiles/volume_rank_profiles.tex}{Volume-rank profiles, variance envelopes and changes of optimizer},
+GitHub manuscript, December 2026.
 
 \bibitem{XS}
 M. Xu and R.~J. Samworth,

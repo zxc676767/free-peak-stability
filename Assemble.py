@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parent
 pdf = PdfWriter()
 pdf.add_metadata({"/Title":"Information content and free-peak stability",
                   "/Subject":"Revised manuscript and twenty analytical supplements"})
-parts = [("Manuscript","Main manuscript"),
+parts = [("Manuscript","Main manuscript, including optimal normal approximation rates"),
          ("FreePeak","Sharp free-peak stability on the line"),
          ("FreeGeometry","The plane and higher dimensions"),
          ("EqualityPlane","Equality in the planar bound"),
@@ -68,7 +68,7 @@ for i,(stem, title) in enumerate(parts):
 c.line(55,116,537,116)
 label(55,90,"The articles retain their local page numbers. Use the bookmarks for navigation.",
       "Helvetica",9)
-label(55,71,"See README.md, Supplement.md and Index.tsv in the accompanying Lean archive.",
+label(55,71,"See README.md, Section7.md and Supplement.md for the Lean proofs and their scope.",
       "Helvetica",9)
 c.showPage()
 c.save()
@@ -109,11 +109,25 @@ for stem,title in parts:
             a[NameObject("/D")] = ArrayObject([pdf.pages[dest].indirect_reference,
                                                *loc.dest_array[1:]])
             links.append((i,dest))
-pdf.add_outline_item("Three-dimensional log-concave example",63)
-pdf.add_outline_item("Section 6: free comparison peak",15)
-pdf.add_outline_item("Planar log-concave numerical bounds",49)
-# Navigation links at bottom of section 6 in the main paper are provided
-# by the document bookmarks. Original pages and their layout are unchanged.
+def locate(stem, text):
+    j = next(k for k,pair in enumerate(parts) if pair[0] == stem)
+    a, b = ranges[j]
+    return next(i for i in range(a,b) if text in pdf.pages[i].extract_text())
+
+pdf.add_outline_item("Three-dimensional log-concave example",
+                     locate("HigherPeak", "A three-dimensional improvement"))
+pdf.add_outline_item("Section 6. Free comparison peak",
+                     locate("Manuscript", "Allowing the comparison peak to vary"))
+pdf.add_outline_item("Planar log-concave numerical bounds",
+                     locate("FreeGeometry", "A numerical enclosure"))
+main = PdfReader(root / "Manuscript.pdf")
+for number, title in [("7.3", "Normal approximation and both optimal orders"),
+                      ("7.4", "Exact variance at every prefix")]:
+    dst = main.named_destinations["theorem." + number]
+    pdf.add_outline_item(number + ". " + title,
+                         ranges[0][0] + main.get_destination_page_number(dst))
+# Share identical objects, including fonts embedded in multiple source files.
+pdf.compress_identical_objects()
 path = root / "Research.pdf"
 with open(path,"wb") as f:
     pdf.write(f)

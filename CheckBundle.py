@@ -30,16 +30,18 @@ def main():
         manifest[name] = digest
     mods = re.findall(r"^import (\S+)$", read("Planar.lean"), re.M)
     roots = tomllib.loads(read("lakefile.toml"))["lean_lib"][0]["roots"]
-    require(len(set(mods)) == len(mods) == 3043 and roots == mods + ["Planar"], "Lake roots")
+    require(len(set(mods)) == len(mods) == 3080 and roots == mods + ["Planar"], "Lake roots")
     require(all(m + ".lean" in manifest for m in mods), "Missing Lean source")
+    legacy, section = mods[:3043], mods[3043:]
+    require(all(x.startswith("Z7") for x in section), "Section 7 modules")
     coverage = read("Coverage.md").splitlines()[6:]
     manuscript = read("Manuscript.tex").splitlines()
     kinds = r"^\\begin\{(?:theorem|lemma|corollary|proposition|remark)\}"
     positions = [i for i, row in enumerate(manuscript, 1) if re.match(kinds, row)]
     targets = [int(re.search(r"\((\d+)\)", row)[1]) for row in coverage]
-    require(targets == positions and len(positions) == 27, "Manuscript positions")
+    require(targets == positions and len(positions) == 29, "Manuscript positions")
     index = {}
-    for row in read("Index.tsv").splitlines()[1:]:
+    for row in read("Index.tsv").splitlines()[1:] + read("Section7Index.tsv").splitlines()[1:]:
         name, f, i = row.split("\t")
         line = read(f).splitlines()[int(i) - 1]
         decl = re.search(r"\b(?:theorem|lemma) (\S+)", line)
@@ -58,7 +60,7 @@ def main():
     checks = re.findall(r"^#check (\S+)$", read("Statements.lean"), re.M)
     logs = read("logs/statements.log")
     actual = [s.split()[0].split(".{")[0] for s in logs.splitlines() if s.startswith("Planar.")]
-    require(checks == actual and set(checks) == set(index) and len(checks) == 10523, "Statements")
+    require(checks == actual and set(checks) == set(list(index)[:10523]) and len(checks) == 10523, "Statements")
     definitions = re.findall(r"^#print (\S+)$", read("Definitions.lean"), re.M)
     printed = read("logs/definitions.log")
     require(len(definitions) == 2742 and all(x in printed for x in definitions), "Definitions")
@@ -159,7 +161,7 @@ def main():
     replayed = []
     checked = 0
     thms = 0
-    for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13):
+    for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14):
         code = read(f"Replay{i}.lean")
         names = re.findall(chr(96) + r"(\w+)", code.split("let modules :")[1].split("]")[0])
         log = read(f"logs/proof-replay{i}.log")
@@ -169,7 +171,7 @@ def main():
         replayed.extend(names)
         checked += int(m[2])
         thms += int(m[3])
-    require(sorted(replayed) == sorted(mods) and thms == 15897 and checked == 20367, "Kernel scope")
+    require(sorted(replayed) == sorted(mods) and thms == 16195 and checked == 20768, "Kernel scope")
     subprocess.run([sys.executable, str(base / "CheckGrid.py")], check=True)
     subprocess.run([sys.executable, str(base / "CheckPlanar.py")], check=True)
 
@@ -217,16 +219,52 @@ def main():
     checknames = re.findall(chr(96) + r"(\w+)", audit.split("let modules :")[1].split("]")[0])
     aux = read("EnvelopeAudit.lean")
     checknames += re.findall(chr(96) + r"(\w+)", aux.split("let modules :")[1].split("]")[0])
-    require(checknames == mods, "Audit module list")
+    require(checknames == legacy, "Audit module list")
     public = re.findall(chr(96) + r"([^,\s\]]+)", audit.split("let inventory :")[1].split("  let rootSet")[0])
     public += re.findall(chr(96) + r"([^,\s\]]+)", aux.split("let inventory :")[1].split("  let rootSet")[0])
-    require(public == list(index), "Inventory order")
+    require(public == list(index)[:10523], "Original inventory order")
+    batch = read("Section7Audit.lean")
+    batchmods = re.findall(chr(96) + r"(\w+)", batch.split("let modules :")[1].split("]")[0])
+    more = re.findall(chr(96) + r"([^,\s\]]+)", batch.split("let inventory :")[1].split("  let rootSet")[0])
+    require(batchmods == section and public + more == list(index) and len(more) == 192,
+            "Section 7 inventory")
+    require(all(index[name][0][:-5] in section for name in more), "Section 7 sources")
+    for key in ("Z7.linear_bound", "Z7D.linear_raw", "Z7N.uniform", "Z7N.no_smaller_dimension",
+                "Z7D.uniform_deficit", "Z7D.no_sublinear_replacement", "Z7N.exact_process",
+                "Z7N.normalized_limit", "Z7P.full_cert"):
+        require("Planar." + key in more, "Missing Section 7 theorem " + key)
+    records = {k: read("logs/" + k + ".log") for k in
+               ("section7-statements", "section7-definitions", "section7-audit",
+                "build-section7", "proof-replay14")}
+    for k, log in records.items():
+        require(not any(bad in log for bad in ("error:", "PANIC", "warning:", "sorryAx")), k)
+    exported = [s.split()[0].split(".{")[0] for s in records["section7-statements"].splitlines()
+                if s.startswith("Planar.")]
+    require(more == exported == re.findall(r"^#check (\S+)$", read("Section7Statements.lean"), re.M),
+            "Section 7 statements")
+    dd = re.findall(r"^#print (\S+)$", read("Section7Definitions.lean"), re.M)
+    require(len(set(dd)) == len(dd) == 72 and all(x in records["section7-definitions"] for x in dd),
+            "Section 7 definitions")
+    ax7 = records["section7-audit"]
+    require("AUDIT OK | modules 37 | safe declarations 401 | theorem declarations 298" in ax7 and
+            "Public theorem inventory 192" in ax7, "Section 7 axiom audit")
+    found7 = re.findall(r"'(\S+)' depends on axioms: \[([^\]]*)\]", ax7)
+    require([name for name, _ in found7] == more == re.findall(r"^#print axioms (\S+)$", batch, re.M),
+            "Section 7 axiom targets")
+    for name, group in found7:
+        require(set(s.strip() for s in group.split(",")) <=
+                {"propext", "Classical.choice", "Quot.sound"}, name)
+    require([line[6:] for line in records["build-section7"].splitlines() if line.startswith("Built ")]
+            == section + ["Planar"], "Section 7 build")
+    require("KERNEL REPLAY OK | modules 37 | safe declarations 401 | theorem declarations 298"
+            in records["proof-replay14"], "Section 7 replay")
+    print(f"SECTION 7 OK | modules {len(section)} | statements {len(more)} | definitions {len(dd)}")
     built = read("logs/build.log")
-    require(all(("Built " + m + "\n") in built for m in mods), "Missing build record")
+    require(all(("Built " + m + "\n") in built for m in legacy), "Missing build record")
     require(all("error:" not in read("logs/" + n + ".log") for n in
                 ("proof-audit", "proof-replay1", "proof-replay2", "proof-replay3", "proof-replay4", "proof-replay5", "proof-replay6", "proof-replay7", "proof-replay8", "proof-replay9", "proof-replay10", "proof-replay11", "proof-replay12", "proof-replay13", "statements", "definitions", "build")),
             "Lean errors")
-    for m in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13):
+    for m in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14):
         require("PANIC" not in read(f"logs/proof-replay{m}.log"), "Kernel replay panic")
     require("Build completed successfully." in read("logs/final-build.log"), "Final build")
     require("warning:" not in read("logs/final-build.log"), "Build warnings")

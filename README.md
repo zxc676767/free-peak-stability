@@ -1,8 +1,19 @@
-# 自由峰值稳定性的全局锐常数与极值形状
+# 信息量的正态逼近与自由峰值稳定性
 
-[第二十一篇补充稿](Mixed.pdf)给出了自由峰值模量的精确变分公式和极值序列的充要条件。它位于[论文合订本](Research.pdf)的第 177 至 182 页。[本轮定理索引](Supplement.md)对应 117 个新模块、353 条公开命题和 59 项定义或结构。主文第 1 至 8 节的对应关系见[主文核对表](Coverage.md)。
+[主文 PDF](Manuscript.pdf) · [主文源码](Manuscript.tex) · [合订本](Research.pdf) · [完整工程 ZIP](https://github.com/zxc676767/free-peak-stability/archive/refs/heads/main.zip) · [主文核对表](Coverage.md)
 
-## 结论
+## 第 7 节新增的两条定理
+
+- [定理 7.3](Manuscript.pdf#page=21) 将标准化信息量的 Kolmogorov 距离控制在 $C(n^{-1/2}+1-v/n)$ 以内。两个阶数分别最优，最小数值常数仍然未知。
+- [定理 7.4](Manuscript.pdf#page=23) 对每个 $0<\beta<1$ 构造同一个对数凹过程，满足每个前缀的方差精确等于 $\beta n$。在一条严格递增子序列上，标准化信息量收敛到方差为一、三阶矩为正的非高斯律。
+
+[逐步复核](Section7.md)列出数学细节和形式化范围。新增证明有 [192 条公开命题](Section7Index.tsv)和 [72 项定义或结构](logs/section7-definitions.log)。可直接查看[命题签名](logs/section7-statements.log)、[公理审计](logs/section7-audit.log)及[第 14 批内核重放](logs/proof-replay14.log)。
+
+## 自由峰值稳定性的全局锐常数与极值形状
+
+[合订本第 21 篇](Mixed.pdf)给出了自由峰值模量的精确变分公式和极值序列的充要条件。它位于[论文合订本](Research.pdf)的第 185 至 190 页。[第 21 篇定理索引](Supplement.md)对应 117 个新模块、353 条公开命题和 59 项定义或结构。主文第 1 至 8 节的对应关系见[主文核对表](Coverage.md)。
+
+### 结论
 
 设实际维数 n ≥ 2，1+ns > 0。对上半连续的 s 凹概率密度 f，Δ(f) 是信息方差亏损。D(f) 是它到所有满足极值均值条件的同类密度的总变差距离下确界，比较密度的峰高可以自由变化。记 M(ε) 为 Δ(f) ≤ ε 下 D(f) 的上确界。Lean 中的维数参数为 m = n − 2。
 
@@ -34,6 +45,7 @@ lake build
 lake env lean Results.lean
 lake env lean ProofAudit.lean
 lake env lean EnvelopeAudit.lean
+lake env lean Section7Audit.lean
 lake env lean Replay1.lean
 lake env lean Replay2.lean
 lake env lean Replay3.lean
@@ -47,12 +59,21 @@ lake env lean Replay10.lean
 lake env lean Replay11.lean
 lake env lean Replay12.lean
 lake env lean Replay13.lean
+lake env lean Replay14.lean
 lake env lean Statements.lean
 lake env lean Definitions.lean
+lake env lean Section7Statements.lean
+lake env lean Section7Definitions.lean
 ```
+
+当前工程共 3,080 个证明模块、10,715 条公开命题，主文对应 29 个编号结果。本次[重新编译](logs/build-section7.log)覆盖 37 个新增模块及总入口，复用其余模块的已编译依赖。新增 401 个安全声明全部通过传递公理审计和内核重放，其中含 298 个定理声明。14 批合计重放 20,768 个声明，含 16,195 个定理声明。正文请用 pdfLaTeX 编译 Manuscript.tex 至交叉引用稳定。
+
+### 原工程存档记录
+
+以下数量仅指加入定理 7.3 和 7.4 前的版本。未修改的旧模块沿用既有的编译、审计与重放记录。
 
 - [构建记录](logs/build.log)和[最后一次构建](logs/final-build.log)覆盖 3,043 个项目模块。归档不包含构建缓存。
 - [主审计](logs/proof-audit.log)和[固定法向化简审计](logs/proof-envelope.log)合计检查 20,371 个安全声明，传递依赖仅涉及 propext、Classical.choice、Quot.sound。
-- 十三批内核重放共核验 20,367 个声明，包含全部 15,897 个定理声明。前十二批使用源码不变的历史记录。[本轮第十三批](logs/proof-replay13.log)核验 641 个声明，其中 525 个为定理声明。第 2、4 批各有两个非定理的编译器辅助声明未纳入重放，具体名称见对应日志。
-- [定理索引](Index.tsv)包含 10,523 项公开命题。可核查[所有签名](logs/statements.log)和 [2,742 项定义或结构](logs/definitions.log)。
+- 十三批内核重放共核验 20,367 个声明，包含全部 15,897 个定理声明。前十二批使用源码不变的历史记录。[第十三批](logs/proof-replay13.log)核验 641 个声明，其中 525 个为定理声明。第 2、4 批各有两个非定理的编译器辅助声明未纳入重放，具体名称见对应日志。
+- [定理索引](Index.tsv)包含 10,523 项公开命题。可核查[原签名](logs/statements.log)和 [2,742 项定义或结构](logs/definitions.log)。
 - [CheckBundle.py](CheckBundle.py) 进行文本、链接、日志和摘要校验。重新检查证明请使用上述 Lean 命令。用 pdfLaTeX 编译 [Mixed.tex](Mixed.tex) 两次即可生成最新补充稿，合订本另需在安装 pypdf 和 reportlab 的 Python 下运行 [Assemble.py](Assemble.py)。

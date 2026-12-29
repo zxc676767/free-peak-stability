@@ -1,0 +1,559 @@
+Planar.Z7P.first_mem {c : ℝ} (hc : c < 1) {e : ℝ} (he : 0 ≤ e) : Planar.Z7P.first c e ∈ Set.Ico 0 1
+Planar.Z7P.scale_pos {d x : ℝ} (hd : 0 ≤ d) (hx : 0 ≤ x) : 0 < Planar.Z7P.scale d x
+Planar.Z7P.stretch_pos {γ d x : ℝ} (hd : 0 ≤ d) (hx : 0 ≤ x) : 0 < Planar.Z7P.stretch γ d x
+Planar.Z7P.first_meas (c : ℝ) : Measurable (Planar.Z7P.first c)
+Planar.Z7P.stretch_meas (γ d : ℝ) : Measurable (Planar.Z7P.stretch γ d)
+Planar.Z7P.L_meas (c d : ℝ) : Measurable (Planar.Z7P.L c d)
+Planar.Z7P.lat_meas (c γ d : ℝ) (k : ℕ) : Measurable (Planar.Z7P.lat c γ d k)
+Planar.Z7P.block_meas (c γ d : ℝ) {w : ℕ → ℝ} (hw : ∀ (i : ℕ), 0 < w i) : Measurable (Planar.Z7P.block c γ d w)
+Planar.Z7D.conditioned_mean {n : ℕ} {t : ℝ} (hn : 0 < n) (ha : 0 < Planar.JH.cut n t) :
+  ∫ (z : Planar.QP.Vec n), Planar.JH.U n z ∂Planar.JH.below n t = -Planar.JH.hnDrop n t
+Planar.Z7D.drop_pos {n : ℕ} {t : ℝ} (hn : 0 < n) (ha : 0 < Planar.JH.cut n t) : 0 < Planar.JH.hnDrop n t
+Planar.Z7D.tail_bound {n : ℕ} {t : ℝ} (hn : 0 < n) (ht : 0 ≤ t) :
+  t ^ 2 * (1 - Planar.JH.F n (Planar.JH.cut n t)) ≤ 1 - Planar.JH.wn n t
+Planar.Z7.poscov {X W : ℝ → ℝ} (ix : MeasureTheory.Integrable X Planar.unitM)
+  (iw : MeasureTheory.Integrable W Planar.unitM) (ip : MeasureTheory.Integrable (fun u => X u * W u) Planar.unitM)
+  (zx : ∫ (u : ℝ), X u ∂Planar.unitM = 0) (zw : ∫ (u : ℝ), W u ∂Planar.unitM ≤ 0)
+  (mw : ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, X u < X v → W v < 0 → W u ≤ W v) : 0 ≤ ∫ (u : ℝ), X u * W u ∂Planar.unitM
+Planar.Z7.zm.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {U : Ω → ℝ} (h : Measurable U) : Measurable (Planar.CX.Z U)
+Planar.Z7.lp.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (h : Measurable U) :
+  MeasureTheory.IsProbabilityMeasure (Planar.Z7.lifted μ U)
+Planar.Z7.head.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) (a : ℝ) :
+  ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) a = ∫ (t : ℝ) in Set.Iic a, Planar.CX.p μ U t
+Planar.Z7.head_add.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) (d a : ℝ) :
+  ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ fun x => U x + d)) (a + d) =
+    ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) a
+Planar.Z7.rep.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c d : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (hd : 0 ≤ d) :
+  Planar.CX.Rep (Planar.Z7.gap μ U ν V d) (fun t => Real.exp d ^ (1 / ↑n) * F t) 0 c d n
+Planar.Z7.gapint.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (d : ℝ) :
+  MeasureTheory.Integrable (Planar.Z7.gap μ U ν V d) MeasureTheory.volume
+Planar.Z7.gap_head.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (d a : ℝ) :
+  ∫ (t : ℝ) in Set.Iic a, Planar.Z7.gap μ U ν V d t =
+    ↑(ProbabilityTheory.cdf (Planar.Z7.lifted ν V)) a - ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) (a - d)
+Planar.Z7.gap_tail.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (d a : ℝ) :
+  ∫ (t : ℝ) in Set.Ioi a, Planar.Z7.gap μ U ν V d t =
+    ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) (a - d) - ↑(ProbabilityTheory.cdf (Planar.Z7.lifted ν V)) a
+Planar.Z7.gap_start.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c d t : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (ht : t < d) : 0 ≤ Planar.Z7.gap μ U ν V d t
+Planar.Z7.negpoint {D : ℝ → ℝ} {A : Set ℝ} (ha : MeasurableSet A) (b : ℝ) (hh : ∫ (t : ℝ) in A, D t < 0) :
+  ∃ t ∈ A, t ≠ b ∧ D t < 0
+Planar.Z7.positive_head.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c d x : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (_hd : 0 ≤ d)
+  (hx : ↑(ProbabilityTheory.cdf (Planar.Z7.lifted ν V)) x < ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) (x - d)) :
+  ∃ z, d < z ∧ z ≤ x ∧ Planar.Z7.gap μ U ν V d z < 0
+Planar.Z7.crossing.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c d x y : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (hd : 0 ≤ d) (hxy : x < y)
+  (hx : ↑(ProbabilityTheory.cdf (Planar.Z7.lifted ν V)) x < ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) (x - d)) :
+  ↑(ProbabilityTheory.cdf (Planar.Z7.lifted ν V)) y ≤ ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) (y - d)
+Planar.Z7.base_dom.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) (y : ℝ) :
+  ↑(ProbabilityTheory.cdf (Planar.Z7.lifted ν V)) y ≤ ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) y
+Planar.Z7N.small_error {b x : ℝ} (hb : 0 < b) (hb' : b ≤ 1) (hx : |x| ≤ 1 / 4) :
+  |Planar.TZ.E 0 b x - Planar.TG.G x| ≤ b / 32
+Planar.Z7N.shape_error {n : ℕ} {x : ℝ} (hn : 0 < n) (hx : |x| ≤ 1 / 4) :
+  |Planar.TS.shape n 0 x - Planar.TG.G x| ≤ 1 / √↑n / 32
+Planar.Z7N.edge {n : ℕ} {x : ℝ} (hn : 16 ≤ n) (hx : |x| = 1 / 4) : Planar.TS.shape n 0 x ≤ 63 / 64
+Planar.Z7N.local_area {n : ℕ} {x y : ℝ} (hn : 0 < n) (hx : -(1 / 4) ≤ x) (hy : y ≤ 1 / 4) (hxy : y - x = 1 / 4) :
+  |((∫ (u : ℝ) in Set.Iic y, Planar.TS.shape n 0 u) - ∫ (u : ℝ) in Set.Iic x, Planar.TS.shape n 0 u) -
+        (Planar.TG.H y - Planar.TG.H x)| ≤
+    1 / √↑n / 128
+Planar.Z7N.cdf_product {n : ℕ} (hn : 0 < n) (t : ℝ) :
+  Planar.QC.cdf (Planar.JI.productExp n) t =
+    (Planar.TS.height n 0 * ∫ (x : ℝ) in Set.Iic t, Planar.TS.shape n 0 x) +
+      Planar.TS.height n 0 / √↑n * Planar.TS.shape n 0 t
+Planar.Z7N.gamma_gap {n : ℕ} (hn : 16 ≤ n) :
+  Planar.TS.height n 0 / √↑n / 64 ≤
+    2 * Planar.QC.cdf (Planar.JI.productExp n) 0 - Planar.QC.cdf (Planar.JI.productExp n) (-(1 / 4)) -
+      Planar.QC.cdf (Planar.JI.productExp n) (1 / 4)
+Planar.Z7N.gamma_kol {n : ℕ} (hn : 16 ≤ n) : Planar.TS.height n 0 / 256 / √↑n ≤ Planar.QC.kol (Planar.JI.productExp n)
+Planar.Z7N.height_uniform {n : ℕ} (hn : 16 ≤ n) : 1 / (4 * Planar.TG.K) ≤ Planar.TS.height n 0
+Planar.Z7N.uniform {n : ℕ} (hn : 16 ≤ n) :
+  Planar.ND.Law 0 (Planar.JI.productExp n) ∧
+    Planar.BL.variance (Planar.JI.productExp n) = ↑n ∧
+      1 / (1024 * Planar.TG.K) / √↑n ≤ Planar.QC.kol (Planar.JI.productExp n)
+Planar.Z7N.dimension_order :
+  ∃ c,
+    0 < c ∧ ∀ᶠ (n : ℕ) in Filter.atTop, ∃ f, Planar.ND.Law 0 f ∧ Planar.BL.variance f = ↑n ∧ c / √↑n ≤ Planar.QC.kol f
+Planar.Z7P.budget_eq {m k : ℕ} (c γ d : ℝ) (hk : k ≤ m) :
+  Planar.Z7P.budget (Planar.Z7P.wt c γ d m) k =
+    ↑k * c ^ 2 - 2 * ↑k * c * γ * Planar.Z7P.covL c d - ↑k ^ 2 * γ ^ 2 * Planar.Z7P.varL c d
+Planar.Z7P.variance_eq {m k : ℕ} (c γ d : ℝ) (hk : k ≤ m) :
+  Planar.Z7P.latV c γ d k + Planar.Z7P.budget (Planar.Z7P.wt c γ d m) k = c ^ 2 * (↑k + 1)
+Planar.Z7P.L_mem {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) {e : ℝ} (he : 0 ≤ e) : Planar.Z7P.L c d e ∈ Set.Icc 0 d
+Planar.Z7P.L_int {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) : MeasureTheory.Integrable (Planar.Z7P.L c d) Planar.CX.noise
+Planar.Z7P.M_mem {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) : Planar.Z7P.M c d ∈ Set.Icc 0 d
+Planar.Z7P.centered_bound {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) {e : ℝ} (he : 0 ≤ e) :
+  |Planar.Z7P.L c d e - Planar.Z7P.M c d| ≤ d
+Planar.Z7P.varL_int {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) :
+  MeasureTheory.Integrable (fun e => (Planar.Z7P.L c d e - Planar.Z7P.M c d) ^ 2) Planar.CX.noise
+Planar.Z7P.varL_bounds {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) : Planar.Z7P.varL c d ∈ Set.Icc 0 (d ^ 2)
+Planar.Z7P.covL_major {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) :
+  ∀ᵐ (e : ℝ) ∂Planar.CX.noise, |(e - 1) * (Planar.Z7P.L c d e - Planar.Z7P.M c d)| ≤ (e + 1) * d
+Planar.Z7P.covL_int {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) :
+  MeasureTheory.Integrable (fun e => (e - 1) * (Planar.Z7P.L c d e - Planar.Z7P.M c d)) Planar.CX.noise
+Planar.Z7P.covL_bounds {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) : |Planar.Z7P.covL c d| ≤ 2 * d
+Planar.Z7N.Good.measurable {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ}
+  (h : Planar.Z7N.Good B R β) : Measurable (Planar.Z7N.stream B)
+Planar.Z7N.Good.prob {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} (h : Planar.Z7N.Good B R β) :
+  MeasureTheory.IsProbabilityMeasure (Planar.Z7N.process B)
+Planar.Z7N.stream_at {j i : ℕ} (B : Planar.Z7N.Blocks) (hi : i < Planar.JP.width j) (z : Planar.Z7N.Ω) :
+  Planar.Z7N.stream B z (Planar.JP.offset 1 j + i) = B j (z j) i
+Planar.Z7N.initial_same (B : Planar.Z7N.Blocks) (j : ℕ) (z : Planar.Z7N.Ω) (y : Planar.Z7N.Tape) :
+  Planar.QP.pre (Planar.JP.offset 1 j) (Planar.Z7N.stream B (Function.update z j y)) =
+    Planar.QP.pre (Planar.JP.offset 1 j) (Planar.Z7N.stream B z)
+Planar.Z7N.Good.cut_law {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} {j t : ℕ}
+  (h : Planar.Z7N.Good B R β) (ht : t ≤ Planar.JP.width j) :
+  MeasureTheory.Measure.map (⇑(Planar.QP.cut (Planar.JP.offset 1 j) t))
+      (Planar.Z7N.initial B (Planar.JP.offset 1 j + t)) =
+    (Planar.Z7N.initial B (Planar.JP.offset 1 j)).prod (Planar.Z7N.piece B j t)
+Planar.Z7N.Good.append {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} {j t : ℕ}
+  {P T : MeasureTheory.Measure ℝ} {a b : ℝ} (h : Planar.Z7N.Good B R β) (ht : t ≤ Planar.JP.width j)
+  (hf : Planar.JP.Cert (Planar.Z7N.initial B (Planar.JP.offset 1 j)) P (β * ↑(Planar.JP.offset 1 j)) a)
+  (hg : Planar.JP.Cert (Planar.Z7N.piece B j t) T (β * ↑t) b) :
+  Planar.JP.Cert (Planar.Z7N.initial B (Planar.JP.offset 1 j + t)) (Planar.JP.plus P T)
+    (β * ↑(Planar.JP.offset 1 j + t)) (a + b)
+Planar.Z7N.Good.empty_initial {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ}
+  (h : Planar.Z7N.Good B R β) : Planar.Z7N.initial B 0 = Planar.QP.raw 0
+Planar.Z7N.Good.past {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} (h : Planar.Z7N.Good B R β)
+  (j : ℕ) : ∃ P a, Planar.JP.Cert (Planar.Z7N.initial B (Planar.JP.offset 1 j)) P (β * ↑(Planar.JP.offset 1 j)) a
+Planar.Z7N.Good.prefixes {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} (h : Planar.Z7N.Good B R β)
+  (n : ℕ) : ∃ P a, Planar.JP.Cert (Planar.Z7N.initial B n) P (β * ↑n) a
+Planar.Z7N.Good.series {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} (h : Planar.Z7N.Good B R β) :
+  ∃ p, Planar.QP.Series (Planar.Z7N.process B) p ∧ ∀ (n : ℕ), Planar.QP.varN (Planar.Z7N.process B) p n = β * ↑n
+Planar.Z7P.product_meas {k : ℕ} (b : Planar.QP.Vec k) : Measurable (Planar.Z7P.product b)
+Planar.Z7P.product_nn {k : ℕ} {b : Planar.QP.Vec k} (hb : ∀ (i : Fin k), 0 < b i) (x : Planar.QP.Vec k) :
+  0 ≤ Planar.Z7P.product b x
+Planar.Z7P.pull_density {X Y : Type} [MeasureTheory.MeasureSpace X] [MeasureTheory.MeasureSpace Y]
+  {μ : MeasureTheory.Measure X} (e : X ≃ᵐ Y)
+  (he : MeasureTheory.MeasurePreserving (⇑e) MeasureTheory.volume MeasureTheory.volume) {f : Y → ℝ} (hf : Measurable f)
+  (h : MeasureTheory.Measure.map (⇑e) μ = MeasureTheory.volume.withDensity fun y => ENNReal.ofReal (f y)) :
+  μ = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (f (e x))
+Planar.Z7P.product_law {k : ℕ} (b : Planar.QP.Vec k) (hb : ∀ (i : Fin k), b i ∈ Set.Ioc 0 1) :
+  MeasureTheory.Measure.map (Planar.JP.array b) (Planar.QP.raw k) =
+    MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (Planar.Z7P.product b x)
+Planar.Z7P.curve_deriv {d x p C : ℝ} (hd : 0 ≤ d) (hx : x ∈ Set.Ico 0 1) :
+  HasDerivAt (Planar.Z7P.curve p C d) (Planar.Z7P.slope p C d x) x
+Planar.Z7P.slope_deriv {d x p C : ℝ} (hd : 0 ≤ d) (hx : x ∈ Set.Ico 0 1) :
+  HasDerivAt (Planar.Z7P.slope p C d) (Planar.Z7P.accel p C d x) x
+Planar.Z7P.curve_concave {d p C : ℝ} (hd : 0 ≤ d) (hC : 0 ≤ C) (hK : C * d ^ 2 ≤ p) :
+  ConcaveOn ℝ (Set.Ico 0 1) (Planar.Z7P.curve p C d)
+Planar.Z7P.init_meas (c : ℝ) : Measurable (Planar.Z7P.init c)
+Planar.Z7P.init_pos {c : ℝ} (hc : c < 1) (x : ℝ) : 0 < Planar.Z7P.init c x ↔ x ∈ Set.Ico 0 1
+Planar.Z7P.init_nn {c : ℝ} (hc : c < 1) (x : ℝ) : 0 ≤ Planar.Z7P.init c x
+Planar.Z7P.init_log {c x : ℝ} (hc : c < 1) (hx : x ∈ Set.Ico 0 1) :
+  Real.log (Planar.Z7P.init c x) = Planar.Z7P.reserve c * Real.log (1 - x) - Real.log (1 - c)
+Planar.Z7P.init_pull {c : ℝ} (hc : c < 1) {e : ℝ} (he : 0 ≤ e) :
+  Planar.Z7P.init c (Planar.Z7P.first c e) = Real.exp (-c * e) / (1 - c)
+Planar.Z7P.first_push {c : ℝ} (hc : c < 1) :
+  MeasureTheory.Measure.map (Planar.Z7P.first c) Planar.CX.noise =
+    MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (Planar.Z7P.init c x)
+Planar.Z7P.energy_eq {γ a x y : ℝ} (ha : 0 < a) (ha' : a < 1) (hx : 0 < x) (hy : 0 ≤ y) :
+  Planar.Z7P.energy a γ x y = Planar.Z7P.perspective a⁻¹ (x ^ (γ / (1 - a))) y
+Planar.Z7P.perspective_le {u v p x₁ x₂ y₁ y₂ : ℝ} (hp : 1 ≤ p) (hx₁ : 0 < x₁) (hx₂ : 0 < x₂) (hy₁ : 0 ≤ y₁)
+  (hy₂ : 0 ≤ y₂) (hu : 0 ≤ u) (hv : 0 ≤ v) (huv : u + v = 1) :
+  Planar.Z7P.perspective p (u * x₁ + v * x₂) (u * y₁ + v * y₂) ≤
+    u * Planar.Z7P.perspective p x₁ y₁ + v * Planar.Z7P.perspective p x₂ y₂
+Planar.Z7P.perspective_anti {y p x₁ x₂ : ℝ} (hp : 1 ≤ p) (hx₁ : 0 < x₁) (hl : x₁ ≤ x₂) (hy : 0 ≤ y) :
+  Planar.Z7P.perspective p x₂ y ≤ Planar.Z7P.perspective p x₁ y
+Planar.Z7P.energy_le {γ a u v x₁ x₂ y₁ y₂ : ℝ} (ha : 0 < a) (hγ : 0 < γ) (h : a + γ ≤ 1) (hx₁ : 0 < x₁) (hx₂ : 0 < x₂)
+  (hy₁ : 0 ≤ y₁) (hy₂ : 0 ≤ y₂) (hu : 0 ≤ u) (hv : 0 ≤ v) (huv : u + v = 1) :
+  Planar.Z7P.energy a γ (u * x₁ + v * x₂) (u * y₁ + v * y₂) ≤
+    u * Planar.Z7P.energy a γ x₁ y₁ + v * Planar.Z7P.energy a γ x₂ y₂
+Planar.Z7P.score_mp {k : ℕ} (b : Planar.QP.Vec k) (hb : ∀ (i : Fin k), 0 < b i) :
+  MeasureTheory.MeasurePreserving (Planar.Z7P.score b) (Planar.QP.raw k) (Planar.JA.center (∑ i, b i))
+Planar.Z7P.take_pos {k : ℕ} {b : Planar.QP.Vec k} (hb : ∀ (i : Fin k), 0 < b i) :
+  ∀ᵐ (z : Planar.QP.Vec k) ∂Planar.QP.raw k, ∀ (i : Fin k), 0 < Planar.JA.take (b i) (z i)
+Planar.Z7P.score_mom {k : ℕ} {b : Planar.QP.Vec k} (hb : ∀ (i : Fin k), 0 < b i) :
+  Planar.QP.Moments (Planar.QP.raw k) (Planar.Z7P.score b) (∑ i, b i) (2 * ∑ i, b i)
+Planar.Z7D.c_pos : 0 < Planar.Z7D.c
+Planar.Z7D.normal_gap {b : ℝ} (hb : b ∈ Set.Ioo 0 1) : 4 * Planar.Z7D.c * (1 - b) ≤ Planar.QC.Phi 1 - Planar.QC.Phi √b
+Planar.Z7D.weighted_cdf {n : ℕ} {b t : ℝ} (hn : 0 < n) (ha : 0 < Planar.JH.cut n t) (hb : 0 < b)
+  (he : Planar.JH.wn n t = b) :
+  (Planar.QP.stdLaw (Planar.JH.below n t) (Planar.JH.pdf n t)).real (Set.Iic 1) * Planar.JH.F n (Planar.JH.cut n t) ≤
+    Planar.JH.F n (Planar.JH.cut n √b)
+Planar.Z7D.lower_example {n : ℕ} {b t : ℝ} (hn : 0 < n) (ha : 0 < Planar.JH.cut n t) (ht : 0 ≤ t) (hb : b ∈ Set.Ioo 0 1)
+  (he : Planar.JH.wn n t = b) (hc : 1 ≤ Planar.Z7D.c * t ^ 2) :
+  ∃ f,
+    Planar.ND.Law 0 f ∧
+      Planar.BL.variance f = b * ↑n ∧ 3 * Planar.Z7D.c * (1 - b) ≤ Planar.QC.kol f + Planar.QG.constant / √↑n
+Planar.Z7D.calibrate {n : ℕ} {b L : ℝ} (hn : 0 < n) (hL : 1 ≤ L) (hb : b ∈ Set.Ioo 0 1) (hp : Planar.JH.wn n L < b) :
+  ∃ t, L ≤ t ∧ Planar.JH.wn n t = b
+Planar.Z7D.large_floor : ∃ L, 1 ≤ L ∧ 1 ≤ Planar.Z7D.c * L ^ 2
+Planar.Z7D.uniform_deficit :
+  ∃ d₀,
+    0 < d₀ ∧
+      d₀ ≤ 1 ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ d ∈ Set.Ioo 0 d₀,
+            ∃ f,
+              Planar.ND.Law 0 f ∧
+                Planar.BL.variance f = (1 - d) * ↑n ∧ 3 * Planar.Z7D.c * d ≤ Planar.QC.kol f + Planar.QG.constant / √↑n
+Planar.Z7D.prescribed_deficit :
+  ∃ c₀ d₀,
+    0 < c₀ ∧
+      0 < d₀ ∧
+        d₀ ≤ 1 ∧
+          ∀ d ∈ Set.Ioo 0 d₀,
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∃ f, Planar.ND.Law 0 f ∧ Planar.BL.variance f = (1 - d) * ↑n ∧ c₀ * d ≤ Planar.QC.kol f
+Planar.Z7.ramp_meas (a b : ℝ) : Measurable (Planar.Z7.ramp a b)
+Planar.Z7.ramp_one {a b : ℝ} (hab : a ≤ b) (t : ℝ) : 0 ≤ Planar.Z7.ramp a b t ∧ Planar.Z7.ramp a b t ≤ b - a
+Planar.Z7.ramp_flip (a b t : ℝ) : Planar.Z7.ramp (-b) (-a) (-t) = b - a - Planar.Z7.ramp a b t
+Planar.Z7.ramp_int {X : ℝ → ℝ} (ix : MeasureTheory.Integrable X Planar.unitM) (a b : ℝ) :
+  MeasureTheory.Integrable (fun t => Planar.Z7.ramp a b (X t)) Planar.unitM
+Planar.Z7.ramp_mul {X : ℝ → ℝ} {x y : ℝ} (ix : MeasureTheory.Integrable X Planar.unitM) (hab : x ≤ y) :
+  MeasureTheory.Integrable (fun t => X t * Planar.Z7.ramp x y (X t)) Planar.unitM
+Planar.Z7.Pair.neg {X Y : ℝ → ℝ} (h : Planar.Z7.Pair X Y) : Planar.Z7.Pair (fun u => -X u) fun u => -Y u
+Planar.Z7.Pair.low {X Y : ℝ → ℝ} {x y : ℝ} (h : Planar.Z7.Pair X Y) {u : ℝ} (hu : u ∈ Set.Ioo 0 1) (hab : x ≤ y)
+  (hl : Y u ≤ x) (hr : y ≤ X u) : Planar.Z7.price X x y ≤ Planar.Z7.second X - Planar.Z7.second Y
+Planar.Z7.Pair.high {X Y : ℝ → ℝ} {x y : ℝ} (h : Planar.Z7.Pair X Y) {u : ℝ} (hu : u ∈ Set.Ioo 0 1) (hab : x ≤ y)
+  (hl : X u ≤ x) (hr : y ≤ Y u) : Planar.Z7.price X x y ≤ Planar.Z7.second X - Planar.Z7.second Y
+Planar.Z7.tail_integral.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) (a : ℝ) :
+  ∫ (x : Ω), Planar.BL.tail a (U x) ∂μ = 1 - μ.real {x | U x ≤ a}
+Planar.Z7.survival_integral.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) (a : ℝ) :
+  ∫ (x : Ω), min 1 (Real.exp (U x - a)) ∂μ = 1 - ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) a
+Planar.Z7.survival_integrable.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) (a : ℝ) :
+  MeasureTheory.Integrable (fun x => min 1 (Real.exp (U x - a))) μ
+Planar.Z7.memoryless_interval.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) (a : ℝ) :
+  ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) a ≤ μ.real {x | U x ≤ a} ∧
+    μ.real {x | U x ≤ a} ≤
+      2 * ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) (a + 1) - ↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) a
+Planar.Z7.denoise.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) {s m r : ℝ} (hs : 0 < s) (hr : 0 ≤ r)
+  (h : ∀ (t : ℝ), |↑(ProbabilityTheory.cdf (Planar.Z7.lifted μ U)) (t + (m + 1)) - Planar.QC.Phi (t / s)| ≤ r) (t : ℝ) :
+  |μ.real {x | U x - m ≤ t} - Planar.QC.Phi (t / s)| ≤ 10 * (r + 1 / s / Planar.TG.K)
+Planar.Z7P.skewFirst_pos {p : ℝ} (hp : p ∈ Set.Ioo 0 1) : 0 < Planar.Z7P.skewFirst p
+Planar.Z7P.first_moments_exact {c : ℝ} (hc : c ∈ Set.Ioo 0 1) :
+  ∃ u,
+    Planar.QP.Moments Planar.CX.noise (fun e => Planar.Z7P.first c e - ∫ (x : ℝ), Planar.Z7P.first c x ∂Planar.CX.noise)
+      u (Planar.Z7P.skewFirst (1 - c))
+Planar.Z7P.first_moments {c : ℝ} (hc : c ∈ Set.Ioo 0 1) :
+  ∃ u t,
+    Planar.QP.Moments Planar.CX.noise (fun e => Planar.Z7P.first c e - ∫ (x : ℝ), Planar.Z7P.first c x ∂Planar.CX.noise)
+        u t ∧
+      t ≠ 0
+Planar.Z7P.lat_three {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) (γ : ℝ) (k : ℕ) :
+  MeasureTheory.Integrable (fun e => Planar.Z7P.lat c γ d k e ^ 3) Planar.CX.noise
+Planar.Z7P.lat_moments {c d : ℝ} (hc : c < 1) (hd : 0 ≤ d) (γ : ℝ) (k : ℕ) :
+  Planar.QP.Moments Planar.CX.noise (Planar.Z7P.lat c γ d k) (Planar.Z7P.latV c γ d k) (Planar.Z7P.latA c γ d k)
+Planar.Z7P.good_exists {c : ℝ} (hc : c ∈ Set.Ioo 0 1) : ∃ D, Planar.Z7P.Good c D
+Planar.Z7P.Good.D_pos {c D : ℝ} (h : Planar.Z7P.Good c D) : 0 < D
+Planar.Z7P.Good.rad_pos {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) : 0 < Planar.Z7P.rad D m
+Planar.Z7P.Good.rad_le {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) : Planar.Z7P.rad D m ≤ 1 / D
+Planar.Z7P.Good.rad_sq {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) : ↑m * Planar.Z7P.rad D m ^ 2 ≤ 1 / D
+Planar.Z7P.Good.gam_le {c D : ℝ} (_h : Planar.Z7P.Good c D) : Planar.Z7P.gam c ≤ 1
+Planar.Z7P.Good.curvature {m k : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) (hk : k ≤ m) :
+  ↑k * Planar.Z7P.gam c * Planar.Z7P.rad D m ^ 2 ≤ Planar.Z7P.reserve c
+Planar.Z7P.Good.wt_bound {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) (i : ℕ) :
+  |Planar.Z7P.wt c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) m i - c ^ 2| ≤ 6 / D
+Planar.Z7P.Good.wt_lower {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) (i : ℕ) :
+  c ^ 2 / 2 ≤ Planar.Z7P.wt c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) m i
+Planar.Z7P.Good.wt_pos {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) (i : ℕ) :
+  0 < Planar.Z7P.wt c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) m i
+Planar.Z7P.Good.wt_le {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) (i : ℕ) :
+  Planar.Z7P.wt c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) m i + Planar.Z7P.gam c ≤ 1
+Planar.Z7P.Good.budget_bound {m : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) :
+  Planar.Z7P.budget (Planar.Z7P.wt c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) m) m / ↑m ∈ Set.Icc (c ^ 2 / 2) 1
+Planar.Z7N.rad_pos {n : ℕ} {D : ℝ} (hD : 0 < D) (hn : 0 < n) : 0 < Planar.Z7P.rad D n
+Planar.Z7N.rad_zero {D : ℝ} (hD : 0 < D) : Filter.Tendsto (Planar.Z7P.rad D) Filter.atTop (nhds 0)
+Planar.Z7N.log_ratio {c d e : ℝ} (hc : c < 1) (he : 0 ≤ e) (hd : 0 < d) :
+  Planar.Z7P.first c e / (1 + d * Planar.Z7P.first c e) ≤ Planar.Z7P.L c d e / d ∧
+    Planar.Z7P.L c d e / d ≤ Planar.Z7P.first c e
+Planar.Z7N.log_limit {c e D : ℝ} (hc : c < 1) (hD : 0 < D) (he : 0 ≤ e) :
+  Filter.Tendsto (fun m => Planar.Z7P.L c (Planar.Z7P.rad D m) e / Planar.Z7P.rad D m) Filter.atTop
+    (nhds (Planar.Z7P.first c e))
+Planar.Z7N.mean_limit {c D : ℝ} (hc : c < 1) (hD : 0 < D) :
+  Filter.Tendsto (fun m => Planar.Z7P.M c (Planar.Z7P.rad D m) / Planar.Z7P.rad D m) Filter.atTop
+    (nhds (∫ (x : ℝ), Planar.Z7P.first c x ∂Planar.CX.noise))
+Planar.Z7N.latent_limit {c e D : ℝ} (hc : c < 1) (hD : 0 < D) (γ : ℝ) (he : 0 ≤ e) :
+  Filter.Tendsto (fun m => Planar.Z7P.lat c γ (Planar.Z7P.rad D m) m e / √↑m) Filter.atTop
+    (nhds (γ / D * Planar.Z7N.core c e))
+Planar.Z7N.sum_meas (c u v : ℝ) : Measurable (Planar.Z7N.sum c u v)
+Planar.Z7N.limit_cdf {u : ℝ} (c : ℝ) (hu : 0 < u) (v t : ℝ) :
+  (Planar.Z7N.limitLaw c u v).real (Set.Iic t) =
+    ∫ (y : ℝ), Planar.QC.Phi ((t - v * Planar.Z7N.core c y) / u) ∂Planar.CX.noise
+Planar.Z7N.nongaussian {c v p a : ℝ} (hmom : Planar.QP.Moments Planar.CX.noise (Planar.Z7N.core c) p a) (ha : a ≠ 0)
+  (u : ℝ) (hv : 0 < v) (m s : ℝ) :
+  Planar.Z7N.limitLaw c u v ≠ MeasureTheory.Measure.map (fun x => m + s * x) Planar.QE.normal
+Planar.Z7N.ends_strict : StrictMono (Planar.JP.endAt 1)
+Planar.Z7N.scale_sq {β : ℝ} (hb : 0 < β) (j : ℕ) : Planar.Z7N.stdScale β j ^ 2 = β * ↑(Planar.JP.endAt 1 j)
+Planar.Z7N.scale_top {β : ℝ} (hb : 0 < β) : Filter.Tendsto (Planar.Z7N.stdScale β) Filter.atTop Filter.atTop
+Planar.Z7N.past_limit {β : ℝ} (hb : 0 < β) :
+  Filter.Tendsto (fun j => β * ↑(Planar.JP.offset 1 j) / Planar.Z7N.stdScale β j ^ 2) Filter.atTop (nhds 0)
+Planar.Z7N.Good.endpoint {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} {p : Planar.QP.Family}
+  (h : Planar.Z7N.Good B R β) (g : Planar.QP.Series (Planar.Z7N.process B) p) (j : ℕ) :
+  ∃ P,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      MeasureTheory.Integrable (fun x => x ^ 2) P ∧
+        ∫ (x : ℝ), x ^ 2 ∂P = β * ↑(Planar.JP.offset 1 j) ∧
+          Planar.QP.laws (Planar.Z7N.process B) p (Planar.JP.endAt 1 j) =
+            Planar.JP.divide (Planar.JP.plus P (R j)) (Planar.Z7N.stdScale β j ^ 2)
+Planar.Z7N.Good.decompose {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} {p : Planar.QP.Family}
+  (h : Planar.Z7N.Good B R β) (g : Planar.QP.Series (Planar.Z7N.process B) p) :
+  ∃ P,
+    (∀ (j : ℕ), MeasureTheory.IsProbabilityMeasure (P j)) ∧
+      (∀ (j : ℕ), MeasureTheory.Integrable (fun x => x ^ 2) (P j)) ∧
+        Filter.Tendsto (fun j => (∫ (x : ℝ), x ^ 2 ∂P j) / Planar.Z7N.stdScale β j ^ 2) Filter.atTop (nhds 0) ∧
+          ∀ (j : ℕ),
+            Planar.QP.laws (Planar.Z7N.process B) p (Planar.JP.endAt 1 j) =
+              Planar.JP.divide (Planar.JP.plus (P j) (R j)) (Planar.Z7N.stdScale β j ^ 2)
+Planar.Z7N.msize_pos (j : ℕ) : 0 < Planar.Z7N.msize j
+Planar.Z7N.msize_succ (j : ℕ) : Planar.Z7N.msize j + 1 = Planar.JP.width j
+Planar.Z7N.msize_top : Filter.Tendsto Planar.Z7N.msize Filter.atTop Filter.atTop
+Planar.Z7N.size_ratio : Filter.Tendsto (fun j => ↑(Planar.Z7N.msize j) / ↑(Planar.JP.endAt 1 j)) Filter.atTop (nhds 1)
+Planar.Z7N.size_scale {β : ℝ} (hb : 0 < β) :
+  Filter.Tendsto (fun j => √↑(Planar.Z7N.msize j) / Planar.Z7N.stdScale β j) Filter.atTop (nhds (1 / √β))
+Planar.Z7P.dens_meas {k : ℕ} (c γ d : ℝ) (b : Planar.QP.Vec k) : Measurable (Planar.Z7P.dens c γ d b)
+Planar.Z7P.move_meas {k : ℕ} {b : Planar.QP.Vec k} (c γ d : ℝ) (hb : ∀ (i : Fin k), b i ∈ Set.Ioc 0 1) :
+  Measurable (Planar.Z7P.move c γ d b)
+Planar.Z7P.scale_lin {k : ℕ} {x : ℝ} (b : Planar.QP.Vec k) (hx : 0 < x) (f : Planar.QP.Vec k → ENNReal)
+  (hf : Measurable f) :
+  ∫⁻ (y : Planar.QP.Vec k), ENNReal.ofReal (Planar.Z7P.product b y) * f (x • y) =
+    ENNReal.ofReal (x ^ k)⁻¹ * ∫⁻ (y : Planar.QP.Vec k), ENNReal.ofReal (Planar.Z7P.product b (x⁻¹ • y)) * f y
+Planar.Z7P.fiber {k : ℕ} {c γ d : ℝ} {b : Planar.QP.Vec k} (hc : c < 1) (hd : 0 ≤ d)
+  (hb : ∀ (i : Fin k), b i ∈ Set.Ioc 0 1) {f : Planar.Z7P.blockType k → ENNReal} (hf : Measurable f) (x : ℝ) :
+  ∫⁻ (y : Planar.QP.Vec k), ENNReal.ofReal (Planar.Z7P.dens c γ d b (x, y)) * f (x, y) =
+    ENNReal.ofReal (Planar.Z7P.init c x) *
+      ∫⁻ (y : Planar.QP.Vec k), f (x, Planar.Z7P.stretch γ d x • Planar.JP.array b y) ∂Planar.QP.raw k
+Planar.Z7P.push {k : ℕ} {c γ d : ℝ} {b : Planar.QP.Vec k} (hc : c < 1) (hd : 0 ≤ d)
+  (hb : ∀ (i : Fin k), b i ∈ Set.Ioc 0 1) :
+  MeasureTheory.Measure.map (Planar.Z7P.move c γ d b) (Planar.CX.noise.prod (Planar.QP.raw k)) =
+    MeasureTheory.volume.withDensity fun z => ENNReal.ofReal (Planar.Z7P.dens c γ d b z)
+Planar.Z7D.no_sublinear_replacement {r : ℝ → ℝ}
+  (hr : Filter.Tendsto (fun d => r d / d) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) (C : ℝ) (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ n,
+    m ≤ n ∧
+      0 < n ∧
+        ∃ f,
+          Planar.ND.Law 0 f ∧
+            0 < Planar.BL.variance f ∧
+              1 - Planar.BL.variance f / ↑n ∈ Set.Ioo 0 ε ∧
+                1 / √↑n < ε * (1 - Planar.BL.variance f / ↑n) ∧
+                  C * (1 / √↑n + r (1 - Planar.BL.variance f / ↑n)) < Planar.QC.kol f
+Planar.Z7.bias {b : ℝ} (hb : 0 < b) (g : ℝ → ℝ) :
+  ∫ (t : ℝ), t * g t ∂Planar.JA.law b = b * ∫ (t : ℝ), g t ∂Planar.JA.law (b + 1)
+Planar.Z7.gamma_lift {n : ℕ} (hn : 0 < n) :
+  Planar.Z7.lifted (Planar.Center.cube n) (Planar.Center.W n 0) = Planar.JA.law (↑n + 1)
+Planar.Z7.step_call {b : ℝ} (hb : 0 < b) (a : ℝ) :
+  ∫ (t : ℝ), max (t - a) 0 ∂Planar.JA.law (b + 1) - ∫ (t : ℝ), max (t - a) 0 ∂Planar.JA.law b =
+    1 - ↑(ProbabilityTheory.cdf (Planar.JA.law (b + 1))) a
+Planar.Z7.ramp_step {b : ℝ} (hb : 0 < b) (x y : ℝ) :
+  ∫ (t : ℝ), Planar.Z7.ramp x y t ∂Planar.JA.law (b + 1) - ∫ (t : ℝ), Planar.Z7.ramp x y t ∂Planar.JA.law b =
+    ↑(ProbabilityTheory.cdf (Planar.JA.law (b + 1))) y - ↑(ProbabilityTheory.cdf (Planar.JA.law (b + 1))) x
+Planar.Z7.ramp_bias {b x y : ℝ} (hb : 0 < b) (hxy : x ≤ y) :
+  ∫ (t : ℝ), (t - b) * Planar.Z7.ramp x y t ∂Planar.JA.law b =
+    b * (↑(ProbabilityTheory.cdf (Planar.JA.law (b + 1))) y - ↑(ProbabilityTheory.cdf (Planar.JA.law (b + 1))) x)
+Planar.Z7.qmono (P : MeasureTheory.Measure ℝ) : MonotoneOn (Planar.JA.quantile P) (Set.Ioo 0 1)
+Planar.Z7.contract.{u_1, u_2} {Ω : Type u_1} {Ω' : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {μ : MeasureTheory.Measure Ω} {ν : MeasureTheory.Measure Ω'} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {U : Ω → ℝ} {V : Ω' → ℝ} {n : ℕ} {F : ℝ → ℝ} {c : ℝ}
+  (h : Planar.CX.Match μ U ν V F n 0 c) :
+  MonotoneOn (fun t => Planar.JA.quantile (Planar.Z7.lifted ν V) t - Planar.JA.quantile (Planar.Z7.lifted μ U) t)
+    (Set.Ioo 0 1)
+Planar.Z7.momentsQ.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {U : Ω → ℝ} (hu : Measurable U) (hi : MeasureTheory.Integrable U μ)
+  (hs : MeasureTheory.Integrable (fun t => U t ^ 2) μ) :
+  let X := Planar.Z7.centeredQ (Planar.Z7.lifted μ U) (∫ (t : Ω), U t ∂μ + 1);
+  MeasureTheory.Integrable X Planar.unitM ∧
+    MeasureTheory.Integrable (fun t => X t ^ 2) Planar.unitM ∧
+      ∫ (t : ℝ), X t ∂Planar.unitM = 0 ∧ Planar.Z7.second X = ∫ (t : Ω), (U t - ∫ (w : Ω), U w ∂μ) ^ 2 ∂μ + 1
+Planar.Z7.paired {P Q : MeasureTheory.Measure ℝ} {a b : ℝ}
+  (ix : MeasureTheory.Integrable (Planar.Z7.centeredQ P a) Planar.unitM)
+  (iy : MeasureTheory.Integrable (Planar.Z7.centeredQ Q b) Planar.unitM)
+  (sx : MeasureTheory.Integrable (fun t => Planar.Z7.centeredQ P a t ^ 2) Planar.unitM)
+  (sy : MeasureTheory.Integrable (fun t => Planar.Z7.centeredQ Q b t ^ 2) Planar.unitM)
+  (zx : ∫ (t : ℝ), Planar.Z7.centeredQ P a t ∂Planar.unitM = 0)
+  (zy : ∫ (t : ℝ), Planar.Z7.centeredQ Q b t ∂Planar.unitM = 0)
+  (mc : MonotoneOn (fun t => Planar.JA.quantile P t - Planar.JA.quantile Q t) (Set.Ioo 0 1)) :
+  Planar.Z7.Pair (Planar.Z7.centeredQ P a) (Planar.Z7.centeredQ Q b)
+Planar.Z7N.mixture {c D : ℝ} (hc₀ : c < 1) (hD : 0 < D) (γ : ℝ) {n : ℕ → ℕ} {A L : ℕ → ℝ} {u v : ℝ}
+  (hn : Filter.Tendsto n Filter.atTop Filter.atTop) (hL : Filter.Tendsto L Filter.atTop Filter.atTop) (hu : 0 < u)
+  (hr : Filter.Tendsto (fun j => √(A j) / L j) Filter.atTop (nhds u))
+  (hc : Filter.Tendsto (fun j => √↑(n j) / L j) Filter.atTop (nhds v)) (t : ℝ) :
+  Filter.Tendsto (fun j => Planar.JA.compare (Planar.Z7P.latLaw c γ (Planar.Z7P.rad D (n j)) (n j)) (A j) (t * L j))
+    Filter.atTop (nhds ((Planar.Z7N.limitLaw c u (γ / D * v)).real (Set.Iic t)))
+Planar.Z7N.coupled {c D : ℝ} (hc₀ : c < 1) (hD : 0 < D) (γ : ℝ) {P : ℕ → MeasureTheory.Measure ℝ} {n : ℕ → ℕ}
+  {A L : ℕ → ℝ} {u v : ℝ} (hp : ∀ (j : ℕ), MeasureTheory.IsProbabilityMeasure (P j))
+  (hi : ∀ (j : ℕ), MeasureTheory.Integrable (fun t => t ^ 2) (P j))
+  (h0 : Filter.Tendsto (fun j => (∫ (t : ℝ), t ^ 2 ∂P j) / L j ^ 2) Filter.atTop (nhds 0))
+  (hn : Filter.Tendsto n Filter.atTop Filter.atTop) (hA : Filter.Tendsto A Filter.atTop Filter.atTop)
+  (hL : Filter.Tendsto L Filter.atTop Filter.atTop) (hu : 0 < u) (_hv : 0 < v)
+  (hr : Filter.Tendsto (fun j => √(A j) / L j) Filter.atTop (nhds u))
+  (hc : Filter.Tendsto (fun j => √↑(n j) / L j) Filter.atTop (nhds v)) (t : ℝ) :
+  Filter.Tendsto
+    (fun j =>
+      (Planar.JP.divide
+            (Planar.JP.plus (P j)
+              (Planar.JP.plus (Planar.Z7P.latLaw c γ (Planar.Z7P.rad D (n j)) (n j)) (Planar.JA.center (A j))))
+            (L j ^ 2)).real
+        (Set.Iic t))
+    Filter.atTop (nhds ((Planar.Z7N.limitLaw c u (γ / D * v)).real (Set.Iic t)))
+Planar.Z7N.var_ratio {c D : ℝ} (h : Planar.Z7P.Good c D) :
+  Filter.Tendsto (fun m => Planar.Z7P.varL c (Planar.Z7P.rad D m) / Planar.Z7P.rad D m ^ 2) Filter.atTop
+    (nhds (Planar.Z7N.sigma c))
+Planar.Z7N.cov_zero {c D : ℝ} (h : Planar.Z7P.Good c D) :
+  Filter.Tendsto (fun m => Planar.Z7P.covL c (Planar.Z7P.rad D m)) Filter.atTop (nhds 0)
+Planar.Z7N.budget_limit {c D : ℝ} (h : Planar.Z7P.Good c D) :
+  Filter.Tendsto (fun m => Planar.Z7N.shape c D m / ↑m) Filter.atTop (nhds (Planar.Z7N.residual c D))
+Planar.Z7N.residual_pos {c D : ℝ} (h : Planar.Z7P.Good c D) : 0 < Planar.Z7N.residual c D
+Planar.Z7N.shape_top {c D : ℝ} (h : Planar.Z7P.Good c D) :
+  Filter.Tendsto (fun j => Planar.Z7N.shape c D (Planar.Z7N.msize j)) Filter.atTop Filter.atTop
+Planar.Z7N.shape_scale {c D : ℝ} (h : Planar.Z7P.Good c D) :
+  Filter.Tendsto (fun j => √(Planar.Z7N.shape c D (Planar.Z7N.msize j)) / Planar.Z7N.stdScale (c ^ 2) j) Filter.atTop
+    (nhds (√(Planar.Z7N.residual c D) * (1 / √(c ^ 2))))
+Planar.Z7P.domain_convex (k : ℕ) : Convex ℝ (Planar.Z7P.domain k)
+Planar.Z7P.dens_nn {k : ℕ} {c γ d : ℝ} {b : Planar.QP.Vec k} (hc : c < 1) (hd : 0 ≤ d) (hb : ∀ (i : Fin k), 0 < b i)
+  (z : Planar.Z7P.blockType k) : 0 ≤ Planar.Z7P.dens c γ d b z
+Planar.Z7P.dens_pos {k : ℕ} {c γ d : ℝ} {b : Planar.QP.Vec k} (hc : c < 1) (hd : 0 ≤ d) (hb : ∀ (i : Fin k), 0 < b i)
+  (z : Planar.Z7P.blockType k) : 0 < Planar.Z7P.dens c γ d b z ↔ z ∈ Planar.Z7P.domain k
+Planar.Z7P.dens_log {k : ℕ} {c γ d : ℝ} {b : Planar.QP.Vec k} (hc : c < 1) (hd : 0 ≤ d) (hb : ∀ (i : Fin k), 0 < b i)
+  {z : Planar.Z7P.blockType k} (hz : z ∈ Planar.Z7P.domain k) :
+  Real.log (Planar.Z7P.dens c γ d b z) =
+    Planar.Z7P.curve (Planar.Z7P.reserve c) (↑k * γ) d z.1 - Real.log (1 - c) - Planar.Z7P.E γ d b z -
+      Planar.Z7P.lgamma b
+Planar.Z7P.shape {k : ℕ} {c γ d : ℝ} {b : Planar.QP.Vec k} (hc : c < 1) (hγ : 0 < γ) (hd : 0 ≤ d)
+  (hk : ↑k * γ * d ^ 2 ≤ Planar.Z7P.reserve c) (hb : ∀ (i : Fin k), 0 < b i) (hu : ∀ (i : Fin k), b i + γ ≤ 1) :
+  ConcaveOn ℝ {z | 0 < Planar.Z7P.dens c γ d b z} fun z => Real.log (Planar.Z7P.dens c γ d b z)
+Planar.Z7.Lpos : 0 < Planar.Z7.L
+Planar.Z7.normal {n : ℕ} (hn : 0 < n) (t : ℝ) :
+  |↑(ProbabilityTheory.cdf (Planar.JA.law ↑n)) (t + ↑n) - Planar.QC.Phi (t / √↑n)| ≤ Planar.QG.constant / √↑n
+Planar.Z7.root_le {b : ℝ} (hb : 0 < b) : √b ≤ b + 1
+Planar.Z7.normal_step {n : ℕ} (hn : 0 < n) (t : ℝ) :
+  |↑(ProbabilityTheory.cdf (Planar.JA.law (↑n + 1))) (t + ↑n) - Planar.QC.Phi (t / √↑n)| ≤ Planar.Z7.L / √↑n
+Planar.Z7.qapprox {u : ℝ} {n : ℕ} (hn : 0 < n) (hu : u ∈ Set.Ioo 0 1) :
+  |Planar.QC.Phi (Planar.Z7.centeredQ (Planar.JA.law ↑n) (↑n) u / √↑n) - u| ≤ Planar.QG.constant / √↑n
+Planar.Z7N.normalized_limit {c D : ℝ} (h : Planar.Z7P.Good c D) :
+  let u := √(Planar.Z7N.residual c D) * (1 / √(c ^ 2));
+  let v := Planar.Z7P.gam c / D * (1 / √(c ^ 2));
+  let A := v ^ 3 * Planar.Z7P.skewFirst (1 - c);
+  0 < A ∧ Planar.QP.Moments (Planar.Z7N.limitLaw c u v) (fun x => x) 1 A
+Planar.Z7N.good_blocks {c D : ℝ} (h : Planar.Z7P.Good c D) (H : Planar.Z7N.ready c D) :
+  Planar.Z7N.Good (Planar.Z7N.blocks c D) (Planar.Z7N.Rlaw c D) (c ^ 2)
+Planar.Z7N.limiting_moments {c D : ℝ} (h : Planar.Z7P.Good c D) :
+  ∃ t, t ≠ 0 ∧ Planar.QP.Moments (Planar.Z7N.target c D) (fun x => x) 1 t
+Planar.Z7N.skew_pos {c D : ℝ} (h : Planar.Z7P.Good c D) : 0 < Planar.Z7N.skew c D
+Planar.Z7N.target_not_normal {c D : ℝ} (h : Planar.Z7P.Good c D) (m s : ℝ) :
+  Planar.Z7N.target c D ≠ MeasureTheory.Measure.map (fun x => m + s * x) Planar.QE.normal
+Planar.Z7N.weak {c D : ℝ} {p : Planar.QP.Family} (h : Planar.Z7P.Good c D) (H : Planar.Z7N.ready c D)
+  (g : Planar.QP.Series (Planar.Z7N.process (Planar.Z7N.blocks c D)) p) :
+  Filter.Tendsto (g.normalized ∘ Planar.JP.endAt 1) Filter.atTop (nhds (Planar.QP.asProb (Planar.Z7N.target c D) ⋯))
+Planar.Z7N.failure {c D : ℝ} {p : Planar.QP.Family} (h : Planar.Z7P.Good c D) (H : Planar.Z7N.ready c D)
+  (g : Planar.QP.Series (Planar.Z7N.process (Planar.Z7N.blocks c D)) p) :
+  ¬Filter.Tendsto g.normalized Filter.atTop (nhds (Planar.QP.asProb Planar.QE.normal Planar.QE.normal_prob))
+Planar.Z7P.move_cert {k : ℕ} {c γ d a v : ℝ} {b : Planar.QP.Vec k} (hc : c ∈ Set.Ioo 0 1) (hγ : 0 < γ) (hd : 0 ≤ d)
+  (hk : ↑k * γ * d ^ 2 ≤ Planar.Z7P.reserve c) (hb : ∀ (i : Fin k), 0 < b i) (hu : ∀ (i : Fin k), b i + γ ≤ 1)
+  (hv : Planar.QP.Moments Planar.CX.noise (Planar.Z7P.lat c γ d k) v a) :
+  Planar.JP.Cert (MeasureTheory.Measure.map (Planar.Z7P.move c γ d b) (Planar.CX.noise.prod (Planar.QP.raw k)))
+    (Planar.JP.plus (Planar.Z7P.latLaw c γ d k) (Planar.JA.center (∑ i, b i))) (v + ∑ i, b i) (a + 2 * ∑ i, b i)
+Planar.Z7P.part_cert {k : ℕ} {c γ d a v : ℝ} {w : ℕ → ℝ} (hc : c ∈ Set.Ioo 0 1) (hγ : 0 < γ) (hd : 0 ≤ d)
+  (hk : ↑k * γ * d ^ 2 ≤ Planar.Z7P.reserve c) (hw : ∀ (i : ℕ), 0 < w i) (hb : ∀ i < k, w i + γ ≤ 1)
+  (hv : Planar.QP.Moments Planar.CX.noise (Planar.Z7P.lat c γ d k) v a) :
+  Planar.JP.Cert (Planar.Z7P.part c γ d w k) (Planar.Z7P.centeredLaw c γ d w k) (v + Planar.Z7P.budget w k)
+    (a + 2 * Planar.Z7P.budget w k)
+Planar.Z7.price_formula {b x y : ℝ} (hb : 0 < b) (hxy : x ≤ y) :
+  Planar.Z7.price (Planar.Z7.centeredQ (Planar.JA.law b) b) x y =
+    b *
+      (↑(ProbabilityTheory.cdf (Planar.JA.law (b + 1))) (y + b) -
+        ↑(ProbabilityTheory.cdf (Planar.JA.law (b + 1))) (x + b))
+Planar.Z7.price_bound {x y δ : ℝ} {n : ℕ} (hn : 0 < n) (hxy : x ≤ y)
+  (h : Planar.Z7.price (Planar.Z7.centeredQ (Planar.JA.law ↑n) ↑n) x y ≤ δ) :
+  Planar.QC.Phi (y / √↑n) - Planar.QC.Phi (x / √↑n) ≤ 2 * (Planar.Z7.L / √↑n) + δ / ↑n
+Planar.Z7.bound_q {Q : MeasureTheory.Measure ℝ} {b u : ℝ} {n : ℕ} (hn : 0 < n)
+  (h : Planar.Z7.Pair (Planar.Z7.centeredQ (Planar.JA.law ↑n) ↑n) (Planar.Z7.centeredQ Q b)) (hu : u ∈ Set.Ioo 0 1) :
+  |Planar.QC.Phi (Planar.Z7.centeredQ Q b u / √↑n) - u| ≤
+    3 * (Planar.Z7.L / √↑n) +
+      (Planar.Z7.second (Planar.Z7.centeredQ (Planar.JA.law ↑n) ↑n) - Planar.Z7.second (Planar.Z7.centeredQ Q b)) / ↑n
+Planar.Z7.bound_cdf {Q : MeasureTheory.Measure ℝ} {b : ℝ} {n : ℕ} (hn : 0 < n)
+  (h : Planar.Z7.Pair (Planar.Z7.centeredQ (Planar.JA.law ↑n) ↑n) (Planar.Z7.centeredQ Q b))
+  (he : Planar.Z7.second (Planar.Z7.centeredQ Q b) ≤ Planar.Z7.second (Planar.Z7.centeredQ (Planar.JA.law ↑n) ↑n))
+  (t : ℝ) :
+  |↑(ProbabilityTheory.cdf Q) (t + b) - Planar.QC.Phi (t / √↑n)| ≤
+    3 * (Planar.Z7.L / √↑n) +
+      (Planar.Z7.second (Planar.Z7.centeredQ (Planar.JA.law ↑n) ↑n) - Planar.Z7.second (Planar.Z7.centeredQ Q b)) / ↑n
+Planar.Z7P.full_cert {m k : ℕ} {c D : ℝ} (h : Planar.Z7P.Good c D) (hm : 0 < m) (hk : k ≤ m) :
+  let γ := Planar.Z7P.gam c;
+  let d := Planar.Z7P.rad D m;
+  let w := Planar.Z7P.wt c γ d m;
+  Planar.JP.Cert (Planar.Z7P.part c γ d w k) (Planar.Z7P.centeredLaw c γ d w k) (c ^ 2 * (↑k + 1))
+    (Planar.Z7P.latA c γ d k + 2 * Planar.Z7P.budget w k)
+Planar.Z7.lifted_linear {n : ℕ} {f : Planar.Dimension.Space n → ℝ} (hn : 0 < n) (hf : Planar.ND.Law 0 f) (t : ℝ) :
+  |↑(ProbabilityTheory.cdf (Planar.Z7.lifted (Planar.Dimension.sampling f) (Planar.Dimension.information f)))
+          (t + (Planar.BL.mean f + 1)) -
+        Planar.QC.Phi (t / √(↑n + 1))| ≤
+    3 * (Planar.Z7.L / √(↑n + 1)) + (↑n - Planar.BL.variance f) / (↑n + 1)
+Planar.Z7.universal_pos : 0 < Planar.Z7.universal
+Planar.Z7.scale_num {m v : ℝ} (hm : 0 < m) (_hv : 0 ≤ v) (hle : v ≤ m) :
+  10 * (3 * (Planar.Z7.L / √(m + 1)) + (m - v) / (m + 1) + 1 / √(m + 1) / Planar.TG.K) +
+      (2 + 2 / Planar.TG.K) * (1 - v / (m + 1)) ≤
+    Planar.Z7.universal * (1 / √m + (1 - v / m))
+Planar.Z7N.calibrated {c D : ℝ} (h : Planar.Z7P.Good c D) : Planar.Z7N.ready c D
+Planar.Z7N.exact_process {β : ℝ} (hβ : β ∈ Set.Ioo 0 1) :
+  ∃ P p,
+    ∃ (g : Planar.QP.Series P p),
+      ∃ d Q,
+        Planar.PL.LC P ∧
+          (∀ (m : ℕ) (ι : Fin m ↪ ℕ), Planar.JB.HasDensity (MeasureTheory.Measure.map (fun x i => x (ι i)) P)) ∧
+            (∀ (m : ℕ) (A : Planar.QP.SeqR →L[ℝ] Planar.QP.Vec m),
+                Function.Surjective ⇑A →
+                  (MeasureTheory.Measure.map (⇑A) P).AbsolutelyContinuous MeasureTheory.volume ∧
+                    Planar.JB.HasDensity (MeasureTheory.Measure.map (⇑A) P)) ∧
+              (∀ (n : ℕ), Planar.QP.varN P p n = β * ↑n) ∧
+                StrictMono d ∧
+                  (∀ (j : ℕ), 0 < d j) ∧
+                    Filter.Tendsto (g.normalized ∘ d) Filter.atTop (nhds Q) ∧
+                      (∀ (m s : ℝ), ↑Q ≠ MeasureTheory.Measure.map (fun x => m + s * x) Planar.QE.normal) ∧
+                        (∃ t, 0 < t ∧ Planar.QP.Moments (↑Q) (fun x => x) 1 t) ∧
+                          ¬Filter.Tendsto g.normalized Filter.atTop
+                              (nhds (Planar.QP.asProb Planar.QE.normal Planar.QE.normal_prob))
+Planar.Z7N.no_smaller_dimension {r : ℕ → ℝ} (hr : Filter.Tendsto (fun n => r n * √↑n) Filter.atTop (nhds 0)) (C : ℝ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∃ f,
+      Planar.ND.Law 0 f ∧
+        Planar.BL.variance f = ↑n ∧
+          0 < Planar.BL.variance f ∧ C * (r n + (1 - Planar.BL.variance f / ↑n)) < Planar.QC.kol f
+Planar.Z7.linear {n : ℕ} (hn : 0 < n) {f : Planar.Dimension.Space n → ℝ} (hf : Planar.ND.Law 0 f)
+  (hv : 0 < Planar.BL.variance f) : Planar.QC.kol f ≤ Planar.Z7.universal * (1 / √↑n + (1 - Planar.BL.variance f / ↑n))
+Planar.Z7.linear_bound :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ (f : Planar.Dimension.Space n → ℝ),
+            Planar.ND.Law 0 f →
+              0 < Planar.BL.variance f → Planar.QC.kol f ≤ C * (1 / √↑n + (1 - Planar.BL.variance f / ↑n))
+Planar.Z7D.usc_version {n : ℕ} {f : Planar.Dimension.Space n → ℝ} (hf : ∀ (x : Planar.Dimension.Space n), 0 ≤ f x)
+  (hm : ∫ (x : Planar.Dimension.Space n), f x = 1)
+  (hs : ConcaveOn ℝ (Planar.Dimension.positive f) fun x => Real.log (f x)) :
+  ∃ g, Planar.ND.Law 0 g ∧ g =ᵐ[MeasureTheory.volume] f
+Planar.Z7D.linear_raw {n : ℕ} {f : Planar.Dimension.Space n → ℝ} (hn : 0 < n)
+  (hf : ∀ (x : Planar.Dimension.Space n), 0 ≤ f x) (hm : ∫ (x : Planar.Dimension.Space n), f x = 1)
+  (hs : ConcaveOn ℝ (Planar.Dimension.positive f) fun x => Real.log (f x)) (hv : 0 < Planar.JI.varentropy f) :
+  Planar.Z7D.rawKol f ≤ Planar.Z7.universal * (1 / √↑n + (1 - Planar.JI.varentropy f / ↑n))
+Planar.Z7D.linear_marginal {n : ℕ} {ν : MeasureTheory.Measure (Planar.QP.Vec n)} {p : Planar.QP.Vec n → ℝ}
+  [MeasureTheory.IsProbabilityMeasure ν] (hn : 0 < n) (h : Planar.QP.Density ν p) (hv : 0 < Planar.QP.variance ν p) :
+  Planar.JM.distance ν p ≤ Planar.Z7.universal * (1 / √↑n + (1 - Planar.QP.variance ν p / ↑n))

@@ -1,0 +1,212 @@
+def Planar.Z7P.first : ℝ → ℝ → ℝ :=
+fun c e => 1 - Real.exp (-(1 - c) * e)
+def Planar.Z7P.reserve : ℝ → ℝ :=
+fun c => c / (1 - c)
+def Planar.Z7P.scale : ℝ → ℝ → ℝ :=
+fun d x => 1 + d * x
+def Planar.Z7P.stretch : ℝ → ℝ → ℝ → ℝ :=
+fun γ d x => Planar.Z7P.scale d x ^ γ
+def Planar.Z7P.L : ℝ → ℝ → ℝ → ℝ :=
+fun c d e => Real.log (Planar.Z7P.scale d (Planar.Z7P.first c e))
+def Planar.Z7P.M : ℝ → ℝ → ℝ :=
+fun c d => ∫ (e : ℝ), Planar.Z7P.L c d e ∂Planar.CX.noise
+def Planar.Z7P.lat : ℝ → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun c γ d k e => c * (e - 1) + ↑k * γ * (Planar.Z7P.L c d e - Planar.Z7P.M c d)
+def Planar.Z7P.latLaw : ℝ → ℝ → ℝ → ℕ → MeasureTheory.Measure ℝ :=
+fun c γ d k => MeasureTheory.Measure.map (Planar.Z7P.lat c γ d k) Planar.CX.noise
+def Planar.Z7P.budget : (ℕ → ℝ) → ℕ → ℝ :=
+fun w k => ∑ i ∈ Finset.range k, w i
+def Planar.Z7P.centeredLaw : ℝ → ℝ → ℝ → (ℕ → ℝ) → ℕ → MeasureTheory.Measure ℝ :=
+fun c γ d w k => Planar.JP.plus (Planar.Z7P.latLaw c γ d k) (Planar.JA.center (Planar.Z7P.budget w k))
+def Planar.Z7P.source : MeasureTheory.Measure (ℝ × Planar.QP.SeqR) :=
+Planar.CX.noise.prod Planar.QP.iidSeq
+def Planar.Z7P.block : ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ × Planar.QP.SeqR → Planar.QP.SeqR :=
+fun c γ d w z x =>
+  match x with
+  | 0 => Planar.Z7P.first c z.1
+  | i.succ => Planar.Z7P.stretch γ d (Planar.Z7P.first c z.1) * Planar.JA.out (w i) (z.2 i)
+def Planar.Z7P.part : ℝ → ℝ → ℝ → (ℕ → ℝ) → (k : ℕ) → MeasureTheory.Measure (Planar.QP.Vec (k + 1)) :=
+fun c γ d w k => MeasureTheory.Measure.map (Planar.QP.pre (k + 1) ∘ Planar.Z7P.block c γ d w) Planar.Z7P.source
+def Planar.Z7.lifted.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → MeasureTheory.Measure ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ U => MeasureTheory.Measure.map (Planar.CX.Z U) (μ.prod Planar.CX.noise)
+def Planar.Z7.gap.{u_1, u_2} : {Ω : Type u_1} →
+  {Ω' : Type u_2} →
+    [inst : MeasurableSpace Ω] →
+      [inst_1 : MeasurableSpace Ω'] →
+        MeasureTheory.Measure Ω → (Ω → ℝ) → MeasureTheory.Measure Ω' → (Ω' → ℝ) → ℝ → ℝ → ℝ :=
+fun {Ω} {Ω'} [MeasurableSpace Ω] [MeasurableSpace Ω'] μ U ν V d t =>
+  Planar.CX.p ν V t - Planar.CX.p μ (fun z => U z + d) t
+def Planar.Z7P.gam : ℝ → ℝ :=
+fun c => (1 - c ^ 2) / 2
+def Planar.Z7P.rad : ℝ → ℕ → ℝ :=
+fun D m => 1 / (D * √↑m)
+def Planar.Z7P.covL : ℝ → ℝ → ℝ :=
+fun c d => ∫ (e : ℝ), (e - 1) * (Planar.Z7P.L c d e - Planar.Z7P.M c d) ∂Planar.CX.noise
+def Planar.Z7P.varL : ℝ → ℝ → ℝ :=
+fun c d => ∫ (e : ℝ), (Planar.Z7P.L c d e - Planar.Z7P.M c d) ^ 2 ∂Planar.CX.noise
+def Planar.Z7P.wt : ℝ → ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun c γ d m i =>
+  if i < m then c ^ 2 - 2 * c * γ * Planar.Z7P.covL c d - (2 * ↑i + 1) * γ ^ 2 * Planar.Z7P.varL c d else c ^ 2
+def Planar.Z7P.latV : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun c γ d k => c ^ 2 + 2 * ↑k * c * γ * Planar.Z7P.covL c d + ↑k ^ 2 * γ ^ 2 * Planar.Z7P.varL c d
+def Planar.Z7P.latA : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun c γ d k => ∫ (e : ℝ), Planar.Z7P.lat c γ d k e ^ 3 ∂Planar.CX.noise
+@[reducible] def Planar.Z7N.Tape : Type :=
+ℝ × Planar.QP.SeqR
+@[reducible] def Planar.Z7N.Blocks : Type :=
+ℕ → Planar.Z7N.Tape → Planar.QP.SeqR
+@[reducible] def Planar.Z7N.Ω : Type :=
+ℕ → Planar.Z7N.Tape
+@[reducible] def Planar.Z7N.input : ℕ → MeasureTheory.Measure Planar.Z7N.Tape :=
+fun x => Planar.Z7P.source
+def Planar.Z7N.inputs : MeasureTheory.Measure Planar.Z7N.Ω :=
+MeasureTheory.Measure.infinitePi Planar.Z7N.input
+def Planar.Z7N.stream : Planar.Z7N.Blocks → Planar.Z7N.Ω → Planar.QP.SeqR :=
+fun B z i => B (Planar.JP.index 1 i) (z (Planar.JP.index 1 i)) (i - Planar.JP.offset 1 (Planar.JP.index 1 i))
+def Planar.Z7N.process : Planar.Z7N.Blocks → MeasureTheory.Measure Planar.QP.SeqR :=
+fun B => MeasureTheory.Measure.map (Planar.Z7N.stream B) Planar.Z7N.inputs
+@[reducible] def Planar.Z7N.initial : Planar.Z7N.Blocks → (n : ℕ) → MeasureTheory.Measure (Planar.QP.Vec n) :=
+fun B n => Planar.QP.marginal (Planar.Z7N.process B) n
+@[reducible] def Planar.Z7N.piece : Planar.Z7N.Blocks → ℕ → (t : ℕ) → MeasureTheory.Measure (Planar.QP.Vec t) :=
+fun B j t => MeasureTheory.Measure.map (Planar.QP.pre t ∘ B j) Planar.Z7P.source
+structure Planar.Z7N.Good (B : Planar.Z7N.Blocks) (R : ℕ → MeasureTheory.Measure ℝ) (β : ℝ) : Prop
+number of parameters: 3
+fields:
+  Planar.Z7N.Good.pos : 0 < β
+  Planar.Z7N.Good.meas : ∀ (j : ℕ), Measurable (B j)
+  Planar.Z7N.Good.partial_block : ∀ (j t : ℕ),
+      0 < t → t ≤ Planar.JP.width j → ∃ P a, Planar.JP.Cert (Planar.Z7N.piece B j t) P (β * ↑t) a
+  Planar.Z7N.Good.complete : ∀ (j : ℕ),
+      ∃ a, Planar.JP.Cert (Planar.Z7N.piece B j (Planar.JP.width j)) (R j) (β * ↑(Planar.JP.width j)) a
+constructor:
+  Planar.Z7N.Good.mk {B : Planar.Z7N.Blocks} {R : ℕ → MeasureTheory.Measure ℝ} {β : ℝ} (pos : 0 < β)
+    (meas : ∀ (j : ℕ), Measurable (B j))
+    (partial_block :
+      ∀ (j t : ℕ), 0 < t → t ≤ Planar.JP.width j → ∃ P a, Planar.JP.Cert (Planar.Z7N.piece B j t) P (β * ↑t) a)
+    (complete :
+      ∀ (j : ℕ), ∃ a, Planar.JP.Cert (Planar.Z7N.piece B j (Planar.JP.width j)) (R j) (β * ↑(Planar.JP.width j)) a) :
+    Planar.Z7N.Good B R β
+def Planar.Z7P.product : {k : ℕ} → Planar.QP.Vec k → Planar.QP.Vec k → ℝ :=
+fun {k} b x => ∏ i, Planar.JA.aux (b i) (x i)
+def Planar.Z7P.curve : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun p C d x => p * Real.log (1 - x) - C * Real.log (Planar.Z7P.scale d x)
+def Planar.Z7P.slope : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun p C d x => -p / (1 - x) - C * d / Planar.Z7P.scale d x
+def Planar.Z7P.accel : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun p C d x => -p / (1 - x) ^ 2 + C * d ^ 2 / Planar.Z7P.scale d x ^ 2
+def Planar.Z7P.init : ℝ → ℝ → ℝ :=
+fun c => (Set.Ico 0 1).indicator fun x => Real.exp (Planar.Z7P.reserve c * Real.log (1 - x)) / (1 - c)
+def Planar.Z7P.energy : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a γ x y => (y / x ^ γ) ^ a⁻¹
+def Planar.Z7P.perspective : ℝ → ℝ → ℝ → ℝ :=
+fun p t y => t * (y / t) ^ p
+def Planar.Z7P.score : {k : ℕ} → Planar.QP.Vec k → Planar.QP.Vec k → ℝ :=
+fun {k} b z => ∑ i, Planar.JA.score (b i) (z i)
+def Planar.Z7D.c : ℝ :=
+Planar.TG.G 1 / Planar.TG.K / 8
+def Planar.Z7.ramp : ℝ → ℝ → ℝ → ℝ :=
+fun a b t => max (t - a) 0 - max (t - b) 0
+structure Planar.Z7.Pair (X Y : ℝ → ℝ) : Prop
+number of parameters: 2
+fields:
+  Planar.Z7.Pair.ix : MeasureTheory.Integrable X Planar.unitM
+  Planar.Z7.Pair.iy : MeasureTheory.Integrable Y Planar.unitM
+  Planar.Z7.Pair.sx : MeasureTheory.Integrable (fun t => X t ^ 2) Planar.unitM
+  Planar.Z7.Pair.sy : MeasureTheory.Integrable (fun t => Y t ^ 2) Planar.unitM
+  Planar.Z7.Pair.zx : ∫ (t : ℝ), X t ∂Planar.unitM = 0
+  Planar.Z7.Pair.zy : ∫ (t : ℝ), Y t ∂Planar.unitM = 0
+  Planar.Z7.Pair.xy : ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, X u < X v → Y u ≤ Y v ∧ X u - Y u ≤ X v - Y v
+  Planar.Z7.Pair.tie : ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, X u = X v → Y u = Y v
+  Planar.Z7.Pair.yx : ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, Y u < Y v → X u - Y u ≤ X v - Y v
+constructor:
+  Planar.Z7.Pair.mk {X Y : ℝ → ℝ} (ix : MeasureTheory.Integrable X Planar.unitM)
+    (iy : MeasureTheory.Integrable Y Planar.unitM) (sx : MeasureTheory.Integrable (fun t => X t ^ 2) Planar.unitM)
+    (sy : MeasureTheory.Integrable (fun t => Y t ^ 2) Planar.unitM) (zx : ∫ (t : ℝ), X t ∂Planar.unitM = 0)
+    (zy : ∫ (t : ℝ), Y t ∂Planar.unitM = 0)
+    (xy : ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, X u < X v → Y u ≤ Y v ∧ X u - Y u ≤ X v - Y v)
+    (tie : ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, X u = X v → Y u = Y v)
+    (yx : ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, Y u < Y v → X u - Y u ≤ X v - Y v) : Planar.Z7.Pair X Y
+def Planar.Z7.second : (ℝ → ℝ) → ℝ :=
+fun X => ∫ (t : ℝ), X t ^ 2 ∂Planar.unitM
+def Planar.Z7.price : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun X a b => ∫ (t : ℝ), X t * Planar.Z7.ramp a b (X t) ∂Planar.unitM
+def Planar.Z7P.skewFirst : ℝ → ℝ :=
+fun p => 2 * p ^ 3 * (1 - p) / ((1 + p) ^ 3 * (1 + 2 * p) * (1 + 3 * p))
+structure Planar.Z7P.Good (c D : ℝ) : Prop
+number of parameters: 2
+fields:
+  Planar.Z7P.Good.hc : c ∈ Set.Ioo 0 1
+  Planar.Z7P.Good.hD : 1 ≤ D
+  Planar.Z7P.Good.hγ : 0 < Planar.Z7P.gam c
+  Planar.Z7P.Good.small : 6 / D ≤ min (c ^ 2 / 2) (Planar.Z7P.gam c)
+  Planar.Z7P.Good.curve : 1 / D ≤ Planar.Z7P.reserve c
+constructor:
+  Planar.Z7P.Good.mk {c D : ℝ} (hc : c ∈ Set.Ioo 0 1) (hD : 1 ≤ D) (hγ : 0 < Planar.Z7P.gam c)
+    (small : 6 / D ≤ min (c ^ 2 / 2) (Planar.Z7P.gam c)) (curve : 1 / D ≤ Planar.Z7P.reserve c) : Planar.Z7P.Good c D
+def Planar.Z7N.core : ℝ → ℝ → ℝ :=
+fun c e => Planar.Z7P.first c e - ∫ (x : ℝ), Planar.Z7P.first c x ∂Planar.CX.noise
+def Planar.Z7N.sum : ℝ → ℝ → ℝ → ℝ × ℝ → ℝ :=
+fun c u v ω => v * Planar.Z7N.core c ω.1 + u * ω.2
+def Planar.Z7N.limitLaw : ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ :=
+fun c u v => MeasureTheory.Measure.map (Planar.Z7N.sum c u v) (Planar.CX.noise.prod Planar.QE.normal)
+def Planar.Z7N.stdScale : ℝ → ℕ → ℝ :=
+fun β j => √(β * ↑(Planar.JP.endAt 1 j))
+def Planar.Z7N.msize : ℕ → ℕ :=
+fun j => Planar.JP.width j - 1
+@[reducible] def Planar.Z7P.blockType : ℕ → Type :=
+fun k => ℝ × Planar.QP.Vec k
+def Planar.Z7P.dens : {k : ℕ} → ℝ → ℝ → ℝ → Planar.QP.Vec k → Planar.Z7P.blockType k → ℝ :=
+fun {k} c γ d b z =>
+  Planar.Z7P.init c z.1 * (Planar.Z7P.stretch γ d z.1 ^ k)⁻¹ *
+    Planar.Z7P.product b ((Planar.Z7P.stretch γ d z.1)⁻¹ • z.2)
+def Planar.Z7P.move : {k : ℕ} → ℝ → ℝ → ℝ → Planar.QP.Vec k → Planar.Z7P.blockType k → Planar.Z7P.blockType k :=
+fun {k} c γ d b z => (Planar.Z7P.first c z.1, Planar.Z7P.stretch γ d (Planar.Z7P.first c z.1) • Planar.JP.array b z.2)
+def Planar.Z7.centeredQ : MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ :=
+fun P m u => Planar.JA.quantile P u - m
+def Planar.Z7N.sigma : ℝ → ℝ :=
+fun c => ∫ (e : ℝ), Planar.Z7N.core c e ^ 2 ∂Planar.CX.noise
+def Planar.Z7N.shape : ℝ → ℝ → ℕ → ℝ :=
+fun c D m => Planar.Z7P.budget (Planar.Z7P.wt c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) m) m
+def Planar.Z7N.residual : ℝ → ℝ → ℝ :=
+fun c D => c ^ 2 - (Planar.Z7P.gam c / D) ^ 2 * Planar.Z7N.sigma c
+def Planar.Z7P.domain : (k : ℕ) → Set (Planar.Z7P.blockType k) :=
+fun k => {z | z.1 ∈ Set.Ico 0 1 ∧ ∀ (i : Fin k), 0 ≤ z.2 i}
+def Planar.Z7P.E : {k : ℕ} → ℝ → ℝ → Planar.QP.Vec k → Planar.Z7P.blockType k → ℝ :=
+fun {k} γ d b z => ∑ i, Planar.Z7P.energy (b i) γ (Planar.Z7P.scale d z.1) (z.2 i)
+def Planar.Z7P.lgamma : {k : ℕ} → Planar.QP.Vec k → ℝ :=
+fun {k} b => ∑ i, Real.log (Real.Gamma (b i + 1))
+def Planar.Z7.L : ℝ :=
+Planar.QG.constant + 1 / Planar.TG.K + (2 + 2 / Planar.TG.K)
+def Planar.Z7N.weights : ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun c D m => Planar.Z7P.wt c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) m
+def Planar.Z7N.blocks : ℝ → ℝ → Planar.Z7N.Blocks :=
+fun c D j =>
+  Planar.Z7P.block c (Planar.Z7P.gam c) (Planar.Z7P.rad D (Planar.Z7N.msize j))
+    (Planar.Z7N.weights c D (Planar.Z7N.msize j))
+def Planar.Z7N.Rlaw : ℝ → ℝ → ℕ → MeasureTheory.Measure ℝ :=
+fun c D j =>
+  Planar.Z7P.centeredLaw c (Planar.Z7P.gam c) (Planar.Z7P.rad D (Planar.Z7N.msize j))
+    (Planar.Z7N.weights c D (Planar.Z7N.msize j)) (Planar.Z7N.msize j)
+def Planar.Z7N.standard : ℝ → ℝ → ℝ :=
+fun c D => √(Planar.Z7N.residual c D) * (1 / √(c ^ 2))
+def Planar.Z7N.skew : ℝ → ℝ → ℝ :=
+fun c D => Planar.Z7P.gam c / D * (1 / √(c ^ 2))
+def Planar.Z7N.target : ℝ → ℝ → MeasureTheory.Measure ℝ :=
+fun c D => Planar.Z7N.limitLaw c (Planar.Z7N.standard c D) (Planar.Z7N.skew c D)
+def Planar.Z7N.ready : ℝ → ℝ → Prop :=
+fun c D =>
+  ∀ (m : ℕ),
+    0 < m →
+      ∀ k ≤ m,
+        ∃ a,
+          Planar.JP.Cert (Planar.Z7P.part c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) (Planar.Z7N.weights c D m) k)
+            (Planar.Z7P.centeredLaw c (Planar.Z7P.gam c) (Planar.Z7P.rad D m) (Planar.Z7N.weights c D m) k)
+            (c ^ 2 * (↑k + 1)) a
+def Planar.Z7.universal : ℝ :=
+10 * (3 * Planar.Z7.L + 1 + 1 / Planar.TG.K) + (2 + 2 / Planar.TG.K)
+def Planar.Z7D.rawKol : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ :=
+fun {n} f =>
+  ⨆ t,
+    |(Planar.Dimension.sampling f).real {x | (-Real.log (f x) - Planar.JI.shannon f) / √(Planar.JI.varentropy f) ≤ t} -
+        Planar.QC.Phi t|
