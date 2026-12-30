@@ -1,0 +1,23 @@
+Public theorem inventory 236
+AUDIT OK | modules 49 | safe declarations 488 | theorem declarations 352 | axioms [propext,
+ Quot.sound,
+ Classical.choice]
+'Planar.Z9R.information_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9U.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9G.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9G.low3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9S.Marginals.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9T.splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9T.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.Frame.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.actual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.pair_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

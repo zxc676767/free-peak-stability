@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parent
 pdf = PdfWriter()
 pdf.add_metadata({"/Title":"Information content and free-peak stability",
                   "/Subject":"Revised manuscript and twenty analytical supplements"})
-parts = [("Manuscript","Main manuscript, including optimal normal approximation rates"),
+parts = [("Manuscript","Main manuscript, including the sharp normal approximation constant"),
          ("FreePeak","Sharp free-peak stability on the line"),
          ("FreeGeometry","The plane and higher dimensions"),
          ("EqualityPlane","Equality in the planar bound"),
@@ -121,7 +121,7 @@ pdf.add_outline_item("Section 6. Free comparison peak",
 pdf.add_outline_item("Planar log-concave numerical bounds",
                      locate("FreeGeometry", "A numerical enclosure"))
 main = PdfReader(root / "Manuscript.pdf")
-for number, title in [("7.3", "Normal approximation and both optimal orders"),
+for number, title in [("7.3", "Sharp constant and both optimal orders"),
                       ("7.4", "Exact variance at every prefix")]:
     dst = main.named_destinations["theorem." + number]
     pdf.add_outline_item(number + ". " + title,

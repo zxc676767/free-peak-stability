@@ -1,0 +1,21 @@
+Public theorem inventory 1927
+AUDIT OK | modules 125 | safe declarations 3905 | theorem declarations 3537 | axioms [propext,
+ Quot.sound,
+ Classical.choice]
+'Planar.Z8C.raw_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8L.PairData.stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8L.Ordered.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8B.certified_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.sharp_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.strict_kol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.maximal_iff_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.Weak.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.Weak.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.middle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.verified_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.verified_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8E.large_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.SteinData.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.AboveGap.strong_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z8C.checked_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]

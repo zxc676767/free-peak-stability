@@ -1,0 +1,220 @@
+def Planar.Z9G.cut : ℕ → ℝ → ℝ :=
+fun n x => Planar.HD.w n x * √↑n / ↑n.factorial
+def Planar.Z9G.test : ℕ → ℝ → ℝ :=
+fun n u => u + (u ^ 2 - u ^ 3) / (6 * ↑n)
+def Planar.Z9R.base : MeasureTheory.Measure ℝ :=
+MeasureTheory.volume + MeasureTheory.Measure.dirac 0
+def Planar.Z9R.original : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → MeasureTheory.Measure ℝ :=
+fun {n} f => MeasureTheory.Measure.map (Planar.Dimension.information f) (Planar.Dimension.sampling f)
+def Planar.Z9R.D : (ℝ → ℝ) → ℝ → ℝ :=
+fun R x => -derivWithin (-R) (Set.Ioi x) x
+def Planar.Z9R.shape : (ℝ → ℝ) → ℕ → ℝ → ℝ :=
+fun R n x => Real.exp (-x) * (↑n * R x ^ (n - 1)) * Planar.Z9R.D R x
+def Planar.Z9R.weight : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun {n} f R x => if 0 < x then Planar.Z9R.shape R n x else if x = 0 then (Planar.Z9R.original f).real {0} else 0
+structure Planar.Z9R.Profile {n : ℕ} (f : Planar.Dimension.Space n → ℝ) (R : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Planar.Z9R.Profile.concave : ConcaveOn ℝ (Set.Ioi 0) R
+  Planar.Z9R.Profile.positive : ∀ (x : ℝ), 0 < x → 0 < R x
+  Planar.Z9R.Profile.identity : ∀ (x : ℝ), 0 < x → Planar.Z8F.rho f x = Real.exp (-x) * R x ^ n
+constructor:
+  Planar.Z9R.Profile.mk {n : ℕ} {f : Planar.Dimension.Space n → ℝ} {R : ℝ → ℝ} (concave : ConcaveOn ℝ (Set.Ioi 0) R)
+    (positive : ∀ (x : ℝ), 0 < x → 0 < R x)
+    (identity : ∀ (x : ℝ), 0 < x → Planar.Z8F.rho f x = Real.exp (-x) * R x ^ n) : Planar.Z9R.Profile f R
+def Planar.Z9S.law : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → MeasureTheory.Measure ℝ :=
+fun {n} f b => MeasureTheory.Measure.map (Planar.Z8L.scaled f b) (Planar.Dimension.sampling f)
+def Planar.Z9S.smooth : MeasureTheory.Measure ℝ → ℝ → MeasureTheory.Measure ℝ :=
+fun P w => MeasureTheory.Measure.map (fun z => z.1 + w * z.2) (P.prod Planar.CX.noise)
+def Planar.Z9S.Bounded : (ℝ → ℝ) → Prop :=
+fun h => ∃ C, ∀ (x : ℝ), |h x| ≤ C
+def Planar.Z9S.Correction : MeasureTheory.Measure ℝ →
+  MeasureTheory.Measure ℝ → ℝ → ℝ → MeasureTheory.Measure (ℝ × ℝ) → Prop :=
+fun P Q w m ν =>
+  ∀ (h : ℝ → ℝ),
+    Measurable h →
+      Planar.Z9S.Bounded h → m * ∫ (z : ℝ × ℝ), h (-z.1) - h (-z.2) ∂ν = (∫ (x : ℝ), h x ∂Q - ∫ (x : ℝ), h x ∂P) / w
+def Planar.Z9S.Covar : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → ℝ → MeasureTheory.Measure (ℝ × ℝ) → Prop :=
+fun P Q w ρ =>
+  ∀ (h : ℝ → ℝ),
+    Measurable h →
+      Planar.Z9S.Bounded h →
+        ∫ (z : ℝ × ℝ), h z.2 - h z.1 ∂ρ = (∫ (x : ℝ), h x ∂Q - ∫ (x : ℝ), h x ∂P) / w - ∫ (x : ℝ), x * h x ∂P
+structure Planar.Z9S.Marginals (P Q : MeasureTheory.Measure ℝ) (b w m : ℝ) (ν ρ : MeasureTheory.Measure (ℝ × ℝ)) : Prop
+number of parameters: 7
+fields:
+  Planar.Z9S.Marginals.prob : MeasureTheory.IsProbabilityMeasure ν
+  Planar.Z9S.Marginals.order : ∀ᵐ (z : ℝ × ℝ) ∂ν, z.1 ≤ z.2
+  Planar.Z9S.Marginals.pos : 0 < m
+  Planar.Z9S.Marginals.correction : Planar.Z9S.Correction P Q w m ν
+  Planar.Z9S.Marginals.finite : MeasureTheory.IsFiniteMeasure ρ
+  Planar.Z9S.Marginals.pair : Planar.Z8L.Ordered ρ Prod.fst Prod.snd (1 - b)
+  Planar.Z9S.Marginals.covar : Planar.Z9S.Covar P Q w ρ
+constructor:
+  Planar.Z9S.Marginals.mk {P Q : MeasureTheory.Measure ℝ} {b w m : ℝ} {ν ρ : MeasureTheory.Measure (ℝ × ℝ)}
+    (prob : MeasureTheory.IsProbabilityMeasure ν) (order : ∀ᵐ (z : ℝ × ℝ) ∂ν, z.1 ≤ z.2) (pos : 0 < m)
+    (correction : Planar.Z9S.Correction P Q w m ν) (finite : MeasureTheory.IsFiniteMeasure ρ)
+    (pair : Planar.Z8L.Ordered ρ Prod.fst Prod.snd (1 - b)) (covar : Planar.Z9S.Covar P Q w ρ) :
+    Planar.Z9S.Marginals P Q b w m ν ρ
+def Planar.Z9G.G : ℕ → ℝ → ℝ :=
+fun n p => ∫ (u : ℝ) in Set.Ioi p, (Planar.JA.quantile (Planar.JA.law ↑n) u - ↑n) / √↑n ∂Planar.unitM
+def Planar.Z9G.c : ℕ → ℝ :=
+fun n => Planar.Z9G.cut n ↑n
+def Planar.Z9G.L : ℕ → ℝ :=
+fun n => Planar.Z9G.cut n (↑n - 1 / 3)
+def Planar.Z9G.loss : ℝ → ℝ :=
+fun x => x * (Real.log (x - 1 / 3) - Real.log x)
+def Planar.Z9S.density : MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ :=
+fun P w t => Planar.CX.p P (fun x => x / w) (t / w) / w
+def Planar.Z9S.tube : Set ((ℝ × ℝ) × ℝ) :=
+{p | p.2 ∈ Set.Ico (-p.1.2) (-p.1.1)}
+def Planar.Z9S.fiber : ℝ → Set (ℝ × ℝ) :=
+fun t => {z | t ∈ Set.Ico (-z.2) (-z.1)}
+def Planar.Z9S.fill : MeasureTheory.Measure (ℝ × ℝ) → MeasureTheory.Measure ℝ :=
+fun ν => MeasureTheory.Measure.map Prod.snd ((ν.prod MeasureTheory.volume).restrict Planar.Z9S.tube)
+def Planar.Z9.wt : MeasureTheory.Measure ℝ → (ℝ → ℝ) → MeasureTheory.Measure ℝ :=
+fun D p => D.withDensity fun x => ENNReal.ofReal (p x)
+def Planar.Z9.partP : (ℝ → ℝ) → ℝ → ℝ :=
+fun p x => max (p x) 0
+def Planar.Z9.partN : (ℝ → ℝ) → ℝ → ℝ :=
+fun p x => max (-p x) 0
+def Planar.Z9R.Profile.factor : ℕ → (ℝ → ℝ) → ℝ → ℝ :=
+fun n R x => Real.exp (-x) * (↑n * R x ^ (n - 1))
+def Planar.Z9T.Y : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ → ℝ :=
+fun {n} f w u => w * (Planar.JA.quantile (Planar.Z9R.original f) u - Planar.BL.mean f)
+def Planar.Z9T.C : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ → ℝ :=
+fun {n} f w p => ∫ (u : ℝ) in Set.Ioi p, Planar.Z9T.Y f w u ∂Planar.unitM
+def Planar.Z9T.G : ℕ → ℝ → ℝ :=
+fun n p => ∫ (u : ℝ) in Set.Ioi p, (Planar.JA.quantile (Planar.JA.law ↑n) u - ↑n) / √↑n ∂Planar.unitM
+def Planar.Z9T.Contract : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → Prop :=
+fun {n} f =>
+  MonotoneOn (fun t => Planar.JA.quantile (Planar.JA.law ↑n) t - Planar.JA.quantile (Planar.Z9R.original f) t)
+    (Set.Ioo 0 1)
+structure Planar.Z9T.Four {n : ℕ} (f : Planar.Dimension.Space n → ℝ) (b w : ℝ) : Prop
+number of parameters: 4
+fields:
+  Planar.Z9T.Four.upper : ∀ p ∈ Set.Ioo 0 1, Planar.Z9T.C f w p ≤ Planar.Z9T.G n p
+  Planar.Z9T.Four.positive : ∀ p ∈ Set.Ioo 0 1, 0 < Planar.Z9T.C f w p
+  Planar.Z9T.Four.concave : ∀ p ∈ Set.Ioo 0 1, 2 * Planar.Z9T.C f w (1 / 2) * min p (1 - p) ≤ Planar.Z9T.C f w p
+  Planar.Z9T.Four.first : ∀ p ∈ Set.Ioo 0 1, Planar.Z9T.G n p ^ 2 - p * (1 - p) * (1 - b) ≤ Planar.Z9T.C f w p ^ 2
+constructor:
+  Planar.Z9T.Four.mk {n : ℕ} {f : Planar.Dimension.Space n → ℝ} {b w : ℝ}
+    (upper : ∀ p ∈ Set.Ioo 0 1, Planar.Z9T.C f w p ≤ Planar.Z9T.G n p)
+    (positive : ∀ p ∈ Set.Ioo 0 1, 0 < Planar.Z9T.C f w p)
+    (concave : ∀ p ∈ Set.Ioo 0 1, 2 * Planar.Z9T.C f w (1 / 2) * min p (1 - p) ≤ Planar.Z9T.C f w p)
+    (first : ∀ p ∈ Set.Ioo 0 1, Planar.Z9T.G n p ^ 2 - p * (1 - p) * (1 - b) ≤ Planar.Z9T.C f w p ^ 2) :
+    Planar.Z9T.Four f b w
+def Planar.Z9.joint : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → ℝ → MeasureTheory.Measure (ℝ × ℝ) :=
+fun A B m => ENNReal.ofReal m⁻¹ • A.prod B
+def Planar.Z9.OrderedRatio : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun p k => ∀ (x y : ℝ), x ≤ y → k x * p y ≤ k y * p x
+structure Planar.Z9T.Rank (X : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  Planar.Z9T.Rank.mono : MonotoneOn X (Set.Ioo 0 1)
+  Planar.Z9T.Rank.int : MeasureTheory.Integrable X Planar.unitM
+  Planar.Z9T.Rank.zero : ∫ (u : ℝ), X u ∂Planar.unitM = 0
+constructor:
+  Planar.Z9T.Rank.mk {X : ℝ → ℝ} (mono : MonotoneOn X (Set.Ioo 0 1)) (int : MeasureTheory.Integrable X Planar.unitM)
+    (zero : ∫ (u : ℝ), X u ∂Planar.unitM = 0) : Planar.Z9T.Rank X
+def Planar.Z9T.tail : (ℝ → ℝ) → ℝ → ℝ :=
+fun X p => ∫ (u : ℝ) in Set.Ioi p, X u ∂Planar.unitM
+structure Planar.Z9.Trend (D : MeasureTheory.Measure ℝ) (X p k : ℝ → ℝ) : Prop
+number of parameters: 4
+fields:
+  Planar.Z9.Trend.mono : Monotone X
+  Planar.Z9.Trend.nn : ∀ (x : ℝ), 0 ≤ p x
+  Planar.Z9.Trend.supp : ∀ (x : ℝ), k x < 0 → 0 < p x
+  Planar.Z9.Trend.ord : Planar.Z9.OrderedRatio p k
+  Planar.Z9.Trend.ms : Measurable k
+  Planar.Z9.Trend.ik : MeasureTheory.Integrable k D
+  Planar.Z9.Trend.zk : ∫ (x : ℝ), k x ∂D = 0
+  Planar.Z9.Trend.ixk : MeasureTheory.Integrable (fun x => X x * k x) D
+constructor:
+  Planar.Z9.Trend.mk {D : MeasureTheory.Measure ℝ} {X p k : ℝ → ℝ} (mono : Monotone X) (nn : ∀ (x : ℝ), 0 ≤ p x)
+    (supp : ∀ (x : ℝ), k x < 0 → 0 < p x) (ord : Planar.Z9.OrderedRatio p k) (ms : Measurable k)
+    (ik : MeasureTheory.Integrable k D) (zk : ∫ (x : ℝ), k x ∂D = 0)
+    (ixk : MeasureTheory.Integrable (fun x => X x * k x) D) : Planar.Z9.Trend D X p k
+def Planar.Z9.negative : MeasureTheory.Measure ℝ → (ℝ → ℝ) → (ℝ → ℝ) → MeasureTheory.Measure ℝ :=
+fun D X k => MeasureTheory.Measure.map X (Planar.Z9.wt D (Planar.Z9.partN k))
+def Planar.Z9.positive : MeasureTheory.Measure ℝ → (ℝ → ℝ) → (ℝ → ℝ) → MeasureTheory.Measure ℝ :=
+fun D X k => MeasureTheory.Measure.map X (Planar.Z9.wt D (Planar.Z9.partP k))
+def Planar.Z9.mass : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ :=
+fun D k => ∫ (x : ℝ), Planar.Z9.partN k x ∂D
+def Planar.Z9.coupling : MeasureTheory.Measure ℝ → (ℝ → ℝ) → (ℝ → ℝ) → MeasureTheory.Measure (ℝ × ℝ) :=
+fun D X k => Planar.Z9.joint (Planar.Z9.negative D X k) (Planar.Z9.positive D X k) (Planar.Z9.mass D k)
+def Planar.Z9T.gammaQ : ℕ → ℝ → ℝ :=
+fun n u => (Planar.JA.quantile (Planar.JA.law ↑n) u - ↑n) / √↑n
+def Planar.Z9.zed : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun p q w x => (q x - p x) / w
+def Planar.Z9.ell : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun X p q w x => Planar.Z9.zed p q w x - X x * p x
+structure Planar.Z9.Frame (D : MeasureTheory.Measure ℝ) (X p q : ℝ → ℝ) (w b : ℝ) : Prop
+number of parameters: 6
+fields:
+  Planar.Z9.Frame.hw : 0 < w
+  Planar.Z9.Frame.mono : Monotone X
+  Planar.Z9.Frame.pm : Measurable p
+  Planar.Z9.Frame.qm : Measurable q
+  Planar.Z9.Frame.pn : ∀ (x : ℝ), 0 ≤ p x
+  Planar.Z9.Frame.qn : ∀ (x : ℝ), 0 ≤ q x
+  Planar.Z9.Frame.ip : MeasureTheory.Integrable p D
+  Planar.Z9.Frame.iq : MeasureTheory.Integrable q D
+  Planar.Z9.Frame.xp : MeasureTheory.Integrable (fun x => X x * p x) D
+  Planar.Z9.Frame.xq : MeasureTheory.Integrable (fun x => X x * q x) D
+  Planar.Z9.Frame.x2 : MeasureTheory.Integrable (fun x => X x ^ 2 * p x) D
+  Planar.Z9.Frame.hp : ∫ (x : ℝ), p x ∂D = 1
+  Planar.Z9.Frame.hq : ∫ (x : ℝ), q x ∂D = 1
+  Planar.Z9.Frame.zp : ∫ (x : ℝ), X x * p x ∂D = 0
+  Planar.Z9.Frame.eq : ∫ (x : ℝ), X x * q x ∂D = w
+  Planar.Z9.Frame.var : ∫ (x : ℝ), X x ^ 2 * p x ∂D = b
+  Planar.Z9.Frame.det : Planar.Z9.OrderedRatio p (Planar.Z9.ell X p q w)
+constructor:
+  Planar.Z9.Frame.mk {D : MeasureTheory.Measure ℝ} {X p q : ℝ → ℝ} {w b : ℝ} (hw : 0 < w) (mono : Monotone X)
+    (pm : Measurable p) (qm : Measurable q) (pn : ∀ (x : ℝ), 0 ≤ p x) (qn : ∀ (x : ℝ), 0 ≤ q x)
+    (ip : MeasureTheory.Integrable p D) (iq : MeasureTheory.Integrable q D)
+    (xp : MeasureTheory.Integrable (fun x => X x * p x) D) (xq : MeasureTheory.Integrable (fun x => X x * q x) D)
+    (x2 : MeasureTheory.Integrable (fun x => X x ^ 2 * p x) D) (hp : ∫ (x : ℝ), p x ∂D = 1) (hq : ∫ (x : ℝ), q x ∂D = 1)
+    (zp : ∫ (x : ℝ), X x * p x ∂D = 0) (eq : ∫ (x : ℝ), X x * q x ∂D = w) (var : ∫ (x : ℝ), X x ^ 2 * p x ∂D = b)
+    (det : Planar.Z9.OrderedRatio p (Planar.Z9.ell X p q w)) : Planar.Z9.Frame D X p q w b
+def Planar.Z9.rev : ℝ × ℝ → ℝ × ℝ :=
+fun z => (-z.2, -z.1)
+def Planar.Z9.normRev : MeasureTheory.Measure ℝ → (ℝ → ℝ) → (ℝ → ℝ) → MeasureTheory.Measure (ℝ × ℝ) :=
+fun D X k => ENNReal.ofReal (Planar.Z9.mass D k)⁻¹ • MeasureTheory.Measure.map Planar.Z9.rev (Planar.Z9.coupling D X k)
+def Planar.Z9U.g : ℕ → ℝ → ℝ :=
+fun n t => Planar.HD.w (n - 1) t / ↑(n - 1).factorial
+def Planar.Z9U.r : ℕ → ℝ → ℝ :=
+fun n t => Planar.HD.w n t / ↑n.factorial
+def Planar.Z9U.NoCross : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → Prop :=
+fun P Q =>
+  ∀ {a b d : ℝ},
+    0 < a →
+      0 < a + d →
+        a < b →
+          ↑(ProbabilityTheory.cdf Q) (a + d) < ↑(ProbabilityTheory.cdf P) a →
+            ↑(ProbabilityTheory.cdf P) b < ↑(ProbabilityTheory.cdf Q) (b + d) → False
+def Planar.Z9.shift : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ → ℝ :=
+fun {n} f w x => w * (x - Planar.BL.mean f)
+def Planar.Z9.outside : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun p k x => if p x = 0 then k x else 0
+def Planar.Z9.regular : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun p k x => k x / p x
+def Planar.Z9U.coeff : ℕ → ℝ → ℝ :=
+fun n d => Real.exp (-d) / ↑n.factorial
+def Planar.Z9U.ratio : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun R d x => R x / (x + d)
+def Planar.Z9.score : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun p q w r u => Planar.Z9.regular p (Planar.Z9.zed p q w) (r u)
+def Planar.Z9.delta : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun X p q w r u => Planar.Z9.regular p (Planar.Z9.ell X p q w) (r u)
+def Planar.Z9.splitZ : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun p q w r t => -∫ (u : ℝ) in Set.Iic t, Planar.Z9.score p q w r u ∂Planar.unitM
+def Planar.Z9.Good : (ℝ → ℝ) → (ℝ → ℝ) → Set ℝ :=
+fun p r => {u | u ∈ Set.Ioo 0 1 ∧ 0 < p (r u)}
+def Planar.Z9.rawOK : ℝ → Prop :=
+fun C =>
+  ∀ (n : ℕ),
+    0 < n →
+      ∀ (f : Planar.Dimension.Space n → ℝ),
+        Planar.Z8C.Raw f →
+          0 < Planar.JI.varentropy f → Planar.Z7D.rawKol f ≤ C * (1 / √↑n + (1 - Planar.JI.varentropy f / ↑n))

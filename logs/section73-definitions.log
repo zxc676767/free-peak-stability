@@ -1,0 +1,616 @@
+def Planar.Z8A.cut : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → Planar.QP.Vec n → ℝ :=
+fun {n} f t x => (Planar.ND.level f t).indicator f ((Planar.JZ.coords n).symm x)
+def Planar.Z8B.score : ℝ → ℝ :=
+fun a => Real.exp (-a) - Planar.QC.Phi (-(a - 1 + Real.exp (-a)) / √(1 - 2 * a * Real.exp (-a) - Real.exp (-a) ^ 2))
+def Planar.Z8B.part.{u_1} : {Ω : Type u_1} → (Ω → ℝ) → ℝ → Ω → ℝ :=
+fun {Ω} X t => {x | X x ≤ t}.indicator fun x => Real.exp (X x)
+def Planar.Z8F.Mix : (ℝ → ℝ) → Prop :=
+fun g => ∀ {a b : ℝ}, 0 < a → 0 < b → a + b = 1 → ∀ (x y : ℝ), g x ^ a * g y ^ b ≤ g (a * x + b * y)
+def Planar.Z8I.oddprod : ℕ → ℕ :=
+fun x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℕ) x with
+      | 0 => fun x => 1
+      | n.succ => fun x => (2 * (n + 1) + 1) * x.1)
+      f
+def Planar.Z8I.den : ℕ → ℕ :=
+fun n => 4000 * 32000000 ^ n * n.factorial * Planar.Z8I.oddprod n
+def Planar.Z8I.num : ℤ → ℕ → ℤ :=
+fun j x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → ℤ) x with
+      | 0 => fun x => j
+      | n.succ => fun x =>
+        x.1 * (32000000 * (↑n + 1) * (2 * (↑n + 1) + 1)) +
+          (-1) ^ (n + 1) * j ^ (2 * (n + 1) + 1) * ↑(Planar.Z8I.oddprod n))
+      f
+def Planar.Z8I.order : ℤ → ℕ :=
+fun j => if j < 0 then 34 else 35
+def Planar.Z8I.phiOK : ℤ → ℤ → Bool :=
+fun j F =>
+  let d := Planar.Z8I.den (Planar.Z8I.order j);
+  let u := Planar.Z8I.num j (Planar.Z8I.order j);
+  decide ((F - 50000000) * ↑d ≤ 39894000 * u) && decide ((F - 50000000) * ↑d ≤ 39895000 * u)
+def Planar.Z8I.phiCheck : ℚ → ℚ → Bool :=
+fun x F => Planar.Z8I.phiOK ⌊x * 4000⌋ ⌈F * 10 ^ 8⌉
+structure Planar.Z8J.Data : Type
+number of parameters: 0
+fields:
+  Planar.Z8J.Data.e : ℕ
+  Planar.Z8J.Data.T : ℚ
+  Planar.Z8J.Data.B : ℚ
+  Planar.Z8J.Data.d : ℚ
+  Planar.Z8J.Data.v : ℚ
+  Planar.Z8J.Data.s : ℚ
+  Planar.Z8J.Data.F : ℚ
+constructor:
+  Planar.Z8J.Data.mk (e : ℕ) (T B d v s F : ℚ) : Planar.Z8J.Data
+def Planar.Z8J.partialLog : ℚ → ℚ :=
+fun z =>
+  let w := z * z;
+  2 * z * (45045 + w * (15015 + w * (9009 + w * (6435 + w * (5005 + w * (4095 + w * (3465 + 3003 * w))))))) / 45045
+def Planar.Z8J.logOK : ℚ → ℚ → ℕ → Bool :=
+fun p T e =>
+  let a := (1 - p) * 2 ^ e;
+  decide (0 < a ∧ a ≤ 1 ∧ (T ≤ p ∨ T ≤ ↑e * Planar.Z8J.partialLog (1 / 3) + Planar.Z8J.partialLog ((1 - a) / (1 + a))))
+def Planar.Z8J.frameOK : ℚ → ℚ → ℚ → ℚ → Planar.Z8J.Data → Bool :=
+fun p P k K w =>
+  Planar.Z8J.logOK p w.T w.e &&
+    decide
+      (0 ≤ k ∧
+        p ≤ w.T ∧ 0 ≤ w.B ∧ max (p ^ 2 + (1 - p) ^ 2) (P ^ 2 + (1 - P) ^ 2) ≤ w.B ^ 2 ∧ 0 < w.d ∧ w.d ^ 2 ≤ 1 + K ^ 2)
+def Planar.Z8J.posLimitOK : ℚ → ℚ → ℚ → Bool :=
+fun p T v => decide (0 ≤ v ∧ (v = 0 ∨ 0 < p ∧ 1 < T ∧ v ^ 2 * (1 + 2 * (1 - p) / p * (T / (T - 1)) ^ 2) ≤ 1))
+def Planar.Z8J.negLimitOK : ℚ → ℚ → ℚ → Bool :=
+fun p T v =>
+  let t := (T - p) / (1 - p);
+  decide
+    (0 ≤ v ∧
+      (3 ≤ v ∨
+        0 < p ∧
+          ∀ (i : Fin 6),
+            let l := ↑↑i / 6;
+            let m := (↑↑i + 1) / 6;
+            t < m → (m - t) ^ 2 ≤ v ^ 2 * (t ^ 2 * (1 - p) / p + 2 * m * t + m ^ 2 * (p + l / 3) / (1 - p))))
+def Planar.Z8J.marginOK : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Bool :=
+fun P k K d R F => decide (min 1 (P + R * K / d) - F < 53 / 100 * (11 / 36 + 5 / 6 * k))
+def Planar.Z8J.posOK : (ℚ → ℚ → Bool) → ℚ → ℚ → ℚ → ℚ → Planar.Z8J.Data → Bool :=
+fun phi p P k K w =>
+  Planar.Z8J.frameOK p P k K w && Planar.Z8J.posLimitOK p w.T w.v && decide (0 ≤ w.s ∧ w.s ^ 2 ≤ 1 + k ^ 2) &&
+      phi (k + w.v * w.s) w.F &&
+    Planar.Z8J.marginOK P k K w.d w.B w.F
+def Planar.Z8J.negCap : ℚ → ℚ → ℚ → ℚ → ℚ :=
+fun p T B u => if 0 < u then min B ((1 - p) * max 0 (1 - T) / u) else B
+def Planar.Z8J.negOK : (ℚ → ℚ → Bool) → ℚ → ℚ → ℚ → ℚ → ℚ → ℚ → Planar.Z8J.Data → Bool :=
+fun phi p P k K u U w =>
+  Planar.Z8J.frameOK p P k K w && Planar.Z8J.negLimitOK p w.T w.v &&
+    (decide (w.v < u) ||
+      decide (0 ≤ w.s ∧ 1 + K ^ 2 ≤ w.s ^ 2) && phi (k - min U w.v * w.s) w.F &&
+        Planar.Z8J.marginOK P k K w.d (Planar.Z8J.negCap p w.T w.B u) w.F)
+def Planar.Z8A.law : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → MeasureTheory.Measure ℝ :=
+fun {n} f => MeasureTheory.Measure.map (Planar.QC.standardized f) (Planar.Dimension.sampling f)
+def Planar.Z8B.oddPart : ℝ → ℝ :=
+fun a => Real.exp a - Real.exp (-a) - 2 * a
+def Planar.Z8B.evenPart : ℝ → ℝ :=
+fun a => Real.exp a + Real.exp (-a) - 2 - a ^ 2
+def Planar.Z8B.approx : ℝ → ℝ :=
+fun x => x - x ^ 3 / 6 + x ^ 5 / 40 - x ^ 7 / 336
+def Planar.Z8C.M : ℝ → ℝ :=
+fun a => (a - 1 + Real.exp (-a)) / a
+def Planar.Z8C.V : ℝ → ℝ :=
+fun a => (1 - 2 * a * Real.exp (-a) - Real.exp (-a) ^ 2) / a ^ 2
+def Planar.Z8E.allowance : ℝ → ℝ :=
+fun d => if d ≤ 1 / 5 then 0.53 else 0.53 + 0.2 * d
+def Planar.Z8E.floorK : ℕ → ℝ :=
+fun n => if n = 2 then 0.504 else 0.521
+structure Planar.Z8E.Splits (n : ℕ) (d M : ℝ) (C G Z : ℝ → ℝ) : Prop
+number of parameters: 6
+fields:
+  Planar.Z8E.Splits.mass : M = ⨆ p, Z ↑p
+  Planar.Z8E.Splits.gamma : ∀ p ∈ Set.Ioo 0 1, G p ≤ 0.4
+  Planar.Z8E.Splits.median : (if n = 2 then 0.37 else 0.38) ≤ G (1 / 2)
+  Planar.Z8E.Splits.upper : ∀ p ∈ Set.Ioo 0 1, C p ≤ G p
+  Planar.Z8E.Splits.positive : ∀ p ∈ Set.Ioo 0 1, 0 < C p
+  Planar.Z8E.Splits.concave : ∀ p ∈ Set.Ioo 0 1, 2 * C (1 / 2) * min p (1 - p) ≤ C p
+  Planar.Z8E.Splits.first : ∀ p ∈ Set.Ioo 0 1, G p ^ 2 - p * (1 - p) * d ≤ C p ^ 2
+  Planar.Z8E.Splits.second : ∀ p ∈ Set.Ioo 0 1, (Z p - C p) * C p ≤ p * (1 - p) * d
+constructor:
+  Planar.Z8E.Splits.mk {n : ℕ} {d M : ℝ} {C G Z : ℝ → ℝ} (mass : M = ⨆ p, Z ↑p) (gamma : ∀ p ∈ Set.Ioo 0 1, G p ≤ 0.4)
+    (median : (if n = 2 then 0.37 else 0.38) ≤ G (1 / 2)) (upper : ∀ p ∈ Set.Ioo 0 1, C p ≤ G p)
+    (positive : ∀ p ∈ Set.Ioo 0 1, 0 < C p) (concave : ∀ p ∈ Set.Ioo 0 1, 2 * C (1 / 2) * min p (1 - p) ≤ C p)
+    (first : ∀ p ∈ Set.Ioo 0 1, G p ^ 2 - p * (1 - p) * d ≤ C p ^ 2)
+    (second : ∀ p ∈ Set.Ioo 0 1, (Z p - C p) * C p ≤ p * (1 - p) * d) : Planar.Z8E.Splits n d M C G Z
+def Planar.Z8B.roof : ℕ → ℝ → ℝ → ℝ :=
+fun n a t => a * Planar.BP.low 0 (1 / ↑n) t + 1
+def Planar.Z8B.ratio : ℕ → ℝ → ℝ → ℝ :=
+fun n a y => (1 + a * y / ↑n) ^ n / (1 + a / ↑n) ^ n
+def Planar.Z8F.law : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → MeasureTheory.Measure ℝ :=
+fun {n} f => Planar.Z7.lifted (Planar.Dimension.sampling f) (Planar.Dimension.information f)
+def Planar.Z8F.rho : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f => (Set.Ioi 0).indicator (Planar.CX.p (Planar.Dimension.sampling f) (Planar.Dimension.information f))
+def Planar.Z8A.Q : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f x => Planar.JA.quantile (Planar.Z8A.law f) (Real.exp x)
+def Planar.Z8B.atom : ℝ → ℝ :=
+fun a => Real.exp (-a)
+def Planar.Z8B.mv : ℝ → ℝ :=
+fun a => a - 1 + Planar.Z8B.atom a
+def Planar.Z8B.vv : ℝ → ℝ :=
+fun a => 1 - 2 * a * Planar.Z8B.atom a - Planar.Z8B.atom a ^ 2
+def Planar.Z8B.z : ℝ → ℝ :=
+fun a => Planar.Z8B.mv a / √(Planar.Z8B.vv a)
+def Planar.Z8B.velocity : ℝ → ℝ :=
+fun a => Planar.Z8B.evenPart a / √(Planar.Z8B.vv a) ^ 3
+def Planar.Z8B.test : ℝ → ℝ :=
+fun a => Planar.Z8B.velocity a * Planar.TG.G (Planar.Z8B.z a)
+def Planar.Z8D.cut : ℝ → ℝ :=
+fun x => x + x ^ 2 / 2
+def Planar.Z8B.upperPoly : ℝ → ℝ :=
+fun t => Planar.Z8B.approx t + t ^ 9 / 3456
+def Planar.Z8E.factor : ℝ → ℝ :=
+fun t => if |t| ≤ 1 / 2 then 0.53 else if |t| ≤ 1 then 0.45 else 0.38
+structure Planar.Z8E.Correction (d m t r : ℝ) : Prop
+number of parameters: 4
+fields:
+  Planar.Z8E.Correction.basic : r ≤ m
+  Planar.Z8E.Correction.refine : 1 / 5 < d → |t| ≤ 1 → r ≤ 0.8 * m ∨ r ≤ m - 0.2 * if |t| ≤ 1 / 2 then 0.308 else 0.158
+constructor:
+  Planar.Z8E.Correction.mk {d m t r : ℝ} (basic : r ≤ m)
+    (refine : 1 / 5 < d → |t| ≤ 1 → r ≤ 0.8 * m ∨ r ≤ m - 0.2 * if |t| ≤ 1 / 2 then 0.308 else 0.158) :
+    Planar.Z8E.Correction d m t r
+def Planar.Z8E.SteinBound : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun d w m t x => ∃ r, Planar.Z8E.Correction d m t r ∧ x ≤ Planar.Z8E.factor t * d + w * r
+def Planar.Z8F.left : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f t => (Planar.Z8F.law f).real (Set.Iio t)
+def Planar.Z8F.right : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f t => (Planar.Z8F.law f).real (Set.Ioi t)
+def Planar.Z8B.probe : ℝ :=
+32062883223e-12
+def Planar.Z8D.lowerSpread : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun p q a b β => a ^ 2 * q / p + 2 * a * b + b ^ 2 * (p + β / 3) / q
+def Planar.Z8D.denom : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun p q m h l => h ^ 2 * q / p + 2 * m * h + m ^ 2 * (p + l / 3) / q
+def Planar.Z8D.spread : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun p q a b => 2 * a ^ 2 / p + 2 * b ^ 2 / q - (a - b) ^ 2
+def Planar.Z8C.F : ((n : ℕ) → Planar.Dimension.Space n → ℝ) → ℕ → ℝ → ℝ :=
+fun p n y => (Planar.Dimension.sampling (p n)).real {x | ↑n * Planar.Dimension.information (p n) x ≤ y}
+structure Planar.Z8C.Limit (p : (n : ℕ) → Planar.Dimension.Space n → ℝ) (a : ℝ) : Prop
+number of parameters: 2
+fields:
+  Planar.Z8C.Limit.law : ∀ (n : ℕ), 0 < n → Planar.ND.Law 0 (p n)
+  Planar.Z8C.Limit.lim : ∀ y ∈ Set.Ioc 0 1,
+      Filter.Tendsto (fun n => Planar.Z8C.F p n y) Filter.atTop (nhds (Real.exp (a * (y - 1))))
+  Planar.Z8C.Limit.support : ∀ (n : ℕ),
+      0 < n →
+        ∀ᵐ (x : Planar.Dimension.Space n) ∂Planar.Dimension.sampling (p n),
+          ↑n * Planar.Dimension.information (p n) x ∈ Set.Icc 0 1
+constructor:
+  Planar.Z8C.Limit.mk {p : (n : ℕ) → Planar.Dimension.Space n → ℝ} {a : ℝ}
+    (law : ∀ (n : ℕ), 0 < n → Planar.ND.Law 0 (p n))
+    (lim : ∀ y ∈ Set.Ioc 0 1, Filter.Tendsto (fun n => Planar.Z8C.F p n y) Filter.atTop (nhds (Real.exp (a * (y - 1)))))
+    (support :
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ᵐ (x : Planar.Dimension.Space n) ∂Planar.Dimension.sampling (p n),
+            ↑n * Planar.Dimension.information (p n) x ∈ Set.Icc 0 1) :
+    Planar.Z8C.Limit p a
+def Planar.Z8D.stretch : ℝ → ℝ :=
+fun k => √(1 + k ^ 2)
+def Planar.Z8D.bound : ℝ → ℝ :=
+fun k => 53 / 100 * (11 / 36 + 5 / 6 * k)
+def Planar.Z8C.cost : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ :=
+fun {n} f => 1 / √↑n + (1 - Planar.BL.variance f / ↑n)
+def Planar.Z8C.test : ℝ → ℝ → ℝ :=
+fun a y => Real.exp (a * (y - 1)) - Planar.QC.Phi ((y - Planar.Z8C.M a) / √(Planar.Z8C.V a))
+def Planar.Z8E.phi : ℝ → ℝ :=
+fun x => Planar.TG.G x / Planar.TG.K
+def Planar.Z8E.mills : ℝ → ℝ :=
+fun x => (1 - Planar.QC.Phi x) / Planar.Z8E.phi x
+def Planar.Z8I.term : ℕ → ℝ → ℝ :=
+fun n x => (-1) ^ n * x ^ (2 * n + 1) / ((2 * ↑n + 1) * 2 ^ n * ↑n.factorial)
+def Planar.Z8I.primitive : ℕ → ℝ → ℝ :=
+fun n x => ∑ i ∈ Finset.range (n + 1), Planar.Z8I.term i x
+def Planar.Z8C.Acceptable : ℝ → Prop :=
+fun C =>
+  ∀ (n : ℕ),
+    0 < n →
+      ∀ (f : Planar.Dimension.Space n → ℝ),
+        Planar.ND.Law 0 f → 0 < Planar.BL.variance f → Planar.QC.kol f ≤ C * Planar.Z8C.cost f
+def Planar.Z8C.best : ℝ :=
+sInf {C | Planar.Z8C.Acceptable C}
+def Planar.Z8C.cap : ℝ → ℝ → ℝ :=
+fun a u => max ((Real.log u + a) / a) 0
+def Planar.Z8C.ordered : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun X B => ∀ u ∈ Set.Ioo 0 1, ∀ v ∈ Set.Ioo 0 1, u ≤ v → B u ≤ B v ∧ X u * B v ≤ X v * B u
+def Planar.Z8E.p10 : ℝ → ℝ :=
+fun x => 1 - x ^ 2 / 2 + x ^ 4 / 8 - x ^ 6 / 48 + x ^ 8 / 384 - x ^ 10 / 3840
+def Planar.Z8E.p12 : ℝ → ℝ :=
+fun x => Planar.Z8E.p10 x + x ^ 12 / 46080
+def Planar.Z8E.i13 : ℝ → ℝ :=
+fun x => Planar.Z8B.upperPoly x - x ^ 11 / 42240 + x ^ 13 / 599040
+def Planar.Z8E.second : ℝ → ℝ :=
+fun x => (1 + x ^ 2) * Planar.Z8E.mills x - x
+def Planar.Z8G.tail.{u_1} : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ U t => μ.real {x | t < U x}
+def Planar.Z8G.excess.{u_1} : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ U t => ∫ (x : Ω), max (U x - t) 0 ∂μ
+def Planar.Z8G.mass.{u_1} : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ U => ∫ (x : Ω), max (U x) 0 ∂μ
+def Planar.Z8G.square.{u_1} : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ U => ∫ (x : Ω), max (U x) 0 ^ 2 ∂μ
+def Planar.Z8A.efun : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b d u => Real.exp (b + d * ((Real.log u + a) / a))
+def Planar.Z8E.first : ℝ → ℝ :=
+fun x => 1 - x * Planar.Z8E.mills x
+def Planar.Z8E.third : ℝ → ℝ :=
+fun x => 2 * Planar.Z8E.first x - x * Planar.Z8E.second x
+def Planar.Z8E.fourth : ℝ → ℝ :=
+fun x => 3 * Planar.Z8E.second x - x * Planar.Z8E.third x
+def Planar.Z8E.top : ℝ → ℝ :=
+fun t => Planar.QC.Phi t * (1 - Planar.QC.Phi t) / Planar.Z8E.phi t
+def Planar.Z8E.base : ℝ → ℝ :=
+fun t => (1 - Planar.QC.Phi t) * (Planar.TG.K / 2)
+def Planar.Z8E.sec : ℝ → ℝ :=
+fun t => (Planar.Z8E.top t - Planar.Z8E.base t) / t
+def Planar.Z8A.wf : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b d u => b + d * Planar.Z8C.cap a u
+def Planar.Z8C.Xq : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ → ℝ :=
+fun {n} f t u => Planar.JA.quantile (Planar.Z8A.law f) u - t
+structure Planar.Z8E.Covariance (d t x : ℝ) : Prop
+number of parameters: 3
+fields:
+  Planar.Z8E.Covariance.positive : 0 < t → x ≤ d * Planar.Z8E.sec t
+  Planar.Z8E.Covariance.atZero : t = 0 → x ≤ d / 2
+  Planar.Z8E.Covariance.negative : t < 0 → x ≤ d * (Planar.QC.Phi (-t) * (1 - -t * Planar.Z8E.mills (-t)))
+  Planar.Z8E.Covariance.line : t < 0 →
+      ∀ (k : ℝ), 0 ≤ k → (∀ a ≥ -t, Planar.Z8E.mills (-t) - Planar.Z8E.mills a ≤ k * a) → x ≤ d * k
+constructor:
+  Planar.Z8E.Covariance.mk {d t x : ℝ} (positive : 0 < t → x ≤ d * Planar.Z8E.sec t) (atZero : t = 0 → x ≤ d / 2)
+    (negative : t < 0 → x ≤ d * (Planar.QC.Phi (-t) * (1 - -t * Planar.Z8E.mills (-t))))
+    (line : t < 0 → ∀ (k : ℝ), 0 ≤ k → (∀ a ≥ -t, Planar.Z8E.mills (-t) - Planar.Z8E.mills a ≤ k * a) → x ≤ d * k) :
+    Planar.Z8E.Covariance d t x
+structure Planar.Z8E.Remainder (d m t r : ℝ) : Prop
+number of parameters: 4
+fields:
+  Planar.Z8E.Remainder.basic : r ≤ m
+  Planar.Z8E.Remainder.refine : 1 / 5 < d →
+      |t| ≤ 1 → r ≤ 0.8 * m ∨ r ≤ m - Planar.Z8E.second 1.35 * (1 - Planar.QC.Phi |t|)
+constructor:
+  Planar.Z8E.Remainder.mk {d m t r : ℝ} (basic : r ≤ m)
+    (refine : 1 / 5 < d → |t| ≤ 1 → r ≤ 0.8 * m ∨ r ≤ m - Planar.Z8E.second 1.35 * (1 - Planar.QC.Phi |t|)) :
+    Planar.Z8E.Remainder d m t r
+def Planar.Z8E.Identity : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun b w m t y =>
+  ∃ x r,
+    Planar.Z8E.Covariance (1 - b) t x ∧
+      Planar.Z8E.Remainder (1 - b) m t r ∧ y ≤ x + w * r + Planar.QC.Phi t - Planar.QC.Phi (t / √b)
+def Planar.Z8E.jump : ℝ → ℝ :=
+fun u => max (u * Planar.Z8E.top u + 1 - Planar.QC.Phi u) (Planar.QC.Phi u - u * Planar.Z8E.top u)
+def Planar.Z8A.wt : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → Planar.Dimension.Space n → ℝ :=
+fun {n} f α u => f u * Real.exp (α * Planar.QC.standardized f u)
+def Planar.Z8A.wd : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ → Planar.QP.Vec n → ℝ :=
+fun {n} f α t u =>
+  (Planar.ND.level f (t * √(Planar.BL.variance f) + Planar.BL.mean f)).indicator (Planar.Z8A.wt f α)
+    ((Planar.JZ.coords n).symm u)
+def Planar.Z8C.point : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f t => Planar.QC.cdf f t - Planar.QC.Phi t
+def Planar.Z8C.edge : ℝ → ℝ :=
+fun a => -(Planar.Z8C.M a / √(Planar.Z8C.V a))
+def Planar.Z8E.regular : ℝ → ℝ → ℝ :=
+fun t s => if s ≤ t then (1 - Planar.QC.Phi t) * Planar.Z8E.second (-s) else Planar.QC.Phi t * Planar.Z8E.second s
+def Planar.Z8A.tiltCDF.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ X α t => Planar.CX.tilt μ (fun x => α * X x) (α * t)
+def Planar.Z8C.LowOK : ℝ → Prop :=
+fun C =>
+  ∀ (n : ℕ),
+    0 < n →
+      ∀ (f : Planar.Dimension.Space n → ℝ),
+        Planar.ND.Law 0 f →
+          0 < Planar.BL.variance f → Planar.BL.variance f ≤ √↑n → Planar.QC.kol f ≤ C * Planar.Z8C.cost f
+def Planar.Z8E.slope : ℝ → ℝ → ℝ :=
+fun t u => if u ≤ t then (1 - Planar.QC.Phi t) * Planar.Z8E.first (-u) else -(Planar.QC.Phi t * Planar.Z8E.first u)
+structure Planar.Z8F.Scalar (p q C y : ℝ) : Prop
+number of parameters: 4
+fields:
+  Planar.Z8F.Scalar.hp : 0 < p
+  Planar.Z8F.Scalar.hq : 0 < q
+  Planar.Z8F.Scalar.hpq : p + q = 1
+  Planar.Z8F.Scalar.hC : 0 < C
+  Planar.Z8F.Scalar.sides : ∃ a b,
+      a ∈ Set.Ioc 0 (p ^ 2) ∧
+        b ∈ Set.Ioc 0 (q ^ 2) ∧
+          q * (-Real.log q - p) ≤ a ∧
+            C * y = a - b ∧ C ^ 2 ≤ Planar.Z8D.spread p q a b ∧ Planar.Z8D.lowerSpread p q a b (b / q ^ 2) ≤ C ^ 2
+constructor:
+  Planar.Z8F.Scalar.mk {p q C y : ℝ} (hp : 0 < p) (hq : 0 < q) (hpq : p + q = 1) (hC : 0 < C)
+    (sides :
+      ∃ a b,
+        a ∈ Set.Ioc 0 (p ^ 2) ∧
+          b ∈ Set.Ioc 0 (q ^ 2) ∧
+            q * (-Real.log q - p) ≤ a ∧
+              C * y = a - b ∧ C ^ 2 ≤ Planar.Z8D.spread p q a b ∧ Planar.Z8D.lowerSpread p q a b (b / q ^ 2) ≤ C ^ 2) :
+    Planar.Z8F.Scalar p q C y
+def Planar.Z8F.Check : Prop :=
+∀ {p q C y k : ℝ},
+  Planar.Z8F.Scalar p q C y →
+    k ∈ Set.Icc 0 (5 / 6) →
+      p + C * k / Planar.Z8D.stretch k ≤ 1 →
+        p + C * k / Planar.Z8D.stretch k - Planar.QC.Phi (k + y * Planar.Z8D.stretch k) ≤ Planar.Z8D.bound k
+def Planar.Z8G.branch : ℝ → ℝ → ℝ → Fin 6 → Prop :=
+fun p q u i =>
+  let l := ↑↑i / 6;
+  let m := (↑↑i + 1) / 6;
+  let h := (-Real.log q - p) / q;
+  h < m ∧ u ^ 2 * Planar.Z8D.denom p q m h l ≤ (m - h) ^ 2
+def Planar.Z8G.positive : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun p q C y k =>
+  0 < p ∧
+    0 < q ∧
+      p + q = 1 ∧
+        0 < C ∧
+          C ^ 2 ≤ p ^ 2 + q ^ 2 ∧
+            k ∈ Set.Icc 0 (5 / 6) ∧
+              p + C * k / Planar.Z8D.stretch k ≤ 1 ∧
+                0 ≤ y ∧ (1 < -Real.log q → 1 ≤ y ^ 2 * (1 + 2 * q / p * (-Real.log q / (-Real.log q - 1)) ^ 2))
+def Planar.Z8G.negative : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun p q C u k =>
+  0 < p ∧
+    p < 16 / 25 ∧
+      0 < q ∧
+        p + q = 1 ∧
+          0 < C ∧
+            C ^ 2 ≤ p ^ 2 + q ^ 2 ∧
+              k ∈ Set.Icc 0 (5 / 6) ∧
+                p + C * k / Planar.Z8D.stretch k ≤ 1 ∧
+                  u ∈ Set.Ioc 0 3 ∧ -Real.log q < 1 ∧ C * u ≤ q * (1 - -Real.log q) ∧ ∃ i, Planar.Z8G.branch p q u i
+def Planar.Z8G.Valid : Prop :=
+(∀ {p q C y k : ℝ},
+    Planar.Z8G.positive p q C y k →
+      p + C * k / Planar.Z8D.stretch k - Planar.QC.Phi (k + y * Planar.Z8D.stretch k) < Planar.Z8D.bound k) ∧
+  ∀ {p q C u k : ℝ},
+    Planar.Z8G.negative p q C u k →
+      p + C * k / Planar.Z8D.stretch k - Planar.QC.Phi (k + -u * Planar.Z8D.stretch k) < Planar.Z8D.bound k
+def Planar.Z8C.remainder : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ → ℝ → ℝ :=
+fun {n} f s b u => (Planar.Z8C.M b * Planar.Z8C.Xq f s u - -s * Planar.Z8C.cap b u) ^ 2
+def Planar.Z8E.Forward : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun b w m t y =>
+  ∃ μ g x,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      MeasureTheory.Integrable (fun s => s ^ 2) μ ∧
+        ∫ (s : ℝ), s ^ 2 ∂μ = b + 2 * w ^ 2 ∧
+          MeasureTheory.Integrable (Planar.Z8E.regular t) μ ∧
+            g ≤ m ∧
+              Planar.Z8E.Covariance (1 - b) t x ∧
+                y ≤ x + w * (g - ∫ (s : ℝ), Planar.Z8E.regular t s ∂μ) + Planar.QC.Phi t - Planar.QC.Phi (t / √b)
+def Planar.Z8E.Reverse : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun b w m t y =>
+  ∃ ν x,
+    MeasureTheory.IsProbabilityMeasure ν ∧
+      (∀ᵐ (z : ℝ × ℝ) ∂ν, z.1 ≤ z.2) ∧
+        Planar.Z8E.Covariance (1 - b) t x ∧
+          y ≤
+            x + w * (m * ∫ (z : ℝ × ℝ), Planar.Z8E.slope t z.2 - Planar.Z8E.slope t z.1 ∂ν) + Planar.QC.Phi t -
+              Planar.QC.Phi (t / √b)
+def Planar.Z8F.sd : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ :=
+fun {n} f => √(Planar.BL.variance f + 1)
+def Planar.Z8F.coeff : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f t => Planar.Z8F.rho f t * Planar.Z8F.sd f
+def Planar.Z8F.center : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f t => (t - (Planar.BL.mean f + 1)) / Planar.Z8F.sd f
+def Planar.Z8G.posLimit : ℝ → ℝ → ℝ → Prop :=
+fun x T v => 0 ≤ v ∧ (v = 0 ∨ 0 < x ∧ 1 < T ∧ v ^ 2 * (1 + 2 * (1 - x) / x * (T / (T - 1)) ^ 2) ≤ 1)
+def Planar.Z8G.negLimit : ℝ → ℝ → ℝ → Prop :=
+fun x T v =>
+  0 ≤ v ∧
+    (3 ≤ v ∨
+      0 < x ∧
+        ∀ (i : Fin 6),
+          let l := ↑↑i / 6;
+          let m := (↑↑i + 1) / 6;
+          let t := (T - x) / (1 - x);
+          t < m → (m - t) ^ 2 ≤ v ^ 2 * Planar.Z8D.denom x (1 - x) m t l)
+def Planar.Z8A.probBelow.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ X y => μ.real {x | X x ≤ y}
+def Planar.Z8C.extremal : ℝ → ℝ → ℝ :=
+fun a u => Planar.Z8C.edge a + 1 / √(Planar.Z8C.V a) * Planar.Z8C.cap a u
+def Planar.Z8L.kernel : ℝ → ℝ → ℝ :=
+fun t x => if x ≤ t then (1 - Planar.QC.Phi t) * Planar.Z8E.mills (-x) else Planar.QC.Phi t * Planar.Z8E.mills x
+def Planar.Z8L.leftD : ℝ → ℝ → ℝ :=
+fun t x => (1 - Planar.QC.Phi t) * Planar.Z8E.first (-x)
+def Planar.Z8F.kappa : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ :=
+fun {n} f => 1 / √(Planar.BL.variance f)
+def Planar.Z8F.argument : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f t => (t - Planar.BL.mean f) / √(Planar.BL.variance f)
+structure Planar.Z8G.Frame (x X l K T B d : ℝ) : Prop
+number of parameters: 7
+fields:
+  Planar.Z8G.Frame.k₀ : 0 ≤ l
+  Planar.Z8G.Frame.logLo : x ≤ T
+  Planar.Z8G.Frame.logHi : T ≤ -Real.log (1 - x)
+  Planar.Z8G.Frame.capNN : 0 ≤ B
+  Planar.Z8G.Frame.capSq : max (x ^ 2 + (1 - x) ^ 2) (X ^ 2 + (1 - X) ^ 2) ≤ B ^ 2
+  Planar.Z8G.Frame.scalePos : 0 < d
+  Planar.Z8G.Frame.scaleLo : d ≤ Planar.Z8D.stretch K
+constructor:
+  Planar.Z8G.Frame.mk {x X l K T B d : ℝ} (k₀ : 0 ≤ l) (logLo : x ≤ T) (logHi : T ≤ -Real.log (1 - x)) (capNN : 0 ≤ B)
+    (capSq : max (x ^ 2 + (1 - x) ^ 2) (X ^ 2 + (1 - X) ^ 2) ≤ B ^ 2) (scalePos : 0 < d)
+    (scaleLo : d ≤ Planar.Z8D.stretch K) : Planar.Z8G.Frame x X l K T B d
+def Planar.Z8G.posLeaf : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun x X l K =>
+  ∃ T B d v s F,
+    Planar.Z8G.Frame x X l K T B d ∧
+      Planar.Z8G.posLimit x T v ∧
+        0 ≤ s ∧
+          s ≤ Planar.Z8D.stretch l ∧ F ≤ Planar.QC.Phi (l + v * s) ∧ min 1 (X + B * K / d) - F < Planar.Z8D.bound l
+def Planar.Z8G.negLeaf : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun x X l K j J =>
+  ∃ T B d v,
+    Planar.Z8G.Frame x X l K T B d ∧
+      Planar.Z8G.negLimit x T v ∧
+        (v < j ∨
+          ∃ R s F,
+            (R = B ∨ 0 < j ∧ R = min B ((1 - x) * max 0 (1 - T) / j)) ∧
+              Planar.Z8D.stretch K ≤ s ∧
+                F ≤ Planar.QC.Phi (l - min J v * s) ∧ min 1 (X + R * K / d) - F < Planar.Z8D.bound l)
+def Planar.Z8L.PairBound : ℝ → ℝ → ℝ → Prop :=
+fun t r k =>
+  ∃ A B,
+    0 ≤ A ∧
+      0 ≤ B ∧ ∀ (x y : ℝ), x ≤ r → r ≤ y → Planar.Z8L.kernel t y - Planar.Z8L.kernel t x ≤ k * (y - x) + A * x - B * y
+inductive Planar.Z8G.CoverPos : ℝ → ℝ → ℝ → ℝ → Prop
+number of parameters: 0
+constructors:
+Planar.Z8G.CoverPos.leaf : ∀ {x X l K : ℝ}, Planar.Z8G.posLeaf x X l K → Planar.Z8G.CoverPos x X l K
+Planar.Z8G.CoverPos.splitP : ∀ {x X l K t : ℝ},
+  Planar.Z8G.CoverPos x t l K → Planar.Z8G.CoverPos t X l K → Planar.Z8G.CoverPos x X l K
+Planar.Z8G.CoverPos.splitK : ∀ {x X l K t : ℝ},
+  Planar.Z8G.CoverPos x X l t → Planar.Z8G.CoverPos x X t K → Planar.Z8G.CoverPos x X l K
+inductive Planar.Z8G.CoverNeg : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+number of parameters: 0
+constructors:
+Planar.Z8G.CoverNeg.leaf : ∀ {x X l K j J : ℝ}, Planar.Z8G.negLeaf x X l K j J → Planar.Z8G.CoverNeg x X l K j J
+Planar.Z8G.CoverNeg.splitP : ∀ {x X l K j J t : ℝ},
+  Planar.Z8G.CoverNeg x t l K j J → Planar.Z8G.CoverNeg t X l K j J → Planar.Z8G.CoverNeg x X l K j J
+Planar.Z8G.CoverNeg.splitK : ∀ {x X l K j J t : ℝ},
+  Planar.Z8G.CoverNeg x X l t j J → Planar.Z8G.CoverNeg x X t K j J → Planar.Z8G.CoverNeg x X l K j J
+Planar.Z8G.CoverNeg.splitU : ∀ {x X l K j J t : ℝ},
+  Planar.Z8G.CoverNeg x X l K j t → Planar.Z8G.CoverNeg x X l K t J → Planar.Z8G.CoverNeg x X l K j J
+def Planar.Z8C.Weak : {N : ℕ → ℕ} → ((j : ℕ) → Planar.Dimension.Space (N j) → ℝ) → ℝ → Prop :=
+fun {N} g a =>
+  ∀ (x : ℝ),
+    x ≠ Planar.Z8C.edge a →
+      Filter.Tendsto (fun i => Planar.QC.cdf (g i) x) Filter.atTop
+        (nhds (Planar.unitM.real {u | Planar.Z8C.extremal a u ≤ x}))
+structure Planar.Z8L.Ordered.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (L U : Ω → ℝ)
+  (d : ℝ) : Prop
+number of parameters: 6
+fields:
+  Planar.Z8L.Ordered.lo : MeasureTheory.Integrable L μ
+  Planar.Z8L.Ordered.hi : MeasureTheory.Integrable U μ
+  Planar.Z8L.Ordered.lower : ∫ (z : Ω), L z ∂μ ≤ 0
+  Planar.Z8L.Ordered.upper : 0 ≤ ∫ (z : Ω), U z ∂μ
+  Planar.Z8L.Ordered.gap : ∫ (z : Ω), U z ∂μ - ∫ (z : Ω), L z ∂μ = d
+  Planar.Z8L.Ordered.cut : ∃ r, ∀ᵐ (z : Ω) ∂μ, L z ≤ r ∧ r ≤ U z
+constructor:
+  Planar.Z8L.Ordered.mk.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {L U : Ω → ℝ} {d : ℝ}
+    (lo : MeasureTheory.Integrable L μ) (hi : MeasureTheory.Integrable U μ) (lower : ∫ (z : Ω), L z ∂μ ≤ 0)
+    (upper : 0 ≤ ∫ (z : Ω), U z ∂μ) (gap : ∫ (z : Ω), U z ∂μ - ∫ (z : Ω), L z ∂μ = d)
+    (cut : ∃ r, ∀ᵐ (z : Ω) ∂μ, L z ≤ r ∧ r ≤ U z) : Planar.Z8L.Ordered μ L U d
+def Planar.Z8L.directed.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → (Ω → ℝ) → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] μ L U t => ∫ (z : Ω), Planar.Z8L.kernel t (U z) ∂μ - ∫ (z : Ω), Planar.Z8L.kernel t (L z) ∂μ
+def Planar.Z8C.ratio : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ :=
+fun {n} f => Planar.QC.kol f / Planar.Z8C.cost f
+def Planar.Z8C.AboveGap : Prop :=
+∀ (n : ℕ),
+  0 < n →
+    ∀ (f : Planar.Dimension.Space n → ℝ),
+      Planar.ND.Law 0 f → √↑n < Planar.BL.variance f → Planar.QC.kol f ≤ 0.53 * Planar.Z8C.cost f
+def Planar.Z8L.test.{u_1} : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → ℝ :=
+fun {Ω} [MeasurableSpace Ω] P X t => ∫ (z : Ω), Planar.Z8E.slope t (X z) - X z * Planar.Z8L.kernel t (X z) ∂P
+def Planar.Z8L.scaled : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → Planar.Dimension.Space n → ℝ :=
+fun {n} f b z => Planar.QC.standardized f z * √b
+def Planar.Z8L.gapInterval : (ℝ → ℝ) → ℝ × ℝ → ℝ :=
+fun F z => ∫ (s : ℝ) in Set.Ioc (-z.2) (-z.1), F s
+def Planar.Z8L.gain : ℝ → ℝ × ℝ → ℝ :=
+fun t z => Planar.Z8E.slope t (-z.2) - Planar.Z8E.slope t (-z.1)
+def Planar.Z8L.Primitive : MeasureTheory.Measure ℝ → MeasureTheory.Measure (ℝ × ℝ) → ℝ → Prop :=
+fun Q ν m =>
+  ∀ (F : ℝ → ℝ),
+    MeasureTheory.Integrable F Q →
+      MeasureTheory.Integrable (Planar.Z8L.gapInterval F) ν ∧
+        ∫ (u : ℝ), F u ∂Q = m * ∫ (z : ℝ × ℝ), Planar.Z8L.gapInterval F z ∂ν
+def Planar.Z8C.discrepancy : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ → ℝ :=
+fun {n} f a u => (Planar.JA.quantile (Planar.Z8A.law f) u - Planar.Z8C.extremal a u) ^ 2
+def Planar.Z8C.Strong : {N : ℕ → ℕ} → ((j : ℕ) → Planar.Dimension.Space (N j) → ℝ) → ℝ → Prop :=
+fun {N} g a => Filter.Tendsto (fun j => ∫ (u : ℝ), Planar.Z8C.discrepancy (g j) a u ∂Planar.unitM) Filter.atTop (nhds 0)
+def Planar.Z8C.SteinData : Prop :=
+∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (f : Planar.Dimension.Space n → ℝ),
+      Planar.ND.Law 0 f →
+        ∀ (b w : ℝ),
+          b = Planar.BL.variance f / ↑n →
+            w = 1 / √↑n →
+              25 / 36 ≤ b →
+                b ≤ 1 →
+                  w < b →
+                    ∃ m C G Z,
+                      0 ≤ m ∧
+                        Planar.Z8E.Splits n (1 - b) m C G Z ∧
+                          (∀ (t : ℝ), Planar.Z8E.Forward b w m (t * √b) (Planar.QC.cdf f t - Planar.QC.Phi t)) ∧
+                            ∀ (t : ℝ), Planar.Z8E.Reverse b w m (-t * √b) (Planar.QC.Phi t - Planar.QC.cdf f t)
+def Planar.Z8C.ratios : ℕ → Set ℝ :=
+fun n => {x | ∃ f, Planar.ND.Law 0 f ∧ 0 < Planar.BL.variance f ∧ x = Planar.Z8C.ratio f}
+def Planar.Z8C.Covered : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → Prop :=
+fun {n} f => Planar.BL.variance f ≤ √↑n ∨ Planar.BL.variance f / ↑n ≤ 25 / 36
+def Planar.Z8C.CoveredOK : ℝ → Prop :=
+fun C =>
+  ∀ (n : ℕ),
+    0 < n →
+      ∀ (f : Planar.Dimension.Space n → ℝ),
+        Planar.ND.Law 0 f → 0 < Planar.BL.variance f → Planar.Z8C.Covered f → Planar.QC.kol f ≤ C * Planar.Z8C.cost f
+structure Planar.Z8L.Pairing {n : ℕ} (f : Planar.Dimension.Space n → ℝ) (b w m : ℝ) (Q : MeasureTheory.Measure ℝ)
+  (ν ρ : MeasureTheory.Measure (ℝ × ℝ)) : Prop
+number of parameters: 8
+fields:
+  Planar.Z8L.Pairing.prob : MeasureTheory.IsProbabilityMeasure Q
+  Planar.Z8L.Pairing.sq : MeasureTheory.Integrable (fun s => s ^ 2) Q
+  Planar.Z8L.Pairing.moment : ∫ (s : ℝ), s ^ 2 ∂Q = b + 2 * w ^ 2
+  Planar.Z8L.Pairing.reflected : MeasureTheory.IsProbabilityMeasure ν
+  Planar.Z8L.Pairing.order : ∀ᵐ (z : ℝ × ℝ) ∂ν, z.1 ≤ z.2
+  Planar.Z8L.Pairing.primitive : Planar.Z8L.Primitive Q ν m
+  Planar.Z8L.Pairing.finite : MeasureTheory.IsFiniteMeasure ρ
+  Planar.Z8L.Pairing.pair : Planar.Z8L.Ordered ρ Prod.fst Prod.snd (1 - b)
+  Planar.Z8L.Pairing.original : ∀ (t : ℝ),
+      Planar.Z8L.test (Planar.Dimension.sampling f) (Planar.Z8L.scaled f b) t =
+        Planar.Z8L.directed ρ Prod.fst Prod.snd t + w * (m * ∫ (z : ℝ × ℝ), Planar.Z8L.gain t z ∂ν)
+  Planar.Z8L.Pairing.reversed : ∀ (t : ℝ),
+      Planar.Z8L.test (Planar.Dimension.sampling f) (fun z => -Planar.Z8L.scaled f b z) t =
+        Planar.Z8L.directed ρ (fun z => -z.2) (fun z => -z.1) t +
+          w * (m * ∫ (z : ℝ × ℝ), Planar.Z8E.slope t z.2 - Planar.Z8E.slope t z.1 ∂ν)
+constructor:
+  Planar.Z8L.Pairing.mk {n : ℕ} {f : Planar.Dimension.Space n → ℝ} {b w m : ℝ} {Q : MeasureTheory.Measure ℝ}
+    {ν ρ : MeasureTheory.Measure (ℝ × ℝ)} (prob : MeasureTheory.IsProbabilityMeasure Q)
+    (sq : MeasureTheory.Integrable (fun s => s ^ 2) Q) (moment : ∫ (s : ℝ), s ^ 2 ∂Q = b + 2 * w ^ 2)
+    (reflected : MeasureTheory.IsProbabilityMeasure ν) (order : ∀ᵐ (z : ℝ × ℝ) ∂ν, z.1 ≤ z.2)
+    (primitive : Planar.Z8L.Primitive Q ν m) (finite : MeasureTheory.IsFiniteMeasure ρ)
+    (pair : Planar.Z8L.Ordered ρ Prod.fst Prod.snd (1 - b))
+    (original :
+      ∀ (t : ℝ),
+        Planar.Z8L.test (Planar.Dimension.sampling f) (Planar.Z8L.scaled f b) t =
+          Planar.Z8L.directed ρ Prod.fst Prod.snd t + w * (m * ∫ (z : ℝ × ℝ), Planar.Z8L.gain t z ∂ν))
+    (reversed :
+      ∀ (t : ℝ),
+        Planar.Z8L.test (Planar.Dimension.sampling f) (fun z => -Planar.Z8L.scaled f b z) t =
+          Planar.Z8L.directed ρ (fun z => -z.2) (fun z => -z.1) t +
+            w * (m * ∫ (z : ℝ × ℝ), Planar.Z8E.slope t z.2 - Planar.Z8E.slope t z.1 ∂ν)) :
+    Planar.Z8L.Pairing f b w m Q ν ρ
+def Planar.Z8L.PairData : Prop :=
+∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (f : Planar.Dimension.Space n → ℝ),
+      Planar.ND.Law 0 f →
+        ∀ (b w : ℝ),
+          b = Planar.BL.variance f / ↑n →
+            w = 1 / √↑n →
+              25 / 36 ≤ b →
+                b ≤ 1 →
+                  w < b →
+                    ∃ m C G Z Q ν ρ, 0 ≤ m ∧ Planar.Z8E.Splits n (1 - b) m C G Z ∧ Planar.Z8L.Pairing f b w m Q ν ρ
+def Planar.Z8C.Raw : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → Prop :=
+fun {n} f =>
+  (∀ (x : Planar.Dimension.Space n), 0 ≤ f x) ∧
+    ∫ (x : Planar.Dimension.Space n), f x = 1 ∧ ConcaveOn ℝ (Planar.Dimension.positive f) fun x => Real.log (f x)
+def Planar.Z8C.rawCdf : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f t =>
+  (Planar.Dimension.sampling f).real {x | (-Real.log (f x) - Planar.JI.shannon f) / √(Planar.JI.varentropy f) ≤ t}
+def Planar.Z8C.rawRatio : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ :=
+fun {n} f => Planar.Z7D.rawKol f / (1 / √↑n + (1 - Planar.JI.varentropy f / ↑n))
+def Planar.Z8C.rawWeak : {N : ℕ → ℕ} → ((j : ℕ) → Planar.Dimension.Space (N j) → ℝ) → ℝ → Prop :=
+fun {N} g a =>
+  ∀ (x : ℝ),
+    x ≠ Planar.Z8C.edge a →
+      Filter.Tendsto (fun i => Planar.Z8C.rawCdf (g i) x) Filter.atTop
+        (nhds (Planar.unitM.real {u | Planar.Z8C.extremal a u ≤ x}))

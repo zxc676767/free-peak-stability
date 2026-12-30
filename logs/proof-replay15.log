@@ -1,0 +1,3 @@
+Compiler helper omitted by Lean replay: Planar.Z8I.num._unsafe_rec
+Compiler helper omitted by Lean replay: Planar.Z8I.oddprod._unsafe_rec
+KERNEL REPLAY OK | modules 125 | safe declarations 3903 | theorem declarations 3537 | kernel additions 3903 | repeated proofs checked under fresh names 4

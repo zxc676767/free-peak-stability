@@ -63,7 +63,10 @@ For log-concave vectors we revisit Kravatskiy's Gaussian limit
 criterion and counterexamples to two conjectures of Dongbin Li.
 For $v=\Var(-\log f(X))>0$ in dimension $n$ we bound the normal
 approximation error for standardized information in Kolmogorov
-distance by $C(n^{-1/2}+1-v/n)$ and show that both orders are optimal.
+distance by $C_*(n^{-1/2}+1-v/n)$. Both orders are optimal.
+We determine the sharp common coefficient $C_*\simeq0.53039086413$,
+exclude equality and characterize all asymptotically extremal
+information laws.
 For each $0<\beta<1$ we construct one log-concave process with
 $v_n=\beta n$ at every prefix and a non-Gaussian subsequential limit
 of standardized information.
@@ -182,6 +185,9 @@ counterexamples or rates in Theorem~\ref{thm:clt}.
 Theorem~\ref{thm:linearclt} improves the cube-root error to a
 linear dependence on $1-v/n$ by testing individual quantile
 displacements. Matching examples separate the two error scales.
+A different argument determines their best common coefficient.
+Maximizing sequences for the ratio have vanishing absolute varentropy
+and a unique limiting information law.
 Theorem~\ref{thm:prefixclt} enforces the variance identity
 simultaneously for every prefix of one process.
 Theorem~\ref{thm:negative}
@@ -1745,28 +1751,74 @@ active prefix density is nonconstant. Independent blocks growing
 so fast that all previous lengths sum to $o(m)$ give the third
 assertion, with a standardized truncated normal limit at block ends.
 
-\subsection*{Linear dependence on the variance deficit}
+\subsection*{The sharp common coefficient}
 
-A second use of the monotone coupling avoids taking a cube root.
-The key is to charge the displacement of a single quantile to a
-covariance, then to evaluate that covariance against a gamma law.
+For $v>0$ let $A_n(v)=n^{-1/2}+1-v/n$. The normalization matters
+when optimizing the numerical coefficient. For $a>0$ let $E$ be
+standard exponential and define
+\begin{align*}
+ B_a&=(a-E)_+,\qquad p_a=e^{-a},\\
+ m_a&=\E B_a=a-1+p_a,\qquad V_a=\Var B_a=1-2ap_a-p_a^2,\\
+ Z_a&=(B_a-m_a)/\sqrt{V_a},\qquad
+ S(a)=p_a-\Phi(-m_a/\sqrt{V_a}).
+\end{align*}
+These identities follow from $\Prob(B_a\le x)=e^{x-a}$ on $[0,a]$.
+In particular $V_a>0$. The score $S(a)$ is distinct from the
+exponentially lifted random variable $S$.
 
-\begin{theorem}[Normal approximation and both optimal orders]\label{thm:linearclt}
-For every log-concave density in dimension $n\ge1$ with $v=v(X)>0$,
-write $d=1-v/n$. There is an absolute $C_0$ such that
+\begin{theorem}[Sharp normal approximation and both optimal orders]\label{thm:linearclt}
+The score has a unique maximizer $a_*>0$. With $C_*=S(a_*)$,
 \[
- D_{\rm K}(H(X))\le C_0(n^{-1/2}+d).
+ 0.53039086412<C_*<0.53039086413.
 \]
+For every log-concave density in dimension $n\ge1$ with $v=v(X)>0$,
+write $d=1-v/n$. Then
+\[
+ D_{\rm K}(H(X))< C_*(n^{-1/2}+d).
+\]
+This coefficient is the least possible. In fact
+\[
+ \lim_{n\to\infty}\ \sup_{f:\,v>0}
+       \frac{D_{\rm K}(H(X))}{A_n(v)}=C_*,
+ \qquad
+ \sup_{n,f:\,v>\sqrt n}\frac{D_{\rm K}(H(X))}{A_n(v)}\le0.53 .
+\]
+For sequences of inputs in possibly varying dimensions $n_j$,
+\[
+ \frac{D_{\rm K}(H_j)}{A_{n_j}(v_j)}\longrightarrow C_*
+ \quad\Longleftrightarrow\quad
+ n_j\longrightarrow\infty\quad\text{and}\quad H_j\Rightarrow Z_{a_*}.
+\]
+In this case $v_j\to0$ and the standardized quantiles converge
+in $L^2(0,1)$ to the quantile of $Z_{a_*}$.
+
 At $d=0$ there are examples in every dimension $n\ge16$ with
 distance at least $1/(1024\sqrt{2\pi n})$.
 There exist absolute $a,C>0$, $d_0\in(0,1]$ and $n_0$ such that for
 every $n\ge n_0$ and every $0<d<d_0$ there is an example with
 $v=n(1-d)$ and distance at least $3ad-C/\sqrt n$.
 Hence neither term admits a uniform replacement of smaller order.
-The best numerical constant $C_0$ remains open.
 \end{theorem}
 
-\begin{proof}
+The limiting law of standardized information along extremizing
+sequences has an atom of mass
+$p_{a_*}\simeq0.96845$ at $-m_{a_*}/\sqrt{V_{a_*}}$ and an
+increasing exponential density on a bounded interval to its right.
+This classifies the limiting information laws. Level sets of different
+shapes can give the same law.
+
+\paragraph{Relation to one-sided inequalities.}
+For log-concave distribution functions the sharp lower-tail inequality
+is known. See Rychlik \cite[Proposition~4]{Rychlik},
+Faridafshin, Grechuk and Naess \cite[Appendix A]{FGN} for the
+endpoint issue, and Grechuk and Zabarankin \cite[Theorem~6.1]{GZ}.
+We include a squared-error estimate to track maximizing laws.
+Further steps are needed to treat actual information laws and the
+factor $A_n(v)$, which may be as small as $n^{-1/2}$. We first
+give a shorter argument for the two orders, then determine the
+coefficient and the complete limiting criterion.
+
+\begin{proof}[Proof of the two orders in Theorem~\ref{thm:linearclt}]
 \textit{A quantile estimate.}
 We may use the upper semicontinuous version of the density, since
 changing its values on the null boundary of its convex support does
@@ -1933,6 +1985,798 @@ replacement of $d$ by $o(d)$, even along prescribed deficits
 tending to zero with $\sqrt n\,d\to\infty$.
 
 \end{proof}
+
+\subsection*{Proof of the sharp coefficient in Theorem~\ref{thm:linearclt}}
+For this proof let $X_0$ have density $f$, write
+$U=\log\|f\|_\infty-\log f(X_0)$, and put
+$H=(U-\E U)/\sqrt v$. All changes of scale below refer to this
+information variable.
+
+Write $Q$ for the lower quantile of $H$ and $F$ for its distribution
+function. If $\alpha\in[0,\sqrt v]$, then
+\begin{equation}\label{eq:sharp-weight}
+ F_\alpha(x)=\E[e^{\alpha H}\mathbf1_{\{H\le x\}}]
+ \quad\text{is log-concave in }x .
+\end{equation}
+Indeed, after writing the expectation as an integral in space, the
+integrand is proportional to $f^{1-\alpha/\sqrt v}$ restricted
+to a convex sublevel condition on the pair consisting of the spatial
+point and $x$. At exponent zero take the indicator on the positive
+support. The assertion follows from the Pr\'ekopa--Leindler
+inequality applied to any two slices. Each slice is integrable,
+since $F_\alpha(x)\le e^{\alpha x}$.
+In particular $F=F_0$ is log-concave. For $s<0$ the function
+$Q(e^s)$ is nondecreasing and convex by the defining quantile
+inequality. This remains valid at a lower atom.
+
+\subsection*{A quantitative form of the one-sided comparison}
+For a uniform rank $u$ in $(0,1)$ and $t<0$ with $0<F(t)=e^{-a}<1$,
+put $X=Q(u)-t$, $m=-t$,
+\[
+ B=\frac{(\log u+a)_+}{a},\qquad M=m_a/a,\qquad V=V_a/a^2.
+\]
+Thus $B$ has the law of $B_a/a$, mean $M$ and variance $V$.
+For $u_1\le u_2$ the quantile inequality gives
+$X_1 B_2\le X_2 B_1$. If $u_1\le F(t)$ this follows from
+$X_1\le0$ and $B_1=0$. Otherwise interpolate the ranks $F(t),u_2$
+on the logarithmic scale, using the value $t$ at the first rank.
+Multiply by $B_2-B_1$ and integrate over two independent ranks.
+The resulting inequality is
+\[
+ m\,\E B^2\le M\E[XB].
+\]
+In particular the nonnegative squared error satisfies
+\begin{equation}\label{eq:sharp-square}
+ \E(MX-mB)^2\le M^2-m^2V.
+\end{equation}
+Indeed, expand the square, use $\E X^2=1+m^2$ and substitute
+the preceding inequality. It follows that
+\[
+ t\ge -M/\sqrt V,\qquad F(t)-\Phi(t)\le S(a).
+\]
+The case $F(t)=0$ is trivial and $F(t)=1$ is impossible when $t<0$.
+
+For $t\ge0$ the positive discrepancy is at most $1/2$.
+The reverse discrepancy is at most $1/2$ for $t\le0$.
+For $0\le t\le1$, Jensen applied to $Q(e^s)$ with $s=\log u$ gives
+$Q(e^{-1})\le\E H=0$, so that
+$\Phi(t)-F(t)\le\Phi(1)-e^{-1}<1/2$.
+For $t\ge1$ use Cantelli's inequality. Hence
+\begin{equation}\label{eq:sharp-low}
+ D_{\rm K}(H)\le\max\{1/2,\sup_{a>0}S(a)\}.
+\end{equation}
+
+\subsection*{The scalar maximization}
+
+For $a>0$, put $p=e^{-a}$, $m=a-1+p$, $v=1-2ap-p^2$ and
+$z=m/\sqrt v$. We optimize $S(a)=p-\Phi(-z)$.
+The scalar optimization problem has a unique maximizer $a_*$,
+characterized by
+\[
+ 0<a_*<1/4,\qquad
+ \frac{(e^{a_*}+e^{-a_*}-2-a_*^2)\exp(-z(a_*)^2/2)}
+      {v(a_*)^{3/2}}=\sqrt{2\pi}.
+\]
+In particular
+\[
+ 0.53039086412<S(a_*)<0.53039086413.
+\]
+
+
+For the proof, set $T=e^a-p-2a$, $B=e^a+p-2-a^2$ and $K=\sqrt{2\pi}$.
+Then $T'=a^2+B$, $B'=T$, $v=pT$, $v'=2pm$.
+Since $T'\ge0$, successive integrations from $0$ give
+$T,B\ge0$, then $T\ge a^3/3$ and $B\ge a^4/12$.
+Integration of $T'=a^2+B$ gives $T\le a^3/3+aB$, hence
+$aT\le (4+a^2)B$. Also $aT'\ge3T$, since the function
+$aT'-3T$ and its first two derivatives vanish at zero,
+and its third derivative is $a(T+2a)\ge0$.
+The identity $(1-p)v-pm^2=pB$ gives
+\[
+ z'=\frac{pB}{v^{3/2}}>0,\qquad
+ S'=p(L/K-1),\qquad L=Bv^{-3/2}\exp(-z^2/2).
+\]
+For $0<a\le1/4$, using $m\ge0$ and $v=pT$ gives
+\[
+ a(\log L)'\le \frac{aT}{B}+\frac32 a-\frac{3aT'}{2T}
+ \le a^2+\frac32a-\frac12<0.
+\]
+
+The same identity gives $pz^2\le1-p$. If $a\ge1/4$, then
+$p\le4/5$ and $S\le1/2$ follows immediately for $p\le1/2$.
+For $1/2<p\le4/5$, we have $p(1-p)\ge4/25>K^{-2}$, so
+$S\le p-1/2+z/K\le1/2$. If $0<a\le10^{-4}$,
+then $p\ge1-10^{-4}$ and $z<1/50$, whence $S<0.53$.
+The lower estimate below now puts every maximizer in the interior
+of $[10^{-4},1/4]$. Existence follows by continuity and
+uniqueness follows by the strict decrease of $L$. For any sequence
+$a_j>0$, one has $S(a_j)\to S(a_*)$ if and only if $a_j\to a_*$
+by the same compact restriction.
+
+\paragraph{Numerical certificate.}
+All the decimal endpoints below are exact rationals.
+Write $P(t)=t-t^3/6+t^5/40-t^7/336$. Integration of alternating
+bounds for $\exp(-t^2/2)$ gives, for $t\ge0$,
+\[
+ P(t)\le K(\Phi(t)-1/2)\le P(t)+t^9/3456.
+\]
+At $a=0.032063$, $p\ge0.96844556808648754$ and
+$z\ge0.15590309217$. The lower polynomial at this last argument
+gives $S(a)>0.53039086412$.
+At $b=0.032062883223$, direct interval evaluation gives
+\[
+ \begin{aligned}
+ 0.968445681178662253534&\le p(b)\le0.968445681178662253536,\\
+ 0.15590280522446&\le z(b)\le0.15590280522447,\\
+ 2.506628274620&\le L(b)\le2.506628274622,\\
+ 2.506628274631&<K<2.506628274632.
+ \end{aligned}
+\]
+Here truncating the exponential series before degree $k$ for
+$|x|\le1$ has absolute error at most
+$|x|^k(k+1)/(k\,k!)$. The respective choices are $k=9,11$ for
+the two values of $p$ and $k=7$ for the Gaussian exponential at
+the two bounds on $z(b)$. The upper polynomial gives
+$S(b)<0.530390864129$. Since $L(b)<K$, we have $a_*<b$. On
+$[a_*,b]$, $S'\ge-5\cdot10^{-12}$ by the lower bound on $L(b)$.
+The mean value theorem gives the stated upper enclosure.
+
+\subsection*{Rigidity, strictness and realization}
+
+\subsection*{Maximizing the unweighted distance}
+Let $Q_j,F_j$ be the quantile and distribution functions of $H_j$.
+Suppose $D_{\rm K}(H_j)\to C_*$. Since $C_*>1/2$, the estimates
+preceding \eqref{eq:sharp-low} allow us, after discarding finitely many
+indices, to choose $t_j<0$ with $F_j(t_j)-\Phi(t_j)\to C_*$ and
+$0<F_j(t_j)<1$. Put $a_j=-\log F_j(t_j)$. Then $S(a_j)\to C_*$,
+so $a_j\to a_*$ and, by strict monotonicity and continuity of $\Phi$,
+\[
+ t_j\longrightarrow \ell_*=-m_{a_*}/\sqrt{V_{a_*}}.
+\]
+Apply \eqref{eq:sharp-square} with $t=t_j$ and $a=a_j$.
+Its right side tends to zero. Since $M$ tends to $m_{a_*}/a_*>0$
+and the bounded caps converge in $L^2$ by dominated convergence, we get
+\begin{equation}\label{eq:sharp-quant}
+ Q_j(u)\longrightarrow
+ \frac{(\log u+a_*)_+-m_{a_*}}{\sqrt{V_{a_*}}}
+ \quad\text{in }L^2(0,1).
+\end{equation}
+In particular $H_j$ converges in law to $Z_{a_*}$.
+Conversely, weak convergence to this law gives the lower bound
+$\liminf_j D_{\rm K}(H_j)\ge C_*$ by taking continuity points
+strictly above $\ell_*$ and then sending them down to $\ell_*$.
+The upper bound is \eqref{eq:sharp-low}. No pointwise convergence of the
+distribution functions at the atom is needed.
+
+\subsection*{A restriction specific to information laws}
+Suppose $H_j$ converges in law to $Z_{a_*}$ and some subsequence
+has $\sqrt{v_j}\ge\alpha>0$. By \eqref{eq:sharp-weight}, on this subsequence
+the weighted cumulative functions of order $\alpha$ are log-concave.
+At each interior point of the continuous part they converge to the
+weighted cumulative function of the limit, since the truncated
+integrand is bounded and its only possible discontinuity has zero
+limiting mass. Write $a=a_*$, $c=1/\sqrt{V_a}$.
+For $0<y<a$ the value at $\ell_*+cy$ is
+\[
+ p_a e^{\alpha\ell_*}
+ \left(1+\int_0^y e^{(1+\alpha c)r}\dd r\right)
+ =p_a e^{\alpha\ell_*}\frac{\alpha c+e^{(1+\alpha c)y}}{1+\alpha c}.
+\]
+Its logarithm is strictly convex, contradicting the limiting
+log-concavity inequality at any two distinct points and their midpoint.
+Thus $v_j\to0$. Applied to a constant sequence this also shows that
+$D_{\rm K}(H)<C_*$ for every genuine input with $v>0$.
+
+\subsection*{Realization in each growing dimension}
+Fix $a=a_*$. In dimension $n$ use the density
+\begin{equation}\label{eq:sharp-roof}
+ f_n(x)=c_{n,a}\exp\!\left(-\frac{(\|x\|-1)_+}{a}\right)
+ \mathbf1_{\{\|x\|\le1+a/n\}},
+\end{equation}
+where $c_{n,a}$ normalizes the integral and the norm can be Euclidean.
+The potential is convex on a convex support and $0\le U_n\le1/n$
+with positive variance, since the inner ball and the outer shell
+both have positive probability. The sublevel radii are
+$1+a\min(s,1/n)$ for $s\ge0$. For $0\le y\le1$, comparison with
+uniform volume on the support gives
+\[
+ e^{-1/n}\le
+ \frac{\Prob(nU_n\le y)}
+ {((1+ay/n)/(1+a/n))^n}\le e^{1/n}.
+\]
+It follows that $nU_n$ converges in law to $B_a/a$ and both its
+first and second moments converge by boundedness. Standardization
+gives $H_n\Rightarrow Z_a$, and hence $D_{\rm K}(H_n)\to C_*$.
+As $A_n(v_n)\to1$, the same holds for the ratio. In particular,
+on $0<v\le\sqrt n$, where $A_n(v)\ge1$, this proves optimality
+as well as strictness. The next two estimates give a uniform gap
+in the complementary range.
+\subsection*{The intermediate variance range}
+
+Write $U$ for the information relative to the peak, $v=\Var U$,
+$b=v/n$ and $w=1/\sqrt n$. Suppose $w<b\le25/36$.
+Then $k=1/\sqrt v=w/\sqrt b$ satisfies $0<k<\sqrt b\le5/6$ and
+\[
+  1-b+w\ge 11/36+5k/6,
+\]
+since the difference is $(5/6-\sqrt b)(5/6+\sqrt b-k)$.
+Let $E$ be an independent standard exponential. The density of the
+lift $S=U+E$ is log-concave, being proportional to the product of
+$\exp(-s)$ and the $n$th power of the nonnegative concave level
+radius on $s\ge0$. We prove
+\[
+  D_{\rm K}\big((U-\E U)/\sqrt v\big)
+   \le B(k),\qquad B(k)=\frac{53}{100}\left(\frac{11}{36}+\frac56 k\right).
+\]
+This part uses only log-concavity of the lifted density.
+
+\paragraph{Scalar restrictions.}
+At an interior point $t$ of the support of $S$ write
+\[
+ p=F_S(t),\qquad q=1-p,\qquad r=f_S(t),\qquad
+ \sigma=\sqrt{v+1},\qquad C=r\sigma,\qquad y=(t-\E S)/\sigma .
+\]
+All three of $p,q,r$ are positive. The right-continuous convolution
+density $\E[\exp(U-t)\mathbf{1}_{\{U\le t\}}]$ agrees with the log-concave
+density on the interior of its support. Indeed, there the latter is
+continuous and the two coincide almost everywhere. Thus with $s(k)=\sqrt{1+k^2}$,
+\[
+  F_U(t)=p+r=p+Ck/s(k),\qquad (t-\E U)/\sqrt v=k+ys(k).
+\]
+The distribution and survival functions of $S$ are log-concave by
+marginalization. Their supporting exponential bounds give, for $z\ge0$,
+\[
+  (1-qe^{rz/q})_+\le \Prob(S<t-z)\le pe^{-rz/p},
+  \qquad \Prob(S>t+z)\le qe^{-rz/q}.
+\]
+Set $a=r\E(t-S)_+$, $d=r\E(S-t)_+$ and $L=-\log q$.
+Integration, with the first lower bound cut off at $qL/r$, yields
+\begin{equation}\label{eq:sharp-lift-sides}
+ q(L-p)\le a\le p^2,\qquad 0<d\le q^2,\qquad Cy=a-d.
+\end{equation}
+Each distance from $t$ conditional on one side has second moment at
+most twice the square of its mean. Indeed its survival function $J$
+is log-concave with $J(0)=1$, so $J(x+z)\le J(x)J(z)$ for
+$x,z\ge0$. Integrate over the positive quadrant.
+Subtracting the square of the first moment gives
+\begin{equation}\label{eq:sharp-lift-cap}
+ C^2\le 2a^2/p+2d^2/q-(a-d)^2
+     =(a-d)^2+\frac{2(qa+pd)^2}{pq}\le p^2+q^2 .
+\end{equation}
+For the last inequality, expand the middle expression in $a,d$.
+All coefficients are nonnegative, so its maximum on the rectangle
+is at $(p^2,q^2)$.
+
+For $y\ge0$ take the lower bound $y\ge0$ when $L\le1$.
+When $L>1$, \eqref{eq:sharp-lift-sides} gives $a>d$ and
+$(L-1)(qa+pd)\le qL(a-d)$, since $d(L-p)\le qa$.
+Hence \eqref{eq:sharp-lift-cap} implies
+\[
+  y\ge \left(1+\frac{2q}{p}\left(\frac L{L-1}\right)^2\right)^{-1/2}.
+\]
+This bound increases with $p$.
+
+For $y=-u<0$, \eqref{eq:sharp-lift-sides} implies $Cu\le q(1-L)$,
+$L<1$ and $p<1-1/e<16/25$. To control $u$, let $W$ have the
+conditional distribution of $r(S-t)/q$ given $S>t$. Its survival
+function is at most $\exp(-z)$ at each $z\ge0$ and
+$\beta=\E W=d/q^2\in(0,1]$. For every $c\ge0$,
+\[
+ \E W^2\ge 2c\beta-c^2+\E(c-W)_+^2
+  \ge 2c\beta-c^2+\E(c-E)_+^2
+  =2\big[(\beta-1)c+1-e^{-c}\big].
+\]
+Take $c=c(\beta)=\beta+\beta^2/2$. The difference between the
+right side and $\beta^2(1+\beta/3)$ vanishes at zero and has
+derivative $2(1+\beta)(e^{-c(\beta)}-1+\beta)\ge0$, because
+$[(1-\beta)e^{c(\beta)}]'=-\beta^2 e^{c(\beta)}$.
+Using Jensen's inequality on the other side gives
+\[
+ C^2\ge \frac{q}{p}a^2+2ad+\frac{p+\beta/3}{q}d^2.
+\]
+For $i=1,\ldots,6$ with $(i-1)/6\le\beta\le i/6$, put
+$m=i/6$ and $h=(L-p)/q$. Since $ma\ge hd$ and $a<d$, we have
+$0\le h<m$. Multiplying the last inequality by $m^2$ and using
+$mCu=m(d-a)\le(m-h)d$ gives
+\begin{equation}\label{eq:sharp-lift-neg}
+ u^2\le \frac{(m-h)^2}{h^2q/p+2mh+m^2(p+(i-1)/18)/q}.
+\end{equation}
+Extend each right side by zero for $h\ge m$, and take the maximum
+of the six bounds. Each decreases as $p$ increases, since
+$h$ and $h^2 q/p=(L-p)^2/(pq)$ are increasing by the positive
+power series $L-p=\sum_{j\ge2}p^j/j$.
+For $u\ge3$, Cantelli's inequality gives $p\le1/10$ and
+$Cu\le q(1-L)\le1$ gives $C\le1/3$. In this case
+$p+Ck/s(k)\le1/10+k/3\le B(k)$.
+
+\paragraph{Finite rational check.}
+For the remaining range we bound from above
+\[
+  \min\{1,p+Ck/s(k)\}-\Phi(k+ys(k))-B(k).
+\]
+The accompanying file \texttt{CheckLift.py} provides the reproducible arithmetic.
+For $y\ge0$, start with $(p,k)\in[0,1]\times[0,5/6]$.
+For $y=-u<0$, start with $(p,k,u)\in[0,16/25]\times[0,5/6]\times[0,3]$.
+On a box, use subscripts $-$ and $+$ for the lower and upper endpoints.
+Let $C_+$ be the larger of $\sqrt{p^2+(1-p)^2}$ at the endpoints
+of the $p$-interval, by convexity of the square. For $y<0$ let $U_+$
+be the minimum of $u_+$ and the upper bound on $u$ from
+\eqref{eq:sharp-lift-neg} at $p_-$, omitting the latter if $p_-=0$.
+Discard boxes with $u_->U_+$. If $u_->0$, decrease $C_+$ when possible
+using $(1-p_-)(1-L(p_-))_+/u_-$.
+The lower argument for $\Phi$ is $x_-=k_-+y_-s(k_-)$ for $y\ge0$,
+with $y_-$ the lower bound at $p_-$. It is $x_-=k_- - U_+s(k_+)$
+for $y<0$. Since $k/s(k)$ is increasing, the tested upper bound is
+\[
+ \min\{1,p_++C_+ k_+/s(k_+)\}-\Phi(x_-)-B(k_-).
+\]
+Only lower endpoints of nondegenerate $p$-intervals enter $L$,
+so the calculations never require $L(1)$.
+
+Use outward rounding to multiples of $10^{-8}$ for square roots
+via integer square roots. For $L(p)$, scale $q=1-p$ by $2^j$
+to obtain $a_0\in[1/2,1]$. Use the first eight positive terms of
+$2\sum_{i\ge0}z^{2i+1}/(2i+1)$ at $z=1/3$ and
+$z=(1-a_0)/(1+a_0)$ for lower bounds on $\log 2$ and $-\log a_0$,
+respectively. Round $j\log 2-\log a_0$ down and take its maximum
+with $p$. Replacing $L$ by this lower bound at the left endpoint
+weakens all restrictions, as required.
+For $\Phi$ round the argument down to a multiple of $1/4000$.
+Integrate the Taylor polynomial of $\exp(-x^2/2)$ in $x^2/2$
+through degree 35 at a nonnegative argument and degree 34 at a
+negative one. The Taylor remainder and orientation of integration
+give lower bounds in both cases. Multiply the integral by the
+appropriate endpoint of $(0.39894,0.39895)$ containing
+$1/\sqrt{2\pi}$, add $1/2$ and round down. The final upper bound
+is rounded up.
+
+If the bound fails to be strictly negative, bisect at the midpoint
+of a longest side, counting the $u$-length with weight $1/5$ and
+breaking ties in favor of the later variable. Exact rational
+arithmetic gives the following counts, including discarded boxes.
+\[
+\begin{array}{c|r|r|r}
+ & \text{terminal boxes}&\text{maximum depth}&\text{largest upper bound}\\ \hline
+ y\ge0&259&16&-5889/10^8\\
+ y<0&1124&20&-3537/10^8
+\end{array}
+\]
+The cap of one is valid in the application because $p+r=F_U(t)$.
+At $k=0$ the same argument uses only the scalar restrictions of
+a log-concave density and proves $p-\Phi(y)\le B(0)$ for any such
+law. Reflection then gives $\Phi(y)-p\le B(0)$.
+
+\paragraph{Opposite discrepancy.}
+For every $y\in\R$ and $k\ge0$ we have
+$\Phi(k+ys(k))-\Phi(y)\le 2k/5$. Indeed
+\[
+ 1+\frac{ky}{s(k)}\le1+\frac{(k+ys(k))^2}{2}
+ \le \exp\big((k+ys(k))^2/2\big).
+\]
+The first inequality follows separately for $ky\le0$ and $ky>0$.
+The derivative of the left-hand distribution function with
+respect to $k$ is therefore at most $1/\sqrt{2\pi}<2/5$.
+Since $F_U(t)\ge p$, this proves
+$\Phi(k+ys(k))-F_U(t)\le B(0)+2k/5\le B(k)$.
+
+For a finite lower endpoint of $S$, take the limit from the
+right, using right continuity of $F_U$ even at an atom. Below
+that endpoint $F_U$ vanishes. To control the opposite discrepancy
+there, first let $t$ decrease to the endpoint in the stronger
+interior bound $\Phi(k+ys(k))-F_S(t)\le B(k)$. The continuous
+lifted distribution has value zero at the endpoint, so monotonicity
+of $\Phi$ gives the bound everywhere below it. The lift is unbounded
+above.
+\subsection*{The high-variance estimate by a Stein identity}
+
+
+Let $U$ denote information relative to the peak, $\mu=\E U$,
+$v=\Var U>0$, and put
+\[
+ w=n^{-1/2},\qquad b=v/n,\qquad d=1-b,\qquad
+ X=w(U-\mu),\qquad H=X/\sqrt b.
+\]
+In this section we prove
+\begin{equation}\label{eq:sharp-stein-high}
+ D_{\rm K}(H)\le .53(d+w)
+ \quad\text{if}\quad w<b,\qquad 25/36\le b\le 1.
+\end{equation}
+These hypotheses imply $n\ge 2$.
+All terminating decimals in the estimates are exact rationals.
+
+\subsection*{A pair of ordered signed measures}
+
+Write $R(s)$ for the $n$th root of the volume of the sublevel set at
+height $s$ of the information relative to the peak. The function $R$
+is nondecreasing, concave and right-continuous at zero. With
+$J=\int_0^\infty e^{-s}R(s)^n\dd s$ we have
+\[
+ dP_U(s)=J^{-1}e^{-s}\,d(R(s)^n),\qquad
+ dP_S(s)=J^{-1}e^{-s}R(s)^n\dd s\quad(s\ge0),
+\]
+where $R(0-)=0$ in the Stieltjes measure and $S=U+E$ for an independent
+standard exponential $E$. The second identity follows by convolution.
+Set $Y=X+wE$ and let $P,Q$ denote the respective laws of $X,Y$.
+Define signed measures
+\[
+ \zeta=(Q-P)/w,\qquad \ell=\zeta-xP .
+\]
+They have mass zero and finite absolute first moments. Since $\E X=0$
+and $\E Y=w$, we have
+\[
+ \int x\,d\zeta=1,\qquad \int x\,d\ell=d.
+\]
+We record precisely their ordering, including possible singular parts.
+On $s>0$ with positive right derivative put
+$T(s)=R(s)/R'_+(s)$ and set $T(0)=0$. On the increasing part of the
+profile, $dP_S=(T/n)\,dP_U$. Indeed $R$ is locally absolutely continuous
+on the open half-line, and the weight at zero kills any atom.
+In the variable $x=w(s-\mu)$ the two measures therefore take the form
+\[
+ d\zeta=z(x)\,dP+d\eta,\qquad d\ell=l(x)\,dP+d\eta,\qquad
+ z(x)=w(T(s)-n),\qquad l(x)=z(x)-x .
+\]
+Here $\eta$ is the restriction of $Q/w$ to the open ray beyond the
+upper endpoint of $P$, zero if the support is unbounded. A terminal
+constant segment of $R$ produces exactly this term. The value at a
+finite positive endpoint is immaterial since neither law has an atom
+there. For $t>s>0$ with $R'_+(t)>0$, concavity gives
+$R(t)-R(s)\ge(t-s)R'_+(t)$ and $R'_+(s)\ge R'_+(t)$, whence
+$T(t)-T(s)\ge t-s$. This inequality also holds at $s=0$.
+Thus $z,l$ are nondecreasing $P$-almost everywhere. In particular,
+for each signed measure the negative and positive parts have ordered
+supports, with the negative part to the left.
+
+For a bounded Lipschitz function $h$ with bounded piecewise continuous
+derivative, exponential integration by parts gives
+$\E h(Y)-\E h(X)=w\E h'(Y)$. It follows that
+\begin{equation}\label{eq:sharp-stein-signed}
+ \E[h'(X)-Xh(X)]=\int h\,d\ell-w\int h'\,d\zeta .
+\end{equation}
+At a kink either one-sided derivative can be used consistently since
+$Q$ has a density. For the reflected variable $-X$ the same formula
+holds with $\ell,\zeta$ replaced by the negatives of their reflections
+and $-w$ in place of $w$ on the right. This follows by applying the
+identity to $x\mapsto h(-x)$. For the left derivative at a reflected
+threshold $t$, take the right derivative of the composite at $-t$,
+namely $-h'_{-}(t)$. The reflected signed measures still
+have ordered parts and the same first moments.
+
+\subsection*{A uniform estimate for the mass of the correction}
+
+Write $M_*=\zeta^+(\R)=\zeta^-(\R)$. We prove
+\begin{equation}\label{eq:sharp-stein-mass}
+ M_*\le .53+.2d<.592,\qquad
+ M_*\le .53\quad\text{if }d\le1/5 .
+\end{equation}
+For a centered integrable variable $A$ let $C_A(p)$ be the integral
+of its quantile over $(p,1)$, where $0<p<1$ and $q=1-p$. Write
+$x(u)$ for the quantile of $X$. For $\xi=\zeta,\ell$, define $C_\xi(p)$
+by integrating $z(x(u))$ or $l(x(u))$, respectively, on $(p,1)$
+and adding $\eta(\R)$. Then $M_*=\sup_{0<p<1}C_\zeta(p)$ by the
+ordering just proved. This also covers an extremum at a limiting rank.
+
+Couple $X$ and $G=(G_n-n)/\sqrt n$, where $G_n$ has gamma shape $n$
+and rate one, by their common rank. Wu's quantile comparison
+\cite[Twin comparisons, logarithmic case]{Wu} gives that $G-X$
+is nondecreasing in rank. It applies to the original information law
+including an initial atom. Consequently $0\le C_X\le C_G$. Two
+centered nondecreasing functions $A,B$ of the rank satisfy
+$\E AB\ge C_A(p)C_B(p)/(pq)$ when the product is integrable. This
+follows by taking nonnegative conditional covariance on each side
+of the split. Applying this to $G-X,G+X$ gives
+\[
+ C_X(p)^2\ge C_G(p)^2-pqd .
+\]
+The corresponding estimate with $X,\ell$ is
+\[
+ d\ge\frac{C_X(p)C_\ell(p)}{pq},
+ \qquad C_\zeta(p)\le C_X(p)+\frac{pqd}{C_X(p)} .
+\]
+Indeed the lower and upper conditional means of $X$ are $-C_X(p)/p$
+and $C_X(p)/q$. Apply conditional covariance to $x(u),l(x(u))$ on
+both pieces and use $\int x\,d\eta\ge C_X(p)\eta(\R)/q$ on the upper
+piece. The total mass of $\ell$ is zero, giving the asserted bound.
+Here $C_X(p)>0$ by nondegeneracy.
+
+\paragraph{A direct comparison for the original information.}
+Here are details of the quantile comparison used above.
+Normalize $R$ by dividing it by $J^{1/n}$ in this paragraph, so
+$\rho(s)=e^{-s}R(s)^n$ is the lifted density. Put
+$r_n(t)=e^{-t}t^n/n!$ for $t>0$. Write $F$ and $F_n$ for the
+distribution functions of $U$ and $G_n$, and $g_n$ for the
+gamma density. For $s,t>0$,
+\[
+ F(s)=\rho(s)+\int_0^s\rho(v)\dd v,\qquad
+ F_n(t)=r_n(t)+\int_0^t r_n(v)\dd v .
+\]
+These identities follow by convolution and integration by parts.
+The first includes the mass at zero. A version of the density of $U$
+on the open half-line is $p(s)=ne^{-s}R(s)^{n-1}R'_+(s)$.
+
+Fix a shift $\delta$. Suppose $0<a<b$, $a+\delta>0$ and
+\[
+ F(a)>F_n(a+\delta),\qquad F(b)<F_n(b+\delta).
+\]
+Integration over $(a,b]$ and $(b,\infty)$ gives points
+$a<y\le b<z$ with $p(y)<g_n(y+\delta)$ and
+$p(z)>g_n(z+\delta)$. Put $A(t)=R(t)/(t+\delta)$ where the
+denominator is positive and $c^n=e^{-\delta}/n!$ with $c>0$.
+The density ratio is $A(t)^{n-1}R'_+(t)/c^n$.
+If $R'_+(y)\le A(y)$, the supporting line at $y$ gives
+$A(z)\le A(y)$, which contradicts the second density comparison.
+Otherwise $yR'_+(y)\le R(y)$ implies $\delta>0$, and the first
+density comparison gives $A(y)<c$. The same supporting line gives
+$R(t)\le R(y)+(t-y)R'_+(y)\le A(y)(t+\delta)$ for $0<t\le a$.
+Thus $\rho(t)\le r_n(t+\delta)$ there, contradicting the first CDF
+comparison by the two integral identities.
+
+If the quantile difference $Q_{G_n}-Q_U$ decreased from rank $u$
+to rank $v>u$, choose $\delta$ strictly between the two differences.
+Take $a$ strictly between $\max(Q_U(u),-\delta)$ and
+$Q_{G_n}(u)-\delta$. Take $b$ strictly between $Q_{G_n}(v)-\delta$
+and $Q_U(v)$. This gives exactly the forbidden inequalities, since
+the gamma distribution is strictly increasing on its support.
+This proof allows an initial atom and a finite upper endpoint.
+
+\paragraph{The median rank.}
+Let $m_n$ be the median of $G_n$. Integration of the gamma density and
+the Chen--Rubin bound $n-1/3<m_n<n$ \cite[Introduction]{Berg} give
+\[
+ \max_p C_G(p)=c_n=\frac{n^n e^{-n}}{(n-1)!\sqrt n},\qquad
+ C_G(1/2)=\frac{m_n^n e^{-m_n}}{(n-1)!\sqrt n}
+ \ge c_n e^{1/3}(1-1/(3n))^n.
+\]
+The consecutive ratio of $c_n$ is $e^{-1}(1+1/n)^{n+1/2}>1$,
+by $\log(1+x)>2x/(2+x)$ for $x>0$, and Stirling's formula gives
+$c_n\uparrow 1/\sqrt{2\pi}<.4$. The factor $(1-1/(3n))^n$ increases
+as well. The last lower bound for $C_G(1/2)$ exceeds $.37$ at $n=2$
+and $.38$ at $n=3$. These two evaluations follow by squaring and
+bounding $e^x$, $x=n-1/3$, by its series through degree 20 plus
+$x^{21}/(21!(1-x/22))$.
+
+For completeness, the weaker inclusive median bracket needed here
+also follows from the gamma recursion. For $x>0$,
+\[
+ F_{n+1}(x+1)-F_n(x)
+ =\int_0^1\big[g_{n+1}(x+u)-g_{n+1}(x)\big]\dd u .
+\]
+It is nonpositive at $x=n$ by the mode. At $x=n-1/3$, for
+$0\le u\le1$, the inequality $\log(1+y)\ge2y/(2+y)$ for $y\ge0$
+gives
+\[
+ \frac{g_{n+1}(x+u)}{g_{n+1}(x)}-1
+ \ge n\log(1+u/x)-u
+ \ge \frac{u(2/3-u)}{2x+u}
+ \ge \frac{u(2/3-u)}{2n}.
+\]
+The final comparison holds on both sides of $u=2/3$ and the last
+polynomial integrates to zero. Hence $F_n(n-1/3)$ increases and
+$F_n(n)$ decreases. Both limits are $1/2$ by the central limit
+theorem applied to exponential summands. This proves the bracket.
+
+Put $K_0=2C_X(1/2)$. Thus $K_0\le .8$ and
+$K_0^2\ge4C_G(1/2)^2-d$. In dimension two, $d<.293$ and
+$K_0>.504$. In higher dimensions $d\le11/36$ and $K_0>.521$.
+The concavity of $C_X$ gives $c=C_X(p)\ge K_0\min(p,q)$.
+For $c\le K_0/2$ we obtain
+$C_\zeta(p)\le c+d(1-c/K_0)/K_0$, an affine function of $c$.
+For $K_0/2\le c\le .4$ the bound $c+d/(4c)$ is convex in $c$.
+Therefore
+\[
+ M_*\le\max\{d/K_0,\ K_0/2+d/(2K_0),\ .4+d/1.6\}.
+\]
+The three expressions are convex in $K_0$ and affine in $d$.
+For $n=2$ substitute $K_0=.504,.8$ and $d=0,1/5,.293$.
+For $n\ge3$ use $K_0=.521,.8$ and $d=0,1/5,11/36$.
+These endpoint substitutions give \eqref{eq:sharp-stein-mass}.
+
+\subsection*{The covariance term and the change of scale}
+
+Write $\bar\Phi=1-\Phi$, $\phi=\Phi'$ and
+\[
+ R_M(u)=\frac{\bar\Phi(u)}{\phi(u)}
+       =\int_0^\infty e^{-us-s^2/2}\dd s,\qquad
+ h_t(x)=\frac{\Phi(\min(x,t))\bar\Phi(\max(x,t))}{\phi(x)}.
+\]
+With the left derivative at $t$ we have
+$h'_t(x)-xh_t(x)=\mathbf1_{\{x\le t\}}-\Phi(t)$.
+The two branches are $\bar\Phi(t)R_M(-x)$ and $\Phi(t)R_M(x)$.
+Thus $h_t$ increases up to $t$ and decreases thereafter, with
+both branches convex. Its derivative has range of length one,
+with a unit downward jump at $t$. Also $h_t(t)\le h_0(0)<.63$.
+Indeed, for two independent standard normals the square of side
+$2|t|$ centered at the origin contains the disk of radius $|t|$,
+so $(2\Phi(t)-1)^2\ge 1-e^{-t^2/2}$.
+
+Consider either $\ell$ or the negative of its reflection, denoted
+here by $\xi$. We show
+\begin{equation}\label{eq:sharp-stein-cov}
+ \int h_t\,d\xi+\Phi(t)-\Phi(t/\sqrt b)\le A_t d,\qquad
+ A_t=
+ \begin{cases}
+ .53& |t|\le 1/2,\\
+ .45& 1/2<|t|\le1,\\
+ .38& |t|>1 .
+ \end{cases}
+\end{equation}
+If $\xi\ne0$, normalize its negative and positive parts to the laws
+of independent $L_0,U_0$. They are supported on opposite sides of
+a common threshold, $L_0\le U_0$, and $\E L_0\le0\le\E U_0$.
+For $\ell$, these mean signs follow from the decreasing weight
+$(-l)_+$ and the increasing weight $l_+$ relative to $P$, with
+$\eta$ on the right. Reflection preserves the signs. A bound
+$\E[h_t(U_0)-h_t(L_0)]\le m\,\E[U_0-L_0]$ therefore gives
+$\int h_t\,d\xi\le md$. For any $m\ge0$ the pairs with $L_0>t$
+contribute nonpositively to the difference after subtracting
+$m(U_0-L_0)$, by decrease on the right. On the remaining pairs
+the lower mean is still nonpositive and the upper law is unchanged.
+The estimates on the integral are automatic when $\xi=0$.
+
+For $t\ge0$ the scale term is nonpositive. Set
+$m=(h_t(t)-h_t(0))/t$ for $t>0$ and $m=1/2$ at zero. We have
+$0\le m\le1/2$ since
+\[
+ h_t(t)-h_t(0)\le h_0(0)-h_t(0)
+                =\frac{\Phi(t)-1/2}{2\phi(0)}\le t/2 .
+\]
+The function $k(x)=h_t(x)-mx$ decreases on the negative half-line
+by convexity and the secant bound, and $k(y)\le k(0)$ for $y\ge0$
+by convexity on $[0,t]$ and decrease afterwards. If the separating
+threshold is nonpositive, every ordered pair across it satisfies
+$k(L_0)\ge k(U_0)$. Otherwise on $L_0\le t$ Jensen's inequality
+for $k$ on the left branch gives conditional mean at least $k(0)$,
+which bounds $k(U_0)$ from above. This proves the inequality with
+slope $m$. For $1/2\le t\le1$ we use $m\le.45$, and for
+$1\le t\le1.7$ we use $m\le .38$, both checked below.
+For $t\ge1.7$ we have $m\le .63/t<.38$.
+
+For $t=-u<0$ the scale correction is bounded by
+\[
+ \Phi(u/\sqrt b)-\Phi(u)
+ \le \frac{d\,u\phi(u)}{\sqrt b(1+\sqrt b)}
+ \le \frac{36}{55}d\,u\phi(u).
+\]
+If $0<u\le 1/2$, use the maximum slope
+$h_t'(t-)=\Phi(u)(1-uR_M(u))$. Its sum with
+$(36/55)u\phi(u)$ is less than $.53$ by the check below.
+For $u\ge1/2$, let $-a$ be the mean of $L_0$ conditional on $L_0\le t$
+if this event has positive probability. Then $a\ge u$.
+By Jensen on the left branch and the maximum at $t$, the mean
+difference of the $h_t$ values for the remaining pairs is at most
+\[
+ h_t(t)-h_t(-a)=\Phi(u)[R_M(u)-R_M(a)] .
+\]
+Their mean gap is at least $a$. The tangent to $R_M$ at $1.3$
+has intercept greater than $.88>R_M(1/2)$ and slope greater
+than $-.27$. At $2$ the intercept exceeds $.66>R_M(1)$
+and the slope exceeds $-.16$. Thus convexity gives
+$R_M(u)-R_M(a)\le .27a$ for $u\ge1/2$ and the bound $.16a$
+for $u\ge1$. The scale coefficient is at most
+$(36/55)\phi(1)<.16$. This proves \eqref{eq:sharp-stein-cov}.
+
+\subsection*{The derivative term}
+
+For either sign, the derivative range gives
+$|\int h'_t\,d\zeta|\le M_*$, with the same bound for the reflected
+measure. This already suffices for $d\le1/5$. Suppose now $d>1/5$.
+Let $g$ be the right-continuous density of $Y$ obtained by convolution
+with the exponential. Then
+\[
+ \zeta((s,\infty))=\frac{F_X(s)-F_Y(s)}{w}=g(s).
+\]
+In particular $g\le M_*$. Writing $h''_{t,\mathrm{reg}}$ for the
+second derivative off the kink and using the left derivative at
+the kink gives
+\[
+ -\int h'_t\,d\zeta=g(t)-\int_{\R}g(s)h''_{t,\mathrm{reg}}(s)\dd s .
+\]
+Indeed, $h'_t(x)$ is the integral of its regular derivative up to $x$
+minus $\mathbf1_{\{x>t\}}$. The regular derivative is nonnegative
+with integral one, so Fubini applies. Closed and open tails agree
+for Lebesgue-almost every $s$, since they differ at most at a
+countable set of atoms. The strict inequality in this
+indicator preserves the possible atom at the threshold.
+Since $R_M''$ is decreasing and convex, the integral on the right
+satisfies
+\[
+ \int_{\R}g(s)h''_{t,\mathrm{reg}}(s)\dd s
+ \ge \bar\Phi(|t|)\E R_M''(|Y|)
+ \ge \bar\Phi(|t|)R_M''(\E|Y|)>.2\bar\Phi(|t|).
+\]
+Here $\E Y^2=b+2w^2\le1.8$, $\sqrt{1.8}<1.35$ and $R_M''(1.35)>.2$.
+
+For the opposite direction use the reflected identity. The signed
+measure $\widetilde\zeta$ obtained by reflection and sign reversal
+has negative part to the left of its positive part. The derivative term
+is now $+w\int h'_t\,d\widetilde\zeta$. For $|t|\le1$ we have
+$|h'_t|\le .8$. Indeed its two extreme one-sided values at $t$
+obey this by $h_t(t)<.63$ and
+$\Phi(u)\ge1/2+.34u$ for $0\le u\le1$, the latter by concavity
+and $\Phi(1)>.84$. More explicitly, with $u=|t|$ the two
+absolute values are $A=1-\Phi(u)+u h_u(u)$ and $1-A$. We have
+$A\le .5+.29u$. For $u\le1/2$, $A\ge1-\Phi(1/2)>.308$.
+For $1/2\le u\le1$ use $h_u(u)\ge h_u(0)=(1-\Phi(u))/(2\phi(0))$
+to get $A\ge.158(1+.5/.8)>.2$. Since $h'_t$ is nonnegative through $t$ and
+nonpositive afterwards, at most one of the two ordered parts can
+contribute positively. Thus the upper bound in the reflected case
+is $.8wM_*<.474w$ for $|t|\le1$.
+
+\subsection*{Combination and verification of the constants}
+
+For $d>1/5$ and $|t|\le1/2$ the upper derivative correction is at
+most $.53w$, since $d\le11/36<.308<\bar\Phi(1/2)$. For
+$1/2<|t|\le1$ we use
+\[
+ .2w(d-\bar\Phi(1))\le .08d ,
+\]
+which follows from $w<.708$, $d\le11/36$ and $\bar\Phi(1)>.158$.
+For $|t|>1$ we have $.2wd<.15d$. These bounds and the reflected
+estimate, combined with \eqref{eq:sharp-stein-signed}--\eqref{eq:sharp-stein-cov},
+give $F_X(t)-\Phi(t/\sqrt b)\le .53(d+w)$ and its analogue for $-X$.
+The latter bounds $\Phi(t/\sqrt b)-F_X(t-)$ from above and thus
+also bounds $\Phi(t/\sqrt b)-F_X(t)$. This proves \eqref{eq:sharp-stein-high}.
+
+The accompanying \texttt{CheckStein.py} uses rational arithmetic.
+For $0\le x\le2$, the Taylor polynomials of orders 27 and 28 in
+$x^2/2$ for $e^{-x^2/2}$ give lower and upper bounds. Integrate them
+from zero for $\Phi$ and use $.39894<\phi(0)<.39895$ from
+$3.14159<\pi<3.14160$. All roundings in the enclosure of $\phi,\Phi$
+are outwards. For $0\le x<y\le1/2$ at consecutive multiples of
+$1/400$, the negative-threshold coefficient on $[x,y]$ is bounded by
+\[
+ \Phi(y)(1-xR_M(y))+(36/55)y\phi(x).
+\]
+For $1/2\le x<y\le1.7$ on the same grid, the positive-threshold
+secant slope on $[x,y]$ is bounded by
+\[
+ \frac{1-\Phi(x)}{x}
+ \left(\frac{\Phi(y)}{\phi(y)}-\frac1{2\phi(0)}\right).
+\]
+The script checks the respective bounds $.53$, $.45$ and $.38$
+on the indicated grid intervals. The point evaluations use
+$R_M'(x)=xR_M(x)-1$ and $R_M''(x)=(1+x^2)R_M(x)-x$.
+
+\subsection*{The coefficient and the equality criterion}
+If $v>\sqrt n$, the intermediate and high variance estimates cover
+all $b=v/n$ and give $D_{\rm K}(H)/A_n(v)\le0.53<C_*$.
+For $0<v\le\sqrt n$ we already proved $D_{\rm K}(H)<C_*$ and
+$A_n(v)\ge1$. The construction \eqref{eq:sharp-roof} in every dimension
+gives the claimed limit of the dimensional suprema.
+
+If the ratio tends to $C_*$, the sequence must eventually be in
+the latter range. Squeezing between the ratio and $C_*$ yields
+$D_{\rm K}(H_j)\to C_*$, hence $A_{n_j}(v_j)\to1$. The rigidity
+argument proves \eqref{eq:sharp-quant} and $v_j\to0$.
+Since $n_j^{-1/2}=A_{n_j}(v_j)-1+v_j/n_j$, the dimensions diverge.
+Conversely, $H_j\Rightarrow Z_{a_*}$ forces $v_j\to0$ and
+$D_{\rm K}(H_j)\to C_*$. If $n_j\to\infty$, the denominator tends
+to one. This completes the proof of Theorem~\ref{thm:linearclt}. \hfill$\square$
+
+\paragraph{Formal verification of the sharp coefficient.}
+In the accompanying Lean project, names have prefix
+\texttt{Planar}. The scalar maximization and enclosure are in
+\texttt{Z8B.certified\_optimum}. The density construction uses
+the normalized level-volume profile and proves eventual positivity
+of its variance. The integral Taylor estimates and the two covering
+trees in \texttt{Z8C.checked\_boxes} are verified by kernel
+reduction, independently of the script that generated the boxes.
+The high-variance comparison uses \texttt{Z9R.information\_pair},
+\texttt{Z9U.contraction} and \texttt{Z9G.bracket}. When the original
+information law has a finite upper endpoint, the formal proof
+assigns the lifted mass beyond that endpoint to the upper piece of
+each rank split
+(\texttt{Z9T.singular}). The two measure couplings and the Stein
+identities are combined in \texttt{Z9.pair\_data}.
+
+The unrestricted results are \texttt{Z9.optimum} and
+\texttt{Z9.classification}. For arbitrary log-concave representatives,
+\texttt{Z9.raw\_least} proves leastness for the original information,
+\texttt{Z9.raw\_strict} excludes equality and \texttt{Z9.raw\_iff}
+gives the limiting criterion. The Python arithmetic checks provide
+a second way of reproducing the numerical estimates. The formal
+high-variance proof uses the normal rescaling term in several places
+to avoid separate secant bounds.
 
 \subsection*{One process with exact variance at every prefix}
 
@@ -3132,7 +3976,9 @@ and gives line numbers in the accompanying \texttt{Manuscript.tex}.
 For Theorems~\ref{thm:linearclt} and~\ref{thm:prefixclt}, see
 \texttt{Section7.md} and the statement and definition exports
 \texttt{logs/section7-statements.log} and
-\texttt{logs/section7-definitions.log}. The earlier exports are
+\texttt{logs/section7-definitions.log}. The sharp coefficient is
+indexed in \texttt{SharpConstant.md}, with separate audits for
+the scalar and high-variance arguments. The earlier exports are
 \texttt{logs/statements.log} and \texttt{logs/definitions.log}.
 Lean checks the formal statements and proofs. Their correspondence
 with the text was reviewed separately. Some formal proofs use
@@ -3314,5 +4160,21 @@ See \href{https://arxiv.org/abs/1903.06092}{arXiv:1903.06092}.
 \bibitem{Yu}
 S. Yu, \href{https://doi.org/10.58088/60mq-zm78}{\emph{Volume, Entropy, and Concentration in Convex Geometry and High-Dimensional Probability}},
 Ph.D. dissertation, University of Delaware, 2026.
+\bibitem{Berg}
+C. Berg and H. L. Pedersen,
+\href{https://web.math.ku.dk/~berg/manus/chenrubin.pdf}{The Chen--Rubin conjecture in a continuous setting},
+\emph{Methods Appl. Anal.} \textbf{13} (2006), 63--88.
+\bibitem{FGN}
+F. Faridafshin, B. Grechuk and A. Naess,
+\href{https://doi.org/10.1016/j.strusafe.2017.02.003}{Calculating exceedance probabilities using a distributionally robust method},
+\emph{Structural Safety} \textbf{67} (2017), 132--141.
+\bibitem{GZ}
+B. Grechuk and M. Zabarankin,
+\href{https://arxiv.org/abs/2612.03524}{Sharp Chebyshev inequalities for log-concave densities and distribution functions},
+arXiv:2612.03524 (2026).
+\bibitem{Rychlik}
+T. Rychlik,
+\href{https://doi.org/10.1137/S0040585X97979664}{Sharp mean-variance inequalities for quantiles of distributions determined by convex and star orders},
+\emph{Theory Probab. Appl.} \textbf{47} (2003), 269--285.
 \end{thebibliography}
 \end{document}
