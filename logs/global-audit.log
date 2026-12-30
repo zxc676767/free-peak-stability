@@ -1,5 +1,5 @@
-Public theorem inventory 236
-AUDIT OK | modules 49 | safe declarations 488 | theorem declarations 352 | axioms [propext,
+Public theorem inventory 242
+AUDIT OK | modules 49 | safe declarations 503 | theorem declarations 363 | axioms [propext,
  Quot.sound,
  Classical.choice]
 'Planar.Z9R.information_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,3 +21,9 @@ AUDIT OK | modules 49 | safe declarations 488 | theorem declarations 352 | axiom
 'Planar.Z9.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Z9.raw_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Z9.raw_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_ratios_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_quantile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.extremal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Z9.raw_classification_full' depends on axioms: [propext, Classical.choice, Quot.sound]

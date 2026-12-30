@@ -284,3 +284,9 @@ import Z9Raw
 #check Planar.Z9.same_input
 #check Planar.Z9.raw_least
 #check Planar.Z9.raw_gap
+#check Planar.Z9.raw_ratios_eq
+#check Planar.Z9.raw_dimensional
+#check Planar.Z9.raw_quantile_eq
+#check Planar.Z9.extremal_formula
+#check Planar.Z9.raw_strong_iff
+#check Planar.Z9.raw_classification_full

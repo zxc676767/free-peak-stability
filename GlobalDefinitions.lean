@@ -107,3 +107,6 @@ import Z9Raw
 #print Planar.Z9.splitZ
 #print Planar.Z9.Good
 #print Planar.Z9.rawOK
+#print Planar.Z9.rawRatios
+#print Planar.Z9.rawQuantile
+#print Planar.Z9.rawStrong

@@ -2,6 +2,8 @@
 
 [主文 PDF](Manuscript.pdf) · [主文源码](Manuscript.tex) · [合订本](Research.pdf) · [完整工程 ZIP](https://github.com/zxc676767/free-peak-stability/archive/refs/heads/main.zip) · [主文核对表](Coverage.md)
 
+[投稿前复核与文献对照](Review.md) · 主文共 49 页，采用单文件 pdfLaTeX 源码，保留作者栏待填。合订本共 201 页。
+
 ## 定理 7.3 的最佳常数与渐近取等条件
 
 对任意 $n\ge1$ 维对数凹概率密度 $f$，设 $X\sim f$，$v=\operatorname{Var}(-\log f(X))>0$。令 $D$ 为标准化信息量与标准正态的 Kolmogorov 距离。[定理 7.3](Manuscript.pdf#page=21) 给出
@@ -10,21 +12,21 @@ $$
 D<C_*(n^{-1/2}+1-v/n),\qquad 0.53039086412<C_*<0.53039086413.
 $$
 
-这是两个误差项之和的最小公共系数。每个有限维输入都严格小于上界。当且仅当维数趋于无穷且标准化信息量弱收敛到指定的截断指数律时，距离与括号内误差的比值趋向该系数。此时信息方差趋于零。若 $v>\sqrt n$，该比值至多为 $0.53$。
+这是两个误差项之和的最小公共系数。每个有限维输入都严格小于上界。当且仅当维数趋于无穷且标准化信息量弱收敛到指定的标准化截断指数律时，距离与括号内误差的比值趋向该系数。此时信息方差趋于零。若 $v>\sqrt n$，该比值至多为 $0.53$。
 
 - [精确公式、极限律、逐步复核与文献对照](SharpConstant.md)
-- [高方差区间的构造](Z9Close.lean) · [最优性和渐近分类](Z9Result.lean) · [原密度的最小常数与高方差界](Z9Raw.lean)
-- [第 15 批索引](Section73Index.tsv)和[第 16 批索引](GlobalIndex.tsv)共列出 174 个模块的 2,163 条公开命题和 201 项定义、结构或归纳类型。公理审计见[第一部分](logs/section73-audit.log)和[第二部分](logs/global-audit.log)，内核重放见[第 15 批](logs/proof-replay15.log)和[第 16 批](logs/proof-replay16.log)。
+- [高方差区间的构造](Z9Close.lean) · [最优性和渐近分类](Z9Result.lean) · [原密度的最小常数、逐维上确界和完整渐近分类](Z9Raw.lean)
+- [第 15 批索引](Section73Index.tsv)和[第 16 批索引](GlobalIndex.tsv)共列出 174 个模块的 2,169 条公开命题和 204 项定义、结构或归纳类型。公理审计见[第一部分](logs/section73-audit.log)和[第二部分](logs/global-audit.log)，内核重放见[第 15 批](logs/proof-replay15.log)和[第 16 批](logs/proof-replay16.log)。
 
 ## 两项最优阶与定理 7.4
 
-[定理 7.3](Manuscript.pdf#page=21) 同时证明维数项和亏损项的阶分别最优。[定理 7.4](Manuscript.pdf#page=33) 对每个 $0<\beta<1$ 构造同一个对数凹过程，使每个前缀的方差精确等于 $\beta n$。在一条严格递增子序列上，标准化信息量收敛到方差为一、三阶矩为正的非高斯律。
+[定理 7.3](Manuscript.pdf#page=21) 同时证明维数项和亏损项的阶分别最优。[定理 7.4](Manuscript.pdf#page=34) 对每个 $0<\beta<1$ 构造同一个对数凹过程，使每个前缀的方差精确等于 $\beta n$。在一条严格递增子序列上，标准化信息量收敛到方差为一、三阶矩为正的非高斯律。
 
 这部分的[逐步复核](Section7.md)对应[第 14 批索引](Section7Index.tsv)、[命题签名](logs/section7-statements.log)、[公理审计](logs/section7-audit.log)和[内核重放](logs/proof-replay14.log)。
 
 ## 自由峰值稳定性的全局锐常数与极值形状
 
-[合订本第 21 篇](Mixed.pdf)给出了自由峰值模量的精确变分公式和极值序列的充要条件。它位于[论文合订本](Research.pdf)的第 195 至 200 页。[第 21 篇定理索引](Supplement.md)对应 117 个新模块、353 条公开命题和 59 项定义或结构。主文第 1 至 8 节的对应关系见[主文核对表](Coverage.md)。
+[合订本第 21 篇](Mixed.pdf)给出了自由峰值模量的精确变分公式和极值序列的充要条件。它位于[论文合订本](Research.pdf)的第 196 至 201 页。[第 21 篇定理索引](Supplement.md)对应 117 个新模块、353 条公开命题和 59 项定义或结构。主文第 1 至 8 节的对应关系见[主文核对表](Coverage.md)。
 
 ### 结论
 
@@ -87,7 +89,7 @@ lake env lean GlobalStatements.lean
 lake env lean GlobalDefinitions.lean
 ```
 
-当前工程共 3,254 个证明模块、12,878 条公开命题，主文共 29 个编号结果。公开命题数包含区间验证生成的 1,383 条逐盒定理。本次逐一编译新增的 [125 个模块](logs/build-section73.log)和 [49 个模块](logs/build-global.log)及总入口，复用已编译的依赖。第 14 批的 [37 个模块](logs/build-section7.log)与更早模块沿用存档审计和重放记录。16 批合计重放 25,159 个声明，含 20,084 个定理声明。未纳入重放的非定理辅助声明详见下文及[锐常数验证记录](SharpConstant.md)。用 pdfLaTeX 编译 Manuscript.tex 至交叉引用稳定。
+当前工程共 3,254 个证明模块、12,884 条公开命题，主文共 29 个编号结果。公开命题数包含区间验证生成的 1,383 条逐盒定理。[第 14 批](logs/build-section7.log)、[第 15 批](logs/build-section73.log)和[第 16 批](logs/build-global.log)的清单记录各批次的模块构建。本次复核使用已编译的未变更依赖，重编译了更新的 Z9Raw 与总入口，重跑第 14 至 16 批的传递公理审计及内核重放。第 1 至 13 批沿用相同源码的历史验证记录。16 批合计重放 25,174 个声明，含 20,095 个定理声明。未纳入重放的非定理辅助声明详见下文及[锐常数验证记录](SharpConstant.md)。用 pdfLaTeX 编译 Manuscript.tex 至交叉引用稳定。
 
 ### 原工程存档记录
 

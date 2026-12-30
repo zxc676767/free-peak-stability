@@ -1,6 +1,6 @@
 # 定理 7.3 的最佳公共系数
 
-[主文第 21 至 33 页](Manuscript.pdf#page=21) · [正文源码](Manuscript.tex) · [两项最优阶与定理 7.4](Section7.md) · [完整构建命令](README.md)
+[主文第 21 至 34 页](Manuscript.pdf#page=21) · [正文源码](Manuscript.tex) · [两项最优阶与定理 7.4](Section7.md) · [完整构建命令](README.md)
 
 ## 结论与适用范围
 
@@ -42,9 +42,11 @@ $$
 1. [唯一性](Z8BUnique.lean)、[导数检验](Z8BMotion.lean)和[数值包围](Z8BOptimum.lean)确定标量最大值。低方差段有 $n^{-1/2}+1-v/n\ge1$。分母等于一时仍须排除信息律本身达到单侧尾界的情形，见[加权分布函数的约束](Z8AExclude.lean)和[低方差严格性](Z8CBridge.lean)。
 2. [Z9.optimum、least、strict](Z9Result.lean) 证明全局极值及有限维严格性。[Z8B.actual](Z8BShape.lean)、[Z8C.sharp_sequence](Z8CLow.lean) 和 [Z9.realization](Z9Result.lean) 给出同一最优值的可实现下界。
 3. [Z9.classification](Z9Result.lean) 给出充要条件。[Z8C.Weak.small](Z8CWeak.lean) 排除正方差极限，[Z8C.Weak.strong](Z8CStrong.lean) 控制共同秩下的二阶收敛。
-4. [Z8C.raw_transfer](Z8KRaw.lean) 逐点保留标准化分布函数，同时保留方差、距离和比值。原代表的[最小常数与高段界](Z9Raw.lean)、[严格性和弱收敛充要条件](Z9Result.lean) 使用原函数的负对数。分位数的结论由相同的分布函数确定。没有要求逐点更改支撑边界或密度必须径向对称。
+4. [Z8C.raw_transfer](Z8KRaw.lean) 逐点保留标准化分布函数，同时保留方差、距离和比值。原代表的[最小常数与高段界](Z9Raw.lean)、[严格性和弱收敛充要条件](Z9Result.lean) 使用原函数的负对数。原密度的逐维上确界极限、标准化截断指数律的分位数公式及完整渐近分类现由 [Z9.raw_dimensional、extremal_formula、raw_strong_iff 和 raw_classification_full](Z9Raw.lean) 直接给出。弱收敛在此用极限分布函数全部连续点上的收敛定义。没有要求逐点更改支撑边界或密度必须径向对称。
 
 ## 查重与审稿意见
+
+详细的逐项对照、复核范围及检索限制见[投稿前复核](Review.md)。
 
 公开检索截至 2026 年 12 月 30 日。检索覆盖 GitHub 可索引的代码和文稿、arXiv 及出版页面。采用 `varentropy`、`Kolmogorov`、`log-concave`、`Stein`、`gamma`、`log-concave CDF`、`volume_rank_profiles`、`li-logconcave-information-content` 的组合，另查常数与最优参数的数值片段 `0.530390864` 和 `0.032062883`。数值检索有无关数据文件命中，不能作为独立的优先权证据。
 
@@ -60,7 +62,7 @@ $$
 
 本次复核特别检查了以下容易误用的极限和端点。
 
-- 用极限原子的右侧连续点证明下极限，不要求 CDF 在跳点收敛。指数加权 CDF 的对数凹性排除有限方差取等。
+- 用极限原子的右侧连续点证明下极限，不要求 CDF 在跳点收敛。指数加权 CDF 的对数凹性排除正方差输入取等。
 - 在提升变量的下端点，反向误差先使用连续的提升分布函数取右极限。原始分布可能有原子，不能用其右极限代替左极限。
 - 两个符号测度都保留半径终端平台之后的尾项。反射到负变量时同时改变导数方向，正则二阶导积分中的开闭端点差仅在可数点出现。
 - 严格不等式对所有允许的单一密度成立，不排除一列密度逼近最优值。给出的构造在每个充分大维数可用。
@@ -69,6 +71,6 @@ $$
 ## 验证记录
 
 - [第 15 批索引](Section73Index.tsv)收录 125 个模块，含 1,927 条公开命题及 142 项定义、结构或归纳类型。[审计](logs/section73-audit.log)覆盖 3,905 个安全声明。[重放](logs/proof-replay15.log)核验 3,903 个声明，其中 3,537 个为定理。两项未重放的编译器辅助声明是 `Planar.Z8I.num._unsafe_rec` 与 `Planar.Z8I.oddprod._unsafe_rec`，均非定理。
-- [第 16 批索引](GlobalIndex.tsv)收录 49 个模块，含 236 条公开命题和 59 项定义或结构。[审计](logs/global-audit.log)与[重放](logs/proof-replay16.log)覆盖全部 488 个安全声明，含 352 个定理。两批审计的传递公理限于 `propext`、`Classical.choice` 和 `Quot.sound`。
+- [第 16 批索引](GlobalIndex.tsv)收录 49 个模块，含 242 条公开命题和 62 项定义或结构。[审计](logs/global-audit.log)与[重放](logs/proof-replay16.log)覆盖全部 503 个安全声明，含 363 个定理。两批审计的传递公理限于 `propext`、`Classical.choice` 和 `Quot.sound`。
 - 公开命题计数含 1,383 条有理区间的逐盒验证。可直接查阅[第一部分签名](logs/section73-statements.log)、[定义](logs/section73-definitions.log)、[第二部分签名](logs/global-statements.log)和[定义](logs/global-definitions.log)。两批的构建清单由逐模块编译记录整理，未改动的旧证明保留以前的审计和重放记录。
-- 在工程根目录运行 `python CheckLift.py` 和 `python CheckStein.py` 可独立复算有理数估计。`python Approximate.py` 仅用于显示小数。可在工程副本中依次执行 `python -B GenerateBoxes.py write`、`python -B GenerateBoxes.py join` 重新生成 17 个 Lean 文件，再用 `python CheckBundle.py` 核对摘要。证明正确性由 Lean 内核检查，脚本不充当公理。
+- 在工程根目录运行 `python CheckSharp.py`、`python CheckLift.py` 和 `python CheckStein.py` 可独立复算有理数估计。`python Approximate.py` 仅用于显示小数。可在工程副本中依次执行 `python -B GenerateBoxes.py write`、`python -B GenerateBoxes.py join` 重新生成 17 个 Lean 文件，再用 `python CheckBundle.py` 核对摘要。证明正确性由 Lean 内核检查，脚本不充当公理。

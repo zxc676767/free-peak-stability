@@ -294,3 +294,12 @@ Z9Raw	12	theorem	Planar.Z9.same_input
 Z9Raw	34	def	Planar.Z9.rawOK
 Z9Raw	38	theorem	Planar.Z9.raw_least
 Z9Raw	50	theorem	Planar.Z9.raw_gap
+Z9Raw	60	def	Planar.Z9.rawRatios
+Z9Raw	63	theorem	Planar.Z9.raw_ratios_eq
+Z9Raw	75	theorem	Planar.Z9.raw_dimensional
+Z9Raw	83	def	Planar.Z9.rawQuantile
+Z9Raw	86	theorem	Planar.Z9.raw_quantile_eq
+Z9Raw	96	theorem	Planar.Z9.extremal_formula
+Z9Raw	111	def	Planar.Z9.rawStrong
+Z9Raw	115	theorem	Planar.Z9.raw_strong_iff
+Z9Raw	130	theorem	Planar.Z9.raw_classification_full

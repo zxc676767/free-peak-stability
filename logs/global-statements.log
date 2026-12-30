@@ -587,3 +587,21 @@ Planar.Z9.same_input {n : ℕ} {f : Planar.Dimension.Space n → ℝ} (hn : 0 < 
 Planar.Z9.raw_least : IsLeast {C | Planar.Z9.rawOK C} Planar.Z8C.best
 Planar.Z9.raw_gap {n : ℕ} {f : Planar.Dimension.Space n → ℝ} (hn : 0 < n) (hf : Planar.Z8C.Raw f)
   (hv : √↑n < Planar.JI.varentropy f) : Planar.Z7D.rawKol f ≤ 0.53 * (1 / √↑n + (1 - Planar.JI.varentropy f / ↑n))
+Planar.Z9.raw_ratios_eq {n : ℕ} (hn : 0 < n) : Planar.Z9.rawRatios n = Planar.Z8C.ratios n
+Planar.Z9.raw_dimensional : Filter.Tendsto (fun n => sSup (Planar.Z9.rawRatios n)) Filter.atTop (nhds Planar.Z8C.best)
+Planar.Z9.raw_quantile_eq {n : ℕ} {f p : Planar.Dimension.Space n → ℝ} (hp : Planar.ND.Law 0 p)
+  (hc : Planar.Z8C.rawCdf f = Planar.QC.cdf p) (u : ℝ) (hu : u ∈ Set.Ioo 0 1) :
+  Planar.Z9.rawQuantile f u = Planar.JA.quantile (Planar.Z8A.law p) u
+Planar.Z9.extremal_formula {a : ℝ} (ha : 0 < a) (u : ℝ) :
+  Planar.Z8C.extremal a u =
+    (max (a + Real.log u) 0 - (a - 1 + Real.exp (-a))) / √(1 - 2 * a * Real.exp (-a) - Real.exp (-a) ^ 2)
+Planar.Z9.raw_strong_iff {a : ℝ} {N : ℕ → ℕ} {g : (j : ℕ) → Planar.Dimension.Space (N j) → ℝ} (ha : 0 < a)
+  (hn : ∀ (j : ℕ), 0 < N j) (hf : ∀ (j : ℕ), Planar.Z8C.Raw (g j)) (hv : ∀ (j : ℕ), 0 < Planar.JI.varentropy (g j)) :
+  Planar.Z8C.rawWeak g a ↔ Planar.Z9.rawStrong g a
+Planar.Z9.raw_classification_full {a : ℝ} {N : ℕ → ℕ} {g : (j : ℕ) → Planar.Dimension.Space (N j) → ℝ} (ha : 0 < a)
+  (hm : IsMaxOn Planar.Z8B.score (Set.Ioi 0) a) (hn : ∀ (j : ℕ), 0 < N j) (hf : ∀ (j : ℕ), Planar.Z8C.Raw (g j))
+  (hv : ∀ (j : ℕ), 0 < Planar.JI.varentropy (g j)) :
+  Filter.Tendsto (fun j => Planar.Z8C.rawRatio (g j)) Filter.atTop (nhds Planar.Z8C.best) ↔
+    Filter.Tendsto N Filter.atTop Filter.atTop ∧
+      Planar.Z8C.rawWeak g a ∧
+        Planar.Z9.rawStrong g a ∧ Filter.Tendsto (fun j => Planar.JI.varentropy (g j)) Filter.atTop (nhds 0)

@@ -36,10 +36,7 @@
 \setlength{\emergencystretch}{1.2em}
 \raggedbottom
 \title[Convex order and information content]{Convex order, varentropy and Gaussian limits\\ for information content}
-% Before submission, enter each actual author's name and check the disclosure below.
-% \author{...}
-% \address{...}
-% \email{...}
+% Author information to be supplied before submission.
 \date{}
 \makeatletter
 \@ifundefined{subjclassname@2020}{%
@@ -64,7 +61,7 @@ criterion and counterexamples to two conjectures of Dongbin Li.
 For $v=\Var(-\log f(X))>0$ in dimension $n$ we bound the normal
 approximation error for standardized information in Kolmogorov
 distance by $C_*(n^{-1/2}+1-v/n)$. Both orders are optimal.
-We determine the sharp common coefficient $C_*\simeq0.53039086413$,
+We determine the sharp common coefficient $C_*\simeq0.530390864129$,
 exclude equality and characterize all asymptotically extremal
 information laws.
 For each $0<\beta<1$ we construct one log-concave process with
@@ -187,7 +184,7 @@ linear dependence on $1-v/n$ by testing individual quantile
 displacements. Matching examples separate the two error scales.
 A different argument determines their best common coefficient.
 Maximizing sequences for the ratio have vanishing absolute varentropy
-and a unique limiting information law.
+and a unique limiting law of standardized information.
 Theorem~\ref{thm:prefixclt} enforces the variance identity
 simultaneously for every prefix of one process.
 Theorem~\ref{thm:negative}
@@ -1763,8 +1760,10 @@ standard exponential and define
  S(a)=p_a-\Phi(-m_a/\sqrt{V_a}).
 \end{align*}
 These identities follow from $\Prob(B_a\le x)=e^{x-a}$ on $[0,a]$.
-In particular $V_a>0$. The score $S(a)$ is distinct from the
-exponentially lifted random variable $S$.
+In particular $V_a>0$. We use $S(a)$ for the score and $S$ without an
+argument for the exponentially lifted variable. The result also
+applies to the original density before choosing its upper
+semicontinuous representative.
 
 \begin{theorem}[Sharp normal approximation and both optimal orders]\label{thm:linearclt}
 The score has a unique maximizer $a_*>0$. With $C_*=S(a_*)$,
@@ -1776,21 +1775,25 @@ write $d=1-v/n$. Then
 \[
  D_{\rm K}(H(X))< C_*(n^{-1/2}+d).
 \]
-This coefficient is the least possible. In fact
+This is the least common coefficient for these two terms.
+Both suprema below range over log-concave probability densities
+in the indicated dimensions.
 \[
  \lim_{n\to\infty}\ \sup_{f:\,v>0}
        \frac{D_{\rm K}(H(X))}{A_n(v)}=C_*,
  \qquad
  \sup_{n,f:\,v>\sqrt n}\frac{D_{\rm K}(H(X))}{A_n(v)}\le0.53 .
 \]
-For sequences of inputs in possibly varying dimensions $n_j$,
+For a sequence of such inputs with dimensions $n_j\ge1$ and
+variances $v_j>0$, write $H_j=H(X_j)$. Then
 \[
  \frac{D_{\rm K}(H_j)}{A_{n_j}(v_j)}\longrightarrow C_*
  \quad\Longleftrightarrow\quad
  n_j\longrightarrow\infty\quad\text{and}\quad H_j\Rightarrow Z_{a_*}.
 \]
-In this case $v_j\to0$ and the standardized quantiles converge
-in $L^2(0,1)$ to the quantile of $Z_{a_*}$.
+In this case $v_j\to0$. The same equivalence holds if
+$H_j\Rightarrow Z_{a_*}$ is replaced by convergence of the lower
+quantiles of $H_j$ in $L^2(0,1)$ to the lower quantile of $Z_{a_*}$.
 
 At $d=0$ there are examples in every dimension $n\ge16$ with
 distance at least $1/(1024\sqrt{2\pi n})$.
@@ -1809,10 +1812,14 @@ shapes can give the same law.
 
 \paragraph{Relation to one-sided inequalities.}
 For log-concave distribution functions the sharp lower-tail inequality
-is known. See Rychlik \cite[Proposition~4]{Rychlik},
-Faridafshin, Grechuk and Naess \cite[Appendix A]{FGN} for the
-endpoint issue, and Grechuk and Zabarankin \cite[Theorem~6.1]{GZ}.
-We include a squared-error estimate to track maximizing laws.
+is known. See Rychlik \cite[Proposition~4]{Rychlik} and, for the
+endpoint issue, Faridafshin, Grechuk and Naess \cite[Appendix A]{FGN}.
+In the sharp bound of Grechuk and Zabarankin
+\cite[Theorem~6.1]{GZ}, the lower-tail mass $p_a=e^{-a}$
+corresponds to the standardized extremizer $Z_a$.
+Optimizing the difference from $\Phi$ alone would give an
+unweighted bound. We include a squared-error estimate to track
+maximizing laws.
 Further steps are needed to treat actual information laws and the
 factor $A_n(v)$, which may be as small as $n^{-1/2}$. We first
 give a shorter argument for the two orders, then determine the
@@ -1898,7 +1905,8 @@ $1-\sqrt{v/N}\le d+1/N$. Boundedness of $z\Phi'(z)$ controls
 the remaining scale change. For $v<n/2$ use $D_{\rm K}\le1$.
 
 \paragraph{Sharp order at zero deficit.}
-For $n\ge16$ the product of $n$ rate-one exponentials has $v=n$ and
+For $n\ge16$ take the product law of $n$ independent rate-one
+exponentials. Then $v=n$ and
 \[
  D_{\rm K}(H(X))\ge\frac{1}{1024\sqrt{2\pi n}} .
 \]
@@ -2005,9 +2013,11 @@ point and $x$. At exponent zero take the indicator on the positive
 support. The assertion follows from the Pr\'ekopa--Leindler
 inequality applied to any two slices. Each slice is integrable,
 since $F_\alpha(x)\le e^{\alpha x}$.
-In particular $F=F_0$ is log-concave. For $s<0$ the function
-$Q(e^s)$ is nondecreasing and convex by the defining quantile
-inequality. This remains valid at a lower atom.
+In particular $F=F_0$ is log-concave. For $s<0$,
+$Q(e^s)=\inf\{x:F(x)\ge e^s\}$ satisfies $F(Q(e^s))\ge e^s$
+by right continuity. Applying log-concavity at two such quantiles
+shows that $s\mapsto Q(e^s)$ is convex. It is nondecreasing
+and may have an initial flat interval corresponding to a lower atom.
 
 \subsection*{A quantitative form of the one-sided comparison}
 For a uniform rank $u$ in $(0,1)$ and $t<0$ with $0<F(t)=e^{-a}<1$,
@@ -2020,8 +2030,9 @@ For $u_1\le u_2$ the quantile inequality gives
 $X_1 B_2\le X_2 B_1$. If $u_1\le F(t)$ this follows from
 $X_1\le0$ and $B_1=0$. Otherwise interpolate the ranks $F(t),u_2$
 on the logarithmic scale, using the value $t$ at the first rank.
-Multiply by $B_2-B_1$ and integrate over two independent ranks.
-The resulting inequality is
+After multiplication by $B_2-B_1$ the inequality is symmetric
+in the two ranks. Integrating over the full unit square and
+cancelling the common factor two gives
 \[
  m\,\E B^2\le M\E[XB].
 \]
@@ -2040,7 +2051,8 @@ For $t\ge0$ the positive discrepancy is at most $1/2$.
 The reverse discrepancy is at most $1/2$ for $t\le0$.
 For $0\le t\le1$, Jensen applied to $Q(e^s)$ with $s=\log u$ gives
 $Q(e^{-1})\le\E H=0$, so that
-$\Phi(t)-F(t)\le\Phi(1)-e^{-1}<1/2$.
+$\Phi(t)-F(t)\le\Phi(1)-e^{-1}<1/2$ since
+$\Phi(1)<0.85$ and $e^{-1}>0.35$.
 For $t\ge1$ use Cantelli's inequality. Hence
 \begin{equation}\label{eq:sharp-low}
  D_{\rm K}(H)\le\max\{1/2,\sup_{a>0}S(a)\}.
@@ -2048,35 +2060,34 @@ For $t\ge1$ use Cantelli's inequality. Hence
 
 \subsection*{The scalar maximization}
 
-For $a>0$, put $p=e^{-a}$, $m=a-1+p$, $v=1-2ap-p^2$ and
-$z=m/\sqrt v$. We optimize $S(a)=p-\Phi(-z)$.
+For $a>0$, put $p=e^{-a}$, $m=a-1+p$, $V_a=1-2ap-p^2$ and
+$z=z(a)=m/\sqrt{V_a}$. We optimize $S(a)=p-\Phi(-z)$.
 The scalar optimization problem has a unique maximizer $a_*$,
 characterized by
 \[
  0<a_*<1/4,\qquad
  \frac{(e^{a_*}+e^{-a_*}-2-a_*^2)\exp(-z(a_*)^2/2)}
-      {v(a_*)^{3/2}}=\sqrt{2\pi}.
+      {V_{a_*}^{3/2}}=\sqrt{2\pi}.
 \]
 In particular
 \[
  0.53039086412<S(a_*)<0.53039086413.
 \]
 
-
 For the proof, set $T=e^a-p-2a$, $B=e^a+p-2-a^2$ and $K=\sqrt{2\pi}$.
-Then $T'=a^2+B$, $B'=T$, $v=pT$, $v'=2pm$.
+Then $T'=a^2+B$, $B'=T$, $V_a=pT$, $V_a'=2pm$.
 Since $T'\ge0$, successive integrations from $0$ give
 $T,B\ge0$, then $T\ge a^3/3$ and $B\ge a^4/12$.
 Integration of $T'=a^2+B$ gives $T\le a^3/3+aB$, hence
 $aT\le (4+a^2)B$. Also $aT'\ge3T$, since the function
 $aT'-3T$ and its first two derivatives vanish at zero,
 and its third derivative is $a(T+2a)\ge0$.
-The identity $(1-p)v-pm^2=pB$ gives
+The identity $(1-p)V_a-pm^2=pB$ gives
 \[
- z'=\frac{pB}{v^{3/2}}>0,\qquad
- S'=p(L/K-1),\qquad L=Bv^{-3/2}\exp(-z^2/2).
+ z'=\frac{pB}{V_a^{3/2}}>0,\qquad
+ S'=p(L/K-1),\qquad L=B V_a^{-3/2}\exp(-z^2/2).
 \]
-For $0<a\le1/4$, using $m\ge0$ and $v=pT$ gives
+For $0<a\le1/4$, using $m\ge0$ and $V_a=pT$ gives
 \[
  a(\log L)'\le \frac{aT}{B}+\frac32 a-\frac{3aT'}{2T}
  \le a^2+\frac32a-\frac12<0.
@@ -2112,7 +2123,12 @@ At $b=0.032062883223$, direct interval evaluation gives
  2.506628274631&<K<2.506628274632.
  \end{aligned}
 \]
-Here truncating the exponential series before degree $k$ for
+The enclosure of $K$ follows, for example, by using
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$, bounding each arctangent by
+the consecutive partial sums with fourteen and fifteen terms and comparing
+twice the resulting bounds for $\pi$ with the squares of the
+proposed endpoints for $K$.
+Truncating the exponential series before degree $k$ for
 $|x|\le1$ has absolute error at most
 $|x|^k(k+1)/(k\,k!)$. The respective choices are $k=9,11$ for
 the two values of $p$ and $k=7$ for the Gaussian exponential at
@@ -2120,10 +2136,10 @@ the two bounds on $z(b)$. The upper polynomial gives
 $S(b)<0.530390864129$. Since $L(b)<K$, we have $a_*<b$. On
 $[a_*,b]$, $S'\ge-5\cdot10^{-12}$ by the lower bound on $L(b)$.
 The mean value theorem gives the stated upper enclosure.
+The file \texttt{CheckSharp.py} reproduces these rational estimates
+independently of the Lean proof.
 
-\subsection*{Rigidity, strictness and realization}
-
-\subsection*{Maximizing the unweighted distance}
+\subsection*{Rigidity for the unweighted distance}
 Let $Q_j,F_j$ be the quantile and distribution functions of $H_j$.
 Suppose $D_{\rm K}(H_j)\to C_*$. Since $C_*>1/2$, the estimates
 preceding \eqref{eq:sharp-low} allow us, after discarding finitely many
@@ -2146,7 +2162,10 @@ Conversely, weak convergence to this law gives the lower bound
 $\liminf_j D_{\rm K}(H_j)\ge C_*$ by taking continuity points
 strictly above $\ell_*$ and then sending them down to $\ell_*$.
 The upper bound is \eqref{eq:sharp-low}. No pointwise convergence of the
-distribution functions at the atom is needed.
+distribution functions at the atom is needed. Finally,
+$L^2$ convergence in the common uniform rank implies
+convergence in probability in that coupling, hence weak convergence.
+This proves the claimed equivalence of the two convergence criteria.
 
 \subsection*{A restriction specific to information laws}
 Suppose $H_j$ converges in law to $Z_{a_*}$ and some subsequence
@@ -2177,14 +2196,16 @@ where $c_{n,a}$ normalizes the integral and the norm can be Euclidean.
 The potential is convex on a convex support and $0\le U_n\le1/n$
 with positive variance, since the inner ball and the outer shell
 both have positive probability. The sublevel radii are
-$1+a\min(s,1/n)$ for $s\ge0$. For $0\le y\le1$, comparison with
+$1+a\min(s,1/n)$ for $s\ge0$. For $0<y\le1$, comparison with
 uniform volume on the support gives
 \[
  e^{-1/n}\le
  \frac{\Prob(nU_n\le y)}
  {((1+ay/n)/(1+a/n))^n}\le e^{1/n}.
 \]
-It follows that $nU_n$ converges in law to $B_a/a$ and both its
+The same bounds hold at zero by right continuity. The volume
+ratio tends to $e^{a(y-1)}$ on $[0,1]$, the distribution function
+of $B_a/a$ there. Thus $nU_n$ converges in law to $B_a/a$ and both its
 first and second moments converge by boundedness. Standardization
 gives $H_n\Rightarrow Z_a$, and hence $D_{\rm K}(H_n)\to C_*$.
 As $A_n(v_n)\to1$, the same holds for the ratio. In particular,
@@ -2369,7 +2390,6 @@ of $\Phi$ gives the bound everywhere below it. The lift is unbounded
 above.
 \subsection*{The high-variance estimate by a Stein identity}
 
-
 Let $U$ denote information relative to the peak, $\mu=\E U$,
 $v=\Var U>0$, and put
 \[
@@ -2418,9 +2438,11 @@ In the variable $x=w(s-\mu)$ the two measures therefore take the form
 \]
 Here $\eta$ is the restriction of $Q/w$ to the open ray beyond the
 upper endpoint of $P$, zero if the support is unbounded. A terminal
-constant segment of $R$ produces exactly this term. The value at a
-finite positive endpoint is immaterial since neither law has an atom
-there. For $t>s>0$ with $R'_+(t)>0$, concavity gives
+constant segment of $R$ produces exactly this term.
+Outside the increasing part and the point corresponding to $s=0$,
+extend $z,l$ arbitrarily on the remaining $P$-null set. The lifted
+mass there is accounted for by $\eta$. Neither law has an atom at a
+finite positive endpoint of the profile in the $s$ coordinate. For $t>s>0$ with $R'_+(t)>0$, concavity gives
 $R(t)-R(s)\ge(t-s)R'_+(t)$ and $R'_+(s)\ge R'_+(t)$, whence
 $T(t)-T(s)\ge t-s$. This inequality also holds at $s=0$.
 Thus $z,l$ are nondecreasing $P$-almost everywhere. In particular,
@@ -2583,7 +2605,7 @@ With the left derivative at $t$ we have
 $h'_t(x)-xh_t(x)=\mathbf1_{\{x\le t\}}-\Phi(t)$.
 The two branches are $\bar\Phi(t)R_M(-x)$ and $\Phi(t)R_M(x)$.
 Thus $h_t$ increases up to $t$ and decreases thereafter, with
-both branches convex. Its derivative has range of length one,
+both branches convex. Its derivative has oscillation one,
 with a unit downward jump at $t$. Also $h_t(t)\le h_0(0)<.63$.
 Indeed, for two independent standard normals the square of side
 $2|t|$ centered at the origin contains the disk of radius $|t|$,
@@ -2657,7 +2679,7 @@ $(36/55)\phi(1)<.16$. This proves \eqref{eq:sharp-stein-cov}.
 
 \subsection*{The derivative term}
 
-For either sign, the derivative range gives
+For either sign, this oscillation bound gives
 $|\int h'_t\,d\zeta|\le M_*$, with the same bound for the reflected
 measure. This already suffices for $d\le1/5$. Suppose now $d>1/5$.
 Let $g$ be the right-continuous density of $Y$ obtained by convolution
@@ -2711,7 +2733,8 @@ $1/2<|t|\le1$ we use
  .2w(d-\bar\Phi(1))\le .08d ,
 \]
 which follows from $w<.708$, $d\le11/36$ and $\bar\Phi(1)>.158$.
-For $|t|>1$ we have $.2wd<.15d$. These bounds and the reflected
+For $|t|>1$ and $d>1/5$, either sign costs at most
+$wM_*\le .53w+.2wd\le .53w+.15d$. These bounds and the reflected
 estimate, combined with \eqref{eq:sharp-stein-signed}--\eqref{eq:sharp-stein-cov},
 give $F_X(t)-\Phi(t/\sqrt b)\le .53(d+w)$ and its analogue for $-X$.
 The latter bounds $\Phi(t/\sqrt b)-F_X(t-)$ from above and thus
@@ -2769,14 +2792,27 @@ each rank split
 (\texttt{Z9T.singular}). The two measure couplings and the Stein
 identities are combined in \texttt{Z9.pair\_data}.
 
-The unrestricted results are \texttt{Z9.optimum} and
-\texttt{Z9.classification}. For arbitrary log-concave representatives,
-\texttt{Z9.raw\_least} proves leastness for the original information,
-\texttt{Z9.raw\_strict} excludes equality and \texttt{Z9.raw\_iff}
-gives the limiting criterion. The Python arithmetic checks provide
-a second way of reproducing the numerical estimates. The formal
-high-variance proof uses the normal rescaling term in several places
-to avoid separate secant bounds.
+For the original densities, \texttt{Z9.raw\_least} proves leastness,
+\texttt{Z9.raw\_strict} excludes equality and \texttt{Z9.raw\_gap}
+gives the bound $0.53$ above the variance cutoff.
+The equality of the two sets of ratios in each positive dimension
+and the limit of their suprema are \texttt{Z9.raw\_ratios\_eq}
+and \texttt{Z9.raw\_dimensional}. The criterion
+\texttt{Z9.raw\_iff} uses convergence of distribution functions
+off the sole atom of the limit. The quantile formula in
+\eqref{eq:sharp-quant} is \texttt{Z9.extremal\_formula}.
+The equivalent mean-square criterion and vanishing variance are
+recorded in \texttt{Z9.raw\_strong\_iff} and
+\texttt{Z9.raw\_classification\_full}.
+
+The rational grids in \texttt{CheckStein.py} check the estimates
+used in the text. Lean proves \eqref{eq:sharp-stein-cov}
+by a different argument. For $t>0$, it bounds
+$m-\tfrac12t\phi(6t/5)$ by $A_t$ and uses the change of scale
+to absorb the subtracted term. For negative thresholds it uses
+$R_M(x)\ge c-mx$ when $m>0$ and $c^2\le4m(1-m)$.
+See \texttt{Z8E.sec\_global}, \texttt{Z8E.normal\_scale},
+\texttt{Z8E.line\_mills} and \texttt{Z8E.Covariance.bound}.
 
 \subsection*{One process with exact variance at every prefix}
 
@@ -3860,7 +3896,6 @@ by continuity. The gauge classification follows from the same
 level-set argument, which works for every knot $a\in(0,1)$.
 \end{proof}
 
-
 \begin{corollary}[Optimal coefficient at a fixed $r$]\label{cor:rsharp}
 Fix $s>0$, $q>0$ and $0<r<1$. Consider only planar $s$-concave
 densities with $m_*(f;q)=r$. Write
@@ -3983,7 +4018,10 @@ the scalar and high-variance arguments. The earlier exports are
 Lean checks the formal statements and proofs. Their correspondence
 with the text was reviewed separately. Some formal proofs use
 different arguments. Historical comparisons, priority assessments
-and alternative derivations are outside the scope of this check.
+and alternative derivations are outside the scope of kernel
+verification. For the process laws, \texttt{PL.LC} uses compact
+sets. The Borel formulation follows by inner regularity as explained
+in Section~\ref{sec:clt}.
 The supplementary results discussed at the end of
 Section~\ref{sec:varstab} are indexed separately.
 The final supplement is \texttt{Mixed.pdf}, article~21
@@ -3994,12 +4032,18 @@ in developing mathematical arguments, drafting and revising the text,
 and writing and testing the Lean formalizations.
 
 \begin{thebibliography}{99}
+
 \bibitem{AAGJV}
 D. Alonso-Guti\'errez, S. Artstein-Avidan, B. Gonz\'alez Merino,
 C.~H. Jim\'enez and R. Villa,
 \href{https://doi.org/10.1007/s00208-019-01834-3}{Rogers--Shephard and local Loomis--Whitney type inequalities},
 \emph{Math. Ann.} \textbf{374} (2019), 1719--1771.
 See \href{https://arxiv.org/abs/1706.01499}{arXiv:1706.01499}.
+
+\bibitem{Berg}
+C. Berg and H. L. Pedersen,
+\href{https://web.math.ku.dk/~berg/manus/chenrubin.pdf}{The Chen--Rubin conjecture in a continuous setting},
+\emph{Methods Appl. Anal.} \textbf{13} (2006), 63--88.
 
 \bibitem{BM}
 S.~G. Bobkov and M. Madiman,
@@ -4027,6 +4071,11 @@ probability density functions}, \emph{Metrika} \textbf{88} (2025), 43--59.
 A. Eskenazis, P. Nayar and T. Tkocz,
 \href{https://doi.org/10.1016/j.aim.2018.06.014}{Sharp comparison of moments and the log-concave moment problem},
 \emph{Adv. Math.} \textbf{334} (2018), 389--416. Numbering as in \href{https://arxiv.org/abs/1801.07597}{arXiv:1801.07597}.
+
+\bibitem{FGN}
+F. Faridafshin, B. Grechuk and A. Naess,
+\href{https://doi.org/10.1016/j.strusafe.2017.02.003}{Calculating exceedance probabilities using a distributionally robust method},
+\emph{Structural Safety} \textbf{67} (2017), 132--141.
 
 \bibitem{FHT}
 A. Figalli, P. van Hintum and M. Tiba,
@@ -4057,6 +4106,11 @@ B. Gonz\'alez Merino,
 \href{https://doi.org/10.1007/s10231-021-01080-y}{Estimating the average of functions with convexity properties by means of a new center},
 \emph{Ann. Mat. Pura Appl.} (4) \textbf{200} (2021), 2285--2304.
 See \href{https://arxiv.org/abs/2005.13839}{arXiv:2005.13839}.
+
+\bibitem{GZ}
+B. Grechuk and M. Zabarankin,
+\href{https://arxiv.org/abs/2612.03524}{Sharp Chebyshev inequalities for log-concave densities and distribution functions},
+arXiv:2612.03524 (2026).
 
 \bibitem{Han}
 Y. Han, \href{https://arxiv.org/abs/2001.06085}{Constrained functional
@@ -4115,7 +4169,7 @@ Ph.D. dissertation, University of Delaware, 2023.
 \bibitem{MadList}
 M. Madiman, \href{https://mokshaymadiman.wordpress.com/publications/}{\emph{Publications}},
 section \emph{In Preparation}, item~2, D. Li and M. Madiman,
-\emph{A CLT for information content}, accessed 28 December 2026.
+\emph{A CLT for information content}, accessed 30 December 2026.
 
 \bibitem{MM}
 A. Marsiglietti and J. Melbourne,
@@ -4135,6 +4189,11 @@ See \href{https://arxiv.org/abs/1806.05095}{arXiv:1806.05095}.
 A. Pr\'ekopa,
 \href{https://acta.bibl.u-szeged.hu/14411/}{On logarithmic concave measures and functions},
 \emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), 335--343.
+
+\bibitem{Rychlik}
+T. Rychlik,
+\href{https://doi.org/10.1137/S0040585X97979664}{Sharp mean-variance inequalities for quantiles of distributions determined by convex and star orders},
+\emph{Theory Probab. Appl.} \textbf{47} (2003), 269--285.
 
 \bibitem{SG}
 P.~K. Sahu and N. Gupta,
@@ -4160,21 +4219,6 @@ See \href{https://arxiv.org/abs/1903.06092}{arXiv:1903.06092}.
 \bibitem{Yu}
 S. Yu, \href{https://doi.org/10.58088/60mq-zm78}{\emph{Volume, Entropy, and Concentration in Convex Geometry and High-Dimensional Probability}},
 Ph.D. dissertation, University of Delaware, 2026.
-\bibitem{Berg}
-C. Berg and H. L. Pedersen,
-\href{https://web.math.ku.dk/~berg/manus/chenrubin.pdf}{The Chen--Rubin conjecture in a continuous setting},
-\emph{Methods Appl. Anal.} \textbf{13} (2006), 63--88.
-\bibitem{FGN}
-F. Faridafshin, B. Grechuk and A. Naess,
-\href{https://doi.org/10.1016/j.strusafe.2017.02.003}{Calculating exceedance probabilities using a distributionally robust method},
-\emph{Structural Safety} \textbf{67} (2017), 132--141.
-\bibitem{GZ}
-B. Grechuk and M. Zabarankin,
-\href{https://arxiv.org/abs/2612.03524}{Sharp Chebyshev inequalities for log-concave densities and distribution functions},
-arXiv:2612.03524 (2026).
-\bibitem{Rychlik}
-T. Rychlik,
-\href{https://doi.org/10.1137/S0040585X97979664}{Sharp mean-variance inequalities for quantiles of distributions determined by convex and star orders},
-\emph{Theory Probab. Appl.} \textbf{47} (2003), 269--285.
+
 \end{thebibliography}
 \end{document}

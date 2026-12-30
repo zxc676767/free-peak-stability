@@ -1,6 +1,6 @@
 # 第 7 节定理 7.3 与 7.4 的证明核对
 
-[主文 PDF](Manuscript.pdf#page=21) 第 21 至 34 页给出两条定理。本页核对第 14 批涵盖的线性界、两个最优阶与单一过程构造。锐常数和渐近分类见[第 15、16 批核对](SharpConstant.md)。点击下表的文件可查看证明。完整的 [Lean 签名](logs/section7-statements.log)、[定义](logs/section7-definitions.log)与[逐项行号](Section7Index.tsv)可单独下载。下文省略名称开头的 Planar。
+[主文 PDF](Manuscript.pdf#page=21) 第 21 至 35 页给出两条定理。本页核对第 14 批涵盖的线性界、两个最优阶与单一过程构造。锐常数和渐近分类见[第 15、16 批核对](SharpConstant.md)。点击下表的文件可查看证明。完整的 [Lean 签名](logs/section7-statements.log)、[定义](logs/section7-definitions.log)与[逐项行号](Section7Index.tsv)可单独下载。下文省略名称开头的 Planar。
 
 ## 定理 7.3
 
@@ -40,6 +40,6 @@ $$D\le C_0(n^{-1/2}+d).$$
 
 第 7.1 条所述阈值和原始反例的文献归属保留在主文中。第 7.3 条继续使用 Kravatskiy 的提升收缩和截断指数族。以上核对针对数学结论和证明，不作文献优先权认证。
 
-[第 14 批编译](logs/build-section7.log)复用了原工程的依赖并重新编译 37 个新增模块及总入口。[公理审计](logs/section7-audit.log)覆盖新增模块的安全声明并逐项列出 192 条公开命题的依赖。[第 14 批内核重放](logs/proof-replay14.log)从旧模块和 mathlib 出发重新检查新增声明。原工程前 13 批沿用相同源码的存档记录。[复现命令](README.md)包含从完整源码开始构建的步骤。
+[第 14 批编译](logs/build-section7.log)复用了原工程的依赖并重新编译 37 个新增模块及总入口。[公理审计](logs/section7-audit.log)覆盖新增模块的安全声明并逐项列出 192 条公开命题的依赖。[第 14 批内核重放](logs/proof-replay14.log)从旧模块和 mathlib 出发重新检查新增声明。本次复核已重新执行第 14 批审计及重放。原工程前 13 批沿用相同源码的存档记录。[复现命令](README.md)包含从完整源码开始构建的步骤。
 
 Lean 检查的是定义和形式命题。正文与形式命题的对应、证明中的替代推导、参考文献和排版另行核对。

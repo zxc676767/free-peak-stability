@@ -218,3 +218,11 @@ fun C =>
       ∀ (f : Planar.Dimension.Space n → ℝ),
         Planar.Z8C.Raw f →
           0 < Planar.JI.varentropy f → Planar.Z7D.rawKol f ≤ C * (1 / √↑n + (1 - Planar.JI.varentropy f / ↑n))
+def Planar.Z9.rawRatios : ℕ → Set ℝ :=
+fun n => {x | ∃ f, Planar.Z8C.Raw f ∧ 0 < Planar.JI.varentropy f ∧ x = Planar.Z8C.rawRatio f}
+def Planar.Z9.rawQuantile : {n : ℕ} → (Planar.Dimension.Space n → ℝ) → ℝ → ℝ :=
+fun {n} f u => sInf {x | u ≤ Planar.Z8C.rawCdf f x}
+def Planar.Z9.rawStrong : {N : ℕ → ℕ} → ((j : ℕ) → Planar.Dimension.Space (N j) → ℝ) → ℝ → Prop :=
+fun {N} g a =>
+  Filter.Tendsto (fun j => ∫ (u : ℝ), (Planar.Z9.rawQuantile (g j) u - Planar.Z8C.extremal a u) ^ 2 ∂Planar.unitM)
+    Filter.atTop (nhds 0)

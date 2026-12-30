@@ -131,7 +131,9 @@ def check_batch(label, modules, replay, index):
                      "Planar.Z9T.singular", "Planar.Z9U.contraction", "Planar.Z9G.upper",
                      "Planar.Z9.pair_data", "Planar.Z9.gap", "Planar.Z9.optimum",
                      "Planar.Z9.least", "Planar.Z9.raw_strict", "Planar.Z9.classification",
-                     "Planar.Z9.raw_iff", "Planar.Z9.realization", "Planar.Z9.raw_least"}
+                     "Planar.Z9.raw_iff", "Planar.Z9.realization", "Planar.Z9.raw_least",
+                     "Planar.Z9.raw_gap", "Planar.Z9.raw_dimensional", "Planar.Z9.extremal_formula",
+                     "Planar.Z9.raw_strong_iff", "Planar.Z9.raw_classification_full"}
     require(principal <= set(statements), f"{label} missing {principal-set(statements)}")
     files = {}
     for kind in ("Audit", "Statements", "Definitions"):
@@ -158,7 +160,9 @@ def check_batch(label, modules, replay, index):
                          log, re.M)
     mandatory = principal if replay == 15 else {
         "Planar.Z9.pair_data", "Planar.Z9.optimum", "Planar.Z9.least",
-        "Planar.Z9.classification", "Planar.Z9.raw_iff", "Planar.Z9.raw_least"}
+        "Planar.Z9.classification", "Planar.Z9.raw_iff", "Planar.Z9.raw_least",
+        "Planar.Z9.raw_gap", "Planar.Z9.raw_dimensional", "Planar.Z9.extremal_formula",
+        "Planar.Z9.raw_strong_iff", "Planar.Z9.raw_classification_full"}
     require(mandatory <= set(clients), label + " missing principal axiom queries")
     require(clients and len(clients) == len(set(clients)) and set(clients) <= set(statements)
             and [key for key, _ in results] == clients, label + " axiom targets")
@@ -367,7 +371,7 @@ def main():
     print(f"KERNEL INVENTORY OK | batches 16 | modules {len(mods)} | safe declarations replayed "
           f"{checked} | theorem declarations {thms}")
     scripts = ("CheckGrid.py", "CheckPlanar.py", "CheckMedian.py", "CheckJoint.py",
-               "CheckPrisms.py", "CheckBoundary.py")
+               "CheckPrisms.py", "CheckBoundary.py", "CheckSharp.py", "CheckLift.py", "CheckStein.py")
     require(all(script in manifest for script in scripts), "Missing checker hash")
     subprocess.run([sys.executable, str(base / "CheckGrid.py")], check=True)
     subprocess.run([sys.executable, str(base / "CheckPlanar.py")], check=True)
@@ -377,6 +381,13 @@ def main():
     subprocess.run([sys.executable, str(base / "CheckJoint.py")], check=True)
 
     subprocess.run([sys.executable, str(base / "CheckPrisms.py")], check=True)
+
+    for script in ("CheckSharp", "CheckLift", "CheckStein"):
+        run = subprocess.run([sys.executable, "-B", str(base / (script + ".py"))],
+                             check=True, capture_output=True, text=True, encoding="utf-8")
+        require(run.stdout.strip() == read("logs/" + script + ".log").strip(),
+                "Different rational certificate " + script)
+    print("THEOREM 7.3 RATIONAL CHECKS OK | scalar, lift and Stein")
 
     # Check the numerical lower test independently of the Lean evaluation.
     # All input strings denote exact rational numbers.
