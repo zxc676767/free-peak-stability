@@ -72,5 +72,5 @@ $$
 
 - [第 15 批索引](Section73Index.tsv)收录 125 个模块，含 1,927 条公开命题及 142 项定义、结构或归纳类型。[审计](logs/section73-audit.log)覆盖 3,905 个安全声明。[重放](logs/proof-replay15.log)核验 3,903 个声明，其中 3,537 个为定理。两项未重放的编译器辅助声明是 `Planar.Z8I.num._unsafe_rec` 与 `Planar.Z8I.oddprod._unsafe_rec`，均非定理。
 - [第 16 批索引](GlobalIndex.tsv)收录 49 个模块，含 242 条公开命题和 62 项定义或结构。[审计](logs/global-audit.log)与[重放](logs/proof-replay16.log)覆盖全部 503 个安全声明，含 363 个定理。两批审计的传递公理限于 `propext`、`Classical.choice` 和 `Quot.sound`。
-- 公开命题计数含 1,383 条有理区间的逐盒验证。可直接查阅[第一部分签名](logs/section73-statements.log)、[定义](logs/section73-definitions.log)、[第二部分签名](logs/global-statements.log)和[定义](logs/global-definitions.log)。两批的构建清单由逐模块编译记录整理，未改动的旧证明保留以前的审计和重放记录。
+- 公开命题计数含 1,383 条有理区间的逐盒验证。可直接查阅[第一部分签名](logs/section73-statements.log)、[定义](logs/section73-definitions.log)、[第二部分签名](logs/global-statements.log)和[定义](logs/global-definitions.log)。两批的构建清单由本次编译记录整理。全部 16 批的审计与重放结果见[全量复核记录](Fresh.md)。
 - 在工程根目录运行 `python CheckSharp.py`、`python CheckLift.py` 和 `python CheckStein.py` 可独立复算有理数估计。`python Approximate.py` 仅用于显示小数。可在工程副本中依次执行 `python -B GenerateBoxes.py write`、`python -B GenerateBoxes.py join` 重新生成 17 个 Lean 文件，再用 `python CheckBundle.py` 核对摘要。证明正确性由 Lean 内核检查，脚本不充当公理。

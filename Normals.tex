@@ -402,9 +402,9 @@ finishes the proof (\tool{OD.fitted}, \tool{OD.Samples.uniform}).
 
 \subsection{Passage to the full height integral}
 The next argument is an analytical continuation of Theorem~\ref{th:fit}.
-We state its verification status separately. The Lean proof establishes
-the compact-height formula and the exact normalization above. The
-uniform geometric sandwich used below is a paper argument.
+The original proof below uses a geometric sandwich. Article~13,
+Proposition~2.1, now gives the all-height conclusion in Lean via
+\tool{PD.full\_price} and \tool{PD.extract}.
 
 \begin{proposition}[A trial bound for all heights]\label{prop:trial}
 For each fixed admissible triple $(V_0,r,\xi)$ the constructed
@@ -1051,7 +1051,7 @@ maximizing shapes, remain open in this development.
 \noindent\textit{Verification guide.}
 The associated archive lists theorem statements, source lines,
 axiom checks and replay logs. The proofs here summarize the reductions
-in those files. Proposition~\ref{prop:trial} includes a paper-only
-step as indicated there. The manuscript and earlier supplements
-retain their original pagination and local notation.
+in those files. For Proposition~\ref{prop:trial}, see article~13
+for the formal proof by a different route. Article~21 treats
+the unrestricted limit and the classification of marked shapes.
 \end{document}

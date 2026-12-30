@@ -476,12 +476,14 @@ and Lemma~\ref{lem:profile} realizes the whole path.
 \end{proof}
 
 \begin{remark}[Geometry of equality]\label{rem:geometry}
-A linear profile on an interval forces the corresponding level bodies
-to be homothetic. Indeed equality holds in Brunn--Minkowski for any
+An affine profile on an interval of positive levels forces the
+corresponding level bodies to be homothetic. Indeed equality holds in Brunn--Minkowski for any
 two levels there, and the convex inclusion in Lemma~\ref{lem:profile}
 is then an equality by volume. In particular, if $R$ is proportional
-to $t$ on an initial interval, the decreasing bodies $K_t/t$ have
-constant volume and coincide. If $R$ becomes constant, nesting makes
+to $t$ on an initial interval, take a mode at zero as in
+Section~\ref{sec:profile}. For $0<t<u$ in this interval,
+$(t/u)K_u\subseteq K_t$ by convexity of $V$. Thus the decreasing
+bodies $K_t/t$ have constant volume and coincide. If $R$ becomes constant, nesting makes
 the bodies constant thereafter. For the affine profile $t+c$, the
 level bodies may have moving centers. More precisely, for a fixed body
 $H$ one can write $K_t=z_0+t z_1+(t+c)H$. Indeed the translating
@@ -931,7 +933,7 @@ requires a further argument, supplied above.
 \end{remark}
 
 \begin{corollary}[Finite R\'enyi data]\label{cor:renyi}
-Fix $n,s,M$ and any feasible list of $\ell$ R\'enyi entropies at
+Fix $n\ge1$, $s>-1/n$, $M>0$ and any feasible list of $\ell$ R\'enyi entropies at
 distinct finite orders $q_i>\max(0,-ns)$, allowing Shannon entropy at
 order one. At a further distinct admissible finite order, the possible
 entropies form a compact interval. A feasible density attains an
@@ -3817,6 +3819,7 @@ minimizer itself has $H>0$, so \eqref{eq:easygain} is strict there.
 
 \smallskip\noindent
 \textit{All minimizing densities in \eqref{eq:exactgain}.}
+Assume $H>0$ and take $p,b,R$ from Theorem~\ref{thm:twogap}.
 Let $C$ be a planar convex body and $B\subseteq C$ a translate of
 $RC$. Choose a point $y$ subject to
 \[
@@ -3996,7 +3999,10 @@ If necessary mix the law of $A_1$ with an atom at one, replacing
 $z$ by $\theta z$ for small $\theta>0$. This multiplies
 $1-r,H,\lambda$ by $\theta$ and $W$ by $\theta^2$, leaving $a$
 unchanged and making $\theta\lambda(1-a)\le1$.
-The scalar argument now applies. Divide out the scaling and minimize
+The scalar comparison now applies. Only the comparison profile
+needs to be admissible. The mixed law enters through its scalar
+moments and need not arise from a planar level family.
+Divide out the scaling and minimize
 the quotient of Corollary~\ref{cor:rsharp} over $0<a<1$.
 The direct proof above additionally identifies the remainder.
 The geometric admissibility and density classification require
@@ -4008,6 +4014,7 @@ The \href{https://github.com/zxc676767/free-peak-stability}{public repository}
 contains the twenty supplements, the Lean~4 project and its verification
 logs. The file \texttt{Coverage.md} indexes numbered results
 and gives line numbers in the accompanying \texttt{Manuscript.tex}.
+The verification procedure is described in \texttt{Fresh.md}.
 For Theorems~\ref{thm:linearclt} and~\ref{thm:prefixclt}, see
 \texttt{Section7.md} and the statement and definition exports
 \texttt{logs/section7-statements.log} and
@@ -4016,16 +4023,21 @@ indexed in \texttt{SharpConstant.md}, with separate audits for
 the scalar and high-variance arguments. The earlier exports are
 \texttt{logs/statements.log} and \texttt{logs/definitions.log}.
 Lean checks the formal statements and proofs. Their correspondence
-with the text was reviewed separately. Some formal proofs use
-different arguments. Historical comparisons, priority assessments
+with the text was reviewed separately. For instance, the proof
+of Theorem~\ref{thm:moment} in Lean uses a strictly concave
+profile with the prescribed moments and an interior value to
+rule out gaps. The text additionally constructs an approximating
+sequence, which is not a separate formal claim.
+Historical comparisons, priority assessments
 and alternative derivations are outside the scope of kernel
 verification. For the process laws, \texttt{PL.LC} uses compact
-sets. The Borel formulation follows by inner regularity as explained
-in Section~\ref{sec:clt}.
-The supplementary results discussed at the end of
-Section~\ref{sec:varstab} are indexed separately.
-The final supplement is \texttt{Mixed.pdf}, article~21
-in \texttt{Research.pdf}.
+sets. The extension by inner regularity in Section~\ref{sec:clt}
+is formalized as \texttt{PL.LC.measurable}.
+See \texttt{Extra.md} for the scope of verification of each
+supplement. Some earlier analytical reductions and the algorithm
+in \texttt{HPBounds.pdf} are outside this scope. The global limit
+cited in Section~\ref{sec:varstab} uses the formula in
+\texttt{Mixed.pdf}, article~21 in \texttt{Research.pdf}.
 
 OpenAI's generative AI tools, including Codex, were used extensively
 in developing mathematical arguments, drafting and revising the text,

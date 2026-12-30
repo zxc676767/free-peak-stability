@@ -1,0 +1,6 @@
+Planar.MT.Chain._unsafe_rec
+Planar.JN.poly._unsafe_rec
+Planar.OP.penalty._unsafe_rec
+Planar.OP.divided._unsafe_rec
+Planar.Z8I.num._unsafe_rec
+Planar.Z8I.oddprod._unsafe_rec

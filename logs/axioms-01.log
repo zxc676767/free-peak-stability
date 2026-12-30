@@ -1,0 +1,4 @@
+Public theorem inventory 685
+AUDIT OK | modules 91 | safe declarations 1383 | theorem declarations 1074 | axioms [propext,
+ Quot.sound,
+ Classical.choice]

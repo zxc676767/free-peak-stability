@@ -2,7 +2,9 @@
 
 [主文 PDF](Manuscript.pdf) · [主文源码](Manuscript.tex) · [合订本](Research.pdf) · [完整工程 ZIP](https://github.com/zxc676767/free-peak-stability/archive/refs/heads/main.zip) · [主文核对表](Coverage.md)
 
-[投稿前复核与文献对照](Review.md) · 主文共 49 页，采用单文件 pdfLaTeX 源码，保留作者栏待填。合订本共 201 页。
+[全量重新编译、16 批审计和重放](Fresh.md) · [投稿前复核与文献对照](Review.md) · 主文共 49 页，采用单文件 pdfLaTeX 源码，保留作者栏待填。合订本共 201 页。
+
+[补稿逐项核对](Extra.md)列出合订本其余 20 篇的 108 个编号条目与独立第 7 节补稿的三项声明。高维早期稿的部分引理带有额外假设。未找到 HPBounds 三个编号结果的同范围 Lean 证明。第 21 篇给出的全局极限使用另一种变分公式。
 
 ## 定理 7.3 的最佳常数与渐近取等条件
 
@@ -89,14 +91,6 @@ lake env lean GlobalStatements.lean
 lake env lean GlobalDefinitions.lean
 ```
 
-当前工程共 3,254 个证明模块、12,884 条公开命题，主文共 29 个编号结果。公开命题数包含区间验证生成的 1,383 条逐盒定理。[第 14 批](logs/build-section7.log)、[第 15 批](logs/build-section73.log)和[第 16 批](logs/build-global.log)的清单记录各批次的模块构建。本次复核使用已编译的未变更依赖，重编译了更新的 Z9Raw 与总入口，重跑第 14 至 16 批的传递公理审计及内核重放。第 1 至 13 批沿用相同源码的历史验证记录。16 批合计重放 25,174 个声明，含 20,095 个定理声明。未纳入重放的非定理辅助声明详见下文及[锐常数验证记录](SharpConstant.md)。用 pdfLaTeX 编译 Manuscript.tex 至交叉引用稳定。
+当前工程共 3,254 个证明模块、12,884 条公开命题，主文共 29 个编号结果。公开命题数包含区间验证生成的 1,383 条逐盒定理。所有仓库 Lean 文件均在独立目录重新编译。16 批公理审计和内核重放的逐项范围、编译器辅助声明和复现方式见[本次记录](Fresh.md)。主文的[第 1 至 4 节](Check14.md)、[第 5 至 7 节](Check57.md)及[第 8 节](Check8.md)附有独立的逐条对应说明。
 
-### 原工程存档记录
-
-以下数量仅指加入定理 7.3 和 7.4 前的版本。未修改的旧模块沿用既有的编译、审计与重放记录。
-
-- [构建记录](logs/build.log)和[最后一次构建](logs/final-build.log)覆盖 3,043 个项目模块。归档不包含构建缓存。
-- [主审计](logs/proof-audit.log)和[固定法向化简审计](logs/proof-envelope.log)合计检查 20,371 个安全声明，传递依赖仅涉及 propext、Classical.choice、Quot.sound。
-- 十三批内核重放共核验 20,367 个声明，包含全部 15,897 个定理声明。前十二批使用源码不变的历史记录。[第十三批](logs/proof-replay13.log)核验 641 个声明，其中 525 个为定理声明。第 2、4 批各有两个非定理的编译器辅助声明未纳入重放，具体名称见对应日志。
-- [定理索引](Index.tsv)包含 10,523 项公开命题。可核查[原签名](logs/statements.log)和 [2,742 项定义或结构](logs/definitions.log)。
-- [CheckBundle.py](CheckBundle.py) 进行文本、链接、日志和摘要校验。重新检查证明请使用上述 Lean 命令。用 pdfLaTeX 编译 [Mixed.tex](Mixed.tex) 两次即可生成最新补充稿，合订本另需在安装 pypdf 和 reportlab 的 Python 下运行 [Assemble.py](Assemble.py)。
+[检查脚本](CheckBundle.py)校验文件、命题索引与审计记录。重新检查证明可使用上面的 Lake 命令或按[独立构建流程](Fresh.md)运行。用 pdfLaTeX 编译 [Manuscript.tex](Manuscript.tex) 至交叉引用稳定。有 pypdf 和 reportlab 时可运行 [Assemble.py](Assemble.py) 更新合订本。

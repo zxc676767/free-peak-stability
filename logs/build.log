@@ -1,3847 +1,3257 @@
-$ lake build Profiles
-✔ [2361/2384] Built Shared
-✔ [2362/2384] Built Delta
-✔ [2363/2384] Built Model
-✔ [2364/2384] Built Core
-✔ [2365/2384] Built Layer
-✔ [2366/2384] Built Kernels
-✔ [2367/2384] Built Cut
-✔ [2368/2384] Built Gap
-✔ [2369/2384] Built Witness
-✔ [2370/2384] Built Cdf
-✔ [2371/2384] Built Legacy
-✔ [2372/2384] Built HeightLaw
-✔ [2373/2384] Built ProfileLaw
-✔ [2374/2384] Built Height
-✔ [2375/2384] Built Point
-✔ [2376/2384] Built Differentiate
-✔ [2377/2384] Built Identity
-✔ [2378/2384] Built Sharp
-✔ [2379/2384] Built Transform
-✔ [2380/2384] Built Endpoint
-✔ [2381/2384] Built Curvature
-✔ [2382/2384] Built Upper
-✔ [2383/2384] Built Determinant
-✔ [2384/2384] Built Profiles
-Build completed successfully.
-
-$ lake build
-✔ [2385/2394] Built Threshold
-✔ [2386/2394] Built Remainders
-✔ [2387/2394] Built Matched
-✔ [2388/2394] Built Line
-✔ [2389/2394] Built Cubic
-✔ [2390/2394] Built LogConcavity
-✔ [2391/2394] Built RadiusAux
-✔ [2392/2394] Built Lift
-✔ [2393/2394] Built Planar
-Build completed successfully.
-
-$ lake build  (including Improvement.lean)
-✔ [2393/2395] Built Improvement
-✔ [2394/2395] Built Planar
-Build completed successfully.
-
-$ lake build  (first 33 modules)
-Build completed successfully.
-
-$ lake build  (bridge-build)
-✔ [2415/2436] Built Plus
-✔ [2416/2436] Built PlaneArea
-✔ [2417/2436] Built Geometry
-✔ [2418/2436] Built Average
-✔ [2419/2436] Built Mellin
-✔ [2420/2436] Built Crossing
-✔ [2421/2436] Built PlaneCuts
-✔ [2422/2436] Built DensityLift
-✔ [2423/2436] Built PlusMoment
-✔ [2424/2436] Built Chord
-✔ [2425/2436] Built PlaneRigidity
-✔ [2426/2436] Built Truncated
-✔ [2427/2436] Built LogAverage
-✔ [2428/2436] Built Prefix
-✔ [2429/2436] Built PlaneShape
-✔ [2430/2436] Built Matching
-✔ [2431/2436] Built Tangents
-✔ [2432/2436] Built Pattern
-✔ [2433/2436] Built ZeroCurve
-✔ [2434/2436] Built LogCurve
-✔ [2435/2436] Built Planar
-Build completed successfully.
-
-$ lake build  (geometry-build)
-✔ [2426/2450] Built PlaneHomothety
-✔ [2427/2450] Built PlaneLaw
-✔ [2428/2450] Built PlaneTower
-✔ [2434/2450] Built PlaneGauge
-✔ [2437/2450] Built PlaneRadius
-✔ [2440/2450] Built PlaneReverse
-✔ [2441/2450] Built PlaneUniform
-✔ [2442/2450] Built PlaneDensity
-✔ [2443/2450] Built PlaneSegment
-✔ [2444/2450] Built ThreeSigns
-✔ [2445/2450] Built PlaneCurvature
-✔ [2446/2450] Built PlaneClassify
-✔ [2447/2450] Built Optimum
-✔ [2448/2450] Built DensityOptimum
-✔ [2449/2450] Built Planar
-Build completed successfully.
-
-$ lake build  (extrema-build)
-✔ [2446/2459] Built TwoSegments
-✔ [2450/2459] Built Counterexample
-✔ [2451/2459] Built TwoTower
-✔ [2452/2459] Built PlaneGauges
-✔ [2453/2459] Built TwoCenters
-✔ [2454/2459] Built DensityEquality
-✔ [2455/2459] Built PaperFamily
-✔ [2456/2459] Built DensityExtrema
-✔ [2457/2459] Built Theorem86
-✔ [2458/2459] Built Planar
-Build completed successfully.
-
-$ lake build  (peak-build)
-✔ [2458/2460] Built EssentialPeak
-✔ [2459/2460] Built Planar
-Build completed successfully.
-
-$ lake build  (closed-build)
-✔ [2459/2461] Built Corollaries
-✔ [2460/2461] Built Planar
-Build completed successfully.
-
-$ lake build  (final-check)
-Build completed successfully.
-
-$ lake build  (moments-build)
-✔ [2422/2494] Built CapSeries
-✔ [2424/2494] Built PositiveCross
-✔ [2428/2494] Built RealLineBody
-✔ [2429/2494] Built PositiveGlue
-✔ [2435/2494] Built CapRadial
-✔ [2439/2494] Built CapODE
-✔ [2440/2494] Built RealLineLaw
-✔ [2449/2494] Built CapGeometry
-✔ [2453/2494] Built PositiveMoment
-✔ [2455/2494] Built CapPolynomial
-✔ [2458/2494] Built FixedMoments
-✔ [2459/2494] Built RealLineDensity
-✔ [2461/2494] Built PositiveMid
-✔ [2464/2494] Built CapDensity
-✔ [2465/2494] Built CapHarmonic
-✔ [2467/2494] Built FixedRatio
-✔ [2469/2494] Built FullMoment
-✔ [2471/2494] Built CapTransfer
-✔ [2474/2494] Built FixedCap
-✔ [2477/2494] Built MinusBase
-✔ [2479/2494] Built CapSign
-✔ [2481/2494] Built FixedDerivative
-✔ [2482/2494] Built MinusGauges
-✔ [2483/2494] Built MinusCap
-✔ [2484/2494] Built MinusMatch
-✔ [2485/2494] Built Minus87
-✔ [2486/2494] Built FixedPoint
-✔ [2487/2494] Built FixedOptimal
-✔ [2488/2494] Built WorkedMoments
-✔ [2489/2494] Built FixedDensity
-✔ [2490/2494] Built WorkedExample
-✔ [2491/2494] Built FixedExample
-✔ [2492/2494] Built FixedFrontier
-✔ [2493/2494] Built Planar
-Build completed successfully.
-
-$ lake build  (section-build)
-✔ [2426/2524] Built CenterModelLaw
-✔ [2435/2524] Built AnalyticHeight
-✔ [2437/2524] Built MellinCapShape
-✔ [2438/2524] Built CenterModelTail
-✔ [2445/2524] Built MellinCapTail
-✔ [2446/2524] Built CenterModel
-✔ [2452/2524] Built AnalyticHeightLaw
-✔ [2463/2524] Built CenterOrder
-✔ [2476/2524] Built DimensionIntegrable
-✔ [2480/2524] Built CenterBound
-✔ [2484/2524] Built AnalyticHeightApplications
-✔ [2489/2524] Built MellinCapEval
-✔ [2493/2524] Built GeneralBarrier
-✔ [2496/2524] Built Coordinates
-✔ [2516/2524] Built MellinCap
-✔ [2517/2524] Built GeneralLeft
-✔ [2518/2524] Built FixedSeparation
-✔ [2519/2524] Built LeastDimension
-✔ [2520/2524] Built GeneralPrefix
-✔ [2521/2524] Built DimensionPeak
-✔ [2522/2524] Built GeneralLemma
-✔ [2523/2524] Built Planar
-Build completed successfully.
-
-$ lake build  (height-build)
-✔ [2523/2527] Built AnalyticHeightTail
-✔ [2524/2527] Built DimensionHeight
-✔ [2525/2527] Built DimensionAnalytic
-✔ [2526/2527] Built Planar
-Build completed successfully.
-
-$ lake build  (classification-build)
-✔ [2526/2528] Built Classification
-✔ [2527/2528] Built Planar
-Build completed successfully.
-
-$ lake build  (path-build)
-✔ [2527/2530] Built WIntervalBlend
-✔ [2528/2530] Built WIntervalPath
-✔ [2529/2530] Built Planar
-Build completed successfully.
-
-$ lake build  (interval-build)
-✔ [2529/2531] Built WInterval
-✔ [2530/2531] Built Planar
-Build completed successfully.
-
-$ lake build  (center-density-build)
-✔ [2530/2532] Built CenterDensity
-✔ [2531/2532] Built Planar
-Build completed successfully.
-
-$ lake build  (verified-check)
-Build completed successfully.
-
-$ lake build  (gamma)
-✔ [2364/2369] Built Mathlib.Analysis.Calculus.Deriv.Support
-✔ [2365/2370] Built Mathlib.MeasureTheory.Covering.VitaliFamily
-✔ [2366/2372] Built Mathlib.MeasureTheory.Function.AEMeasurableOrder
-✔ [2367/2377] Built Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-✔ [2368/2377] Built Mathlib.MeasureTheory.Measure.Decomposition.Hahn
-✔ [2369/2379] Built Mathlib.MeasureTheory.Integral.Average
-✔ [2371/2384] Built Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
-✔ [2372/2384] Built Mathlib.MeasureTheory.Measure.Sub
-✔ [2373/2387] Built Mathlib.Topology.MetricSpace.PiNat
-✔ [2374/2387] Built Mathlib.Topology.MetricSpace.Gluing
-✔ [2375/2387] Built Mathlib.MeasureTheory.Function.AEEqOfLIntegral
-✔ [2376/2387] Built Mathlib.Topology.Separation.CountableSeparatingOn
-✔ [2378/2407] Built Mathlib.Topology.MetricSpace.CantorScheme
-✔ [2392/2407] Built Mathlib.Topology.Metrizable.CompletelyMetrizable
-✔ [2394/2407] Built Mathlib.Topology.MetricSpace.Polish
-✔ [2395/2407] Built Mathlib.MeasureTheory.Integral.Asymptotics
-✔ [2396/2407] Built Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
-✔ [2397/2407] Built Mathlib.Topology.MetricSpace.Perfect
-✔ [2398/2407] Built Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-✔ [2399/2407] Built Mathlib.MeasureTheory.Covering.Differentiation
-✔ [2400/2407] Built Mathlib.MeasureTheory.Constructions.Polish.Basic
-✔ [2401/2407] Built Mathlib.MeasureTheory.Covering.Besicovitch
-✔ [2402/2407] Built Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
-✔ [2403/2407] Built Mathlib.MeasureTheory.Function.Jacobian
-✔ [2404/2407] Built Mathlib.MeasureTheory.Integral.IntegralEqImproper
-✔ [2405/2407] Built Mathlib.MeasureTheory.Integral.ExpDecay
-✔ [2406/2407] Built Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-✔ [2407/2407] Built Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-Build completed successfully.
-
-$ lake build  (order-parts)
-✔ [2476/2565] Built SLDerivative
-✔ [2485/2566] Built RefSplit
-✔ [2488/2566] Built RefBase
-✔ [2497/2573] Built SLTaylor
-✔ [2499/2573] Built RefSum
-✔ [2500/2573] Built RefUnit
-✔ [2501/2573] Built CXArc
-✔ [2502/2573] Built RefSquare
-✔ [2508/2573] Built RefTrunc
-✔ [2511/2574] Built RefPrimitive
-✔ [2517/2575] Built SLIntegration
-✔ [2520/2575] Built RefCalls
-✔ [2521/2575] Built SLOrder
-✔ [2522/2575] Built RefCDF
-✔ [2523/2575] Built RefVariance
-✔ [2528/2580] Built NDSlices
-✔ [2534/2586] Built NDWidth
-✔ [2547/2604] Built NDJensen
-✔ [2555/2604] Built NDBound
-✔ [2556/2604] Built CXChords
-✔ [2560/2604] Built NDLayers
-✔ [2564/2604] Built NDLaw
-✔ [2569/2604] Built CXKernel
-✔ [2571/2604] Built NDMix
-✔ [2576/2604] Built CXBalance
-✔ [2577/2604] Built CXTransfer
-✔ [2578/2604] Built NDCompact
-✔ [2582/2604] Built NDStep
-✔ [2585/2604] Built CXBMean
-✔ [2589/2604] Built CXBLeft
-✔ [2591/2604] Built NDLevels
-✔ [2592/2604] Built CXBPattern
-✔ [2593/2604] Built NDBM
-✔ [2594/2604] Built CXNoise
-✔ [2595/2604] Built NDProfile
-✔ [2596/2604] Built RefGap
-✔ [2597/2604] Built CXBRight
-✔ [2598/2604] Built CXMoments
-✔ [2599/2604] Built CXBOrder
-✔ [2600/2604] Built CXDensity
-✔ [2601/2604] Built CXRatio
-✔ [2602/2604] Built CXCut
-✔ [2603/2604] Built Planar
-Build completed successfully.
-
-$ lake build  (order-main)
-✔ [2580/2629] Built RefAllCone
-✔ [2584/2629] Built RefAll
-✔ [2589/2629] Built NDHeightFactor
-✔ [2590/2629] Built RefAllTilt
-✔ [2592/2629] Built RefAllShape
-✔ [2595/2629] Built NDHeightBounds
-✔ [2597/2629] Built RefAllDomain
-✔ [2601/2629] Built NDHeightLog
-✔ [2603/2629] Built RefAllMap
-✔ [2605/2629] Built NDHeightGeometry
-✔ [2607/2629] Built QYBase
-✔ [2608/2629] Built RefAllSharp
-✔ [2615/2629] Built QYSubstitution
-✔ [2616/2629] Built NDHeightClosed
-✔ [2617/2629] Built QYRadius
-✔ [2618/2629] Built CXSigned
-✔ [2619/2629] Built NDHeight
-✔ [2620/2629] Built QYMoments
-✔ [2621/2629] Built CXCompare
-✔ [2622/2629] Built CXEqual
-✔ [2623/2629] Built QYRelated
-✔ [2624/2629] Built CenteredInformation
-✔ [2625/2629] Built QYDensity
-✔ [2626/2629] Built QYGap
-✔ [2627/2629] Built Remark83
-✔ [2628/2629] Built Planar
-Build completed successfully.
-
-$ lake build  (order-finish)
-✔ [2628/2635] Built CXIdentify
-✔ [2629/2635] Built RefAllOptimal
-✔ [2630/2635] Built CXEquality
-✔ [2631/2635] Built CXRigid
-✔ [2632/2635] Built CenterRigidity
-✔ [2633/2635] Built Section8Closure
-✔ [2634/2635] Built Planar
-Build completed successfully.
-
-$ lake build  (order-check)
-Build completed successfully.
-
-$ lake build  (boundary1)
-✔ [2594/2658] Built BPBase
-✔ [2595/2658] Built PRCont
-✔ [2602/2658] Built PRCuts
-✔ [2623/2658] Built BPArc
-✔ [2627/2658] Built PRRoof
-✔ [2628/2658] Built BLCross
-✔ [2630/2658] Built BPRefMoment
-✔ [2633/2658] Built PRInterpolate
-✔ [2634/2658] Built PRMass
-✔ [2635/2658] Built PRShape
-✔ [2637/2658] Built BPMoment
-✔ [2638/2658] Built BLCost
-⚠ [2639/2658] Built BLLift
-warning: .\.\.\.\BLLift.lean:40:0: automatically included section variable(s) unused in theorem 'Planar.BL.profile_moment':
-  [IsProbabilityMeasure μ]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsProbabilityMeasure μ] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [2641/2658] Built PRRealize
-✔ [2644/2658] Built BPRatio
-✔ [2646/2658] Built BPFamily
-✔ [2647/2658] Built BLRemove
-✔ [2649/2658] Built BPStrict
-✔ [2652/2658] Built BLPattern
-✔ [2653/2658] Built BLModel
-✔ [2654/2658] Built BPContinuity
-✔ [2655/2658] Built BLOrder
-✔ [2656/2658] Built BPParameters
-✔ [2657/2658] Built Planar
-Build completed successfully.
-
-$ lake build  (boundary2)
-✔ [2634/2697] Built HDGamma
-✔ [2635/2697] Built PRBody
-✔ [2636/2697] Built PRPeak
-✔ [2637/2697] Built HDRec
-✔ [2638/2697] Built HDStirling
-✔ [2643/2697] Built HDLower
-✔ [2646/2697] Built HDUpper
-✔ [2647/2697] Built HDSquare
-✔ [2648/2697] Built BGDirection
-✔ [2653/2697] Built PRSection
-✔ [2654/2697] Built HDLowFinal
-✔ [2655/2697] Built HDHighFinal
-✔ [2659/2697] Built PRCumulative
-✔ [2661/2697] Built PRMatched
-✔ [2662/2697] Built BGRigidity
-✔ [2666/2697] Built BLLift
-✔ [2667/2697] Built HDLowBound
-✔ [2671/2697] Built PRQuantile
-✔ [2672/2697] Built BPMatch
-✔ [2673/2697] Built BPInverse
-✔ [2675/2697] Built HDScale
-✔ [2676/2697] Built HDLowLimit
-✔ [2677/2697] Built PRRigidity
-✔ [2678/2697] Built HDParameters
-✔ [2680/2697] Built BPDepend
-✔ [2682/2697] Built HDShift
-✔ [2684/2697] Built BLModel
-✔ [2685/2697] Built BPPath
-✔ [2686/2697] Built HDResidual
-✔ [2687/2697] Built BLOrder
-✔ [2688/2697] Built BLRealize
-✔ [2689/2697] Built BLTail
-✔ [2690/2697] Built HDHighLimit
-✔ [2691/2697] Built BLExtremal
-✔ [2692/2697] Built BLChebyshev
-✔ [2693/2697] Built BLProjection
-✔ [2694/2697] Built BLSeparation
-✔ [2695/2697] Built BLDistance
-✔ [2696/2697] Built Planar
-Build completed successfully.
-
-$ lake build  (boundary3)
-✔ [2653/2730] Built PRHom
-✔ [2657/2730] Built HRGamma
-✔ [2659/2730] Built BGEqual
-✔ [2663/2730] Built PRSolid
-✔ [2666/2730] Built BPLaplace
-✔ [2671/2730] Built HRLowCDF
-✔ [2677/2730] Built BGHom
-✔ [2690/2730] Built PRModel
-✔ [2694/2730] Built BPChange
-✔ [2696/2730] Built PRAffine
-✔ [2697/2730] Built HDMatched
-✔ [2698/2730] Built BPULaw
-✔ [2702/2730] Built BPExponential
-✔ [2703/2730] Built BLShell
-✔ [2704/2730] Built HRBase
-✔ [2709/2730] Built PRFamily
-✔ [2710/2730] Built BPNormalizer
-✔ [2711/2730] Built BPDominance
-✔ [2712/2730] Built BLVolumes
-✔ [2713/2730] Built BLGauge
-✔ [2715/2730] Built HRIdentity
-✔ [2716/2730] Built PRUpper
-✔ [2717/2730] Built PRExact
-✔ [2718/2730] Built BPSumLaw
-✔ [2719/2730] Built BPPolynomial
-✔ [2721/2730] Built BLLower
-✔ [2722/2730] Built BLGaugeShape
-✔ [2723/2730] Built HRCompare
-✔ [2724/2730] Built PRPeakLevel
-✔ [2725/2730] Built BPReference
-✔ [2726/2730] Built BLLimits
-✔ [2727/2730] Built BLGauges
-✔ [2728/2730] Built PRIdentify
-✔ [2729/2730] Built Planar
-Build completed successfully.
-
-$ lake build  (boundary4)
-✔ [2703/2746] Built PRMoving
-✔ [2704/2746] Built PRConverse
-✔ [2705/2746] Built BLVersion
-✔ [2706/2746] Built HRLowLaw
-✔ [2708/2746] Built BLIdentify
-✔ [2723/2746] Built HRHighLaw
-✔ [2726/2746] Built PRCorrespondence
-✔ [2730/2746] Built HRBase
-✔ [2731/2746] Built HRMoments
-✔ [2732/2746] Built BLUniform
-✔ [2734/2746] Built BLEquality
-✔ [2736/2746] Built BPPeak
-✔ [2738/2746] Built BLLogRegion
-✔ [2739/2746] Built HRIdentity
-✔ [2740/2746] Built BLWidth
-✔ [2741/2746] Built HRCompare
-✔ [2742/2746] Built BLPaperD
-✔ [2743/2746] Built BPProfile
-✔ [2744/2746] Built HRAll
-✔ [2745/2746] Built Planar
-Build completed successfully.
-
-$ lake build  (boundary5)
-✔ [2745/2747] Built BLDomain
-✔ [2746/2747] Built Planar
-Build completed successfully.
-
-$ lake build  (boundary-check)
-Build completed successfully.
-
-$ lake build  (moment1)
-✔ [2684/2793] Built MVInverse
-✔ [2747/2793] Built MTBase
-✔ [2748/2793] Built MVSupport
-✔ [2749/2793] Built MTOrders
-✔ [2750/2793] Built MSDet
-✔ [2751/2793] Built MSChain
-✔ [2752/2793] Built MVBase
-✔ [2753/2793] Built MKAtoms
-✔ [2754/2793] Built MKPrimitive
-✔ [2755/2793] Built MVWeights
-✔ [2756/2793] Built MTCommon
-✔ [2757/2793] Built MVPolynomial
-✔ [2758/2793] Built MSCut
-✔ [2759/2793] Built MVProfiles
-✔ [2760/2793] Built MSOrientation
-✔ [2761/2793] Built MKRolle
-✔ [2762/2793] Built MSKnots
-✔ [2763/2793] Built MTCut
-✔ [2764/2793] Built MTSlope
-✔ [2765/2793] Built MTIntegral
-✔ [2766/2793] Built MVApprox
-✔ [2767/2793] Built MSPartition
-✔ [2768/2793] Built MVDerivative
-✔ [2769/2793] Built MKKernel
-✔ [2770/2793] Built MKGaps
-✔ [2771/2793] Built MSCount
-✔ [2772/2793] Built MTLayer
-✔ [2773/2793] Built MTPrimitive
-✔ [2774/2793] Built MSExpansion
-✔ [2775/2793] Built MSCross
-✔ [2776/2793] Built MVFirst
-✔ [2777/2793] Built MKDouble
-✔ [2778/2793] Built MTRepresent
-✔ [2779/2793] Built MVRay
-✔ [2780/2793] Built MSFixed
-✔ [2781/2793] Built MVDual
-✔ [2782/2793] Built MKCount
-✔ [2783/2793] Built MSSign
-✔ [2784/2793] Built MVFrame
-✔ [2785/2793] Built MTInterchange
-✔ [2786/2793] Built MKAssemble
-✔ [2787/2793] Built MVChart
-✔ [2788/2793] Built MTCurvature
-✔ [2789/2793] Built MVVariation
-✔ [2790/2793] Built MKKnots
-✔ [2791/2793] Built MVExtra
-✔ [2792/2793] Built Planar
-Build completed successfully.
-
-$ lake build  (moment2)
-✔ [2733/2820] Built MKCompact
-✔ [2736/2820] Built MEVander
-✔ [2742/2820] Built MTUniform
-✔ [2745/2820] Built MERolle
-✔ [2748/2820] Built MKProject
-✔ [2751/2820] Built MTBoundary
-✔ [2752/2820] Built MKEdges
-✔ [2757/2820] Built MEExp
-✔ [2769/2820] Built MTSelection
-✔ [2780/2820] Built MKCombo
-✔ [2789/2820] Built MECheb
-✔ [2798/2820] Built MTCompact
-✔ [2803/2820] Built MTInterval
-✔ [2804/2820] Built MKCheb
-✔ [2806/2820] Built MEGrid
-✔ [2807/2820] Built MTSlice
-✔ [2808/2820] Built MKBary
-✔ [2809/2820] Built MEOrder
-✔ [2810/2820] Built MTCompare
-✔ [2811/2820] Built MKMixture
-✔ [2812/2820] Built MKPair
-✔ [2813/2820] Built MKBasis
-✔ [2814/2820] Built MTRange
-✔ [2815/2820] Built MKLinear
-✔ [2816/2820] Built MTPair
-✔ [2817/2820] Built MKEndpoint
-✔ [2818/2820] Built MTConstrained
-✔ [2819/2820] Built Planar
-Build completed successfully.
-
-$ lake build  (moment3)
-✔ [2815/2857] Built TFBase
-✔ [2816/2857] Built TPBase
-✔ [2817/2857] Built TLFinite
-✔ [2818/2857] Built MTWeight
-✔ [2822/2857] Built TUBase
-✔ [2823/2857] Built MTPower
-✔ [2824/2857] Built TPLayer
-✔ [2826/2857] Built TFModels
-✔ [2827/2857] Built TPGauge
-✔ [2828/2857] Built MTPowerRep
-✔ [2829/2857] Built MTSystem
-✔ [2830/2857] Built TPFubini
-✔ [2831/2857] Built TUFraction
-✔ [2832/2857] Built TUF
-✔ [2833/2857] Built TFPair
-✔ [2834/2857] Built TFCross
-✔ [2835/2857] Built TPCost
-✔ [2836/2857] Built MTConvert
-✔ [2837/2857] Built TFSwap
-✔ [2838/2857] Built TUContinuity
-✔ [2839/2857] Built TFPolar
-✔ [2840/2857] Built TUHeight
-✔ [2841/2857] Built TFSeparate
-✔ [2842/2857] Built TPModel
-✔ [2843/2857] Built TUDistance
-✔ [2844/2857] Built TPDistance
-✔ [2845/2857] Built TPTouch
-✔ [2846/2857] Built TPCrossing
-✔ [2847/2857] Built TUMaximum
-✔ [2848/2857] Built TPProjection
-✔ [2849/2857] Built TUPaper
-✔ [2850/2857] Built TLIdentity
-✔ [2851/2857] Built TPPaper
-✔ [2852/2857] Built TLRealize
-✔ [2853/2857] Built TLRestricted
-✔ [2854/2857] Built TLConditional
-✔ [2855/2857] Built TLCrossValue
-✔ [2856/2857] Built Planar
-Build completed successfully.
-
-$ lake build  (moment4)
-✔ [2649/2873] Built Mathlib.MeasureTheory.Integral.ExpDecay
-✔ [2663/2901] Built TGBase
-✔ [2676/2901] Built TATelescope
-✔ [2679/2901] Built TZBase
-✔ [2680/2901] Built Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-✔ [2682/2901] Built Mathlib.Analysis.SpecialFunctions.PolarCoord
-✔ [2689/2901] Built TCInitial
-✔ [2695/2901] Built TAThird
-✔ [2696/2901] Built TAScale
-✔ [2698/2901] Built TFJensen
-✔ [2705/2901] Built TZSlope
-✔ [2706/2901] Built Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-✔ [2712/2901] Built TCLayer
-✔ [2714/2901] Built TFDual
-✔ [2718/2901] Built TAScaling
-✔ [2726/2901] Built TFMix
-✔ [2727/2901] Built TZScore
-✔ [2731/2901] Built Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-✔ [2741/2901] Built TFCollapse
-✔ [2742/2901] Built TARoot
-✔ [2744/2901] Built TFOne
-✔ [2745/2901] Built TZLimit
-✔ [2760/2901] Built TGGaussian
-✔ [2771/2901] Built TCBase
-✔ [2772/2901] Built TFReduction
-✔ [2773/2901] Built TGInequality
-✔ [2774/2901] Built TCVariation
-✔ [2859/2901] Built TCDecompose
-✔ [2869/2901] Built TCBounded
-✔ [2877/2901] Built TCAway
-✔ [2888/2901] Built TCWeight
-✔ [2889/2901] Built TCWitness
-✔ [2890/2901] Built MTTransport
-✔ [2891/2901] Built TSBase
-✔ [2892/2901] Built TCCut
-✔ [2893/2901] Built MTFamily
-✔ [2894/2901] Built TSSharp
-✔ [2895/2901] Built MTEntropy
-✔ [2896/2901] Built TSMode
-✔ [2897/2901] Built MTRenyi
-✔ [2898/2901] Built TSPush
-✔ [2899/2901] Built TSDominate
-✔ [2900/2901] Built Planar
-Build completed successfully.
-
-$ lake build  (moment5)
-✔ [2825/2925] Built METriangle
-✔ [2867/2925] Built TALyapunov
-✔ [2894/2925] Built MEBlock
-✔ [2896/2925] Built TCPos
-✔ [2897/2925] Built TLTruncated
-✔ [2899/2925] Built METhree
-✔ [2901/2925] Built MESystem
-✔ [2903/2925] Built TCDispersion
-✔ [2905/2925] Built TLGauge
-✔ [2906/2925] Built MEOrdinary
-✔ [2910/2925] Built TCSup
-✔ [2911/2925] Built TLGeometry
-✔ [2912/2925] Built TLMixtures
-✔ [2913/2925] Built TSTail
-✔ [2914/2925] Built TLLifted
-✔ [2915/2925] Built TSDCT
-✔ [2916/2925] Built TSNear
-✔ [2917/2925] Built TLEquality
-✔ [2918/2925] Built TSLower
-✔ [2919/2925] Built TSMoving
-✔ [2920/2925] Built TSCuts
-✔ [2921/2925] Built TSLimitUpper
-✔ [2922/2925] Built TSLimitLower
-✔ [2923/2925] Built TSAsymptotic
-✔ [2924/2925] Built Planar
-Build completed successfully.
-
-$ lake build  (moment6)
-✔ [2896/2932] Built MTEnds
-✔ [2900/2932] Built MEMixed
-✔ [2913/2932] Built MKUniqueNode
-✔ [2927/2932] Built MTSame
-✔ [2928/2932] Built MEExact
-✔ [2929/2932] Built TLEndpoint
-✔ [2930/2932] Built MEEndpoints
-✔ [2931/2932] Built Planar
-Build completed successfully.
-
-$ lake build  (moment-check)
-Build completed successfully.
-
-$ lake build  (stability1)
-✔ [2732/3020] Built QBBase
-✔ [2756/3020] Built QSCap
-✔ [2757/3020] Built QLBase
-✔ [2758/3020] Built QBLengths
-✔ [2770/3020] Built QSShift
-✔ [2774/3020] Built QBCount
-✔ [2775/3020] Built QLNoiseBase
-✔ [2776/3020] Built QGCompare
-✔ [2786/3020] Built QBRatio
-✔ [2787/3020] Built QSTwo
-✔ [2789/3020] Built QBGroups
-✔ [2790/3020] Built QFCentered
-✔ [2791/3020] Built QPBase
-✔ [2792/3020] Built QBScale
-✔ [2793/3020] Built QLMixed
-✔ [2811/3020] Built QLJac
-✔ [2813/3020] Built QLCurve
-✔ [2814/3020] Built QGPoint
-✔ [2815/3020] Built QBKind
-✔ [2816/3020] Built QFWidth
-✔ [2817/3020] Built QPTransport
-✔ [2818/3020] Built QPMoments
-✔ [2819/3020] Built QBLimit
-✔ [2829/3020] Built QBPrefix
-✔ [2831/3020] Built QLMoment
-✔ [2832/3020] Built QLCube
-✔ [2833/3020] Built QLShape
-✔ [2834/3020] Built QBSplit
-✔ [2835/3020] Built QFContinuous
-✔ [2836/3020] Built QFUpper
-✔ [2848/3020] Built QPChart
-✔ [2849/3020] Built QPProduct
-✔ [2850/3020] Built QBPartial
-✔ [2851/3020] Built QPUniform
-✔ [2856/3020] Built QLRadius
-✔ [2860/3020] Built QBSlots
-✔ [2875/3020] Built QFTune
-✔ [2887/3020] Built VCProduct
-✔ [2892/3020] Built QLFiber
-✔ [2908/3020] Built QBase
-✔ [2927/3020] Built QLPush
-✔ [2964/3020] Built VCCubic
-✔ [2967/3020] Built QFCdf
-✔ [2968/3020] Built VBase
-✔ [2971/3020] Built QGShape
-✔ [2972/3020] Built QSPhi
-✔ [2973/3020] Built QFSupport
-✔ [2974/3020] Built VFDensity
-✔ [2976/3020] Built VConstants
-✔ [2977/3020] Built VModel
-✔ [2978/3020] Built QGHeight
-✔ [2981/3020] Built QFCounter
-✔ [2982/3020] Built VFPeak
-✔ [2983/3020] Built VFSmall
-✔ [2984/3020] Built VCSecond
-✔ [2985/3020] Built VCRatio
-✔ [2986/3020] Built VTriangle
-✔ [2988/3020] Built VEquality
-✔ [2989/3020] Built QGFormula
-✔ [2990/3020] Built QGL1
-✔ [2991/3020] Built VFShift
-✔ [2992/3020] Built VCRoot
-✔ [2993/3020] Built VBarrier
-✔ [2994/3020] Built VLimits
-✔ [2995/3020] Built QGApprox
-✔ [2996/3020] Built VFCross
-✔ [2997/3020] Built VFRaw
-✔ [2998/3020] Built VCPowers
-✔ [2999/3020] Built VCSecant
-✔ [3000/3020] Built VLower
-✔ [3001/3020] Built VSmall
-✔ [3002/3020] Built QGGamma
-✔ [3003/3020] Built VFTV
-✔ [3004/3020] Built VFLimits
-✔ [3005/3020] Built VCEnvelope
-✔ [3006/3020] Built VCSecantLaw
-✔ [3007/3020] Built VSup
-✔ [3008/3020] Built QSRaw
-✔ [3009/3020] Built VFWindow
-✔ [3010/3020] Built VFDelta
-✔ [3011/3020] Built VCCombine
-✔ [3012/3020] Built QSScale
-✔ [3013/3020] Built VFDistance
-✔ [3014/3020] Built VCResult
-✔ [3015/3020] Built QSOptimize
-✔ [3016/3020] Built VFResult
-✔ [3017/3020] Built QSThreshold
-✔ [3018/3020] Built VSharp
-✔ [3019/3020] Built Planar
-Build completed successfully.
-
-$ lake build  (stability2)
-✔ [2880/3047] Built Mathlib.Probability.Kernel.Composition.MeasureCompProd
-✔ [2889/3047] Built QLCentered
-✔ [2969/3067] Built QBNormal
-✔ [2971/3067] Built Mathlib.Probability.Kernel.Composition.MeasureComp
-✔ [2974/3071] Built Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
-✔ [3002/3091] Built QBThirdBound
-✔ [3012/3130] Built QBAsymptotic
-✔ [3018/3130] Built Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue
-✔ [3019/3130] Built Mathlib.Probability.Kernel.Composition.IntegralCompProd
-✔ [3020/3130] Built QBThird
-✔ [3021/3130] Built Mathlib.MeasureTheory.Measure.Portmanteau
-✔ [3022/3130] Built QEBase
-✔ [3023/3130] Built QEPush
-✔ [3024/3130] Built QPLatent
-✔ [3026/3130] Built QPArrange
-✔ [3031/3130] Built PLCompact
-✔ [3032/3130] Built PLCut
-✔ [3033/3130] Built Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
-✔ [3034/3130] Built QIIntervals
-✔ [3035/3130] Built QENormal
-✔ [3036/3130] Built QECond
-✔ [3042/3130] Built QEGap
-✔ [3043/3130] Built PLBM
-✔ [3044/3130] Built QPExpo
-✔ [3045/3130] Built PLAverage
-✔ [3046/3130] Built QIWeak
-✔ [3057/3130] Built Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-✔ [3058/3130] Built QEVariance
-✔ [3059/3130] Built QELaw
-✔ [3060/3130] Built PLLayer
-✔ [3068/3130] Built QPSegment
-✔ [3069/3130] Built PLTensor
-✔ [3079/3130] Built Mathlib.Probability.Process.Filtration
-✔ [3095/3130] Built QEThird
-✔ [3096/3130] Built PLResult
-✔ [3099/3130] Built Mathlib.MeasureTheory.Function.FactorsThrough
-✔ [3102/3130] Built QEGamma
-✔ [3103/3130] Built QEMoment
-✔ [3105/3130] Built Mathlib.Probability.Kernel.IonescuTulcea.Traj
-✔ [3106/3130] Built QEError
-✔ [3108/3130] Built QESmooth
-✔ [3109/3130] Built VLog
-✔ [3110/3130] Built Mathlib.Probability.ProductMeasure
-✔ [3111/3130] Built QEConverge
-✔ [3112/3130] Built VFreeTV
-✔ [3113/3130] Built VFreeScale
-✔ [3114/3130] Built QIProcess
-✔ [3115/3130] Built VFreeLimit
-✔ [3116/3130] Built VFreeCap
-✔ [3117/3130] Built PLInfinite
-✔ [3118/3130] Built QIProject
-✔ [3119/3130] Built QPSequence
-✔ [3120/3130] Built VFree
-✔ [3121/3130] Built QPMarginal
-✔ [3122/3130] Built QPAppend
-✔ [3123/3130] Built PLClip
-✔ [3124/3130] Built QPRealize
-✔ [3125/3130] Built QPVersion
-✔ [3126/3130] Built QPAll
-✔ [3127/3130] Built QPEnd
-✔ [3128/3130] Built QPLimit
-✔ [3129/3130] Built Planar
-Build completed successfully.
-
-$ lake build  (stability3)
-✔ [3108/3145] Built QIFactor
-✔ [3119/3145] Built QLUSC
-✔ [3122/3145] Built Mathlib.MeasureTheory.Measure.Haar.Disintegration
-✔ [3125/3145] Built PLRegular
-✔ [3130/3145] Built VOptimal
-✔ [3135/3145] Built PLCompactLaw
-✔ [3136/3145] Built QISurjection
-✔ [3137/3145] Built QCRate
-✔ [3138/3145] Built QPRatio
-✔ [3139/3145] Built QPSeries
-✔ [3140/3145] Built QPSubsequence
-✔ [3141/3145] Built QPCumulant
-✔ [3142/3145] Built QPCounter
-✔ [3143/3145] Built QPRefute
-✔ [3144/3145] Built Planar
-Build completed successfully.
-
-$ lake build  (stability-check)
-Build completed successfully.
-
-$ lake build  (complete1)
-✔ [3061/3187] Built JHBase
-✔ [3075/3202] Built JABase
-✔ [3077/3202] Built JPLengths
-✔ [3087/3202] Built JPLayout
-✔ [3091/3202] Built JHLaw
-✔ [3105/3202] Built JAMoment
-✔ [3107/3202] Built JANat
-✔ [3118/3202] Built Mathlib.Probability.Kernel.Disintegration.CondCDF
-✔ [3137/3202] Built JHRaw
-✔ [3141/3202] Built Mathlib.Probability.CDF
-✔ [3145/3202] Built JGBase
-✔ [3146/3202] Built JAGamma
-✔ [3147/3202] Built JASample
-✔ [3148/3202] Built JGPeak
-✔ [3152/3202] Built JGShift
-✔ [3154/3202] Built JGMarginal
-✔ [3159/3202] Built JGRaw
-✔ [3163/3202] Built JAAux
-✔ [3164/3202] Built JHCdf
-✔ [3165/3202] Built JGDensity
-✔ [3166/3202] Built JAResult
-✔ [3167/3202] Built JABetaDef
-✔ [3169/3202] Built JAFubini
-✔ [3170/3202] Built JPResample
-✔ [3171/3202] Built JPCert
-✔ [3172/3202] Built JHBound
-✔ [3173/3202] Built JHLimit
-✔ [3174/3202] Built JGSupport
-✔ [3176/3202] Built JHHalf
-✔ [3177/3202] Built JGMoments
-✔ [3178/3202] Built JAPair
-✔ [3179/3202] Built JPRealize
-✔ [3180/3202] Built JPWeights
-✔ [3182/3202] Built JHMoments
-✔ [3183/3202] Built JHWeak
-✔ [3184/3202] Built JHNormal
-✔ [3185/3202] Built JGLog
-✔ [3186/3202] Built JGVariance
-✔ [3187/3202] Built JABeta
-✔ [3188/3202] Built JPArray
-✔ [3190/3202] Built JPFMix
-✔ [3191/3202] Built JPBudget
-✔ [3192/3202] Built JAAdd
-✔ [3193/3202] Built JHThird
-✔ [3194/3202] Built JPDensity
-✔ [3195/3202] Built JPSegment
-✔ [3196/3202] Built JGIntegrable
-✔ [3197/3202] Built JPConcatenate
-✔ [3198/3202] Built JGPositive
-✔ [3199/3202] Built JGCenter
-✔ [3200/3202] Built JGEnd
-✔ [3201/3202] Built Planar
-Build completed successfully.
-
-$ lake build  (complete2)
-✔ [3168/3235] Built JIRegion
-✔ [3169/3235] Built JIStability
-✔ [3173/3235] Built JIAffine
-✔ [3174/3235] Built JIEssential
-✔ [3175/3235] Built JHTruncated
-✔ [3176/3235] Built JIProduct
-✔ [3181/3235] Built JAWeak
-✔ [3185/3235] Built JHShift
-✔ [3186/3235] Built JHAbsolute
-✔ [3187/3235] Built JIImageLaw
-✔ [3189/3235] Built JISharp
-✔ [3190/3235] Built JHFinite
-✔ [3195/3235] Built JHDensity
-✔ [3196/3235] Built JACompare
-✔ [3201/3235] Built JPScale
-✔ [3205/3235] Built JHHalfMoments
-✔ [3206/3235] Built JIInvariant
-✔ [3218/3235] Built JGBeta
-✔ [3219/3235] Built JHNormalThird
-✔ [3220/3235] Built JASplit
-✔ [3221/3235] Built JGPrefix
-✔ [3222/3235] Built JPFull
-✔ [3223/3235] Built JACLT
-✔ [3224/3235] Built JPRatios
-✔ [3225/3235] Built JPAll
-✔ [3226/3235] Built JASmooth
-✔ [3227/3235] Built JPEnd
-✔ [3228/3235] Built JPSkew
-✔ [3229/3235] Built JAMixture
-✔ [3230/3235] Built JASecond
-✔ [3231/3235] Built JACoupled
-✔ [3232/3235] Built JPConverge
-✔ [3233/3235] Built JPTheorem
-✔ [3234/3235] Built Planar
-Build completed successfully.
-
-$ lake build  (complete3)
-✔ [3143/3263] Built JXDensity
-✔ [3144/3263] Built JXEnds
-✔ [3145/3263] Built JXBody
-✔ [3149/3263] Built JXExtropy
-✔ [3159/3263] Built JXSquare
-✔ [3174/3263] Built JHUnconditional
-✔ [3183/3263] Built JXAtoms
-✔ [3184/3263] Built JNSeries
-✔ [3198/3263] Built JHFourth
-✔ [3199/3263] Built JIFluctuations
-✔ [3202/3263] Built JXPlus
-✔ [3206/3263] Built JNCrit
-✔ [3213/3263] Built JNRows
-✔ [3214/3263] Built JHTail
-✔ [3215/3263] Built JHNormalBelow
-✔ [3216/3263] Built JNBrackets
-✔ [3217/3263] Built JHCap
-✔ [3224/3263] Built JHDrop
-✔ [3225/3263] Built JNGrid
-✔ [3226/3263] Built JHTailMoments
-✔ [3227/3263] Built JNAccuracy
-✔ [3231/3263] Built JNRoots
-✔ [3232/3263] Built JHMeanBound
-✔ [3233/3263] Built JHInfo
-✔ [3234/3263] Built JHTune
-✔ [3259/3263] Built JHTailDensity
-✔ [3260/3263] Built JNFigure
-✔ [3261/3263] Built JNExamples
-✔ [3262/3263] Built Planar
-Build completed successfully.
-
-$ lake build  (complete4)
-✔ [3162/3277] Built JYBase
-✔ [3163/3277] Built JXTaylorJet
-✔ [3164/3277] Built JXTaylorBase
-✔ [3238/3277] Built JYMixBase
-✔ [3242/3277] Built JZLaw
-✔ [3243/3277] Built JXTaylorODE
-✔ [3248/3277] Built JZStats
-✔ [3249/3277] Built JHFiniteExample
-✔ [3254/3277] Built JMClosure
-✔ [3255/3277] Built JXTaylor
-✔ [3272/3277] Built JZTransfer
-✔ [3273/3277] Built JHCLT
-✔ [3274/3277] Built JMVersion
-✔ [3275/3277] Built JMRegular
-✔ [3276/3277] Built Planar
-Build completed successfully.
-
-$ lake build  (complete5)
-✔ [3173/3294] Built JYWeighted
-✔ [3193/3294] Built JYLocal
-✔ [3194/3294] Built JXLayerRaw
-✔ [3211/3294] Built JYLayer
-✔ [3212/3294] Built JXLayerBase
-✔ [3228/3294] Built JYIntegral
-✔ [3229/3294] Built JYInitial
-✔ [3267/3294] Built JXTaylorSign
-✔ [3284/3294] Built JXLayer
-✔ [3285/3294] Built JYCdf
-✔ [3286/3294] Built JMTransfer
-✔ [3287/3294] Built JYRadial
-✔ [3288/3294] Built JMProcess
-✔ [3289/3294] Built JYBind
-✔ [3290/3294] Built JMThreshold
-✔ [3291/3294] Built JYAverage
-✔ [3292/3294] Built JYLift
-✔ [3293/3294] Built Planar
-Build completed successfully.
-
-$ lake build  (complete6)
-✔ [3263/3302] Built JYClips
-✔ [3264/3302] Built JXCut
-✔ [3274/3302] Built JYPeak
-✔ [3296/3302] Built JYMixture
-✔ [3297/3302] Built JDBase
-✔ [3298/3302] Built JRVersion
-✔ [3299/3302] Built JDDifferentiate
-✔ [3300/3302] Built JDMid
-✔ [3301/3302] Built Planar
-Build completed successfully.
-
-$ lake build  (complete7)
-✔ [3301/3312] Built JYShift
-✔ [3302/3312] Built JBBall
-✔ [3303/3312] Built JBRecover
-✔ [3304/3312] Built JYDisplacement
-✔ [3305/3312] Built JYBounded
-✔ [3306/3312] Built JBConcave
-✔ [3307/3312] Built JYCentral
-✔ [3308/3312] Built JBImage
-✔ [3309/3312] Built JYMeanCut
-✔ [3310/3312] Built JBThreshold
-✔ [3311/3312] Built Planar
-Build completed successfully.
-
-$ lake build  (complete8)
-✔ [3311/3314] Built JYMeanLoss
-✔ [3312/3314] Built JYMeanLimit
-✔ [3313/3314] Built Planar
-Build completed successfully.
-
-$ lake build  (complete-check)
-Build completed successfully.
-
-
-$ lake build  (peak1)
-✔ [3236/3363] Built FSGBase
-✔ [3248/3363] Built FOCap
-✔ [3262/3363] Built FOCoord
-✔ [3263/3363] Built FPBase
-✔ [3264/3363] Built FOCapLaw
-✔ [3277/3363] Built FSOCap
-✔ [3278/3363] Built FOGap
-✔ [3279/3363] Built FSHBase
-✔ [3280/3363] Built FORadii
-✔ [3281/3363] Built FSRef
-✔ [3282/3363] Built FHBase
-✔ [3283/3363] Built FLPrice
-✔ [3297/3363] Built FPMom
-✔ [3298/3363] Built FOMatch
-✔ [3299/3363] Built FSOCost
-✔ [3300/3363] Built FSOGap
-✔ [3301/3363] Built FSHSigns
-✔ [3302/3363] Built FSORadii
-✔ [3303/3363] Built FSMin
-✔ [3304/3363] Built FHNoise
-✔ [3311/3363] Built FHPoly
-✔ [3312/3363] Built FLIntegral
-✔ [3313/3363] Built FPMix
-✔ [3314/3363] Built FOArms
-✔ [3315/3363] Built FSOCapLaw
-✔ [3316/3363] Built FSHCross
-✔ [3317/3363] Built FSHIntegral
-✔ [3325/3363] Built FSRaw
-✔ [3326/3363] Built FSGLog
-✔ [3327/3363] Built FHHinge
-✔ [3328/3363] Built FLGauge
-✔ [3329/3363] Built FPAffine
-✔ [3333/3363] Built FSOMatch
-✔ [3334/3363] Built FSHNear
-✔ [3335/3363] Built FSParts
-✔ [3339/3363] Built FLSupport
-✔ [3340/3363] Built FPArm
-✔ [3344/3363] Built FSOArms
-✔ [3351/3363] Built FSHExact
-✔ [3352/3363] Built FLBound
-✔ [3353/3363] Built FPCompare
-✔ [3354/3363] Built FLSharp
-✔ [3355/3363] Built FLCross
-✔ [3356/3363] Built FLMod
-✔ [3357/3363] Built FLZero
-✔ [3358/3363] Built FLTradeCont
-✔ [3359/3363] Built FLTradeLower
-✔ [3360/3363] Built FLTradeUpper
-✔ [3361/3363] Built FLTrade
-✔ [3362/3363] Built Planar
-Build completed successfully.
-
-
-$ lake build  (peak2)
-✔ [3295/3380] Built FPStats
-✔ [3296/3380] Built FSGDeriv
-✔ [3315/3380] Built FSScaling
-✔ [3316/3380] Built FSHIntegral
-✔ [3327/3380] Built FSWeights
-✔ [3339/3380] Built FSGComparison
-✔ [3345/3380] Built FSHNear
-✔ [3363/3380] Built FSGSharp
-✔ [3365/3380] Built FSCap
-✔ [3367/3380] Built FSHExact
-✔ [3369/3380] Built FSFreeCap
-✔ [3370/3380] Built FSBudget
-✔ [3371/3380] Built FSHHinge
-✔ [3372/3380] Built FSAffine
-✔ [3373/3380] Built FSStats
-✔ [3374/3380] Built FSFarGap
-✔ [3375/3380] Built FSArm
-✔ [3376/3380] Built FSNearGap
-✔ [3377/3380] Built FSUniform
-✔ [3378/3380] Built FSFit
-✔ [3379/3380] Built Planar
-Build completed successfully.
-
-
-$ lake build  (peak3)
-✔ [3370/3393] Built FSEarly
-✔ [3371/3393] Built FSSlopeSmall
-✔ [3375/3393] Built FSPressScale
-✔ [3378/3393] Built FSPressClip
-✔ [3379/3393] Built FSMod
-✔ [3381/3393] Built FSWedgeLower
-✔ [3382/3393] Built FSPress
-✔ [3384/3393] Built FSChart
-✔ [3385/3393] Built FSSharp
-✔ [3388/3393] Built FSLow
-✔ [3389/3393] Built FSCut
-✔ [3390/3393] Built FSCalibration
-✔ [3391/3393] Built FSRealize
-✔ [3392/3393] Built Planar
-Build completed successfully.
-
-
-$ lake build  (peak4)
-✔ [3387/3401] Built FSRateBase
-✔ [3393/3401] Built FSOptimal
-✔ [3394/3401] Built FSSmall
-✔ [3395/3401] Built FSRateParam
-✔ [3396/3401] Built FSRate
-✔ [3397/3401] Built FSControl
-✔ [3398/3401] Built FSAsym
-✔ [3399/3401] Built FSEquality
-✔ [3400/3401] Built Planar
-Build completed successfully.
-
-
-$ lake build  (peak5)
-✔ [3400/3411] Built FGGeometric
-✔ [3401/3411] Built FGReference
-✔ [3402/3411] Built FSEnvelope
-✔ [3403/3411] Built FGSeries
-✔ [3404/3411] Built FGUnique
-✔ [3405/3411] Built FGVolume
-✔ [3406/3411] Built FGPolynomial
-✔ [3407/3411] Built FGLimit
-✔ [3408/3411] Built FGMixture
-✔ [3409/3411] Built FGExpansion
-✔ [3410/3411] Built Planar
-Build completed successfully.
-
-
-$ lake build  (peak6)
-✔ [3410/3418] Built FGQuantile
-✔ [3411/3418] Built FGBigO
-✔ [3412/3418] Built FGAsymptotic
-✔ [3413/3418] Built FGQuantileStrict
-✔ [3414/3418] Built FGQuantileMax
-✔ [3415/3418] Built FGQuantileExist
-✔ [3416/3418] Built FGQuantileBuild
-✔ [3417/3418] Built Planar
-Build completed successfully.
-
-
-$ lake build  (peak-check)
-Build completed successfully.
-
-
-$ lake build  (higher1)
-✔ [3417/3435] Built HBBase
-✔ [3418/3435] Built HIHeight
-✔ [3419/3435] Built HBBox
-✔ [3420/3435] Built HBCap
-✔ [3421/3435] Built HGBase
-✔ [3422/3435] Built HGSlab
-✔ [3423/3435] Built HISlice
-✔ [3424/3435] Built HBShape
-✔ [3425/3435] Built HGHom
-✔ [3426/3435] Built HGProjection
-✔ [3427/3435] Built HBLaw
-✔ [3428/3435] Built HGOverlap
-✔ [3429/3435] Built HBFamily
-✔ [3430/3435] Built HGTwo
-✔ [3431/3435] Built HBExact
-✔ [3432/3435] Built HIBox
-✔ [3433/3435] Built HBInvert
-✔ [3434/3435] Built Planar
-Build completed successfully.
-
-
-$ lake build  (higher2)
-✔ [3346/3454] Built HGNearest
-✔ [3409/3454] Built HGRatio
-✔ [3414/3454] Built HPPlaneForm
-✔ [3415/3454] Built HBPower
-✔ [3419/3454] Built HGHaar
-✔ [3420/3454] Built HPRidgeForm
-✔ [3426/3454] Built HISquare
-✔ [3431/3454] Built HPPlaneArea
-✔ [3436/3454] Built HGTransfer
-✔ [3440/3454] Built HPPlaneBound
-✔ [3447/3454] Built HPRidgeRatio
-✔ [3448/3454] Built HGNormalize
-✔ [3449/3454] Built HPPlaneOptimal
-✔ [3450/3454] Built HGInterpolation
-✔ [3451/3454] Built HGNormalized
-✔ [3452/3454] Built HGRough
-✔ [3453/3454] Built Planar
-Build completed successfully.
-
-
-$ lake build  (higher3)
-✔ [3453/3458] Built HPRidge
-✔ [3454/3458] Built HGOrigin
-✔ [3455/3458] Built HGCorrected
-✔ [3456/3458] Built HPRidgeFacets
-✔ [3457/3458] Built Planar
-Build completed successfully.
-
-
-$ lake build  (higher4)
-✔ [3428/3469] Built HEDyadic
-✔ [3433/3469] Built HPRidgeFacets
-✔ [3436/3469] Built HCRoot
-✔ [3437/3469] Built HECross
-✔ [3440/3469] Built HPRidgeCompact
-✔ [3461/3469] Built HCCone
-✔ [3462/3469] Built HCResidual
-✔ [3463/3469] Built HPRidgeVertex
-✔ [3464/3469] Built HCPair
-✔ [3465/3469] Built HPRidgeFinite
-✔ [3466/3469] Built HCDual
-✔ [3467/3469] Built HCTwoLimits
-✔ [3468/3469] Built Planar
-Build completed successfully.
-
-
-$ lake build  (higher5)
-✔ [3466/3475] Built HEDyadic
-✔ [3467/3475] Built HPArc
-✔ [3468/3475] Built HECross
-✔ [3469/3475] Built HPExpose
-✔ [3470/3475] Built HPMinkowski
-✔ [3471/3475] Built HPSplit
-✔ [3472/3475] Built HPPairing
-✔ [3473/3475] Built HPPolygon
-✔ [3474/3475] Built Planar
-Build completed successfully.
-
-
-$ lake build  (higher6)
-✔ [3474/3476] Built HIHull
-✔ [3475/3476] Built Planar
-Build completed successfully.
-
-
-$ lake build  (higher7)
-✔ [3475/3482] Built HWGamma
-✔ [3476/3482] Built HWExp
-✔ [3477/3482] Built HWWarp
-✔ [3478/3482] Built HWThreshold
-✔ [3479/3482] Built HWResult
-✔ [3480/3482] Built HWExample
-✔ [3481/3482] Built Planar
-Build completed successfully.
-
-
-$ lake build  (higher-check)
-Build completed successfully.
-
-
-$ lake build  (bridge1)
-✔ [3252/3512] Built Mathlib.Analysis.Normed.Group.NullSubmodule
-✔ [3267/3512] Built JSBase
-✔ [3447/3512] Built JSMom
-✔ [3457/3512] Built JSSign
-✔ [3458/3512] Built JWGamma
-✔ [3461/3512] Built Mathlib.Analysis.InnerProductSpace.Dual
-✔ [3462/3512] Built JWPrim
-✔ [3466/3512] Built JWBase
-✔ [3467/3512] Built JGTVGauge
-✔ [3472/3512] Built JGTVLayer
-✔ [3473/3512] Built JSProfile
-✔ [3475/3512] Built JDSeparate
-✔ [3479/3512] Built JWVolume
-✔ [3480/3512] Built JWLevel
-✔ [3481/3512] Built JGTVScalar
-✔ [3483/3512] Built JGTVSlice
-✔ [3484/3512] Built JDUnit
-✔ [3488/3512] Built JDSupport
-✔ [3490/3512] Built JWShape
-✔ [3494/3512] Built JWCubic
-✔ [3497/3512] Built JGTVSplit
-✔ [3499/3512] Built JDRepresent
-✔ [3501/3512] Built JWLaw
-✔ [3503/3512] Built JGTVAffine
-✔ [3505/3512] Built JWLimit
-✔ [3506/3512] Built JGTVGeometric
-✔ [3507/3512] Built JDPolar
-✔ [3508/3512] Built JGTVOffset
-✔ [3509/3512] Built JDRecovery
-✔ [3510/3512] Built JGTVRepair
-✔ [3511/3512] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge2)
-✔ [3386/3542] Built JSNear
-✔ [3432/3542] Built JSPower
-✔ [3479/3542] Built JSLoss
-⚠ [3489/3542] Built JDTensor
-warning: .\.\.\.\JDTensor.lean:68:0: automatically included section variable(s) unused in theorem 'Planar.JD.Product.G_int':
-  [IsFiniteMeasure σ]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsFiniteMeasure σ] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3497/3542] Built JSProbe
-✔ [3504/3542] Built JWRadial
-✔ [3505/3542] Built JSCompact
-✔ [3511/3542] Built JWProduct
-✔ [3512/3542] Built JDFields
-✔ [3514/3542] Built JWPrice
-✔ [3516/3542] Built JWProb
-✔ [3518/3542] Built JSWeighted
-✔ [3519/3542] Built JGTVMass
-✔ [3521/3542] Built JDFormulas
-✔ [3523/3542] Built JWPivot
-✔ [3524/3542] Built JWSwap
-✔ [3525/3542] Built JSFlat
-✔ [3527/3542] Built JDGlobal
-✔ [3528/3542] Built JGTVUniform
-✔ [3529/3542] Built JWRay
-✔ [3531/3542] Built JWSigned
-✔ [3532/3542] Built JSSecant
-✔ [3533/3542] Built JDBudget
-✔ [3534/3542] Built JGTVMain
-✔ [3535/3542] Built JSLocal
-✔ [3536/3542] Built JWFace
-✔ [3537/3542] Built JGTVSecant
-✔ [3538/3542] Built JGTVLink
-✔ [3539/3542] Built JGTVNear
-✔ [3540/3542] Built JGTVNested
-✔ [3541/3542] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge3)
-✔ [3518/3565] Built JDTensor
-✔ [3525/3565] Built JSSharp
-✔ [3531/3565] Built JWBalance
-✔ [3534/3565] Built JSBudget
-✔ [3536/3565] Built JWPrices
-✔ [3537/3565] Built JDFields
-✔ [3539/3565] Built JSMean
-✔ [3541/3565] Built JSMix
-✔ [3543/3565] Built JSShift
-✔ [3545/3565] Built JWModel
-✔ [3546/3565] Built JDFormulas
-✔ [3547/3565] Built JSMid
-✔ [3548/3565] Built JGTVProbe
-✔ [3549/3565] Built JDGlobal
-✔ [3550/3565] Built JGTVProp
-✔ [3551/3565] Built JSUpper
-✔ [3552/3565] Built JDBudget
-✔ [3553/3565] Built JGTVPair
-✔ [3554/3565] Built JDSequence
-✔ [3555/3565] Built JSCurvature
-✔ [3556/3565] Built JGTVReverse
-✔ [3557/3565] Built JDBodies
-✔ [3558/3565] Built JSNonflat
-✔ [3559/3565] Built JGTVEquiv
-✔ [3560/3565] Built JDFinite
-✔ [3561/3565] Built JSMeanBudget
-✔ [3562/3565] Built JGTVZero
-✔ [3563/3565] Built JGTVGlobal
-✔ [3564/3565] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge4)
-✔ [3393/3589] Built KAMap
-✔ [3395/3589] Built KGBase
-✔ [3416/3589] Built KDCurvature
-✔ [3438/3589] Built KAEstimate
-✔ [3444/3589] Built KGArea
-✔ [3445/3589] Built KGMix
-✔ [3463/3589] Built KDTel
-✔ [3464/3589] Built KADeviation
-✔ [3465/3589] Built KDMesh
-✔ [3479/3589] Built KGExtremes
-✔ [3480/3589] Built KGShift
-✔ [3481/3589] Built KDCovers
-✔ [3492/3589] Built KAAverage
-✔ [3493/3589] Built KDLine
-✔ [3494/3589] Built KGRaw
-✔ [3505/3589] Built KGTranslated
-✔ [3506/3589] Built KDUnit
-✔ [3578/3589] Built KANumbers
-✔ [3580/3589] Built KDBound
-✔ [3582/3589] Built KGMeasurable
-✔ [3584/3589] Built KTBase
-✔ [3585/3589] Built KDIntegrated
-✔ [3586/3589] Built KGProfile
-✔ [3587/3589] Built KDDev
-✔ [3588/3589] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge5)
-✔ [3586/3596] Built KGCompare
-✔ [3589/3596] Built KDFrame
-✔ [3590/3596] Built KDLoss
-✔ [3591/3596] Built KDPair
-✔ [3592/3596] Built KTDilation
-✔ [3593/3596] Built KTTransfer
-✔ [3594/3596] Built KDSmall
-✔ [3595/3596] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge6)
-✔ [3569/3638] Built KLBase
-✔ [3572/3638] Built KMWindow
-✔ [3573/3638] Built Mathlib.MeasureTheory.Measure.SeparableMeasure
-✔ [3575/3638] Built KLFace
-✔ [3577/3638] Built KMCharge
-✔ [3579/3638] Built KLLine
-✔ [3581/3638] Built KYCompact
-✔ [3586/3638] Built KMAverage
-✔ [3589/3638] Built KLGrid
-✔ [3593/3638] Built KYVarying
-✔ [3596/3638] Built KMRay
-✔ [3597/3638] Built KLLimit
-✔ [3600/3638] Built KMUpper
-✔ [3601/3638] Built KYCone
-✔ [3602/3638] Built KMNormal
-✔ [3603/3638] Built KLQuadratic
-✔ [3606/3638] Built JSRelative
-✔ [3607/3638] Built JSMatch
-✔ [3608/3638] Built JSSmooth
-✔ [3611/3638] Built KYCertificate
-✔ [3612/3638] Built KMExact
-✔ [3616/3638] Built KLBody
-✔ [3617/3638] Built JSStrict
-✔ [3618/3638] Built KYRadial
-✔ [3619/3638] Built JSExcess
-✔ [3620/3638] Built KYBody
-✔ [3621/3638] Built JSEnergy
-✔ [3622/3638] Built KYRecovery
-✔ [3623/3638] Built JSWeights
-✔ [3624/3638] Built JSNormalize
-✔ [3625/3638] Built JSControl
-✔ [3626/3638] Built JSFitted
-✔ [3627/3638] Built JSCost
-✔ [3628/3638] Built JSLinear
-✔ [3629/3638] Built JSAdj
-✔ [3630/3638] Built JSProbeBound
-✔ [3631/3638] Built JSGrowth
-✔ [3632/3638] Built JSRoot
-✔ [3633/3638] Built JSExact
-✔ [3634/3638] Built JSGeometry
-✔ [3635/3638] Built JSSeparation
-✔ [3636/3638] Built JSDecouple
-✔ [3637/3638] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge7)
-✔ [3598/3675] Built KYDense
-✔ [3601/3675] Built KLSupport
-✔ [3610/3675] Built KNPair
-✔ [3613/3675] Built KYHausdorff
-✔ [3619/3675] Built KLWidth
-✔ [3623/3675] Built KMMeasure
-✔ [3627/3675] Built KYProfile
-✔ [3630/3675] Built KLArea
-✔ [3631/3675] Built KMFacets
-✔ [3633/3675] Built KYMain
-✔ [3635/3675] Built KNBase
-✔ [3636/3675] Built KLEuclidean
-✔ [3638/3675] Built KMDomain
-✔ [3639/3675] Built KNTranslate
-✔ [3640/3675] Built KNLevel
-✔ [3641/3675] Built KLSharp
-✔ [3642/3675] Built KPCubic
-✔ [3643/3675] Built KQBase
-✔ [3645/3675] Built KMSweep
-✔ [3646/3675] Built KPCut
-✔ [3648/3675] Built KMLoss
-✔ [3649/3675] Built KNGood
-✔ [3650/3675] Built KQTranslation
-✔ [3651/3675] Built KPSlab
-✔ [3652/3675] Built KPFlow
-✔ [3654/3675] Built KRHeight
-✔ [3655/3675] Built KRIndicator
-✔ [3656/3675] Built KNFit
-✔ [3659/3675] Built KMHeight
-✔ [3660/3675] Built KNVertex
-✔ [3662/3675] Built KPMoving
-✔ [3663/3675] Built KRPull
-✔ [3665/3675] Built KMVertical
-✔ [3670/3675] Built KNResult
-✔ [3671/3675] Built KPRegion
-✔ [3672/3675] Built KRResult
-✔ [3673/3675] Built KRFit
-✔ [3674/3675] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge8)
-✔ [3647/3695] Built KXZone
-✔ [3651/3695] Built KQKernel
-✔ [3652/3695] Built KXLow
-✔ [3656/3695] Built KMSum
-✔ [3657/3695] Built KQAnnulus
-✔ [3661/3695] Built KMFiber
-✔ [3662/3695] Built KMCoef
-✔ [3663/3695] Built KMBudget
-✔ [3666/3695] Built KMTop
-✔ [3670/3695] Built KQSlice
-✔ [3674/3695] Built KMAggregate
-✔ [3675/3695] Built KMRadial
-✔ [3678/3695] Built KQRadial
-✔ [3681/3695] Built KSBase
-✔ [3688/3695] Built KMBottom
-✔ [3689/3695] Built KRBound
-✔ [3690/3695] Built KSAdjust
-✔ [3691/3695] Built KSHeight
-✔ [3692/3695] Built KSResult
-✔ [3693/3695] Built KMGlobal
-✔ [3694/3695] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge9)
-✔ [3694/3696] Built KMPrecision
-✔ [3695/3696] Built Planar
-Build completed successfully.
-
-
-$ lake build  (bridge-check)
-Build completed successfully.
-
-
-$ lake build  (trapeze1)
-✔ [3610/3728] Built LBBase
-✔ [3611/3728] Built LARef
-✔ [3612/3728] Built LAArea
-✔ [3613/3728] Built LFWindow
-✔ [3619/3728] Built LFPlane
-✔ [3620/3728] Built LBHelpers
-✔ [3621/3728] Built LDProb
-✔ [3622/3728] Built LAKernel
-✔ [3626/3728] Built LAPositive
-✔ [3627/3728] Built LAChord
-✔ [3628/3728] Built LFCharts
-✔ [3629/3728] Built LFExact
-✔ [3630/3728] Built LBSlice
-✔ [3631/3728] Built LBShape
-✔ [3635/3728] Built LFPenalty
-✔ [3636/3728] Built LDQuantile
-✔ [3637/3728] Built LDTilt
-✔ [3638/3728] Built LAWeight
-✔ [3639/3728] Built LFHeight
-✔ [3646/3728] Built LBLaw
-✔ [3647/3728] Built LFCut
-✔ [3652/3728] Built LABudget
-✔ [3657/3728] Built LEPivot
-✔ [3663/3728] Built LFGap
-✔ [3719/3728] Built LEPrices
-✔ [3720/3728] Built LAStar
-✔ [3721/3728] Built LBTrans
-✔ [3722/3728] Built LASeparation
-⚠ [3723/3728] Built LBPair
-warning: .\.\.\.\LBPair.lean:27:26: unused variable `hU`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3724/3728] Built LASharp
-✔ [3725/3728] Built LBGood
-✔ [3726/3728] Built LALimit
-✔ [3727/3728] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze2)
-✔ [3607/3761] Built LFRows
-✔ [3608/3761] Built LCCharge
-✔ [3642/3761] Built LGZones
-✔ [3645/3761] Built LFFiber
-✔ [3646/3761] Built LFRadial
-✔ [3655/3761] Built LDPolar
-✔ [3656/3761] Built LHBase
-✔ [3668/3761] Built LHAlgebra
-✔ [3680/3761] Built LGPay
-✔ [3689/3761] Built LDVolume
-✔ [3698/3761] Built LHMixed
-✔ [3699/3761] Built LGTotal
-✔ [3708/3761] Built LDSecant
-✔ [3709/3761] Built LHOrder
-✔ [3711/3761] Built LHCauchy
-✔ [3715/3761] Built LDVariation
-✔ [3716/3761] Built LGGlobal
-✔ [3719/3761] Built LBPair
-✔ [3723/3761] Built LHForm
-✔ [3744/3761] Built LHBridge
-✔ [3745/3761] Built LBGood
-✔ [3746/3761] Built LHFour
-✔ [3747/3761] Built LBTwo
-✔ [3748/3761] Built LHUniform
-✔ [3749/3761] Built LHResidual
-✔ [3750/3761] Built LBVertex
-✔ [3751/3761] Built LBControl
-✔ [3752/3761] Built LCIndicator
-✔ [3753/3761] Built LCBound
-✔ [3754/3761] Built LCPull
-✔ [3755/3761] Built LCHeight
-✔ [3756/3761] Built LCUniform
-✔ [3757/3761] Built LCDist
-✔ [3758/3761] Built LCWitness
-✔ [3759/3761] Built LCResult
-✔ [3760/3761] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze3)
-✔ [3644/3796] Built LJPowers
-✔ [3699/3796] Built LIBase
-✔ [3700/3796] Built LJBase
-✔ [3706/3796] Built LHHausdorff
-✔ [3707/3796] Built LDContact
-✔ [3708/3796] Built LDLinear
-✔ [3713/3796] Built LIArea
-✔ [3714/3796] Built LIRegular
-✔ [3715/3796] Built LISlice
-✔ [3719/3796] Built LJMap
-✔ [3720/3796] Built LHContinuity
-✔ [3721/3796] Built LJLine
-✔ [3727/3796] Built LDTruncate
-✔ [3728/3796] Built LDTrial
-✔ [3730/3796] Built LDChart
-✔ [3731/3796] Built LIProfiles
-✔ [3737/3796] Built LJAverage
-✔ [3738/3796] Built LJCover
-✔ [3739/3796] Built LDIntegrate
-✔ [3745/3796] Built LKBase
-✔ [3746/3796] Built LJDeviation
-✔ [3781/3796] Built LDTV
-✔ [3782/3796] Built LJBound
-✔ [3783/3796] Built LHBound
-✔ [3784/3796] Built LJIntegrated
-✔ [3785/3796] Built LHAffine
-✔ [3786/3796] Built LHShift
-✔ [3787/3796] Built LHAngle
-✔ [3788/3796] Built LHNearby
-✔ [3789/3796] Built LHScale
-✔ [3790/3796] Built LHTangent
-✔ [3791/3796] Built LHCoordinates
-✔ [3792/3796] Built LHLevel
-✔ [3793/3796] Built LHUpper
-✔ [3794/3796] Built LHSurface
-✔ [3795/3796] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze4)
-✔ [3568/3825] Built Mathlib.Topology.MetricSpace.Closeds
-✔ [3594/3825] Built LLBase
-✔ [3595/3825] Built LKOverlap
-✔ [3609/3825] Built LJOscillation
-✔ [3610/3825] Built LMGap
-✔ [3664/3825] Built LLScalar
-✔ [3736/3825] Built LLArea
-✔ [3745/3825] Built LJPair
-✔ [3748/3825] Built LKTransfer
-✔ [3757/3825] Built LDRegular
-✔ [3759/3825] Built LLScale
-✔ [3766/3825] Built LJBoth
-✔ [3772/3825] Built LKLevels
-⚠ [3779/3825] Built LDSphere
-warning: .\.\.\.\LDSphere.lean:15:0: automatically included section variable(s) unused in theorem 'Planar.LD.radial_ae':
-  [Nontrivial E]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Nontrivial E] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3808/3825] Built LJBeam
-✔ [3809/3825] Built LKDist
-✔ [3810/3825] Built LDNormal
-✔ [3811/3825] Built LHHeight
-✔ [3813/3825] Built LHFinite
-✔ [3814/3825] Built LHFrame
-✔ [3815/3825] Built LHSelect
-✔ [3816/3825] Built LKResult
-✔ [3817/3825] Built LDEnvelope
-✔ [3818/3825] Built LHRect
-✔ [3819/3825] Built LMMeasure
-✔ [3820/3825] Built LDTrialL1
-✔ [3821/3825] Built LHRound
-✔ [3822/3825] Built LMAlign
-✔ [3823/3825] Built LHExtract
-✔ [3824/3825] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze5)
-✔ [3779/3838] Built LDSphere
-✔ [3781/3838] Built LLFit
-✔ [3790/3838] Built LLProjected
-✔ [3791/3838] Built LDNormal
-✔ [3798/3838] Built LLResult
-✔ [3799/3838] Built LMAugment
-✔ [3804/3838] Built LDEnvelope
-✔ [3805/3838] Built LMUpper
-✔ [3810/3838] Built LLBox
-✔ [3815/3838] Built LDTrialL1
-✔ [3819/3838] Built LMAbsorb
-✔ [3831/3838] Built LLOrder
-✔ [3832/3838] Built LDMove
-✔ [3833/3838] Built LMShift
-✔ [3834/3838] Built LDField
-✔ [3835/3838] Built LMResult
-✔ [3836/3838] Built LDAdmit
-✔ [3837/3838] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze6)
-✔ [3508/3862] Built Mathlib.Analysis.Calculus.ContDiff.CPolynomial
-✔ [3526/3862] Built Mathlib.MeasureTheory.Covering.DensityTheorem
-✔ [3544/3862] Built LOBase
-✔ [3559/3863] Built Mathlib.MeasureTheory.Covering.OneDim
-✔ [3567/3870] Built Mathlib.Analysis.Analytic.IteratedFDeriv
-✔ [3578/3873] Built LOGraph
-✔ [3584/3878] Built Mathlib.Analysis.Calculus.Monotone
-✔ [3588/3878] Built LQGeometry
-✔ [3594/3878] Built Mathlib.Analysis.Calculus.FDeriv.Symmetric
-✔ [3600/3878] Built LOEnvelope
-✔ [3609/3878] Built LPBase
-✔ [3614/3880] Built Mathlib.Analysis.BoundedVariation
-✔ [3626/3881] Built LQCore
-✔ [3717/3911] Built LOSymmetric
-✔ [3730/3913] Built LPSupport
-✔ [3741/3915] Built LNBase
-✔ [3745/3915] Built LRNull
-✔ [3783/3923] Built LPFan
-✔ [3792/3923] Built LOMap
-✔ [3956/3980] Built LNConjugate
-✔ [3957/3980] Built Mathlib.Analysis.Calculus.Rademacher
-✔ [3960/3980] Built LTBase
-✔ [3961/3980] Built LSBasis
-✔ [3962/3980] Built LNPool
-✔ [3964/3980] Built LRJacobian
-✔ [3966/3980] Built LQSlope
-✔ [3968/3980] Built LNMinimum
-✔ [3973/3980] Built LRIntegral
-✔ [3974/3980] Built LQMove
-✔ [3975/3980] Built LRBasis
-✔ [3976/3980] Built LRDet
-✔ [3977/3980] Built LRDifferential
-✔ [3978/3980] Built LREnergy
-✔ [3979/3980] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze7)
-✔ [3967/3999] Built LQShrink
-✔ [3969/3999] Built LNCover
-✔ [3970/3999] Built LQPoincare
-✔ [3971/3999] Built LPHead
-✔ [3972/3999] Built LTDelta
-✔ [3973/3999] Built LTAffine
-✔ [3975/3999] Built LSScalar
-✔ [3977/3999] Built LSBox
-✔ [3979/3999] Built LQSlack
-✔ [3988/3999] Built LSChart
-✔ [3989/3999] Built LTResult
-✔ [3990/3999] Built LQStep
-✔ [3991/3999] Built LSScale
-✔ [3992/3999] Built LSVolume
-✔ [3993/3999] Built LQTrace
-✔ [3994/3999] Built LSNormalize
-✔ [3995/3999] Built LQResult
-✔ [3996/3999] Built LUCompare
-✔ [3997/3999] Built LUResult
-✔ [3998/3999] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze8)
-✔ [3974/4031] Built LPPortion
-✔ [3979/4031] Built LPUnique
-✔ [3980/4031] Built LWBase
-✔ [3982/4031] Built LPEnds
-✔ [3986/4031] Built LPInt
-✔ [3987/4031] Built LXTests
-✔ [3992/4031] Built LPLocal
-ℹ [3993/4031] Built LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [3997/4031] Built LWRoot
-✔ [3999/4031] Built LPCross
-✔ [4001/4031] Built LWResult
-✔ [4003/4031] Built LXTilt
-✔ [4004/4031] Built LPMixed
-✔ [4006/4031] Built LWNormalize
-✔ [4007/4031] Built LXDirection
-✔ [4009/4031] Built LPWeight
-✔ [4013/4031] Built LXObserved
-✔ [4015/4031] Built LWGeneral
-✔ [4016/4031] Built LPBalance
-✔ [4017/4031] Built LWScaled
-✔ [4018/4031] Built LVBase
-✔ [4019/4031] Built LPRealize
-✔ [4020/4031] Built LWEquality
-✔ [4021/4031] Built LVCut
-✔ [4022/4031] Built LPSupportSet
-✔ [4023/4031] Built LWClassify
-✔ [4024/4031] Built LVPair
-✔ [4025/4031] Built LPSurface
-✔ [4026/4031] Built LPContact
-✔ [4027/4031] Built LPFinite
-✔ [4028/4031] Built LPContinuous
-✔ [4029/4031] Built LPSlopes
-✔ [4030/4031] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze9)
-ℹ [3991/4052] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4017/4052] Built LYBase
-✔ [4023/4052] Built LPSlide
-✔ [4029/4052] Built LXEquality
-✔ [4030/4052] Built LWBox
-✔ [4033/4052] Built LPTag
-✔ [4034/4052] Built LXQuantile
-✔ [4035/4052] Built LPPrimitive
-✔ [4037/4052] Built LWIntersect
-✔ [4038/4052] Built LUWeighted
-✔ [4039/4052] Built LVClip
-✔ [4040/4052] Built LXCriterion
-✔ [4041/4052] Built LPChain
-✔ [4042/4052] Built LWExact
-✔ [4043/4052] Built LXResult
-✔ [4044/4052] Built LVSquares
-✔ [4045/4052] Built LPGraph
-✔ [4046/4052] Built LPWalls
-✔ [4047/4052] Built LWSharp
-✔ [4048/4052] Built LVCenter
-✔ [4049/4052] Built LPExists
-✔ [4050/4052] Built LVTaylor
-✔ [4051/4052] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze10)
-ℹ [3999/4065] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4051/4065] Built LPTwist
-✔ [4052/4065] Built LZBody
-✔ [4053/4065] Built LYContact
-✔ [4054/4065] Built LPBound
-✔ [4055/4065] Built LVRadius
-✔ [4056/4065] Built LVScale
-✔ [4057/4065] Built LZRealize
-✔ [4058/4065] Built LYSqueeze
-✔ [4059/4065] Built LPSharp
-✔ [4060/4065] Built LYLimit
-✔ [4061/4065] Built LVMain
-✔ [4062/4065] Built LYVariation
-✔ [4063/4065] Built LYResult
-✔ [4064/4065] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze11)
-ℹ [3999/4071] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4064/4071] Built LVTrace
-✔ [4065/4071] Built LXSurface
-✔ [4066/4071] Built LUNecessary
-✔ [4067/4071] Built LVDiv
-✔ [4068/4071] Built LUNear
-✔ [4069/4071] Built LUDensity
-✔ [4070/4071] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze12)
-ℹ [3999/4081] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4070/4081] Built MASpectral
-✔ [4071/4081] Built MAGlobal
-✔ [4072/4081] Built MAWeak
-✔ [4073/4081] Built MAWeight
-✔ [4074/4081] Built MAWeakZero
-✔ [4075/4081] Built MAColumns
-✔ [4076/4081] Built MAApprox
-✔ [4077/4081] Built MAExtract
-✔ [4078/4081] Built MAVelocity
-✔ [4079/4081] Built MAResult
-✔ [4080/4081] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze13)
-ℹ [4002/4085] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4080/4085] Built MBPair
-✔ [4081/4085] Built MBSymm
-✔ [4082/4085] Built MBOutside
-✔ [4083/4085] Built MBResult
-✔ [4084/4085] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze14)
-ℹ [3999/4094] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4084/4094] Built MDSelect
-✔ [4085/4094] Built MDInterior
-✔ [4086/4094] Built MCParts
-✔ [4087/4094] Built MDVolume
-✔ [4088/4094] Built MCWeak
-✔ [4089/4094] Built MDResult
-✔ [4090/4094] Built MCGradient
-✔ [4091/4094] Built MCInterior
-✔ [4092/4094] Built MCResult
-✔ [4093/4094] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze15)
-ℹ [3999/4098] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4093/4098] Built MEHarmonic
-✔ [4094/4098] Built MFResult
-✔ [4095/4098] Built MGFlux
-✔ [4096/4098] Built MGResult
-✔ [4097/4098] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze16)
-ℹ [3999/4105] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4067/4105] Built MHData
-✔ [4070/4105] Built MHPeak
-✔ [4072/4105] Built MHScalar
-✔ [4100/4105] Built MHDirection
-✔ [4101/4105] Built MHNear
-✔ [4102/4105] Built MHSurface
-✔ [4103/4105] Built MHMeasure
-✔ [4104/4105] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze17)
-ℹ [3999/4108] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-✔ [4104/4108] Built MHTight
-✔ [4105/4108] Built MHEquality
-✔ [4106/4108] Built MHResult
-✔ [4107/4108] Built Planar
-Build completed successfully.
-
-
-$ lake build  (trapeze-check)
-ℹ [3999/4108] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-Build completed successfully.
-
-
-
-CURRENT VERSION: successful Lake compilation events, grouped by run.
-Run 3 stopped at NKBase. Its successful events are retained here.
-The code was fixed and rebuilt in run 4. See incremental-3.log.
-
-$ lake build (run 1, successful compile events)
-✔ [4107/4113] Built NBMedian
-✔ [4108/4113] Built NABridge
-✔ [4109/4113] Built NBStrict
-✔ [4110/4113] Built NAMono
-✔ [4111/4113] Built NBResult
-✔ [4112/4113] Built Planar
-
-$ lake build (run 2, successful compile events)
-⚠ [4011/4152] Built NKBase
-✔ [4012/4152] Built NIBase
-✔ [4021/4152] Built NKBalance
-✔ [4022/4152] Built NIPoly
-✔ [4023/4152] Built NKShape
-✔ [4024/4152] Built NKTrial
-✔ [4025/4152] Built NITranslate
-✔ [4026/4152] Built NISupport
-✔ [4033/4152] Built NIChart
-✔ [4034/4152] Built NIFace
-✔ [4035/4152] Built NKCost
-✔ [4036/4152] Built NKLaw
-⚠ [4037/4152] Built NKInter
-✔ [4043/4152] Built NICone
-✔ [4044/4152] Built NISlice
-✔ [4045/4152] Built NIPieces
-✔ [4050/4152] Built NIRealize
-✔ [4051/4152] Built NKScore
-✔ [4057/4152] Built NKAmount
-✔ [4087/4152] Built NITrace
-✔ [4088/4152] Built NICover
-✔ [4091/4152] Built NKInt
-✔ [4094/4152] Built NAMeas
-✔ [4095/4152] Built NARoot
-✔ [4099/4152] Built NIFan
-✔ [4102/4152] Built NAOrder
-✔ [4106/4152] Built NKLimit
-✔ [4139/4152] Built NIVolume
-✔ [4140/4152] Built NKResult
-✔ [4141/4152] Built NAGap
-✔ [4142/4152] Built NJLine
-✔ [4143/4152] Built NATest
-✔ [4144/4152] Built NJSegment
-✔ [4145/4152] Built NJTranslate
-✔ [4146/4152] Built NJWindow
-✔ [4147/4152] Built NJPoint
-✔ [4148/4152] Built NJSmooth
-✔ [4149/4152] Built NJCauchy
-✔ [4150/4152] Built NJInterior
-✔ [4151/4152] Built Planar
-
-$ lake build (run 3, successful compile events)
-✔ [4045/4187] Built NIHeight
-✔ [4058/4187] Built NIFacet
-✔ [4106/4187] Built NIShape
-✔ [4110/4187] Built NIZero
-✔ [4115/4187] Built NLSupport
-✔ [4119/4187] Built NILaw
-✔ [4123/4187] Built NICoeff
-✔ [4124/4187] Built NLGraph
-✔ [4129/4187] Built NAValue
-✔ [4130/4187] Built NITaylor
-✔ [4134/4187] Built NIFamily
-✔ [4138/4187] Built NLFlow
-✔ [4139/4187] Built NAZero
-✔ [4143/4187] Built NIDirect
-✔ [4144/4187] Built NLMass
-✔ [4147/4187] Built NLRoof
-✔ [4149/4187] Built NAModulus
-✔ [4168/4187] Built NIResult
-✔ [4170/4187] Built NLCost
-✔ [4176/4187] Built NAResult
-✔ [4177/4187] Built NLResult
-✔ [4178/4187] Built NJPolar
-✔ [4179/4187] Built NJAlong
-✔ [4180/4187] Built NJRadius
-✔ [4181/4187] Built NJShell
-✔ [4182/4187] Built NJShellBound
-✔ [4183/4187] Built NJTrace
-✔ [4184/4187] Built NJCauchyTrace
-✔ [4185/4187] Built NJStrong
-
-$ lake build (run 4, successful compile events)
-✔ [4133/4204] Built NLPair
-✔ [4134/4204] Built NIInvert
-✔ [4138/4204] Built NKBase
-✔ [4140/4204] Built NIBudget
-✔ [4141/4204] Built NLTV
-✔ [4142/4204] Built NKTrial
-✔ [4145/4204] Built NKShape
-✔ [4146/4204] Built NLGeom
-✔ [4147/4204] Built NCProfile
-✔ [4150/4204] Built NILower
-✔ [4151/4204] Built NKInter
-✔ [4153/4204] Built NKLaw
-✔ [4154/4204] Built NLGauge
-✔ [4156/4204] Built NCIdentity
-✔ [4159/4204] Built NKAmount
-✔ [4169/4204] Built NKScore
-✔ [4182/4204] Built NCLimits
-✔ [4183/4204] Built NKInt
-✔ [4192/4204] Built NJTransport
-✔ [4193/4204] Built NCSandwich
-✔ [4194/4204] Built NKLimit
-✔ [4195/4204] Built NKResult
-✔ [4196/4204] Built NJLocal
-✔ [4197/4204] Built NKWall
-✔ [4198/4204] Built NJMark
-✔ [4199/4204] Built NKRatio
-✔ [4200/4204] Built NJIdentify
-✔ [4201/4204] Built NJLimit
-✔ [4202/4204] Built NJResult
-✔ [4203/4204] Built Planar
-
-$ lake build (run 5, successful compile events)
-✔ [4164/4219] Built NLFinite
-✔ [4167/4219] Built NNPerturb
-✔ [4168/4219] Built NNChart
-✔ [4206/4219] Built NQTransfer
-✔ [4207/4219] Built NNPoly
-✔ [4208/4219] Built NCNormalize
-✔ [4209/4219] Built NNRate
-✔ [4210/4219] Built NPContact
-✔ [4211/4219] Built NCEndpoints
-✔ [4212/4219] Built NPNorm
-✔ [4213/4219] Built NCConstants
-✔ [4214/4219] Built NCBudget
-✔ [4215/4219] Built NPEval
-✔ [4216/4219] Built NCRemainder
-✔ [4217/4219] Built NCResult
-✔ [4218/4219] Built Planar
-
-$ lake build (run 6, successful compile events)
-✔ [4178/4239] Built NRBase
-✔ [4179/4239] Built NNSlab
-✔ [4183/4239] Built NQResult
-✔ [4184/4239] Built NRBounded
-✔ [4187/4239] Built NRCountable
-✔ [4191/4239] Built NNBound
-✔ [4208/4239] Built NSMoments
-✔ [4223/4239] Built NRApprox
-✔ [4225/4239] Built NNStep
-✔ [4227/4239] Built NNFirst
-✔ [4228/4239] Built NPGap
-✔ [4229/4239] Built NPTight
-✔ [4230/4239] Built NNGradient
-✔ [4231/4239] Built NPBand
-✔ [4232/4239] Built NNSecond
-✔ [4233/4239] Built NPIntegral
-✔ [4234/4239] Built NNNull
-✔ [4235/4239] Built NPError
-✔ [4236/4239] Built NNGeneral
-✔ [4237/4239] Built NPSequence
-✔ [4238/4239] Built Planar
-
-$ lake build (run 7, successful compile events)
-✔ [4238/4253] Built NSConverge
-✔ [4239/4253] Built NNInterior
-✔ [4240/4253] Built NPPair
-✔ [4241/4253] Built NSApprox
-✔ [4242/4253] Built NTOuter
-✔ [4243/4253] Built NNWeight
-✔ [4244/4253] Built NNProper
-✔ [4245/4253] Built NSResult
-✔ [4246/4253] Built NPResult
-✔ [4247/4253] Built NTGauge
-✔ [4248/4253] Built NNRidge
-✔ [4249/4253] Built NNIdentify
-✔ [4250/4253] Built NNDensity
-✔ [4251/4253] Built NNInvariant
-✔ [4252/4253] Built Planar
-
-$ lake build (run 8, successful compile events)
-✔ [4215/4261] Built NTResult
-✔ [4218/4261] Built NQProbe
-✔ [4246/4261] Built NQSplit
-✔ [4255/4261] Built NSCost
-✔ [4256/4261] Built NQEdge
-✔ [4257/4261] Built NSFinite
-✔ [4258/4261] Built NQCubic
-✔ [4259/4261] Built NQEquality
-✔ [4260/4261] Built Planar
-
-$ lake build (run 9, successful compile events)
-✔ [4260/4268] Built NSCriterion
-✔ [4261/4268] Built NNStrip
-✔ [4262/4268] Built NNDelta
-✔ [4263/4268] Built NNTranslation
-✔ [4264/4268] Built NNDist
-✔ [4265/4268] Built NNCentered
-✔ [4266/4268] Built NNZero
-✔ [4267/4268] Built Planar
-
-$ lake build (run 10, successful compile events)
-✔ [4267/4273] Built NSWitness
-✔ [4268/4273] Built NNBilinear
-✔ [4269/4273] Built NSPlane
-✔ [4270/4273] Built NNForm
-✔ [4271/4273] Built NNOptimal
-✔ [4272/4273] Built Planar
-
-$ lake build (run 11, successful compile events)
-✔ [4272/4274] Built NNAttain
-✔ [4273/4274] Built Planar
-
-$ lake build (run 12, successful compile events)
-✔ [4273/4276] Built NNOrigin
-✔ [4274/4276] Built NNResult
-✔ [4275/4276] Built Planar
-
-$ lake build (final check)
-ℹ [3999/4276] Replayed LPCenter
-info: .\.\.\.\LPCenter.lean:67:24: Try this: abel_nf
-Build completed successfully.
-
-# Lean-Normals. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [4052/4304] Built OACauchy
-✔ [4053/4304] Built ONScalar
-✔ [4063/4304] Built OKBalance
-✔ [4072/4304] Built OKCost
-✔ [4092/4304] Built ONProject
-✔ [4101/4304] Built OKTr
-✔ [4105/4304] Built OAHead
-✔ [4109/4304] Built ONMinkowski
-✔ [4118/4304] Built OKArea
-✔ [4162/4304] Built ONCancel
-✔ [4173/4304] Built OKShell
-✔ [4197/4304] Built OKQ
-✔ [4292/4304] Built OKEst
-✔ [4295/4304] Built OPBase
-✔ [4297/4304] Built OPChain
-✔ [4298/4304] Built OPMesh
-✔ [4299/4304] Built OPFactor
-✔ [4300/4304] Built OPAverage
-✔ [4301/4304] Built OPStrict
-✔ [4302/4304] Built OPLimit
-
-# Incremental lake build 2
-✔ [4196/4344] Built ONFacet
-✔ [4305/4344] Built ONFan
-✔ [4315/4344] Built ONPath
-✔ [4320/4344] Built ONVariation
-✔ [4071/4344] Built OKQuant
-✔ [4091/4344] Built OBRadial
-✔ [4135/4344] Built OKLimit
-✔ [4136/4344] Built OKPeak
-✔ [4181/4344] Built OKCalibrate
-✔ [4197/4344] Built OKResult
-✔ [4304/4344] Built OKPivot
-✔ [4316/4344] Built OPCouple
-✔ [4318/4344] Built ONPoly
-✔ [4319/4344] Built ONRoot
-✔ [4321/4344] Built OPContact
-✔ [4322/4344] Built OPBasePlan
-✔ [4323/4344] Built OPBounds
-✔ [4324/4344] Built OPCompress
-✔ [4325/4344] Built ONJet
-✔ [4326/4344] Built ONScale
-✔ [4327/4344] Built ONRolle
-✔ [4328/4344] Built OPFacet
-✔ [4329/4344] Built OPMonotone
-✔ [4330/4344] Built ONExtract
-✔ [4331/4344] Built ONControl
-✔ [4332/4344] Built ONLimit
-✔ [4333/4344] Built OPChoose
-✔ [4334/4344] Built ONPhysical
-✔ [4335/4344] Built ONData
-✔ [4336/4344] Built OPExpose
-✔ [4337/4344] Built ONCompact
-✔ [4338/4344] Built ONFinite
-✔ [4339/4344] Built ONSecant
-✔ [4340/4344] Built ONMid
-✔ [4341/4344] Built ONResult
-✔ [4342/4344] Built ONSharp
-
-# Incremental lake build 3
-✔ [4331/4355] Built OADiagonal
-✔ [4332/4355] Built OAAE
-✔ [4333/4355] Built OASpanNu
-✔ [4336/4355] Built OACompact
-✔ [4338/4355] Built OANormal
-✔ [4345/4355] Built OAObserve
-✔ [4350/4355] Built OARecover
-
-# Incremental lake build 5
-✔ [4372/4400] Built OPPolar
-✔ [4374/4400] Built OPAffine
-✔ [4375/4400] Built OPNet
-✔ [4376/4400] Built OPStable
-✔ [4380/4400] Built OPMeasure
-✔ [4382/4400] Built OPResult
-✔ [4384/4400] Built OPFace
-✔ [4386/4400] Built OPFill
-✔ [4387/4400] Built OPProject
-✔ [4390/4400] Built OPPenalty
-✔ [4391/4400] Built OPShiftPlan
-✔ [4392/4400] Built OPDomain
-✔ [4393/4400] Built OPFibre
-✔ [4394/4400] Built OPPhysical
-✔ [4395/4400] Built OPAngular
-✔ [4396/4400] Built OPNormal
-✔ [4397/4400] Built OPTransfer
-✔ [4398/4400] Built OPFinal
-
-# Incremental lake build 6
-✔ [4399/4451] Built OQJet
-✔ [4400/4451] Built OQApprox
-✔ [4401/4451] Built OPPower
-✔ [4406/4451] Built OQNear
-✔ [4407/4451] Built OQCentral
-✔ [4408/4451] Built OPMass
-✔ [4413/4451] Built OQPath
-✔ [4417/4451] Built OPBlend
-✔ [4419/4451] Built OQSwitch
-✔ [4421/4451] Built OPPad
-✔ [4422/4451] Built OQShift
-✔ [4424/4451] Built OPAnchor
-✔ [4425/4451] Built OQMixed
-✔ [4428/4451] Built OQQ
-✔ [4430/4451] Built OQTransfer
-✔ [4431/4451] Built OQPositive
-✔ [4432/4451] Built OQUniform
-✔ [4434/4451] Built OQExact
-✔ [4436/4451] Built OQRays
-✔ [4439/4451] Built OQObserve
-✔ [4440/4451] Built OQEnvelope
-✔ [4441/4451] Built OQRealization
-✔ [4442/4451] Built OQMoving
-✔ [4443/4451] Built OQResult
-✔ [4444/4451] Built OQDecompose
-✔ [4445/4451] Built OQFixed
-✔ [4446/4451] Built OQSharp
-✔ [4447/4451] Built OQSelect
-✔ [4448/4451] Built OQSingle
-✔ [4449/4451] Built OQConclusion
-
-# Incremental lake build 7
-✔ [4387/4465] Built OAWeights
-✔ [4388/4465] Built OATest
-✔ [4390/4465] Built OASpan
-✔ [4392/4465] Built OAEstimate
-✔ [4386/4465] Built OBLog
-✔ [4389/4465] Built OBPoint
-✔ [4394/4465] Built OAModulus
-✔ [4391/4465] Built OBShift
-✔ [4393/4465] Built OBMedian
-✔ [4396/4465] Built OABounds
-✔ [4395/4465] Built OKBand
-✔ [4397/4465] Built OKStrict
-✔ [4400/4465] Built OARegular
-✔ [4402/4465] Built OACoords
-✔ [4404/4465] Built OALimit
-✔ [4406/4465] Built OATrace
-✔ [4398/4465] Built OKWedge
-✔ [4399/4465] Built OKWeighted
-✔ [4408/4465] Built OAResult
-✔ [4401/4465] Built OKBlade
-✔ [4410/4465] Built OCForm
-✔ [4412/4465] Built OCEnvelope
-✔ [4403/4465] Built OKTail
-✔ [4405/4465] Built OKCum
-✔ [4407/4465] Built OKCut
-✔ [4409/4465] Built OKWall
-✔ [4413/4465] Built OKWQ
-✔ [4417/4465] Built OKWE
-✔ [4422/4465] Built OKWL
-✔ [4425/4465] Built OKWPrice
-✔ [4428/4465] Built OKLarge
-✔ [4432/4465] Built OKClassify
-✔ [4435/4465] Built OKGamma
-✔ [4438/4465] Built OKSeparation
-✔ [4441/4465] Built OKMaximum
-✔ [4414/4465] Built OCShift
-✔ [4420/4465] Built OCPair
-✔ [4419/4465] Built OCRoot
-✔ [4424/4465] Built OCMid
-✔ [4426/4465] Built OCTransfer
-✔ [4429/4465] Built OCView
-✔ [4433/4465] Built OCEnergy
-✔ [4436/4465] Built OCRigidity
-✔ [4439/4465] Built OCLine
-✔ [4411/4465] Built ODVary
-✔ [4445/4465] Built OKContinuous
-✔ [4446/4465] Built OKEnclose
-✔ [4415/4465] Built ODInside
-✔ [4416/4465] Built ODCost
-✔ [4450/4465] Built OKLocal
-✔ [4442/4465] Built OCSegment
-✔ [4418/4465] Built ODPerturb
-✔ [4452/4465] Built OKObserve
-✔ [4447/4465] Built OCFamily
-✔ [4421/4465] Built ODTwo
-✔ [4454/4465] Built OKJoint
-✔ [4455/4465] Built OKEdge
-✔ [4456/4465] Built OKUniformCompact
-✔ [4457/4465] Built OKUniform
-✔ [4458/4465] Built OKControl
-✔ [4459/4465] Built OKGlobal
-✔ [4460/4465] Built OKJLower
-✔ [4461/4465] Built OKLower
-✔ [4462/4465] Built OKMoving
-✔ [4423/4465] Built ODControl
-✔ [4427/4465] Built ODFit
-✔ [4430/4465] Built ODMoving
-✔ [4431/4465] Built ODSegment
-✔ [4434/4465] Built ODTrack
-✔ [4437/4465] Built ODCut
-✔ [4440/4465] Built ODSweep
-✔ [4443/4465] Built ODSlices
-✔ [4444/4465] Built ODRaw
-✔ [4448/4465] Built ODResize
-✔ [4449/4465] Built ODSpatial
-✔ [4451/4465] Built ODBridge
-✔ [4453/4465] Built ODLevel
-✔ [4463/4465] Built OKAffine
-
-# Incremental lake build 8
-✔ [4464/4573] Built OKAdaptive
-✔ [4465/4573] Built ODHom
-✔ [4466/4573] Built ODInput
-✔ [4467/4573] Built OPNudge
-✔ [4468/4573] Built OPCapture
-✔ [4470/4573] Built ORGap
-✔ [4472/4573] Built ORInner
-✔ [4473/4573] Built OKPlaced
-✔ [4474/4573] Built OPTruncate
-✔ [4475/4573] Built OPBall
-✔ [4476/4573] Built ODAffine
-✔ [4479/4573] Built ODLayers
-✔ [4480/4573] Built OPInterior
-✔ [4484/4573] Built ORTilt
-✔ [4485/4573] Built ORLocal
-✔ [4486/4573] Built OKFold
-✔ [4487/4573] Built OKReflect
-✔ [4488/4573] Built OKMoveCost
-✔ [4491/4573] Built OPTrial
-✔ [4493/4573] Built ODCommon
-✔ [4494/4573] Built OPCover
-✔ [4495/4573] Built ORCovariant
-✔ [4496/4573] Built OKTile
-✔ [4497/4573] Built OKFiber
-✔ [4498/4573] Built OKOrdV
-✔ [4501/4573] Built OPChords
-✔ [4502/4573] Built ODPoint
-✔ [4503/4573] Built ODNest
-✔ [4504/4573] Built OKShapeV
-✔ [4505/4573] Built OKStripV
-✔ [4506/4573] Built OKClip
-✔ [4507/4573] Built OKLocV
-✔ [4510/4573] Built OPQuadratic
-✔ [4511/4573] Built ODFoot
-✔ [4512/4573] Built ODRepair
-✔ [4513/4573] Built OKDown
-✔ [4514/4573] Built OKCloseV
-✔ [4515/4573] Built OKDiffV
-✔ [4516/4573] Built OKRangeV
-✔ [4518/4573] Built OPTrace
-✔ [4519/4573] Built ODUndo
-✔ [4520/4573] Built OKDownLayer
-✔ [4521/4573] Built OKWallV
-✔ [4524/4573] Built ODVertex
-✔ [4525/4573] Built OKPress
-✔ [4526/4573] Built OKUniformV
-✔ [4527/4573] Built OPReflect
-✔ [4528/4573] Built OPAligned
-✔ [4529/4573] Built OPResidual
-✔ [4530/4573] Built OPBudget
-✔ [4531/4573] Built OPMin
-✔ [4532/4573] Built OPDensity
-✔ [4534/4573] Built ODFitLimit
-✔ [4535/4573] Built ODArea
-✔ [4536/4573] Built OKTrapezoid
-✔ [4538/4573] Built OPNormalL2
-✔ [4539/4573] Built OPResidualL2
-✔ [4540/4573] Built OPFatou
-✔ [4543/4573] Built ODSolid
-✔ [4544/4573] Built ODTest
-✔ [4545/4573] Built OKTrapBest
-✔ [4546/4573] Built OKStrictZ
-✔ [4549/4573] Built OPStrong
-✔ [4550/4573] Built OKShapeBest
-✔ [4551/4573] Built OKStrictAspect
-✔ [4557/4573] Built OKFar
-✔ [4560/4573] Built OKGapFar
-✔ [4562/4573] Built OKRescale
-✔ [4565/4573] Built OKDepth
-✔ [4566/4573] Built OKBottom
-
-# Incremental lake build 9
-✔ [4543/4614] Built ORScalar
-✔ [4535/4614] Built ORPoly
-✔ [4550/4614] Built ORTheta
-✔ [4551/4614] Built ORIntegral
-✔ [4552/4614] Built ORSquare
-✔ [4545/4614] Built ORUniform
-✔ [4544/4614] Built ORDiagonal
-✔ [4558/4614] Built ORGeometry
-✔ [4556/4614] Built ORWeight
-✔ [4554/4614] Built ORTrial
-✔ [4562/4614] Built ORRecovery
-✔ [4565/4614] Built ORCollapse
-✔ [4568/4614] Built ORLimit
-✔ [4569/4614] Built ORBound
-✔ [4573/4614] Built ORUnit
-✔ [4578/4614] Built ORMass
-✔ [4579/4614] Built ORNear
-✔ [4582/4614] Built ORExcess
-✔ [4540/4614] Built OPNear
-✔ [4576/4614] Built ORTransfer
-✔ [4585/4614] Built ORAffine
-✔ [4581/4614] Built ORResult
-✔ [4549/4614] Built OPMove
-✔ [4587/4614] Built ORExpansion
-✔ [4584/4614] Built OPVary
-✔ [4560/4614] Built OPActualTrace
-✔ [4583/4614] Built OPUndo
-✔ [4561/4614] Built OPActual
-✔ [4567/4614] Built OPGet
-✔ [4588/4614] Built OPWeight
-✔ [4592/4614] Built OPShift
-✔ [4574/4614] Built OPComplete
-✔ [4596/4614] Built OPWindow
-✔ [4598/4614] Built OPAsymptote
-✔ [4599/4614] Built OPShape
-✔ [4600/4614] Built OPJoint
-✔ [4602/4614] Built OPExterior
-✔ [4605/4614] Built OPRates
-✔ [4534/4614] Built OKSharpV
-✔ [4536/4614] Built ODUniform
-✔ [4537/4614] Built ODSigned
-✔ [4538/4614] Built OPDefect
-✔ [4539/4614] Built OPOffset
-✔ [4541/4614] Built ODScalar
-✔ [4542/4614] Built ODGauge
-✔ [4546/4614] Built ODLocal
-✔ [4547/4614] Built ODMeasure
-✔ [4548/4614] Built OKPairArea
-✔ [4553/4614] Built ODAmount
-✔ [4555/4614] Built ODMass
-✔ [4557/4614] Built ODFrame
-✔ [4559/4614] Built OKPairShell
-✔ [4563/4614] Built ODFirst
-✔ [4564/4614] Built OKPairPrice
-✔ [4566/4614] Built ODVolume
-✔ [4570/4614] Built ODParams
-✔ [4571/4614] Built OKPairEst
-✔ [4572/4614] Built OKPairFit
-✔ [4575/4614] Built ODCalibrate
-✔ [4577/4614] Built OKPairLocal
-✔ [4580/4614] Built ODResult
-✔ [4586/4614] Built ORWeighted
-✔ [4589/4614] Built ORChange
-✔ [4590/4614] Built ORCentering
-✔ [4591/4614] Built OREstimate
-✔ [4593/4614] Built ORAttain
-✔ [4594/4614] Built ORDeficit
-✔ [4595/4614] Built ORDerivative
-✔ [4597/4614] Built ORVelocity
-✔ [4601/4614] Built ORMatched
-✔ [4603/4614] Built OROptimal
-✔ [4604/4614] Built ORRealized
-✔ [4606/4614] Built ORFinal
-✔ [4607/4614] Built OPWholeMeasure
-✔ [4608/4614] Built OPTails
-✔ [4609/4614] Built OPAll
-✔ [4610/4614] Built OPGlobal
-✔ [4611/4614] Built OPResolution
-✔ [4612/4614] Built OPCoefficient
-
-# Incremental lake build 10
-✔ [4613/4616] Built OSBudget
-✔ [4614/4616] Built OSSequence
-
-# Incremental lake build 11
-✔ [4615/4632] Built OTMoments
-✔ [4616/4632] Built OTWeight
-✔ [4617/4632] Built OVBase
-✔ [4618/4632] Built OWSlack
-✔ [4619/4632] Built OUOuter
-✔ [4620/4632] Built OWIntegral
-✔ [4621/4632] Built OTSharp
-✔ [4622/4632] Built OVTrace
-✔ [4623/4632] Built OVAbsorb
-✔ [4624/4632] Built OVRadial
-✔ [4625/4632] Built OWLimit
-✔ [4626/4632] Built OTBudget
-✔ [4627/4632] Built OTBridge
-✔ [4628/4632] Built OTOuter
-✔ [4629/4632] Built OVStrong
-✔ [4630/4632] Built OTResult
-
-# Incremental lake build 12
-✔ [4631/4654] Built OTFlip
-✔ [4632/4654] Built OWVelocity
-✔ [4633/4654] Built OULayers
-✔ [4634/4654] Built OTMid
-✔ [4635/4654] Built OVLink
-✔ [4636/4654] Built OWShift
-✔ [4637/4654] Built OUBase
-✔ [4638/4654] Built OUTranslate
-✔ [4639/4654] Built OUReparam
-✔ [4640/4654] Built OUQuadratic
-✔ [4641/4654] Built OTRay
-✔ [4642/4654] Built OWAlignment
-✔ [4643/4654] Built OUMotion
-✔ [4644/4654] Built OUVolume
-✔ [4645/4654] Built OWExterior
-✔ [4646/4654] Built OUCentered
-✔ [4647/4654] Built OUCoefficient
-✔ [4648/4654] Built OWTranslate
-✔ [4649/4654] Built OUFamily
-✔ [4650/4654] Built OUMass
-✔ [4651/4654] Built OWThird
-✔ [4652/4654] Built OUAll
-
-# Incremental lake build 13
-✔ [4653/4661] Built OWBeta
-✔ [4654/4661] Built OVNear
-✔ [4656/4661] Built OTStrict
-✔ [4657/4661] Built OWTail
-✔ [4658/4661] Built OWBoundary
-✔ [4659/4661] Built OWSequence
-
-# Incremental lake build 14
-✔ [4662/4663] Built Planar
-✔ [4659/4663] Built OURealize
-✔ [4660/4663] Built OXRead
-✔ [4661/4663] Built OXJoint
-
-# Lean-Height. Latest successful build line for each new project module.
-
-# Incremental lake build 15
-✔ [4662/4670] Built PDPrice
-✔ [4663/4670] Built PBCap
-✔ [4664/4670] Built PDPoint
-✔ [4665/4670] Built PBResult
-✔ [4666/4670] Built PDIntegral
-✔ [4667/4670] Built PDFull
-✔ [4668/4670] Built PDTrial
-
-# Incremental lake build 16
-✔ [4669/4679] Built PDBest
-✔ [4670/4679] Built PABand
-✔ [4671/4679] Built PABlend
-✔ [4672/4679] Built PAScalar
-✔ [4673/4679] Built PAImage
-✔ [4674/4679] Built PAFit
-✔ [4675/4679] Built PABound
-✔ [4676/4679] Built PAResult
-✔ [4677/4679] Built PDResult
-
-# Incremental lake build 17
-✔ [4678/4700] Built PCGauge
-✔ [4679/4700] Built PFResult
-✔ [4680/4700] Built PCStrip
-✔ [4681/4700] Built PEBase
-✔ [4682/4700] Built PCRadius
-✔ [4683/4700] Built PCProbe
-✔ [4684/4700] Built PCPeak
-✔ [4685/4700] Built PCUniform
-✔ [4686/4700] Built PCCaps
-✔ [4687/4700] Built PESweep
-✔ [4688/4700] Built PCGap
-✔ [4689/4700] Built PERepair
-✔ [4690/4700] Built PEVariation
-✔ [4691/4700] Built PCFinite
-✔ [4692/4700] Built PEBody
-✔ [4693/4700] Built PEAffine
-✔ [4694/4700] Built PCEnergy
-✔ [4695/4700] Built PESpatial
-✔ [4696/4700] Built PCResult
-✔ [4697/4700] Built PEFit
-✔ [4698/4700] Built PEResult
-
-# Incremental lake build 18
-✔ [4699/4718] Built PHGeometry
-✔ [4700/4718] Built PGData
-✔ [4701/4718] Built PEFacet
-✔ [4702/4718] Built PEBand
-✔ [4703/4718] Built PHDual
-✔ [4704/4718] Built PEMajorant
-✔ [4705/4718] Built PEWindow
-✔ [4706/4718] Built PGAngular
-✔ [4707/4718] Built PGBalance
-✔ [4708/4718] Built PHQuantile
-✔ [4709/4718] Built PETrial
-✔ [4710/4718] Built PGRadial
-✔ [4711/4718] Built PHResult
-✔ [4712/4718] Built PEBest
-✔ [4713/4718] Built PGMean
-✔ [4714/4718] Built PGIntegrable
-✔ [4715/4718] Built PGPressure
-✔ [4716/4718] Built PGResult
-
-# Incremental lake build 19
-✔ [4717/4748] Built PKCone
-✔ [4718/4748] Built PCNormal
-✔ [4719/4748] Built PCUniversal
-✔ [4720/4748] Built PCPolar
-✔ [4721/4748] Built PIBase
-✔ [4722/4748] Built PJCone
-✔ [4723/4748] Built PCCharge
-✔ [4724/4748] Built PCLevels
-✔ [4725/4748] Built PKTensor
-✔ [4726/4748] Built PJLaw
-✔ [4727/4748] Built PIIntegrable
-✔ [4728/4748] Built PJLine
-✔ [4729/4748] Built PJFace
-✔ [4730/4748] Built PCExtract
-✔ [4731/4748] Built PJArc
-✔ [4732/4748] Built PKFamily
-✔ [4733/4748] Built PIPoint
-✔ [4734/4748] Built PCTrace
-✔ [4735/4748] Built PCCompact
-✔ [4736/4748] Built PJResult
-✔ [4737/4748] Built PIMass
-✔ [4738/4748] Built PIObjective
-✔ [4739/4748] Built PCOne
-✔ [4740/4748] Built PIResult
-✔ [4741/4748] Built PCPair
-✔ [4742/4748] Built PKDual
-✔ [4743/4748] Built PCCharts
-✔ [4744/4748] Built PCMoving
-✔ [4745/4748] Built PCJoint
-✔ [4746/4748] Built PCConclusion
-
-# Incremental lake build 20
-✔ [4747/4773] Built PMBase
-✔ [4748/4773] Built PKCenter
-✔ [4749/4773] Built PRateQuantile
-✔ [4750/4773] Built PCAffine
-✔ [4751/4773] Built PQFold
-✔ [4752/4773] Built PQPolar
-✔ [4753/4773] Built PMIntegral
-✔ [4754/4773] Built PRatePoint
-✔ [4755/4773] Built PKMoments
-✔ [4756/4773] Built PCPositive
-✔ [4757/4773] Built PQAxis
-✔ [4758/4773] Built PQCover
-✔ [4759/4773] Built PMOrder
-✔ [4760/4773] Built PRateCost
-✔ [4761/4773] Built PLWindow
-✔ [4762/4773] Built PRateWeight
-✔ [4763/4773] Built PLApprox
-✔ [4764/4773] Built PMResult
-✔ [4765/4773] Built PTPrice
-✔ [4766/4773] Built PRateResult
-✔ [4767/4773] Built PMFiber
-✔ [4768/4773] Built PQResult
-✔ [4769/4773] Built PSBase
-✔ [4770/4773] Built PSResult
-✔ [4771/4773] Built PTSupport
-
-# Incremental lake build 21
-✔ [4772/4788] Built PVTail
-✔ [4773/4788] Built PWUpper
-✔ [4774/4788] Built PLLocalize
-✔ [4775/4788] Built PVScale
-✔ [4776/4788] Built PUWeight
-✔ [4777/4788] Built PVContinuous
-✔ [4778/4788] Built PWLimit
-✔ [4779/4788] Built PUResult
-✔ [4780/4788] Built PLField
-✔ [4781/4788] Built PVResult
-✔ [4782/4788] Built PWEquality
-✔ [4783/4788] Built PLTests
-✔ [4784/4788] Built PZInterior
-✔ [4785/4788] Built PZSharp
-✔ [4786/4788] Built PZLimit
-
-# Incremental lake build 22
-✔ [4787/4794] Built PZCertificate
-✔ [4788/4794] Built PWTrials
-✔ [4789/4794] Built PZEquality
-✔ [4790/4794] Built PWResult
-✔ [4791/4794] Built PZResult
-✔ [4792/4794] Built PWRecovery
-
-# Incremental lake build 23
-✔ [4793/4816] Built QBMoveScalar
-✔ [4794/4816] Built PXFrame
-✔ [4795/4816] Built QBMoveNear
-✔ [4796/4816] Built QABase
-✔ [4797/4816] Built QCGap
-✔ [4798/4816] Built QBMoveTrial
-✔ [4799/4816] Built PXWidth
-✔ [4800/4816] Built PXChord
-✔ [4801/4816] Built QANear
-✔ [4802/4816] Built QCCompare
-✔ [4803/4816] Built QBMove
-✔ [4804/4816] Built PXSplit
-✔ [4805/4816] Built QAIntegral
-✔ [4806/4816] Built QCDistance
-✔ [4807/4816] Built QAResult
-✔ [4808/4816] Built PXShape
-✔ [4809/4816] Built PXParallel
-✔ [4810/4816] Built PXContact
-✔ [4811/4816] Built PXWedge
-✔ [4812/4816] Built PXLimit
-✔ [4813/4816] Built PXWall
-✔ [4814/4816] Built PXEnds
-
-# Incremental lake build 24
-✔ [4815/4827] Built QDTranslation
-✔ [4816/4827] Built PXResult
-✔ [4817/4827] Built QCMotion
-✔ [4818/4827] Built QDBound
-✔ [4819/4827] Built PXRestore
-✔ [4820/4827] Built PZShape
-✔ [4821/4827] Built QCMin
-✔ [4822/4827] Built QDResult
-✔ [4823/4827] Built PXEligible
-✔ [4824/4827] Built QCOpt
-✔ [4825/4827] Built QCResult
-
-# Incremental lake build 25
-✔ [4826/4839] Built PXCarrier
-✔ [4827/4839] Built QEProbe
-✔ [4828/4839] Built QCChart
-✔ [4829/4839] Built PXTilt
-✔ [4830/4839] Built PXBoundary
-✔ [4831/4839] Built QEAxis
-✔ [4832/4839] Built PXExact
-✔ [4833/4839] Built QEResult
-✔ [4834/4839] Built QEMotion
-✔ [4835/4839] Built PXEquality
-✔ [4836/4839] Built PXPair
-✔ [4837/4839] Built PXNormals
-
-# Incremental lake build 26
-✔ [4841/4842] Built Planar
-✔ [4838/4842] Built QEBudget
-✔ [4839/4842] Built QENormalized
-✔ [4840/4842] Built QEFloor
-
-# Lean-Median. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [4841/4885] Built XTFatou
-✔ [4842/4885] Built XTWeight
-✔ [4843/4885] Built XRBase
-✔ [4844/4885] Built XUReverse
-✔ [4845/4885] Built XUMotion
-✔ [4846/4885] Built XUClass
-✔ [4847/4885] Built XTCross
-✔ [4848/4885] Built XTSpread
-✔ [4849/4885] Built XRPrice
-✔ [4850/4885] Built XRMeas
-✔ [4851/4885] Built XURaw
-✔ [4852/4885] Built XUThreshold
-✔ [4853/4885] Built XUFit
-✔ [4854/4885] Built XTSharp
-✔ [4855/4885] Built XUResult
-✔ [4856/4885] Built XSBase
-✔ [4857/4885] Built XRArea
-✔ [4858/4885] Built XRResidual
-✔ [4859/4885] Built XRWindow
-✔ [4860/4885] Built XTResult
-✔ [4861/4885] Built XRPay
-✔ [4862/4885] Built XRGeometry
-✔ [4863/4885] Built XRBalance
-✔ [4864/4885] Built XSArea
-ℹ [4865/4885] Built XSFlow
-✔ [4866/4885] Built XUTransfer
-✔ [4867/4885] Built XSControl
-✔ [4868/4885] Built XRCharts
-✔ [4869/4885] Built XUHeight
-✔ [4870/4885] Built XSFit
-✔ [4871/4885] Built XSDown
-✔ [4872/4885] Built XSLoss
-✔ [4873/4885] Built XRCharges
-✔ [4874/4885] Built XSColumn
-✔ [4875/4885] Built XUSequence
-✔ [4876/4885] Built XSUniform
-✔ [4877/4885] Built XRCombined
-✔ [4878/4885] Built XRUniform
-✔ [4879/4885] Built XUIntegrated
-✔ [4880/4885] Built XRResult
-✔ [4881/4885] Built XVGlobal
-✔ [4882/4885] Built XSReal
-✔ [4883/4885] Built XSResult
-
-# Incremental lake build 2
-✔ [4884/4913] Built XTConvergence
-✔ [4885/4913] Built XTTest
-✔ [4886/4913] Built XTApprox
-✔ [4887/4913] Built XYBase
-✔ [4888/4913] Built XYEvent
-✔ [4889/4913] Built XTDensity
-✔ [4890/4913] Built XTEstimate
-✔ [4891/4913] Built XWExp
-✔ [4892/4913] Built XYZ
-✔ [4893/4913] Built XZBase
-✔ [4894/4913] Built XWCap
-✔ [4895/4913] Built XYRadial
-✔ [4896/4913] Built XTControl
-✔ [4897/4913] Built XYW
-✔ [4898/4913] Built XZEnds
-✔ [4899/4913] Built XZDeriv
-✔ [4900/4913] Built XTRigidity
-✔ [4901/4913] Built XYResult
-✔ [4902/4913] Built XZShape
-✔ [4903/4913] Built XTWhole
-✔ [4904/4913] Built XTUnique
-✔ [4905/4913] Built XWActive
-✔ [4906/4913] Built XZGlobal
-✔ [4907/4913] Built XWTime
-✔ [4908/4913] Built XTApplication
-✔ [4909/4913] Built XZResult
-ℹ [4910/4913] Built XWTangent
-✔ [4911/4913] Built XTDistance
-
-# Incremental lake build 3
-✔ [4913/4936] Built ZTAntipodal
-✔ [4914/4936] Built XYCollapse
-✔ [4915/4936] Built ZUBase
-✔ [4916/4936] Built ZUTrace
-✔ [4917/4936] Built ZTIntegral
-✔ [4918/4936] Built ZTNormalize
-✔ [4919/4936] Built XYAlgebra
-✔ [4920/4936] Built ZTCharge
-✔ [4921/4936] Built XYShape
-✔ [4922/4936] Built XWSingle
-✔ [4923/4936] Built ZUMotion
-✔ [4924/4936] Built ZURate
-✔ [4925/4936] Built ZUScalar
-✔ [4926/4936] Built ZVBase
-✔ [4927/4936] Built ZTBound
-✔ [4928/4936] Built ZUGeometry
-✔ [4929/4936] Built ZUNorms
-✔ [4930/4936] Built XWResult
-✔ [4931/4936] Built ZVFit
-✔ [4932/4936] Built ZTResult
-✔ [4933/4936] Built ZUUniform
-✔ [4934/4936] Built ZUResult
-
-# Incremental lake build 4
-✔ [4935/4944] Built ZTMotion
-✔ [4936/4944] Built ZTOdd
-✔ [4937/4944] Built ZVBody
-✔ [4938/4944] Built ZTSymmetry
-✔ [4939/4944] Built ZVResult
-✔ [4940/4944] Built ZTAligned
-✔ [4941/4944] Built ZVExact
-✔ [4942/4944] Built ZVDiagonal
-
-# Incremental lake build 5
-✔ [4943/4948] Built ZWLittle
-✔ [4944/4948] Built ZWCap
-✔ [4945/4948] Built ZWBase
-✔ [4946/4948] Built ZWResult
-
-# Incremental lake build 6
-✔ [4947/4951] Built ZYAtoms
-✔ [4948/4951] Built ZYEven
-✔ [4949/4951] Built ZYResult
-
-# Incremental lake build 7
-✔ [4950/4963] Built ZZIntegral
-✔ [4951/4963] Built ZZMoShape
-✔ [4952/4963] Built ZZPDivided
-✔ [4953/4963] Built ZZFAttain
-✔ [4954/4963] Built ZZFAlign
-✔ [4955/4963] Built ZZFVolumes
-✔ [4956/4963] Built ZZSlice
-✔ [4957/4963] Built ZZMode
-✔ [4958/4963] Built ZZPoly
-✔ [4959/4963] Built ZZFPrice
-✔ [4960/4963] Built ZZSelect
-✔ [4961/4963] Built ZZFit
-
-# Incremental lake build 8
-✔ [4963/4970] Built ZZRead
-✔ [4964/4970] Built ZZSplit
-✔ [4965/4970] Built ZZExpand
-
-# Incremental lake build 9
-✔ [4969/4970] Built Planar
-✔ [4965/4970] Built ZZForce
-✔ [4966/4970] Built ZZMass
-✔ [4967/4970] Built ZZResult
-✔ [4968/4970] Built ZZGap
-
-# Lean-Joint. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [4969/4981] Built YHBase
-✔ [4970/4981] Built YRBase
-✔ [4971/4981] Built YJCompact
-✔ [4972/4981] Built YHSign
-✔ [4973/4981] Built YHQuantile
-✔ [4974/4981] Built YRSigned
-✔ [4975/4981] Built YJBase
-✔ [4976/4981] Built YHResult
-✔ [4977/4981] Built YRPair
-✔ [4978/4981] Built YRMass
-✔ [4979/4981] Built YRLevels
-
-# Incremental lake build 2
-✔ [4980/4992] Built YHFeeBase
-✔ [4981/4992] Built YJData
-✔ [4982/4992] Built YKHull
-✔ [4983/4992] Built YRShift
-✔ [4984/4992] Built YHFee
-✔ [4985/4992] Built YRGeometry
-✔ [4986/4992] Built YKCore
-✔ [4987/4992] Built YHFeeInt
-✔ [4988/4992] Built YJDual
-✔ [4989/4992] Built YKMass
-✔ [4990/4992] Built YJTrace
-
-# Incremental lake build 3
-✔ [4991/5006] Built YBQuantile
-✔ [4992/5006] Built YJAngle
-✔ [4993/5006] Built YKScalar
-✔ [4994/5006] Built YJMin
-✔ [4995/5006] Built YRTrial
-✔ [4996/5006] Built YKNormal
-✔ [4997/5006] Built YJPrimal
-✔ [4998/5006] Built YBIntercept
-✔ [4999/5006] Built YKRead
-✔ [5000/5006] Built YKShift
-✔ [5001/5006] Built YBOpt
-✔ [5002/5006] Built YJResult
-✔ [5004/5006] Built YBResult
-
-# Incremental lake build 4
-✔ [5005/5027] Built YBScore
-✔ [5006/5027] Built YBIntegral
-✔ [5007/5027] Built YUEstimate
-✔ [5009/5027] Built YRParam
-✔ [5011/5027] Built YRStep
-✔ [5012/5027] Built YBTrace
-✔ [5015/5027] Built YRVariable
-✔ [5016/5027] Built YRMoving
-✔ [5017/5027] Built YRExact
-✔ [5018/5027] Built YBJoint
-ℹ [5019/5027] Built YBTranslate
-✔ [5021/5027] Built YRUniform
-✔ [5022/5027] Built YBFinal
-✔ [5024/5027] Built YRUpper
-✔ [5025/5027] Built YRModel
-
-# Incremental lake build 5
-✔ [5026/5040] Built YFTest
-✔ [5027/5040] Built YFSupport
-✔ [5029/5040] Built YPBase
-✔ [5031/5040] Built YFResult
-✔ [5032/5040] Built YFStability
-✔ [5033/5040] Built YPSupport
-✔ [5035/5040] Built YFConvergence
-✔ [5036/5040] Built YMCharge
-✔ [5037/5040] Built YPResult
-✔ [5038/5040] Built YFExact
-
-# Incremental lake build 6
-✔ [5040/5055] Built YLShape
-✔ [5041/5055] Built YGSelect
-✔ [5042/5055] Built YLSelect
-✔ [5043/5055] Built YGDiagonal
-✔ [5045/5055] Built YLPoint
-✔ [5046/5055] Built YLSolve
-✔ [5047/5055] Built YLInside
-✔ [5048/5055] Built YGResult
-✔ [5049/5055] Built YLFinish
-✔ [5050/5055] Built YLAlign
-✔ [5051/5055] Built YLCompact
-✔ [5052/5055] Built YLResult
-
-# Incremental lake build 7
-✔ [5055/5068] Built YFExt
-✔ [5056/5068] Built YGRealize
-✔ [5057/5068] Built YQMass
-✔ [5058/5068] Built YDMoving
-✔ [5059/5068] Built YDPoint
-✔ [5060/5068] Built YNIntegral
-✔ [5061/5068] Built YGBinary
-✔ [5062/5068] Built YGStrict
-✔ [5063/5068] Built YQCap
-✔ [5064/5068] Built YDResult
-✔ [5066/5068] Built YQResult
-
-# Incremental lake build 8
-✔ [5068/5073] Built YNTransfer
-
-# Incremental lake build 9
-✔ [5053/5073] Built YKResult
-✔ [5055/5073] Built YKStrong
-✔ [5054/5073] Built YKCovariant
-✔ [5057/5073] Built YUGap
-✔ [5056/5073] Built YKPull
-✔ [5058/5073] Built YKVariable
-✔ [5061/5073] Built YKTrial
-✔ [5063/5073] Built YUBody
-✔ [5060/5073] Built YULimit
-✔ [5065/5073] Built YUResult
-✔ [5059/5073] Built YMPoint
-✔ [5062/5073] Built YMFull
-✔ [5066/5073] Built YMLower
-✔ [5067/5073] Built YMResult
-✔ [5068/5073] Built YGFinal
-✔ [5064/5073] Built YNRead
-✔ [5069/5073] Built YNResult
-✔ [5070/5073] Built YNChart
-✔ [5071/5073] Built YNClass
-
-# Incremental lake build 10
-✔ [5075/5076] Built Planar
-✔ [5072/5076] Built YOScalar
-✔ [5073/5076] Built YOConvex
-✔ [5074/5076] Built YOResult
-
-# Lean-Boundary. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [5075/5090] Built ICZBase
-✔ [5076/5090] Built IBFLine
-✔ [5077/5090] Built IACHull
-✔ [5078/5090] Built ICZClock
-✔ [5079/5090] Built IDEBase
-✔ [5080/5090] Built IDBBase
-✔ [5082/5090] Built IACBound
-✔ [5083/5090] Built ICZTriangle
-✔ [5084/5090] Built IDBConvex
-✔ [5085/5090] Built IDBEqual
-✔ [5086/5090] Built IACMass
-✔ [5087/5090] Built IDBStar
-✔ [5088/5090] Built IACResult
-
-# Incremental lake build 2
-✔ [5089/5112] Built IACDefect
-✔ [5090/5112] Built IDBInt
-✔ [5091/5112] Built ICZIntegrable
-✔ [5092/5112] Built IDBOpt
-✔ [5093/5112] Built IBFDensity
-✔ [5095/5112] Built IACCut
-✔ [5096/5112] Built ICZLaw
-✔ [5098/5112] Built IACTrace
-✔ [5099/5112] Built IACNear
-✔ [5100/5112] Built ICZQuantile
-✔ [5101/5112] Built ICZFee
-✔ [5103/5112] Built IACPower
-✔ [5104/5112] Built IACContact
-✔ [5105/5112] Built ICZPrice
-✔ [5106/5112] Built IDEOpt
-✔ [5107/5112] Built IACFit
-✔ [5108/5112] Built IACObstacle
-✔ [5109/5112] Built ICZResult
-✔ [5110/5112] Built IDEProfile
-
-# Incremental lake build 3
-✔ [5109/5135] Built IBFPatch
-✔ [5118/5135] Built IBFPolar
-✔ [5124/5135] Built IBFGauge
-✔ [5128/5135] Built IBFMass
-✔ [5110/5135] Built IDEAngle
-✔ [5111/5135] Built ICWMass
-✔ [5112/5135] Built IACUniform
-✔ [5113/5135] Built IACRemainder
-✔ [5114/5135] Built IACBudget
-✔ [5116/5135] Built IDEMask
-✔ [5117/5135] Built IDEDual
-✔ [5119/5135] Built ICWContact
-✔ [5120/5135] Built IACTransfer
-✔ [5121/5135] Built IACApprox
-✔ [5123/5135] Built IGMBase
-✔ [5125/5135] Built ICWFace
-✔ [5126/5135] Built ICWClosed
-✔ [5127/5135] Built IGMMin
-✔ [5129/5135] Built ICWResult
-✔ [5130/5135] Built IGMResult
-✔ [5131/5135] Built IBFJoint
-✔ [5132/5135] Built IGMCompare
-✔ [5133/5135] Built IBFScaling
-
-# Incremental lake build 4
-✔ [5134/5150] Built IBFResult
-✔ [5135/5150] Built IDEQuant
-✔ [5136/5150] Built IGMPeak
-✔ [5137/5150] Built ICWUpper
-✔ [5138/5150] Built ICXClip
-✔ [5139/5150] Built IACCost
-✔ [5140/5150] Built IACSpatial
-✔ [5141/5150] Built IACSpatialControl
-✔ [5142/5150] Built IACAligned
-✔ [5143/5150] Built IDEInterval
-✔ [5144/5150] Built IGMMax
-✔ [5145/5150] Built IACMarked
-✔ [5146/5150] Built IACSpatialNear
-✔ [5147/5150] Built IACSpatialPower
-✔ [5148/5150] Built IACSpatialResult
-
-# Incremental lake build 5
-✔ [5150/5168] Built IBGOuter
-✔ [5151/5168] Built IDEUniform
-✔ [5153/5168] Built IACGauge
-✔ [5154/5168] Built IACFirst
-✔ [5155/5168] Built IACJoin
-✔ [5156/5168] Built IBGWeighted
-✔ [5157/5168] Built ICXBase
-✔ [5158/5168] Built IGMVanish
-✔ [5159/5168] Built IACRecovery
-✔ [5160/5168] Built IBGResult
-✔ [5161/5168] Built ICXSign
-✔ [5162/5168] Built ICXPatch
-✔ [5164/5168] Built ICXPair
-✔ [5166/5168] Built ICXResult
-
-# Incremental lake build 6
-✔ [5167/5183] Built IIRWeight
-✔ [5168/5183] Built ICYBase
-✔ [5169/5183] Built ICYProfile
-✔ [5170/5183] Built IACChange
-✔ [5171/5183] Built ICXWeight
-✔ [5173/5183] Built IBHIntegral
-✔ [5174/5183] Built IIRClose
-✔ [5175/5183] Built ICYResult
-✔ [5176/5183] Built IBHZero
-✔ [5177/5183] Built IACContinuous
-✔ [5178/5183] Built ICYWeight
-✔ [5179/5183] Built IBHWhole
-✔ [5180/5183] Built ICYDual
-
-# Incremental lake build 7
-✔ [5188/5195] Built IBHResult
-✔ [5181/5195] Built ICYLaw
-✔ [5182/5195] Built IACDiagonal
-✔ [5183/5195] Built IBHMean
-✔ [5184/5195] Built IIRSmooth
-✔ [5185/5195] Built IACRadial
-✔ [5186/5195] Built ICYBest
-✔ [5187/5195] Built IIRFactored
-✔ [5189/5195] Built IACRaw
-✔ [5190/5195] Built ICYNormal
-✔ [5191/5195] Built IIRTrial
-✔ [5192/5195] Built IACExact
-
-# Incremental lake build 8
-✔ [5194/5201] Built ICYBalance
-✔ [5195/5201] Built IBNResult
-✔ [5196/5201] Built IACFocus
-✔ [5197/5201] Built IACVolume
-✔ [5198/5201] Built IKNest
-✔ [5199/5201] Built ICYVolume
-
-# Incremental lake build 9
-✔ [5200/5205] Built IKScale
-✔ [5201/5205] Built IKObstacle
-
-# Incremental lake build 10
-✔ [5197/5205] Built IGMBound
-✔ [5198/5205] Built IGHModel
-✔ [5199/5205] Built IGHReport
-✔ [5200/5205] Built IGHSequence
-✔ [5201/5205] Built IGHRecovery
-✔ [5202/5205] Built IKRealized
-✔ [5203/5205] Built IKResult
-
-# Incremental lake build 11
-✔ [5204/5206] Built IMStrict
-
-# Incremental lake build 12
-✔ [5209/5210] Built Planar
-✔ [5205/5210] Built IPBase
-✔ [5206/5210] Built IPAxis
-✔ [5207/5210] Built IPResult
-✔ [5208/5210] Built IPCube
-
-# Lean-AllHeight. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [5210/5229] Built BAHCap
-✔ [5211/5229] Built BAPChart
-✔ [5212/5229] Built BADRay
-✔ [5213/5229] Built BAQMass
-✔ [5214/5229] Built BAPStrong
-✔ [5215/5229] Built BAHClip
-✔ [5216/5229] Built BAHBound
-✔ [5217/5229] Built BAQGauge
-✔ [5218/5229] Built BAPMix
-✔ [5219/5229] Built BADHull
-✔ [5220/5229] Built BAHResidue
-✔ [5221/5229] Built BAQDef
-✔ [5222/5229] Built BAPGeometry
-✔ [5223/5229] Built BADMotion
-✔ [5224/5229] Built BAHComparison
-✔ [5225/5229] Built BAQShift
-✔ [5226/5229] Built BAQFrame
-✔ [5227/5229] Built BADScale
-
-# Incremental lake build 2
-✔ [5228/5246] Built BAQStrong
-✔ [5229/5246] Built BAQGlobal
-✔ [5230/5246] Built BAGGap
-✔ [5231/5246] Built BAHChart
-✔ [5232/5246] Built BAHInput
-✔ [5233/5246] Built BADHeight
-✔ [5234/5246] Built BAQFubini
-✔ [5235/5246] Built BAPLine
-✔ [5236/5246] Built BAHBelow
-✔ [5237/5246] Built BADFit
-✔ [5238/5246] Built BAPRay
-✔ [5239/5246] Built BAPOrder
-✔ [5240/5246] Built BAHTrial
-✔ [5241/5246] Built BADAll
-✔ [5242/5246] Built BAPRead
-✔ [5243/5246] Built BAPPoint
-✔ [5244/5246] Built BAGRates
-
-# Incremental lake build 3
-✔ [5245/5265] Built BAPCharge
-✔ [5246/5265] Built BAVLaw
-✔ [5247/5265] Built BAGPoint
-✔ [5248/5265] Built BAQCritical
-✔ [5249/5265] Built BAGDom
-✔ [5250/5265] Built BAPContact
-✔ [5251/5265] Built BAVCut
-✔ [5252/5265] Built BAQEnvelope
-✔ [5253/5265] Built BAGRead
-✔ [5254/5265] Built BAPFatou
-✔ [5255/5265] Built BAVSegment
-✔ [5256/5265] Built BAQRefined
-✔ [5257/5265] Built BAGGauge
-✔ [5258/5265] Built BAPWindow
-✔ [5259/5265] Built BAQFactor
-✔ [5260/5265] Built BAGUpper
-✔ [5261/5265] Built BAQStrict
-✔ [5262/5265] Built BAQScalar
-✔ [5263/5265] Built BAQPremium
-
-# Incremental lake build 4
-✔ [5264/5278] Built BAPSection
-✔ [5265/5278] Built BAVMark
-✔ [5266/5278] Built BAVSimplex
-✔ [5267/5278] Built BAQImproved
-✔ [5268/5278] Built BARLoss
-✔ [5269/5278] Built BAPProbe
-✔ [5270/5278] Built BAVWindow
-✔ [5271/5278] Built BAVVolume
-✔ [5272/5278] Built BARBalance
-✔ [5273/5278] Built BAQSaturation
-✔ [5274/5278] Built BAPModel
-✔ [5275/5278] Built BARResult
-✔ [5276/5278] Built BARSharp
-
-# Incremental lake build 5
-✔ [5277/5285] Built BAVEnergy
-✔ [5278/5285] Built BATCharge
-✔ [5279/5285] Built BAVCont
-✔ [5280/5285] Built BAPProjection
-✔ [5281/5285] Built BAVBudget
-✔ [5282/5285] Built BATPull
-✔ [5283/5285] Built BAVRecovery
-
-# Incremental lake build 6
-✔ [5288/5289] Built Planar
-✔ [5284/5289] Built BATLower
-✔ [5285/5289] Built BAQDual
-✔ [5286/5289] Built BATCut
-✔ [5287/5289] Built BAQCharacter
-
-# Lean-Prisms. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [5288/5310] Built BBXBase
-✔ [5289/5310] Built BBWMass
-✔ [5290/5310] Built BBZShape
-✔ [5291/5310] Built BBFBase
-✔ [5292/5310] Built BBXWeights
-✔ [5293/5310] Built BBWOrd
-✔ [5294/5310] Built BBZSolve
-✔ [5295/5310] Built BBZCompact
-✔ [5296/5310] Built BBZSelect
-✔ [5297/5310] Built BBZSize
-✔ [5298/5310] Built BBFCoord
-✔ [5299/5310] Built BBFMeasure
-✔ [5302/5310] Built BBXAxis
-✔ [5303/5310] Built BBZAlign
-✔ [5304/5310] Built BBWQuote
-✔ [5305/5310] Built BBZPrice
-✔ [5306/5310] Built BBFShadow
-✔ [5307/5310] Built BBXDiag
-✔ [5308/5310] Built BBXStrong
-
-# Incremental lake build 2
-✔ [5311/5321] Built BBFFaces
-✔ [5308/5321] Built BBZPair
-✔ [5309/5321] Built BBWSum
-✔ [5310/5321] Built BBWShift
-✔ [5312/5321] Built BBFSurface
-✔ [5313/5321] Built BBFTube
-✔ [5314/5321] Built BBWTotal
-✔ [5315/5321] Built BBZResult
-✔ [5316/5321] Built BBFArea
-✔ [5317/5321] Built BBZCap
-✔ [5318/5321] Built BBWActual
-✔ [5319/5321] Built BBFResult
-
-# Incremental lake build 3
-✔ [5320/5325] Built BBZDistance
-✔ [5322/5325] Built BBWProbe
-ℹ [5323/5325] Built BBWPatches
-
-# Incremental lake build 5
-✔ [5331/5339] Built BBUTent
-✔ [5332/5339] Built BBGBase
-✔ [5333/5339] Built BBCBase
-✔ [5334/5339] Built BBCPara
-✔ [5335/5339] Built BBCUnion
-✔ [5336/5339] Built BBCMixed
-✔ [5337/5339] Built BBCTail
-
-# Incremental lake build 6
-✔ [5338/5356] Built BBYBase
-✔ [5339/5356] Built BBGSimple
-✔ [5340/5356] Built BBDBalance
-✔ [5341/5356] Built BBULens
-✔ [5342/5356] Built BBDTrial
-✔ [5343/5356] Built BBCClip
-✔ [5344/5356] Built BBDTail
-✔ [5345/5356] Built BBUGain
-✔ [5346/5356] Built BBYRay
-✔ [5347/5356] Built BBUVol
-✔ [5348/5356] Built BBDGauge
-✔ [5349/5356] Built BBYKernel
-✔ [5350/5356] Built BBYAverage
-✔ [5351/5356] Built BBYIntegrals
-✔ [5352/5356] Built BBYFit
-✔ [5353/5356] Built BBYResult
-✔ [5354/5356] Built BBYUnique
-
-# Incremental lake build 7
-✔ [5355/5370] Built BBDDCT
-✔ [5356/5370] Built BBUShell
-✔ [5357/5370] Built BBCResult
-✔ [5358/5370] Built BBGDet
-✔ [5359/5370] Built BBYModulus
-✔ [5361/5370] Built BBDPoint
-✔ [5362/5370] Built BBUBand
-✔ [5363/5370] Built BBGSlide
-✔ [5364/5370] Built BBYUpper
-✔ [5366/5370] Built BBDUpper
-✔ [5367/5370] Built BBGResult
-✔ [5368/5370] Built BBYEquality
-
-# Incremental lake build 8
-✔ [5369/5380] Built BBDLimit
-✔ [5370/5380] Built BBYDepths
-✔ [5371/5380] Built BBCTrace
-✔ [5377/5380] Built BBCSpill
-
-# Incremental lake build 9
-✔ [5379/5385] Built BBRTwo
-
-# Incremental lake build 11
-✔ [5369/5386] Built BBXFacets
-✔ [5370/5386] Built BBXResult
-✔ [5371/5386] Built BBWAll
-✔ [5372/5386] Built BBXMinima
-✔ [5373/5386] Built BBWFit
-✔ [5374/5386] Built BBXRobust
-✔ [5375/5386] Built BBXEnergy
-✔ [5376/5386] Built BBXCoefficient
-✔ [5378/5386] Built BBWInf
-✔ [5377/5386] Built BBYBudget
-✔ [5379/5386] Built BBYStrict
-
-# Incremental lake build 12
-✔ [5374/5386] Built BBUScale
-✔ [5375/5386] Built BBUZero
-✔ [5376/5386] Built BBUShape
-✔ [5377/5386] Built BBUHeight
-✔ [5378/5386] Built BBUMajor
-✔ [5379/5386] Built BBUPoint
-✔ [5380/5386] Built BBUUpper
-✔ [5381/5386] Built BBUResult
-✔ [5382/5386] Built BBRAttain
-✔ [5383/5386] Built BBRSub
-✔ [5384/5386] Built BBRResult
-
-# Incremental lake build 13
-✔ [5385/5392] Built BBKBase
-✔ [5386/5392] Built BBJResult
-✔ [5387/5392] Built BBLResult
-✔ [5388/5392] Built BBKCert
-✔ [5389/5392] Built BBKValues
-✔ [5390/5392] Built BBKResult
-
-# Incremental lake build 14
-✔ [5391/5396] Built BBICross
-✔ [5392/5396] Built BBIMargin
-✔ [5393/5396] Built BBIPrice
-✔ [5394/5396] Built BBIExact
-
-# Incremental lake build 15
-✔ [5395/5398] Built BBIDrift
-✔ [5396/5398] Built BBIGap
-
-# Incremental lake build 16
-✔ [5398/5399] Built Planar
-✔ [5397/5399] Built BBIResult
-
-# Lean-Cones. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [5398/5408] Built BCFBase
-✔ [5399/5408] Built BCDTotal
-✔ [5400/5408] Built BCDOverlap
-✔ [5401/5408] Built BCWFan
-✔ [5402/5408] Built BCFZone
-✔ [5403/5408] Built BCFPatch
-✔ [5404/5408] Built BCWFlat
-✔ [5405/5408] Built BCDActual
-✔ [5406/5408] Built BCFResult
-
-# Incremental lake build 2
-✔ [5407/5421] Built BCHSlice
-✔ [5408/5421] Built BCNCharts
-✔ [5409/5421] Built BCGResult
-✔ [5410/5421] Built BCLBase
-✔ [5411/5421] Built BCWAway
-✔ [5412/5421] Built BCHBounds
-✔ [5413/5421] Built BCHCore
-✔ [5414/5421] Built BCWTip
-✔ [5415/5421] Built BCHResult
-✔ [5416/5421] Built BCHHull
-✔ [5417/5421] Built BCHScale
-✔ [5418/5421] Built BCHPatch
-
-# Incremental lake build 3
-✔ [5421/5429] Built BCWRoute
-✔ [5419/5429] Built BCLSeparate
-✔ [5420/5429] Built BCNResult
-✔ [5422/5429] Built BCLCost
-✔ [5423/5429] Built BCWError
-✔ [5424/5429] Built BCLDrift
-✔ [5425/5429] Built BCWTransfer
-✔ [5426/5429] Built BCLResult
-✔ [5427/5429] Built BCWProbe
-
-# Incremental lake build 4
-✔ [5428/5440] Built BCWFrame
-✔ [5429/5440] Built BCTPrice
-✔ [5430/5440] Built BCSCompact
-✔ [5431/5440] Built BCWCells
-✔ [5432/5440] Built BCTResult
-✔ [5433/5440] Built BCSShift
-✔ [5434/5440] Built BCWPatches
-✔ [5435/5440] Built BCSAttain
-✔ [5436/5440] Built BCWFull
-✔ [5437/5440] Built BCSPremium
-✔ [5438/5440] Built BCSResult
-
-# Incremental lake build 5
-✔ [5439/5450] Built BCMBase
-✔ [5440/5450] Built BCPSize
-✔ [5441/5450] Built BCMProjection
-✔ [5442/5450] Built BCQCompact
-✔ [5443/5450] Built BCPPrice
-✔ [5444/5450] Built BCMBinary
-✔ [5445/5450] Built BCPPair
-✔ [5446/5450] Built BCMResult
-✔ [5447/5450] Built BCPExtract
-✔ [5448/5450] Built BCPResult
-
-# Incremental lake build 6
-✔ [5449/5459] Built BCEClock
-✔ [5450/5459] Built BCUPrism
-✔ [5451/5459] Built BCQSwap
-✔ [5452/5459] Built BCWInf
-✔ [5453/5459] Built BCEGame
-✔ [5454/5459] Built BCUPositive
-✔ [5455/5459] Built BCUMass
-✔ [5456/5459] Built BCQCore
-✔ [5457/5459] Built BCUResult
-
-# Incremental lake build 7
-✔ [5458/5468] Built BCEResult
-✔ [5459/5468] Built BCRParts
-✔ [5460/5468] Built BCQEqual
-✔ [5461/5468] Built BCYPrice
-✔ [5462/5468] Built BCQSolve
-✔ [5463/5468] Built BCRBase
-✔ [5464/5468] Built BCYResult
-✔ [5465/5468] Built BCRResult
-✔ [5466/5468] Built BCQDual
-
-# Incremental lake build 8
-✔ [5467/5478] Built BCJBase
-✔ [5468/5478] Built BCKLimit
-✔ [5469/5478] Built BCJDiff
-✔ [5470/5478] Built BCQUnique
-✔ [5471/5478] Built BCWDistance
-✔ [5472/5478] Built BCVRobust
-✔ [5473/5478] Built BCJSupport
-✔ [5474/5478] Built BCVResult
-✔ [5475/5478] Built BCWSurvival
-✔ [5476/5478] Built BCJResult
-
-# Incremental lake build 9
-✔ [5481/5482] Built Planar
-✔ [5477/5482] Built BCKResult
-✔ [5478/5482] Built BCQClassify
-✔ [5479/5482] Built BCWCluster
-✔ [5480/5482] Built BCQAsymptotic
-
-# Lean-Tents. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [5481/5497] Built BDSBase
-✔ [5482/5497] Built BDFArea
-✔ [5483/5497] Built BDDBase
-✔ [5484/5497] Built BDWBase
-✔ [5485/5497] Built BDFSlice
-✔ [5486/5497] Built BDDTrial
-✔ [5487/5497] Built BDWMeasure
-✔ [5488/5497] Built BDWFirst
-✔ [5489/5497] Built BDFBand
-✔ [5490/5497] Built BDDGauge
-✔ [5491/5497] Built BDWInput
-✔ [5492/5497] Built BDFResult
-✔ [5493/5497] Built BDDPoint
-✔ [5494/5497] Built BDWDefect
-✔ [5495/5497] Built BDDResult
-
-# Incremental lake build 2
-✔ [5496/5515] Built BDMPower
-✔ [5497/5515] Built BDOBase
-✔ [5498/5515] Built BDSNorm
-✔ [5499/5515] Built BDWNarrow
-✔ [5500/5515] Built BDMCover
-✔ [5501/5515] Built BDSCone
-✔ [5502/5515] Built BDSScalar
-✔ [5503/5515] Built BDOLimit
-✔ [5504/5515] Built BDOCover
-✔ [5505/5515] Built BDWSector
-✔ [5506/5515] Built BDWAmount
-✔ [5507/5515] Built BDMUniform
-✔ [5508/5515] Built BDSDrift
-✔ [5509/5515] Built BDOResult
-✔ [5510/5515] Built BDMResult
-✔ [5511/5515] Built BDSRows
-✔ [5512/5515] Built BDSBalance
-✔ [5513/5515] Built BDSResult
-
-# Incremental lake build 3
-✔ [5514/5522] Built BDHBase
-✔ [5515/5522] Built BDWPack
-✔ [5516/5522] Built BDXResult
-✔ [5517/5522] Built BDHResult
-✔ [5518/5522] Built BDWExcess
-✔ [5519/5522] Built BDWOverlap
-✔ [5520/5522] Built BDWDirected
-
-# Incremental lake build 4
-✔ [5521/5531] Built BDTStable
-✔ [5522/5531] Built BDWMajor
-✔ [5523/5531] Built BDTScale
-✔ [5524/5531] Built BDTResult
-✔ [5525/5531] Built BDWLevel
-✔ [5526/5531] Built BDWUpper
-✔ [5527/5531] Built BDWDistance
-✔ [5528/5531] Built BDWBudget
-✔ [5529/5531] Built BDWCluster
-
-# Incremental lake build 5
-✔ [5530/5540] Built BDYBase
-✔ [5531/5540] Built BDPRates
-✔ [5532/5540] Built BDPZero
-✔ [5533/5540] Built BDZAbsorb
-✔ [5534/5540] Built BDYResult
-✔ [5535/5540] Built BDZTransfer
-✔ [5536/5540] Built BDPResult
-✔ [5537/5540] Built BDYCenter
-✔ [5538/5540] Built BDZModel
-
-# Incremental lake build 6
-✔ [5539/5550] Built BDIBase
-✔ [5540/5550] Built BDNSelect
-✔ [5541/5550] Built BDNHull
-✔ [5542/5550] Built BDZClose
-✔ [5543/5550] Built BDIDeriv
-✔ [5544/5550] Built BDNDetect
-✔ [5545/5550] Built BDNPoly
-✔ [5546/5550] Built BDZCriterion
-✔ [5547/5550] Built BDIResult
-✔ [5548/5550] Built BDNMark
-
-# Incremental lake build 7
-✔ [5549/5560] Built BDKCont
-✔ [5550/5560] Built BDKSimplex
-✔ [5551/5560] Built BDNScale
-✔ [5552/5560] Built BDNPair
-✔ [5553/5560] Built BDZCut
-✔ [5554/5560] Built BDKMax
-✔ [5555/5560] Built BDZPositive
-✔ [5557/5560] Built BDZActual
-✔ [5558/5560] Built BDZFamily
-
-# Incremental lake build 8
-✔ [5565/5566] Built Planar
-✔ [5559/5566] Built BDKResult
-✔ [5558/5566] Built BDRBase
-✔ [5560/5566] Built BDNRecovery
-✔ [5561/5566] Built BDRResidual
-✔ [5562/5566] Built BDNResult
-✔ [5563/5566] Built BDRPairing
-✔ [5564/5566] Built BDZResult
-
-# Lean-Mixed. Latest successful build line for each new project module.
-
-# Incremental lake build 1
-✔ [5565/5610] Built BEFPad
-✔ [5566/5610] Built BEFBase
-✔ [5567/5610] Built BEMBase
-✔ [5568/5610] Built BEOBase
-✔ [5569/5610] Built BETBase
-✔ [5570/5610] Built BEFPoly
-✔ [5571/5610] Built BEFBM
-✔ [5572/5610] Built BEMJet
-✔ [5573/5610] Built BEMLinear
-✔ [5574/5610] Built BETClip
-✔ [5575/5610] Built BETDecay
-✔ [5576/5610] Built BETMoving
-✔ [5577/5610] Built BEOInt
-✔ [5578/5610] Built BEOLimit
-✔ [5579/5610] Built BEFBound
-✔ [5580/5610] Built BEMFacet
-✔ [5581/5610] Built BEMMixed
-✔ [5582/5610] Built BETResult
-✔ [5583/5610] Built BEOPayoff
-✔ [5584/5610] Built BEOCoercive
-✔ [5585/5610] Built BEOStable
-✔ [5586/5610] Built BEFResult
-✔ [5587/5610] Built BENBase
-✔ [5588/5610] Built BEVBase
-✔ [5589/5610] Built BEUResult
-✔ [5590/5610] Built BEMBilinear
-✔ [5591/5610] Built BEOUniform
-✔ [5592/5610] Built BEOAttain
-✔ [5593/5610] Built BEGBase
-✔ [5594/5610] Built BENHat
-✔ [5595/5610] Built BEVResult
-✔ [5596/5610] Built BEULast
-✔ [5597/5610] Built BEMEnergy
-✔ [5598/5610] Built BEOCompact
-✔ [5599/5610] Built BEPField
-✔ [5600/5610] Built BEGScale
-✔ [5601/5610] Built BEMFan
-✔ [5602/5610] Built BEWResult
-✔ [5603/5610] Built BEMCauchy
-✔ [5604/5610] Built BEOResult
-✔ [5605/5610] Built BEGSolve
-✔ [5606/5610] Built BEWBill
-✔ [5607/5610] Built BEPFlow
-✔ [5608/5610] Built BEGResult
-
-# Incremental lake build 2
-✔ [5609/5632] Built BEPRecovery
-✔ [5610/5632] Built BEPTransfer
-✔ [5611/5632] Built BEPScore
-✔ [5612/5632] Built BEPScalar
-✔ [5613/5632] Built BEPSpatial
-✔ [5614/5632] Built BEHScalar
-✔ [5615/5632] Built BEMEnd
-✔ [5616/5632] Built BENSurface
-✔ [5617/5632] Built BEXBase
-✔ [5618/5632] Built BEHFirst
-✔ [5619/5632] Built BEPUniform
-✔ [5620/5632] Built BEPSaddle
-✔ [5621/5632] Built BEXReal
-✔ [5622/5632] Built BEMUnit
-✔ [5623/5632] Built BEHGeometry
-✔ [5624/5632] Built BEIBound
-✔ [5625/5632] Built BEPResult
-✔ [5626/5632] Built BEMAtoms
-✔ [5627/5632] Built BEXResult
-✔ [5628/5632] Built BEHResult
-✔ [5629/5632] Built BENRows
-✔ [5630/5632] Built BENMass
-
-# Incremental lake build 3
-✔ [5631/5651] Built BEQBase
-✔ [5632/5651] Built BEABase
-✔ [5633/5651] Built BEHExact
-✔ [5634/5651] Built BEIFixed
-✔ [5635/5651] Built BEICompact
-✔ [5636/5651] Built BENTail
-✔ [5637/5651] Built BENExpand
-✔ [5638/5651] Built BEQScale
-✔ [5639/5651] Built BEACertificate
-✔ [5640/5651] Built BEIAlign
-✔ [5641/5651] Built BENClip
-✔ [5642/5651] Built BENPair
-✔ [5643/5651] Built BEQResult
-✔ [5644/5651] Built BEATranslate
-✔ [5645/5651] Built BEIResult
-✔ [5646/5651] Built BEIRead
-✔ [5647/5651] Built BERScalar
-✔ [5648/5651] Built BEQBridge
-✔ [5649/5651] Built BEISmall
-
-# Incremental lake build 4
-✔ [5650/5665] Built BEKBase
-✔ [5651/5665] Built BEAResult
-✔ [5652/5665] Built BEYBase
-✔ [5653/5665] Built BERSelf
-✔ [5654/5665] Built BERTail
-✔ [5655/5665] Built BEKSequence
-✔ [5656/5665] Built BERLimit
-✔ [5657/5665] Built BELShift
-✔ [5658/5665] Built BELGeometry
-✔ [5659/5665] Built BEYLocal
-✔ [5660/5665] Built BELSample
-✔ [5661/5665] Built BEYShape
-✔ [5662/5665] Built BERTests
-✔ [5663/5665] Built BEZGlobal
-
-# Incremental lake build 5
-✔ [5664/5679] Built BEJShift
-✔ [5665/5679] Built BELGood
-✔ [5666/5679] Built BEGFixed
-✔ [5667/5679] Built BEKPositions
-✔ [5668/5679] Built BEJApprox
-✔ [5669/5679] Built BELNormalize
-✔ [5670/5679] Built BELDensity
-✔ [5671/5679] Built BEJSample
-✔ [5672/5679] Built BEKShape
-✔ [5673/5679] Built BELPeak
-✔ [5674/5679] Built BEJShape
-✔ [5675/5679] Built BELResult
-✔ [5676/5679] Built BEJResult
-✔ [5677/5679] Built BEKResult
-
-# Incremental lake build 6
-✔ [5678/5682] Built BEGMark
-✔ [5679/5682] Built BEGNecessary
-✔ [5680/5682] Built BEZResult
-
-# Incremental lake build 7
-✔ [5682/5683] Built Planar
-✔ [5681/5683] Built BEJEnvelope
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Compiled from project source in an empty object directory (ordered by library root).
+Built Shared
+Built Core
+Built Cut
+Built Witness
+Built Gap
+Built Identity
+Built Layer
+Built Cdf
+Built Sharp
+Built Legacy
+Built Threshold
+Built Matched
+Built Kernels
+Built Point
+Built Differentiate
+Built Delta
+Built Model
+Built Transform
+Built Endpoint
+Built Curvature
+Built Determinant
+Built Height
+Built Upper
+Built ProfileLaw
+Built HeightLaw
+Built Profiles
+Built Cubic
+Built Lift
+Built Line
+Built Remainders
+Built RadiusAux
+Built LogConcavity
+Built Improvement
+Built Plus
+Built PlusMoment
+Built Truncated
+Built Crossing
+Built Matching
+Built Mellin
+Built Average
+Built Chord
+Built Prefix
+Built Pattern
+Built Tangents
+Built ZeroCurve
+Built LogAverage
+Built LogCurve
+Built Geometry
+Built DensityLift
+Built PlaneArea
+Built PlaneCuts
+Built PlaneRigidity
+Built PlaneShape
+Built ThreeSigns
+Built Optimum
+Built PlaneHomothety
+Built PlaneTower
+Built PlaneRadius
+Built PlaneLaw
+Built PlaneReverse
+Built PlaneDensity
+Built PlaneCurvature
+Built PlaneSegment
+Built PlaneClassify
+Built PlaneUniform
+Built PlaneGauge
+Built DensityOptimum
+Built Counterexample
+Built PlaneGauges
+Built DensityEquality
+Built DensityExtrema
+Built TwoSegments
+Built TwoTower
+Built TwoCenters
+Built PaperFamily
+Built Theorem86
+Built EssentialPeak
+Built Corollaries
+Built PositiveGlue
+Built PositiveCross
+Built PositiveMoment
+Built PositiveMid
+Built FullMoment
+Built RealLineBody
+Built RealLineLaw
+Built RealLineDensity
+Built CapSeries
+Built CapRadial
+Built CapPolynomial
+Built CapHarmonic
+Built CapGeometry
+Built CapDensity
+Built CapTransfer
+Built CapODE
+Built CapSign
+Built MinusBase
+Built MinusCap
+Built MinusGauges
+Built FixedMoments
+Built FixedRatio
+Built MinusMatch
+Built Minus87
+Built FixedCap
+Built FixedDerivative
+Built FixedPoint
+Built FixedOptimal
+Built FixedDensity
+Built FixedFrontier
+Built WorkedMoments
+Built WorkedExample
+Built AnalyticHeight
+Built AnalyticHeightLaw
+Built AnalyticHeightApplications
+Built CenterModelLaw
+Built CenterModel
+Built CenterModelTail
+Built CenterOrder
+Built CenterBound
+Built Coordinates
+Built LeastDimension
+Built DimensionIntegrable
+Built DimensionPeak
+Built FixedSeparation
+Built GeneralBarrier
+Built GeneralLeft
+Built GeneralPrefix
+Built GeneralLemma
+Built MellinCapShape
+Built MellinCapTail
+Built MellinCapEval
+Built MellinCap
+Built AnalyticHeightTail
+Built DimensionHeight
+Built DimensionAnalytic
+Built Classification
+Built WIntervalBlend
+Built WIntervalPath
+Built WInterval
+Built CenterDensity
+Built SLDerivative
+Built SLTaylor
+Built SLIntegration
+Built SLOrder
+Built RefBase
+Built RefSplit
+Built RefPrimitive
+Built RefTrunc
+Built RefCDF
+Built RefSquare
+Built RefUnit
+Built RefSum
+Built RefVariance
+Built RefCalls
+Built NDWidth
+Built NDJensen
+Built NDSlices
+Built NDLayers
+Built NDBound
+Built NDMix
+Built NDStep
+Built NDBM
+Built NDLaw
+Built NDCompact
+Built NDLevels
+Built NDProfile
+Built CXArc
+Built CXKernel
+Built CXTransfer
+Built CXNoise
+Built CXBalance
+Built CXBLeft
+Built CXBRight
+Built CXBOrder
+Built CXBMean
+Built CXBPattern
+Built CXMoments
+Built CXCut
+Built CXChords
+Built CXRatio
+Built CXDensity
+Built RefGap
+Built CXSigned
+Built CXCompare
+Built CenteredInformation
+Built CXEqual
+Built RefAll
+Built RefAllTilt
+Built RefAllCone
+Built RefAllMap
+Built RefAllShape
+Built RefAllSharp
+Built RefAllDomain
+Built Remark83
+Built NDHeightGeometry
+Built NDHeightBounds
+Built NDHeightFactor
+Built NDHeightLog
+Built NDHeightClosed
+Built NDHeight
+Built QYBase
+Built QYRadius
+Built QYSubstitution
+Built QYMoments
+Built QYRelated
+Built QYDensity
+Built QYGap
+Built CXIdentify
+Built CXEquality
+Built CXRigid
+Built CenterRigidity
+Built RefAllOptimal
+Built Section8Closure
+Built BPBase
+Built BPArc
+Built BPFamily
+Built BPMoment
+Built BPRatio
+Built BPRefMoment
+Built BPStrict
+Built BPContinuity
+Built BPParameters
+Built PRCont
+Built PRRoof
+Built PRInterpolate
+Built PRShape
+Built PRMass
+Built PRRealize
+Built PRCuts
+Built BLCost
+Built BLRemove
+Built BLCross
+Built BLPattern
+Built BLLift
+Built BLModel
+Built BLOrder
+Built BPInverse
+Built BPMatch
+Built BPDepend
+Built BPPath
+Built BLRealize
+Built BLExtremal
+Built BLTail
+Built BLProjection
+Built BLChebyshev
+Built BLSeparation
+Built BLDistance
+Built PRBody
+Built PRPeak
+Built PRSection
+Built PRCumulative
+Built PRQuantile
+Built PRMatched
+Built PRRigidity
+Built BGDirection
+Built BGRigidity
+Built HDGamma
+Built HDHighFinal
+Built HDHighLimit
+Built HDLowBound
+Built HDLower
+Built HDLowFinal
+Built HDLowLimit
+Built HDParameters
+Built HDRec
+Built HDResidual
+Built HDScale
+Built HDShift
+Built HDSquare
+Built HDStirling
+Built HDUpper
+Built BGEqual
+Built PRHom
+Built BGHom
+Built PRSolid
+Built PRModel
+Built PRAffine
+Built PRFamily
+Built PRExact
+Built PRIdentify
+Built PRUpper
+Built PRPeakLevel
+Built BPLaplace
+Built BPChange
+Built BPULaw
+Built BPNormalizer
+Built BPExponential
+Built BPDominance
+Built BPPolynomial
+Built BPSumLaw
+Built BPReference
+Built HDMatched
+Built BLLimits
+Built BLShell
+Built BLGauge
+Built BLVolumes
+Built BLGaugeShape
+Built BLLower
+Built BLGauges
+Built HRBase
+Built HRCompare
+Built HRIdentity
+Built HRGamma
+Built HRLowCDF
+Built PRConverse
+Built PRCorrespondence
+Built PRMoving
+Built BPPeak
+Built BPProfile
+Built BLIdentify
+Built BLEquality
+Built BLUniform
+Built BLLogRegion
+Built BLVersion
+Built BLPaperD
+Built HRHighLaw
+Built HRLowLaw
+Built HRMoments
+Built HRAll
+Built BLWidth
+Built BLDomain
+Built MTBase
+Built MTCommon
+Built MTIntegral
+Built MTSlope
+Built MTPrimitive
+Built MTCut
+Built MTLayer
+Built MTRepresent
+Built MKPrimitive
+Built MKRolle
+Built MKGaps
+Built MKDouble
+Built MKKernel
+Built MKCount
+Built MKAtoms
+Built MKAssemble
+Built MTInterchange
+Built MTCurvature
+Built MKKnots
+Built MVBase
+Built MVWeights
+Built MVProfiles
+Built MVPolynomial
+Built MVDerivative
+Built MVFirst
+Built MVSupport
+Built MVDual
+Built MVRay
+Built MVFrame
+Built MVChart
+Built MVInverse
+Built MVApprox
+Built MVVariation
+Built MVExtra
+Built MSChain
+Built MSCount
+Built MSCross
+Built MSCut
+Built MSDet
+Built MSExpansion
+Built MSFixed
+Built MSKnots
+Built MSOrientation
+Built MSPartition
+Built MSSign
+Built MTOrders
+Built MTUniform
+Built MTSelection
+Built MTCompact
+Built MTBoundary
+Built MTSlice
+Built MTInterval
+Built MTCompare
+Built MTRange
+Built MTPair
+Built MTConstrained
+Built MKBary
+Built MKBasis
+Built MKCheb
+Built MKCombo
+Built MKCompact
+Built MKEdges
+Built MKEndpoint
+Built MKLinear
+Built MKMixture
+Built MKPair
+Built MKProject
+Built MERolle
+Built MEExp
+Built MECheb
+Built MEVander
+Built MEGrid
+Built MEOrder
+Built TPBase
+Built TPGauge
+Built TPCost
+Built TPModel
+Built TPLayer
+Built TPFubini
+Built TPCrossing
+Built TPTouch
+Built TPDistance
+Built TPProjection
+Built TPPaper
+Built TFBase
+Built TFModels
+Built TFCross
+Built TFSeparate
+Built TFPair
+Built TFPolar
+Built TFSwap
+Built TUBase
+Built TUF
+Built TUFraction
+Built TUHeight
+Built TUDistance
+Built TUContinuity
+Built TUMaximum
+Built TUPaper
+Built MTWeight
+Built MTSystem
+Built MTConvert
+Built MTPower
+Built MTPowerRep
+Built TLIdentity
+Built TLRealize
+Built TLFinite
+Built TLRestricted
+Built TLConditional
+Built TLCrossValue
+Built MTTransport
+Built MTFamily
+Built MTEntropy
+Built MTRenyi
+Built TFDual
+Built TFCollapse
+Built TFJensen
+Built TFMix
+Built TFReduction
+Built TFOne
+Built TATelescope
+Built TAScale
+Built TAScaling
+Built TARoot
+Built TAThird
+Built TGBase
+Built TGGaussian
+Built TGInequality
+Built TZBase
+Built TZSlope
+Built TZScore
+Built TZLimit
+Built TCBase
+Built TCAway
+Built TCBounded
+Built TCCut
+Built TCDecompose
+Built TCInitial
+Built TCLayer
+Built TCVariation
+Built TCWeight
+Built TCWitness
+Built TSBase
+Built TSSharp
+Built TSMode
+Built TSPush
+Built TSDominate
+Built MEBlock
+Built MESystem
+Built MEOrdinary
+Built METriangle
+Built METhree
+Built TALyapunov
+Built TCPos
+Built TCDispersion
+Built TCSup
+Built TLGauge
+Built TLGeometry
+Built TLLifted
+Built TLMixtures
+Built TLTruncated
+Built TLEquality
+Built TSTail
+Built TSDCT
+Built TSMoving
+Built TSCuts
+Built TSNear
+Built TSLower
+Built TSLimitLower
+Built TSLimitUpper
+Built TSAsymptotic
+Built MKUniqueNode
+Built MTSame
+Built MTEnds
+Built MEMixed
+Built MEExact
+Built MEEndpoints
+Built TLEndpoint
+Built VBase
+Built VModel
+Built VEquality
+Built VConstants
+Built VLimits
+Built VTriangle
+Built VBarrier
+Built VSmall
+Built VLower
+Built VSup
+Built VFDensity
+Built VFSmall
+Built VFShift
+Built VFRaw
+Built VFLimits
+Built VFPeak
+Built VFCross
+Built VFTV
+Built VFWindow
+Built VFDelta
+Built VFDistance
+Built VFResult
+Built VCProduct
+Built VCCubic
+Built VCRatio
+Built VCRoot
+Built VCSecant
+Built VCPowers
+Built VCEnvelope
+Built VCSecantLaw
+Built VCSecond
+Built VCCombine
+Built VCResult
+Built VSharp
+Built QBase
+Built QFCdf
+Built QFCentered
+Built QFWidth
+Built QFUpper
+Built QFContinuous
+Built QFTune
+Built QFSupport
+Built QFCounter
+Built QGCompare
+Built QGPoint
+Built QGShape
+Built QGHeight
+Built QGL1
+Built QGApprox
+Built QGFormula
+Built QGGamma
+Built QSCap
+Built QSShift
+Built QSTwo
+Built QSPhi
+Built QSRaw
+Built QSScale
+Built QSOptimize
+Built QSThreshold
+Built QBBase
+Built QBCount
+Built QBScale
+Built QBPrefix
+Built QBLimit
+Built QBGroups
+Built QBPartial
+Built QBLengths
+Built QBRatio
+Built QBKind
+Built QBSplit
+Built QBSlots
+Built QLBase
+Built QLNoiseBase
+Built QLCurve
+Built QLShape
+Built QLJac
+Built QLCube
+Built QLRadius
+Built QLFiber
+Built QLPush
+Built QLMixed
+Built QLMoment
+Built QPBase
+Built QPMoments
+Built QPTransport
+Built QPProduct
+Built QPChart
+Built QPUniform
+Built VLog
+Built VFreeScale
+Built VFreeTV
+Built VFreeCap
+Built VFreeLimit
+Built VFree
+Built QLCentered
+Built QBNormal
+Built QBAsymptotic
+Built QBThirdBound
+Built QBThird
+Built QIProcess
+Built QIProject
+Built QIIntervals
+Built QIWeak
+Built QEBase
+Built QEGap
+Built QECond
+Built QEGamma
+Built QEMoment
+Built QEError
+Built QESmooth
+Built QEConverge
+Built QENormal
+Built QELaw
+Built QEPush
+Built QEVariance
+Built QEThird
+Built QPLatent
+Built QPExpo
+Built QPArrange
+Built QPSegment
+Built QPSequence
+Built QPAppend
+Built QPMarginal
+Built QPRealize
+Built QPVersion
+Built QPAll
+Built QPEnd
+Built QPLimit
+Built PLInfinite
+Built PLCompact
+Built PLBM
+Built PLLayer
+Built PLResult
+Built PLCut
+Built PLAverage
+Built PLTensor
+Built PLClip
+Built VOptimal
+Built QCRate
+Built PLRegular
+Built PLCompactLaw
+Built QIFactor
+Built QISurjection
+Built QPSeries
+Built QPRatio
+Built QPSubsequence
+Built QPCumulant
+Built QPCounter
+Built QPRefute
+Built QLUSC
+Built JHBase
+Built JABase
+Built JPCert
+Built JPRealize
+Built JAMoment
+Built JASample
+Built JAAux
+Built JAResult
+Built JPLayout
+Built JHLaw
+Built JHRaw
+Built JHCdf
+Built JHBound
+Built JPWeights
+Built JPArray
+Built JPBudget
+Built JGBase
+Built JGRaw
+Built JGMarginal
+Built JGDensity
+Built JPSegment
+Built JPResample
+Built JPLengths
+Built JPConcatenate
+Built JGShift
+Built JGMoments
+Built JGPeak
+Built JGLog
+Built JGSupport
+Built JPFMix
+Built JPDensity
+Built JGIntegrable
+Built JGVariance
+Built JGEnd
+Built JGPositive
+Built JGCenter
+Built JHHalf
+Built JHLimit
+Built JHNormal
+Built JHMoments
+Built JHThird
+Built JHWeak
+Built JAFubini
+Built JABetaDef
+Built JAPair
+Built JABeta
+Built JAAdd
+Built JANat
+Built JAGamma
+Built JPFull
+Built JGPrefix
+Built JPAll
+Built JPScale
+Built JPRatios
+Built JPEnd
+Built JPSkew
+Built JAWeak
+Built JACompare
+Built JASplit
+Built JACLT
+Built JASmooth
+Built JAMixture
+Built JASecond
+Built JACoupled
+Built JHAbsolute
+Built JHHalfMoments
+Built JHNormalThird
+Built JHShift
+Built JHDensity
+Built JPConverge
+Built JPTheorem
+Built JGBeta
+Built JIRegion
+Built JIStability
+Built JIAffine
+Built JIImageLaw
+Built JIInvariant
+Built JIEssential
+Built JIProduct
+Built JISharp
+Built JHTruncated
+Built JHFinite
+Built JNSeries
+Built JNRows
+Built JNAccuracy
+Built JNCrit
+Built JNBrackets
+Built JNRoots
+Built JNGrid
+Built JNFigure
+Built JNExamples
+Built JXDensity
+Built JXAtoms
+Built JXBody
+Built JXEnds
+Built JXExtropy
+Built JXPlus
+Built JXSquare
+Built JIFluctuations
+Built JHDrop
+Built JHCap
+Built JHUnconditional
+Built JHFourth
+Built JHInfo
+Built JHMeanBound
+Built JHNormalBelow
+Built JHTail
+Built JHTailMoments
+Built JHTailDensity
+Built JHTune
+Built JHFiniteExample
+Built JHCLT
+Built JMClosure
+Built JMVersion
+Built JMRegular
+Built JZLaw
+Built JZStats
+Built JZTransfer
+Built JYBase
+Built JYMixBase
+Built JXTaylorBase
+Built JXTaylorJet
+Built JXTaylorODE
+Built JXTaylor
+Built JMTransfer
+Built JMProcess
+Built JMThreshold
+Built JYLayer
+Built JYInitial
+Built JYWeighted
+Built JYLocal
+Built JYIntegral
+Built JYCdf
+Built JYRadial
+Built JYBind
+Built JYAverage
+Built JYLift
+Built JXLayerBase
+Built JXLayerRaw
+Built JXLayer
+Built JXTaylorSign
+Built JYClips
+Built JYPeak
+Built JYMixture
+Built JXCut
+Built JDBase
+Built JDDifferentiate
+Built JDMid
+Built JRVersion
+Built JBBall
+Built JBRecover
+Built JBConcave
+Built JBImage
+Built JBThreshold
+Built JYShift
+Built JYDisplacement
+Built JYBounded
+Built JYCentral
+Built JYMeanCut
+Built JYMeanLoss
+Built JYMeanLimit
+Built FPBase
+Built FPMom
+Built FHBase
+Built FPMix
+Built FPAffine
+Built FHPoly
+Built FHNoise
+Built FHHinge
+Built FPArm
+Built FLPrice
+Built FLIntegral
+Built FLGauge
+Built FPCompare
+Built FOCoord
+Built FORadii
+Built FOGap
+Built FOCap
+Built FOCapLaw
+Built FOMatch
+Built FOArms
+Built FLSupport
+Built FLBound
+Built FLSharp
+Built FLCross
+Built FLMod
+Built FLZero
+Built FLTradeLower
+Built FLTradeCont
+Built FLTradeUpper
+Built FLTrade
+Built FSRef
+Built FSMin
+Built FSRaw
+Built FSParts
+Built FSOCap
+Built FSOCost
+Built FSOCapLaw
+Built FSOMatch
+Built FSORadii
+Built FSOGap
+Built FSOArms
+Built FSHBase
+Built FSHSigns
+Built FSGBase
+Built FSHCross
+Built FSHIntegral
+Built FSHNear
+Built FSHExact
+Built FSGLog
+Built FSGDeriv
+Built FSGComparison
+Built FSGSharp
+Built FSHHinge
+Built FSNearGap
+Built FSFarGap
+Built FSCap
+Built FSBudget
+Built FSWeights
+Built FSAffine
+Built FSArm
+Built FSUniform
+Built FSStats
+Built FSFreeCap
+Built FSScaling
+Built FSFit
+Built FPStats
+Built FSChart
+Built FSEarly
+Built FSCut
+Built FSSlopeSmall
+Built FSCalibration
+Built FSRealize
+Built FSMod
+Built FSSharp
+Built FSWedgeLower
+Built FSLow
+Built FSPressClip
+Built FSPressScale
+Built FSPress
+Built FSRateBase
+Built FSRateParam
+Built FSRate
+Built FSControl
+Built FSSmall
+Built FSAsym
+Built FSOptimal
+Built FSEquality
+Built FSEnvelope
+Built FGReference
+Built FGSeries
+Built FGLimit
+Built FGPolynomial
+Built FGMixture
+Built FGVolume
+Built FGExpansion
+Built FGGeometric
+Built FGUnique
+Built FGQuantile
+Built FGQuantileStrict
+Built FGQuantileMax
+Built FGQuantileExist
+Built FGQuantileBuild
+Built FGBigO
+Built FGAsymptotic
+Built HIHeight
+Built HBBase
+Built HGBase
+Built HISlice
+Built HBBox
+Built HGSlab
+Built HGProjection
+Built HGHom
+Built HGOverlap
+Built HGTwo
+Built HBCap
+Built HBShape
+Built HBLaw
+Built HBFamily
+Built HIBox
+Built HBExact
+Built HBInvert
+Built HBPower
+Built HISquare
+Built HGHaar
+Built HGNearest
+Built HGTransfer
+Built HGNormalize
+Built HGInterpolation
+Built HGRatio
+Built HGNormalized
+Built HGRough
+Built HPPlaneForm
+Built HPPlaneArea
+Built HPPlaneBound
+Built HPPlaneOptimal
+Built HPRidgeForm
+Built HPRidgeRatio
+Built HGOrigin
+Built HGCorrected
+Built HPRidge
+Built HPRidgeFacets
+Built HPRidgeCompact
+Built HPRidgeVertex
+Built HPRidgeFinite
+Built HEDyadic
+Built HECross
+Built HCRoot
+Built HCResidual
+Built HCCone
+Built HCPair
+Built HCDual
+Built HCTwoLimits
+Built HPArc
+Built HPExpose
+Built HPMinkowski
+Built HPSplit
+Built HPPairing
+Built HPPolygon
+Built HIHull
+Built HWGamma
+Built HWExp
+Built HWThreshold
+Built HWWarp
+Built HWResult
+Built HWExample
+Built JWBase
+Built JWPrim
+Built JWVolume
+Built JWCubic
+Built JWLevel
+Built JWShape
+Built JWLaw
+Built JWLimit
+Built JWGamma
+Built JGTVGauge
+Built JGTVLayer
+Built JGTVSlice
+Built JGTVSplit
+Built JGTVAffine
+Built JGTVScalar
+Built JGTVGeometric
+Built JGTVOffset
+Built JGTVRepair
+Built JSMom
+Built JSBase
+Built JSSign
+Built JSProfile
+Built JDSeparate
+Built JDSupport
+Built JDUnit
+Built JDRepresent
+Built JDPolar
+Built JDRecovery
+Built JWRadial
+Built JWPrice
+Built JWProduct
+Built JWProb
+Built JWPivot
+Built JWRay
+Built JWSwap
+Built JWSigned
+Built JWFace
+Built JGTVMass
+Built JGTVUniform
+Built JGTVMain
+Built JSNear
+Built JGTVSecant
+Built JSLoss
+Built JSPower
+Built JSProbe
+Built JSCompact
+Built JSWeighted
+Built JSFlat
+Built JSSecant
+Built JGTVLink
+Built JGTVNear
+Built JGTVNested
+Built JSLocal
+Built JDTensor
+Built JDFields
+Built JDFormulas
+Built JDGlobal
+Built JDBudget
+Built JWPrices
+Built JWBalance
+Built JWModel
+Built JGTVProbe
+Built JGTVPair
+Built JGTVProp
+Built JGTVReverse
+Built JGTVEquiv
+Built JGTVZero
+Built JGTVGlobal
+Built JSSharp
+Built JSBudget
+Built JSMean
+Built JSMix
+Built JSMid
+Built JSShift
+Built JSUpper
+Built JSCurvature
+Built JSNonflat
+Built JSMeanBudget
+Built JDSequence
+Built JDBodies
+Built JDFinite
+Built KDCurvature
+Built KDMesh
+Built KDTel
+Built KDLine
+Built KAMap
+Built KAEstimate
+Built KADeviation
+Built KAAverage
+Built KDBound
+Built KDCovers
+Built KDIntegrated
+Built KANumbers
+Built KDDev
+Built KGBase
+Built KGMix
+Built KDUnit
+Built KGArea
+Built KGShift
+Built KGTranslated
+Built KGExtremes
+Built KGRaw
+Built KGMeasurable
+Built KGProfile
+Built KTBase
+Built KDFrame
+Built KDLoss
+Built KGCompare
+Built KDPair
+Built KTDilation
+Built KTTransfer
+Built KDSmall
+Built JSSmooth
+Built JSMatch
+Built JSStrict
+Built JSRelative
+Built JSExcess
+Built JSEnergy
+Built JSWeights
+Built JSNormalize
+Built JSControl
+Built JSFitted
+Built JSCost
+Built JSLinear
+Built JSProbeBound
+Built JSAdj
+Built JSGrowth
+Built JSRoot
+Built JSExact
+Built JSGeometry
+Built JSSeparation
+Built JSDecouple
+Built KLBase
+Built KLLine
+Built KLGrid
+Built KLLimit
+Built KLQuadratic
+Built KLFace
+Built KLBody
+Built KMCharge
+Built KMWindow
+Built KMAverage
+Built KMRay
+Built KMNormal
+Built KMExact
+Built KMUpper
+Built KYCompact
+Built KYVarying
+Built KYCone
+Built KYCertificate
+Built KYRadial
+Built KYBody
+Built KYRecovery
+Built KNPair
+Built KNBase
+Built KNLevel
+Built KNGood
+Built KNFit
+Built KNTranslate
+Built KNVertex
+Built KNResult
+Built KMMeasure
+Built KMFacets
+Built KMDomain
+Built KMLoss
+Built KRIndicator
+Built KRHeight
+Built KRPull
+Built KRResult
+Built KMHeight
+Built KRFit
+Built KYDense
+Built KYHausdorff
+Built KYProfile
+Built KYMain
+Built KPCut
+Built KPCubic
+Built KPFlow
+Built KPSlab
+Built KPMoving
+Built KPRegion
+Built KLSupport
+Built KLWidth
+Built KLArea
+Built KLEuclidean
+Built KLSharp
+Built KMVertical
+Built KMSweep
+Built KQBase
+Built KQTranslation
+Built KMSum
+Built KMBudget
+Built KMCoef
+Built KMAggregate
+Built KMFiber
+Built KMRadial
+Built KXZone
+Built KQKernel
+Built KXLow
+Built KQAnnulus
+Built KQSlice
+Built KQRadial
+Built KMBottom
+Built KMTop
+Built KSBase
+Built KSAdjust
+Built KRBound
+Built KSHeight
+Built KSResult
+Built KMGlobal
+Built KMPrecision
+Built LAArea
+Built LAChord
+Built LARef
+Built LAKernel
+Built LAWeight
+Built LABudget
+Built LAStar
+Built LASeparation
+Built LAPositive
+Built LASharp
+Built LALimit
+Built LBBase
+Built LDProb
+Built LDTilt
+Built LDQuantile
+Built LEPivot
+Built LEPrices
+Built LBHelpers
+Built LBShape
+Built LBSlice
+Built LBLaw
+Built LBTrans
+Built LBPair
+Built LBGood
+Built LFPlane
+Built LFWindow
+Built LFCharts
+Built LFExact
+Built LFHeight
+Built LFGap
+Built LFPenalty
+Built LFCut
+Built LFRows
+Built LFRadial
+Built LFFiber
+Built LGPay
+Built LGZones
+Built LGTotal
+Built LGGlobal
+Built LBTwo
+Built LBVertex
+Built LBControl
+Built LCBound
+Built LCIndicator
+Built LCCharge
+Built LCPull
+Built LCHeight
+Built LCUniform
+Built LCDist
+Built LCWitness
+Built LCResult
+Built LDPolar
+Built LDVolume
+Built LHBase
+Built LHMixed
+Built LHOrder
+Built LHBridge
+Built LHAlgebra
+Built LHCauchy
+Built LHForm
+Built LHFour
+Built LHUniform
+Built LHResidual
+Built LDSecant
+Built LDVariation
+Built LDLinear
+Built LDChart
+Built LDContact
+Built LDTruncate
+Built LDIntegrate
+Built LDTrial
+Built LDTV
+Built LHBound
+Built LHAffine
+Built LHShift
+Built LHAngle
+Built LHHausdorff
+Built LHContinuity
+Built LHNearby
+Built LHScale
+Built LHTangent
+Built LHCoordinates
+Built LHLevel
+Built LHUpper
+Built LHSurface
+Built LIBase
+Built LISlice
+Built LIRegular
+Built LIArea
+Built LIProfiles
+Built LKBase
+Built LJBase
+Built LJLine
+Built LJCover
+Built LJMap
+Built LJPowers
+Built LJAverage
+Built LJBound
+Built LJDeviation
+Built LJIntegrated
+Built LDRegular
+Built LDSphere
+Built LDNormal
+Built LDEnvelope
+Built LDTrialL1
+Built LHSelect
+Built LHFrame
+Built LHHeight
+Built LHRect
+Built LHRound
+Built LHExtract
+Built LHFinite
+Built LJOscillation
+Built LJPair
+Built LJBoth
+Built LJBeam
+Built LKOverlap
+Built LKTransfer
+Built LKLevels
+Built LKDist
+Built LKResult
+Built LLBase
+Built LLScalar
+Built LLArea
+Built LLScale
+Built LMMeasure
+Built LMAlign
+Built LMGap
+Built LDMove
+Built LDField
+Built LDAdmit
+Built LMUpper
+Built LMAugment
+Built LMAbsorb
+Built LMShift
+Built LLFit
+Built LLProjected
+Built LLResult
+Built LLBox
+Built LLOrder
+Built LMResult
+Built LNBase
+Built LNConjugate
+Built LNPool
+Built LNMinimum
+Built LOBase
+Built LOGraph
+Built LOEnvelope
+Built LOSymmetric
+Built LOMap
+Built LPBase
+Built LPSupport
+Built LPFan
+Built LQGeometry
+Built LQCore
+Built LQSlope
+Built LQMove
+Built LRNull
+Built LRJacobian
+Built LRBasis
+Built LRDet
+Built LRDifferential
+Built LRIntegral
+Built LREnergy
+Built LTBase
+Built LSBasis
+Built LNCover
+Built LQPoincare
+Built LQShrink
+Built LQSlack
+Built LQStep
+Built LQTrace
+Built LQResult
+Built LUCompare
+Built LSBox
+Built LSChart
+Built LTAffine
+Built LSScale
+Built LSScalar
+Built LSVolume
+Built LSNormalize
+Built LTDelta
+Built LTResult
+Built LUResult
+Built LPHead
+Built LPUnique
+Built LPCenter
+Built LPInt
+Built LPLocal
+Built LPPortion
+Built LPCross
+Built LPEnds
+Built LPMixed
+Built LPWeight
+Built LPBalance
+Built LPRealize
+Built LPSupportSet
+Built LPSurface
+Built LPContact
+Built LPContinuous
+Built LPFinite
+Built LPSlopes
+Built LVBase
+Built LVCut
+Built LVPair
+Built LWBase
+Built LWRoot
+Built LWResult
+Built LWNormalize
+Built LWGeneral
+Built LWScaled
+Built LWEquality
+Built LWClassify
+Built LXTests
+Built LXTilt
+Built LXObserved
+Built LXDirection
+Built LPTag
+Built LPPrimitive
+Built LPChain
+Built LPWalls
+Built LPGraph
+Built LPSlide
+Built LPExists
+Built LUWeighted
+Built LVClip
+Built LVSquares
+Built LVCenter
+Built LVTaylor
+Built LWBox
+Built LWIntersect
+Built LWExact
+Built LWSharp
+Built LXEquality
+Built LXQuantile
+Built LXCriterion
+Built LXResult
+Built LYBase
+Built LPTwist
+Built LPBound
+Built LPSharp
+Built LVScale
+Built LVRadius
+Built LVMain
+Built LYContact
+Built LYSqueeze
+Built LYLimit
+Built LYVariation
+Built LZBody
+Built LZRealize
+Built LYResult
+Built LVTrace
+Built LVDiv
+Built LUNear
+Built LUDensity
+Built LUNecessary
+Built LXSurface
+Built MASpectral
+Built MAGlobal
+Built MAWeight
+Built MAWeak
+Built MAColumns
+Built MAApprox
+Built MAWeakZero
+Built MAExtract
+Built MAVelocity
+Built MAResult
+Built MBPair
+Built MBSymm
+Built MBResult
+Built MBOutside
+Built MCParts
+Built MCWeak
+Built MCGradient
+Built MCInterior
+Built MCResult
+Built MDInterior
+Built MDSelect
+Built MDVolume
+Built MDResult
+Built MEHarmonic
+Built MGFlux
+Built MFResult
+Built MGResult
+Built MHSurface
+Built MHMeasure
+Built MHPeak
+Built MHData
+Built MHNear
+Built MHScalar
+Built MHDirection
+Built MHTight
+Built MHEquality
+Built MHResult
+Built NABridge
+Built NAMono
+Built NBMedian
+Built NBStrict
+Built NBResult
+Built NAMeas
+Built NARoot
+Built NAOrder
+Built NAGap
+Built NATest
+Built NKBase
+Built NKShape
+Built NKLaw
+Built NKScore
+Built NKTrial
+Built NKInter
+Built NKBalance
+Built NKAmount
+Built NKCost
+Built NKInt
+Built NKLimit
+Built NKResult
+Built NIBase
+Built NIFace
+Built NISupport
+Built NIRealize
+Built NITranslate
+Built NIChart
+Built NIPieces
+Built NICover
+Built NISlice
+Built NITrace
+Built NICone
+Built NIPoly
+Built NIFan
+Built NIVolume
+Built NJLine
+Built NJSegment
+Built NJTranslate
+Built NJWindow
+Built NJSmooth
+Built NJPoint
+Built NJCauchy
+Built NJInterior
+Built NAValue
+Built NAZero
+Built NAModulus
+Built NAResult
+Built NIHeight
+Built NIShape
+Built NILaw
+Built NIZero
+Built NICoeff
+Built NIFamily
+Built NITaylor
+Built NIDirect
+Built NIFacet
+Built NIResult
+Built NKWall
+Built NKRatio
+Built NLSupport
+Built NLGraph
+Built NLFlow
+Built NLRoof
+Built NLCost
+Built NLMass
+Built NLResult
+Built NJPolar
+Built NJAlong
+Built NJRadius
+Built NJShell
+Built NJShellBound
+Built NJTrace
+Built NJCauchyTrace
+Built NJStrong
+Built NCProfile
+Built NCIdentity
+Built NCLimits
+Built NLTV
+Built NLPair
+Built NCSandwich
+Built NIInvert
+Built NIBudget
+Built NILower
+Built NJLocal
+Built NJMark
+Built NJIdentify
+Built NJTransport
+Built NJLimit
+Built NJResult
+Built NLGeom
+Built NLGauge
+Built NCNormalize
+Built NCEndpoints
+Built NCConstants
+Built NCBudget
+Built NCRemainder
+Built NCResult
+Built NNChart
+Built NNPerturb
+Built NNPoly
+Built NNRate
+Built NPContact
+Built NPNorm
+Built NPEval
+Built NQTransfer
+Built NLFinite
+Built NRBase
+Built NRCountable
+Built NRBounded
+Built NRApprox
+Built NQResult
+Built NNSlab
+Built NNBound
+Built NNStep
+Built NNFirst
+Built NNGradient
+Built NNSecond
+Built NNNull
+Built NNGeneral
+Built NPGap
+Built NPBand
+Built NPIntegral
+Built NPError
+Built NPSequence
+Built NPTight
+Built NSMoments
+Built NPPair
+Built NPResult
+Built NSConverge
+Built NSApprox
+Built NSResult
+Built NTOuter
+Built NTGauge
+Built NNInterior
+Built NNWeight
+Built NNProper
+Built NNRidge
+Built NNIdentify
+Built NNDensity
+Built NNInvariant
+Built NTResult
+Built NSCost
+Built NSFinite
+Built NQProbe
+Built NQEdge
+Built NQSplit
+Built NQCubic
+Built NQEquality
+Built NSCriterion
+Built NNDelta
+Built NNDist
+Built NNCentered
+Built NNStrip
+Built NNTranslation
+Built NNZero
+Built NSWitness
+Built NSPlane
+Built NNBilinear
+Built NNForm
+Built NNOptimal
+Built NNAttain
+Built NNOrigin
+Built NNResult
+Built OACauchy
+Built OAHead
+Built OAWeights
+Built OATest
+Built OASpan
+Built OAEstimate
+Built ONFacet
+Built ONCancel
+Built ONScalar
+Built ONProject
+Built ONMinkowski
+Built ONFan
+Built ONPath
+Built ONVariation
+Built OPBase
+Built OPFactor
+Built OPStrict
+Built OPChain
+Built OPAverage
+Built OPMesh
+Built OPLimit
+Built OKBalance
+Built OKTr
+Built OKArea
+Built OKShell
+Built OKCost
+Built OKQ
+Built OKEst
+Built OAModulus
+Built OABounds
+Built OBLog
+Built OBPoint
+Built OBShift
+Built OBRadial
+Built OBMedian
+Built ONRoot
+Built ONRolle
+Built ONPoly
+Built ONControl
+Built ONPhysical
+Built ONJet
+Built ONExtract
+Built ONScale
+Built ONLimit
+Built ONData
+Built ONFinite
+Built ONMid
+Built ONCompact
+Built ONSecant
+Built ONResult
+Built ONSharp
+Built OKQuant
+Built OKLimit
+Built OKCalibrate
+Built OKPeak
+Built OKResult
+Built OKPivot
+Built OKBand
+Built OKStrict
+Built OPCouple
+Built OPCompress
+Built OPMonotone
+Built OPChoose
+Built OPExpose
+Built OPBounds
+Built OPBasePlan
+Built OPContact
+Built OPFacet
+Built OADiagonal
+Built OARegular
+Built OACoords
+Built OACompact
+Built OASpanNu
+Built OARecover
+Built OAAE
+Built OANormal
+Built OAObserve
+Built OALimit
+Built OATrace
+Built OAResult
+Built OCEnvelope
+Built OCForm
+Built OKWedge
+Built OKBlade
+Built OKTail
+Built OKCum
+Built OKCut
+Built OKWall
+Built OKWQ
+Built OKWE
+Built OKWL
+Built OKWPrice
+Built OKWeighted
+Built OKLarge
+Built OKClassify
+Built OKGamma
+Built OKSeparation
+Built OKMaximum
+Built OCShift
+Built OCRoot
+Built OCPair
+Built OCMid
+Built OCTransfer
+Built OCView
+Built OCEnergy
+Built OCRigidity
+Built OPPolar
+Built OPAffine
+Built OPStable
+Built OPResult
+Built OPFace
+Built OPFill
+Built OPNet
+Built OPProject
+Built OPPenalty
+Built OPShiftPlan
+Built OPDomain
+Built OPFibre
+Built OPPhysical
+Built OPAngular
+Built OPNormal
+Built OPMeasure
+Built OPTransfer
+Built OPFinal
+Built OCLine
+Built OCSegment
+Built OCFamily
+Built ODVary
+Built ODInside
+Built ODPerturb
+Built ODCost
+Built ODTwo
+Built OQJet
+Built OQCentral
+Built OQApprox
+Built OQNear
+Built OQPath
+Built OQSwitch
+Built OQShift
+Built OQMixed
+Built OQQ
+Built OQPositive
+Built OQUniform
+Built OQTransfer
+Built OQExact
+Built OQRays
+Built OQObserve
+Built OQEnvelope
+Built OQMoving
+Built OQRealization
+Built OQResult
+Built OQDecompose
+Built OQFixed
+Built OQSharp
+Built OQSelect
+Built OQSingle
+Built OQConclusion
+Built OKEnclose
+Built OKContinuous
+Built OKLocal
+Built OKObserve
+Built OKJoint
+Built OKEdge
+Built OKUniformCompact
+Built OKUniform
+Built OKControl
+Built OKGlobal
+Built OKJLower
+Built OKLower
+Built OKMoving
+Built OPPower
+Built OPMass
+Built OPBlend
+Built OPPad
+Built OPAnchor
+Built ODControl
+Built ODFit
+Built ODSegment
+Built ODMoving
+Built ODTrack
+Built ODCut
+Built ODSweep
+Built ODRaw
+Built ODResize
+Built ODBridge
+Built ODSlices
+Built ODSpatial
+Built ODLevel
+Built OKAffine
+Built ODHom
+Built ODAffine
+Built ODInput
+Built ODLayers
+Built ODCommon
+Built ODNest
+Built ODPoint
+Built ODFoot
+Built ODRepair
+Built ODUndo
+Built ODVertex
+Built ODArea
+Built ODFitLimit
+Built ODSolid
+Built ODTest
+Built OKAdaptive
+Built OKPlaced
+Built OKMoveCost
+Built OKOrdV
+Built OKLocV
+Built OKRangeV
+Built OKFold
+Built OKFiber
+Built OKStripV
+Built OKClip
+Built OKDiffV
+Built OKWallV
+Built OKUniformV
+Built OKReflect
+Built OKTrapezoid
+Built OKTrapBest
+Built OKShapeBest
+Built OKFar
+Built OKGapFar
+Built OKStrictZ
+Built OKStrictAspect
+Built OKRescale
+Built OKTile
+Built OKShapeV
+Built OKDepth
+Built OKCloseV
+Built OKBottom
+Built OKDown
+Built OKDownLayer
+Built OKPress
+Built OPNudge
+Built OPTruncate
+Built OPTrial
+Built OPChords
+Built OPQuadratic
+Built OPBall
+Built OPTrace
+Built OPReflect
+Built OPCapture
+Built OPInterior
+Built OPCover
+Built OPAligned
+Built OPNear
+Built OPNormalL2
+Built OPMove
+Built OPActual
+Built OPResidual
+Built OPResidualL2
+Built OPStrong
+Built OPActualTrace
+Built ORScalar
+Built ORTheta
+Built ORGeometry
+Built ORWeight
+Built ORCollapse
+Built ORSquare
+Built ORIntegral
+Built ORBound
+Built ORTransfer
+Built ORInner
+Built ORLocal
+Built ORResult
+Built OPUndo
+Built OPWeight
+Built OPBudget
+Built OPShift
+Built OPVary
+Built OPMin
+Built OPWindow
+Built OPAsymptote
+Built OPGet
+Built OPDensity
+Built OPComplete
+Built OPExterior
+Built OPFatou
+Built OPJoint
+Built OPShape
+Built OPRates
+Built ORGap
+Built ORTilt
+Built ORCovariant
+Built ORPoly
+Built ORUniform
+Built ORTrial
+Built ORDiagonal
+Built ORRecovery
+Built ORLimit
+Built ORUnit
+Built ORMass
+Built ORNear
+Built ORExcess
+Built ORAffine
+Built ORExpansion
+Built ODUniform
+Built ODLocal
+Built ODFrame
+Built ODSigned
+Built ODMeasure
+Built ODMass
+Built ODVolume
+Built ODFirst
+Built ODScalar
+Built ODAmount
+Built ODParams
+Built ODGauge
+Built ODCalibrate
+Built ODResult
+Built OPWholeMeasure
+Built OPTails
+Built OPAll
+Built OPGlobal
+Built OPDefect
+Built OPOffset
+Built OPResolution
+Built OPCoefficient
+Built ORCentering
+Built ORWeighted
+Built OREstimate
+Built ORDerivative
+Built ORVelocity
+Built ORChange
+Built ORMatched
+Built ORDeficit
+Built ORAttain
+Built ORRealized
+Built OROptimal
+Built ORFinal
+Built OKSharpV
+Built OKPairArea
+Built OKPairShell
+Built OKPairPrice
+Built OKPairEst
+Built OKPairFit
+Built OKPairLocal
+Built OSSequence
+Built OSBudget
+Built OTMoments
+Built OTWeight
+Built OTSharp
+Built OTBridge
+Built OUOuter
+Built OTOuter
+Built OTBudget
+Built OTResult
+Built OVBase
+Built OVAbsorb
+Built OVTrace
+Built OVRadial
+Built OVStrong
+Built OWSlack
+Built OWIntegral
+Built OWLimit
+Built OWVelocity
+Built OWShift
+Built OTMid
+Built OVLink
+Built OWAlignment
+Built OTRay
+Built OWExterior
+Built OWTranslate
+Built OWThird
+Built OTFlip
+Built OULayers
+Built OUBase
+Built OUReparam
+Built OUQuadratic
+Built OUMotion
+Built OUVolume
+Built OUCentered
+Built OUCoefficient
+Built OUTranslate
+Built OUFamily
+Built OUMass
+Built OUAll
+Built OWBeta
+Built OWTail
+Built OWBoundary
+Built OTStrict
+Built OVNear
+Built OWSequence
+Built OURealize
+Built OXRead
+Built OXJoint
+Built PDPrice
+Built PDPoint
+Built PDIntegral
+Built PBCap
+Built PBResult
+Built PDFull
+Built PDTrial
+Built PDBest
+Built PABand
+Built PABlend
+Built PAImage
+Built PAFit
+Built PAScalar
+Built PABound
+Built PAResult
+Built PDResult
+Built PCGauge
+Built PCProbe
+Built PCStrip
+Built PCUniform
+Built PCCaps
+Built PCGap
+Built PCRadius
+Built PCPeak
+Built PCFinite
+Built PCEnergy
+Built PCResult
+Built PEBase
+Built PESweep
+Built PEVariation
+Built PEAffine
+Built PESpatial
+Built PERepair
+Built PEBody
+Built PEFit
+Built PEResult
+Built PFResult
+Built PGData
+Built PGAngular
+Built PGBalance
+Built PGRadial
+Built PGMean
+Built PGIntegrable
+Built PGPressure
+Built PHGeometry
+Built PHDual
+Built PHQuantile
+Built PHResult
+Built PGResult
+Built PEBand
+Built PEMajorant
+Built PETrial
+Built PEFacet
+Built PEWindow
+Built PEBest
+Built PIBase
+Built PIIntegrable
+Built PKCone
+Built PKFamily
+Built PKTensor
+Built PIPoint
+Built PIObjective
+Built PIMass
+Built PIResult
+Built PKDual
+Built PJCone
+Built PJLine
+Built PJArc
+Built PJFace
+Built PJLaw
+Built PJResult
+Built PCUniversal
+Built PCLevels
+Built PCPolar
+Built PCCharge
+Built PCExtract
+Built PCTrace
+Built PCOne
+Built PCNormal
+Built PCCompact
+Built PCPair
+Built PCCharts
+Built PCMoving
+Built PCJoint
+Built PCConclusion
+Built PCAffine
+Built PCPositive
+Built PKCenter
+Built PKMoments
+Built PLApprox
+Built PLWindow
+Built PQPolar
+Built PQCover
+Built PQFold
+Built PQAxis
+Built PMBase
+Built PMIntegral
+Built PMOrder
+Built PMResult
+Built PMFiber
+Built PQResult
+Built PRateQuantile
+Built PRatePoint
+Built PRateCost
+Built PRateWeight
+Built PRateResult
+Built PSBase
+Built PSResult
+Built PTSupport
+Built PTPrice
+Built PLLocalize
+Built PLField
+Built PLTests
+Built PUWeight
+Built PUResult
+Built PZInterior
+Built PWUpper
+Built PVScale
+Built PZSharp
+Built PWLimit
+Built PZLimit
+Built PVTail
+Built PVContinuous
+Built PVResult
+Built PWEquality
+Built PZCertificate
+Built PZEquality
+Built PZResult
+Built PWTrials
+Built PWResult
+Built PWRecovery
+Built QABase
+Built QANear
+Built QAIntegral
+Built QAResult
+Built QBMoveNear
+Built QBMoveScalar
+Built QBMoveTrial
+Built QBMove
+Built QCGap
+Built QCCompare
+Built QCDistance
+Built PXFrame
+Built PXWidth
+Built PXSplit
+Built PXChord
+Built PXShape
+Built PXParallel
+Built PXWedge
+Built PXContact
+Built PXLimit
+Built PXWall
+Built PXEnds
+Built PXResult
+Built PZShape
+Built PXRestore
+Built PXEligible
+Built QCMotion
+Built QCMin
+Built QDTranslation
+Built QDBound
+Built QDResult
+Built QCOpt
+Built QCResult
+Built PXCarrier
+Built PXBoundary
+Built PXTilt
+Built PXExact
+Built PXEquality
+Built PXPair
+Built PXNormals
+Built QCChart
+Built QEAxis
+Built QEProbe
+Built QEResult
+Built QEMotion
+Built QEBudget
+Built QENormalized
+Built QEFloor
+Built XRBase
+Built XRMeas
+Built XSBase
+Built XSArea
+Built XSControl
+Built XSFit
+Built XSLoss
+Built XSUniform
+Built XSDown
+Built XSFlow
+Built XSColumn
+Built XRArea
+Built XRPrice
+Built XRResidual
+Built XRBalance
+Built XRWindow
+Built XRPay
+Built XRGeometry
+Built XRCharts
+Built XRCharges
+Built XRCombined
+Built XRUniform
+Built XRResult
+Built XSReal
+Built XSResult
+Built XUReverse
+Built XUMotion
+Built XUThreshold
+Built XUClass
+Built XUFit
+Built XURaw
+Built XUResult
+Built XUTransfer
+Built XTFatou
+Built XTWeight
+Built XTCross
+Built XTSharp
+Built XTSpread
+Built XTResult
+Built XUHeight
+Built XUSequence
+Built XUIntegrated
+Built XVGlobal
+Built XYBase
+Built XWExp
+Built XYZ
+Built XYRadial
+Built XYW
+Built XYEvent
+Built XYResult
+Built XWTime
+Built XWCap
+Built XWTangent
+Built XWActive
+Built XZBase
+Built XZDeriv
+Built XZShape
+Built XZEnds
+Built XZGlobal
+Built XZResult
+Built XTConvergence
+Built XTTest
+Built XTEstimate
+Built XTControl
+Built XTRigidity
+Built XTWhole
+Built XTUnique
+Built XTDensity
+Built XTApplication
+Built XTApprox
+Built XTDistance
+Built XYCollapse
+Built XYShape
+Built XYAlgebra
+Built XWSingle
+Built XWResult
+Built ZUBase
+Built ZVBase
+Built ZVFit
+Built ZTIntegral
+Built ZTCharge
+Built ZTNormalize
+Built ZTBound
+Built ZTResult
+Built ZUMotion
+Built ZUTrace
+Built ZURate
+Built ZUNorms
+Built ZUUniform
+Built ZUGeometry
+Built ZUScalar
+Built ZUResult
+Built ZTAntipodal
+Built ZVBody
+Built ZVResult
+Built ZTMotion
+Built ZTOdd
+Built ZTSymmetry
+Built ZVExact
+Built ZTAligned
+Built ZVDiagonal
+Built ZWBase
+Built ZWCap
+Built ZWLittle
+Built ZWResult
+Built ZYAtoms
+Built ZYEven
+Built ZYResult
+Built ZZFAttain
+Built ZZFAlign
+Built ZZFVolumes
+Built ZZFPrice
+Built ZZFit
+Built ZZMoShape
+Built ZZMode
+Built ZZIntegral
+Built ZZSlice
+Built ZZPDivided
+Built ZZPoly
+Built ZZSelect
+Built ZZExpand
+Built ZZForce
+Built ZZMass
+Built ZZRead
+Built ZZSplit
+Built ZZResult
+Built ZZGap
+Built YHBase
+Built YHQuantile
+Built YJBase
+Built YJCompact
+Built YHSign
+Built YHResult
+Built YRBase
+Built YRSigned
+Built YRPair
+Built YRLevels
+Built YRMass
+Built YHFeeBase
+Built YHFee
+Built YHFeeInt
+Built YJData
+Built YJDual
+Built YJTrace
+Built YRShift
+Built YRGeometry
+Built YKHull
+Built YKCore
+Built YKMass
+Built YJMin
+Built YJAngle
+Built YJPrimal
+Built YJResult
+Built YBQuantile
+Built YBIntercept
+Built YBOpt
+Built YBResult
+Built YRTrial
+Built YKScalar
+Built YKRead
+Built YKNormal
+Built YKShift
+Built YKResult
+Built YUEstimate
+Built YKStrong
+Built YUGap
+Built YBIntegral
+Built YBScore
+Built YBTrace
+Built YBJoint
+Built YBTranslate
+Built YBFinal
+Built YRStep
+Built YRMoving
+Built YRExact
+Built YRUniform
+Built YRUpper
+Built YRModel
+Built YRParam
+Built YRVariable
+Built YKCovariant
+Built YKPull
+Built YKVariable
+Built YKTrial
+Built YULimit
+Built YUBody
+Built YUResult
+Built YFTest
+Built YFResult
+Built YMCharge
+Built YPBase
+Built YPSupport
+Built YPResult
+Built YFSupport
+Built YFStability
+Built YFConvergence
+Built YFExact
+Built YMPoint
+Built YMFull
+Built YLSelect
+Built YLShape
+Built YLPoint
+Built YLAlign
+Built YLSolve
+Built YLCompact
+Built YLInside
+Built YLFinish
+Built YLResult
+Built YMLower
+Built YGSelect
+Built YGDiagonal
+Built YGResult
+Built YMResult
+Built YQMass
+Built YQCap
+Built YQResult
+Built YGRealize
+Built YGStrict
+Built YGBinary
+Built YGFinal
+Built YFExt
+Built YDMoving
+Built YDResult
+Built YDPoint
+Built YNIntegral
+Built YNRead
+Built YNTransfer
+Built YNResult
+Built YNChart
+Built YNClass
+Built YOConvex
+Built YOScalar
+Built YOResult
+Built ICZBase
+Built IDBBase
+Built IDBEqual
+Built IDBConvex
+Built IDBStar
+Built IDEBase
+Built IACHull
+Built IACBound
+Built IACMass
+Built IACResult
+Built IBFLine
+Built IBFPatch
+Built ICZClock
+Built ICZTriangle
+Built ICZIntegrable
+Built ICZLaw
+Built ICZFee
+Built IDBOpt
+Built IDEOpt
+Built IDEProfile
+Built IDBInt
+Built IACCut
+Built IACNear
+Built IACTrace
+Built IACPower
+Built IACDefect
+Built IACFit
+Built IACContact
+Built IACObstacle
+Built IBFDensity
+Built IBFPolar
+Built IBFGauge
+Built IBFMass
+Built ICZQuantile
+Built ICZPrice
+Built ICZResult
+Built IDEAngle
+Built IDEMask
+Built ICWMass
+Built IGMBase
+Built IGMMin
+Built IDEDual
+Built IGMCompare
+Built IGMResult
+Built ICWContact
+Built ICWFace
+Built ICWClosed
+Built ICWResult
+Built IBFJoint
+Built IBFScaling
+Built IACRemainder
+Built IACUniform
+Built IACTransfer
+Built IACBudget
+Built IACApprox
+Built IGMPeak
+Built ICWUpper
+Built IDEQuant
+Built IGMMax
+Built IDEInterval
+Built IBFResult
+Built ICXClip
+Built IACAligned
+Built IACCost
+Built IACMarked
+Built IACSpatialControl
+Built IACSpatial
+Built IACSpatialNear
+Built IACSpatialPower
+Built IACSpatialResult
+Built IGMBound
+Built IDEUniform
+Built IGMVanish
+Built IGHModel
+Built IGHReport
+Built IBGOuter
+Built IBGWeighted
+Built IACGauge
+Built IBGResult
+Built ICXBase
+Built ICXSign
+Built ICXPair
+Built ICXPatch
+Built ICXResult
+Built IACFirst
+Built IACJoin
+Built IACRecovery
+Built IGHSequence
+Built IBHIntegral
+Built IBHZero
+Built IBHWhole
+Built IBHResult
+Built ICYBase
+Built ICYProfile
+Built ICYResult
+Built ICXWeight
+Built ICYWeight
+Built ICYDual
+Built IIRWeight
+Built IIRClose
+Built IACChange
+Built IACContinuous
+Built IIRSmooth
+Built IIRFactored
+Built IACDiagonal
+Built IIRTrial
+Built ICYLaw
+Built ICYBest
+Built ICYNormal
+Built IGHRecovery
+Built IBHMean
+Built IACRadial
+Built IACRaw
+Built IACExact
+Built ICYBalance
+Built IACVolume
+Built ICYVolume
+Built IACFocus
+Built IBNResult
+Built IKNest
+Built IKScale
+Built IKObstacle
+Built IKRealized
+Built IKResult
+Built IMStrict
+Built IPBase
+Built IPAxis
+Built IPResult
+Built IPCube
+Built BADRay
+Built BADHull
+Built BADMotion
+Built BADScale
+Built BAHCap
+Built BAHClip
+Built BAHBound
+Built BAHResidue
+Built BAHComparison
+Built BAPChart
+Built BAPMix
+Built BAPGeometry
+Built BAPStrong
+Built BAQMass
+Built BAQGauge
+Built BAQDef
+Built BAQShift
+Built BAQFrame
+Built BAHChart
+Built BAHBelow
+Built BAHTrial
+Built BAHInput
+Built BAQStrong
+Built BAQFubini
+Built BAQGlobal
+Built BAPLine
+Built BAPRay
+Built BAPOrder
+Built BAPRead
+Built BAPPoint
+Built BAGGap
+Built BAGRates
+Built BADHeight
+Built BADFit
+Built BADAll
+Built BAGDom
+Built BAGPoint
+Built BAGRead
+Built BAGGauge
+Built BAQCritical
+Built BAQEnvelope
+Built BAQRefined
+Built BAGUpper
+Built BAPCharge
+Built BAPContact
+Built BAPFatou
+Built BAPWindow
+Built BAVLaw
+Built BAVCut
+Built BAVSegment
+Built BAQFactor
+Built BAQStrict
+Built BAQScalar
+Built BAQPremium
+Built BARLoss
+Built BARBalance
+Built BAQImproved
+Built BARResult
+Built BAQSaturation
+Built BARSharp
+Built BAPSection
+Built BAPProbe
+Built BAPModel
+Built BAVMark
+Built BAVWindow
+Built BAVSimplex
+Built BAVVolume
+Built BAVCont
+Built BAVBudget
+Built BAVEnergy
+Built BAVRecovery
+Built BATCharge
+Built BATPull
+Built BAPProjection
+Built BATLower
+Built BATCut
+Built BAQDual
+Built BAQCharacter
+Built BBXBase
+Built BBWOrd
+Built BBWQuote
+Built BBWMass
+Built BBFBase
+Built BBFCoord
+Built BBFFaces
+Built BBFMeasure
+Built BBFShadow
+Built BBXWeights
+Built BBXAxis
+Built BBXDiag
+Built BBXFacets
+Built BBXStrong
+Built BBZShape
+Built BBZCompact
+Built BBZAlign
+Built BBZSize
+Built BBZPrice
+Built BBZSelect
+Built BBZSolve
+Built BBFSurface
+Built BBFArea
+Built BBFTube
+Built BBFResult
+Built BBWSum
+Built BBWTotal
+Built BBWActual
+Built BBWShift
+Built BBZPair
+Built BBZResult
+Built BBZCap
+Built BBWProbe
+Built BBWPatches
+Built BBZDistance
+Built BBXResult
+Built BBWAll
+Built BBWFit
+Built BBXMinima
+Built BBXRobust
+Built BBXEnergy
+Built BBXCoefficient
+Built BBWInf
+Built BBUTent
+Built BBGBase
+Built BBCBase
+Built BBCUnion
+Built BBCPara
+Built BBCMixed
+Built BBCTail
+Built BBCClip
+Built BBDBalance
+Built BBDTrial
+Built BBDTail
+Built BBDGauge
+Built BBGSimple
+Built BBULens
+Built BBUGain
+Built BBUVol
+Built BBYBase
+Built BBYRay
+Built BBYKernel
+Built BBYAverage
+Built BBYFit
+Built BBYIntegrals
+Built BBYResult
+Built BBYUnique
+Built BBCResult
+Built BBDDCT
+Built BBDPoint
+Built BBDUpper
+Built BBGDet
+Built BBGSlide
+Built BBGResult
+Built BBUShell
+Built BBUBand
+Built BBUScale
+Built BBUZero
+Built BBYModulus
+Built BBYUpper
+Built BBYEquality
+Built BBCTrace
+Built BBCSpill
+Built BBDLimit
+Built BBUShape
+Built BBUHeight
+Built BBUMajor
+Built BBUPoint
+Built BBYBudget
+Built BBYDepths
+Built BBYStrict
+Built BBRTwo
+Built BBUUpper
+Built BBUResult
+Built BBRAttain
+Built BBRSub
+Built BBRResult
+Built BBJResult
+Built BBKBase
+Built BBKCert
+Built BBKValues
+Built BBKResult
+Built BBLResult
+Built BBIMargin
+Built BBICross
+Built BBIPrice
+Built BBIExact
+Built BBIDrift
+Built BBIGap
+Built BBIResult
+Built BCWFan
+Built BCWFlat
+Built BCDTotal
+Built BCDOverlap
+Built BCDActual
+Built BCFBase
+Built BCFZone
+Built BCFPatch
+Built BCFResult
+Built BCHSlice
+Built BCHBounds
+Built BCHCore
+Built BCHResult
+Built BCHHull
+Built BCHScale
+Built BCHPatch
+Built BCGResult
+Built BCWAway
+Built BCWTip
+Built BCWRoute
+Built BCLBase
+Built BCNCharts
+Built BCLCost
+Built BCLSeparate
+Built BCLDrift
+Built BCLResult
+Built BCNResult
+Built BCWError
+Built BCWTransfer
+Built BCWProbe
+Built BCWCells
+Built BCWPatches
+Built BCWFrame
+Built BCWFull
+Built BCTPrice
+Built BCTResult
+Built BCSCompact
+Built BCSShift
+Built BCSAttain
+Built BCSPremium
+Built BCSResult
+Built BCPSize
+Built BCPPrice
+Built BCPPair
+Built BCPExtract
+Built BCPResult
+Built BCMBase
+Built BCMProjection
+Built BCMBinary
+Built BCMResult
+Built BCQCompact
+Built BCUPrism
+Built BCUMass
+Built BCUPositive
+Built BCUResult
+Built BCWInf
+Built BCQSwap
+Built BCQCore
+Built BCEClock
+Built BCEGame
+Built BCQEqual
+Built BCEResult
+Built BCQSolve
+Built BCQDual
+Built BCYPrice
+Built BCYResult
+Built BCRParts
+Built BCRBase
+Built BCRResult
+Built BCJBase
+Built BCJSupport
+Built BCJDiff
+Built BCJResult
+Built BCQUnique
+Built BCVRobust
+Built BCVResult
+Built BCWDistance
+Built BCWSurvival
+Built BCKLimit
+Built BCKResult
+Built BCQClassify
+Built BCQAsymptotic
+Built BCWCluster
+Built BDWBase
+Built BDWMeasure
+Built BDFArea
+Built BDWFirst
+Built BDWInput
+Built BDWDefect
+Built BDFSlice
+Built BDFBand
+Built BDFResult
+Built BDSBase
+Built BDDBase
+Built BDDTrial
+Built BDDGauge
+Built BDDPoint
+Built BDDResult
+Built BDOBase
+Built BDOCover
+Built BDOLimit
+Built BDOResult
+Built BDSNorm
+Built BDSScalar
+Built BDSDrift
+Built BDSCone
+Built BDSRows
+Built BDSBalance
+Built BDSResult
+Built BDMCover
+Built BDMPower
+Built BDMUniform
+Built BDMResult
+Built BDWNarrow
+Built BDWSector
+Built BDWAmount
+Built BDWPack
+Built BDWExcess
+Built BDWOverlap
+Built BDWDirected
+Built BDXResult
+Built BDHBase
+Built BDHResult
+Built BDTScale
+Built BDTStable
+Built BDTResult
+Built BDWLevel
+Built BDWMajor
+Built BDWUpper
+Built BDWDistance
+Built BDWBudget
+Built BDWCluster
+Built BDYBase
+Built BDYResult
+Built BDYCenter
+Built BDPRates
+Built BDPZero
+Built BDPResult
+Built BDZAbsorb
+Built BDZTransfer
+Built BDZModel
+Built BDZClose
+Built BDZCriterion
+Built BDNSelect
+Built BDNHull
+Built BDNDetect
+Built BDNMark
+Built BDNPoly
+Built BDIBase
+Built BDIDeriv
+Built BDIResult
+Built BDKCont
+Built BDKSimplex
+Built BDKMax
+Built BDKResult
+Built BDNPair
+Built BDNScale
+Built BDZCut
+Built BDZPositive
+Built BDZActual
+Built BDZFamily
+Built BDNRecovery
+Built BDNResult
+Built BDRBase
+Built BDRResidual
+Built BDRPairing
+Built BDZResult
+Built BEFBase
+Built BEFBM
+Built BEFBound
+Built BEFPad
+Built BEFPoly
+Built BEFResult
+Built BEGBase
+Built BEGScale
+Built BEGSolve
+Built BEGResult
+Built BEMBase
+Built BEMLinear
+Built BEMJet
+Built BEMMixed
+Built BEMBilinear
+Built BEMEnergy
+Built BEMCauchy
+Built BEMFacet
+Built BEMFan
+Built BENBase
+Built BENHat
+Built BEOBase
+Built BEOInt
+Built BEOCoercive
+Built BEOAttain
+Built BEOLimit
+Built BEOStable
+Built BEOUniform
+Built BEOCompact
+Built BEOPayoff
+Built BEOResult
+Built BEPField
+Built BEPFlow
+Built BETBase
+Built BETClip
+Built BETDecay
+Built BETMoving
+Built BETResult
+Built BEUResult
+Built BEULast
+Built BEVBase
+Built BEVResult
+Built BEWResult
+Built BEWBill
+Built BEHFirst
+Built BEHScalar
+Built BEHGeometry
+Built BEHResult
+Built BEIBound
+Built BEMEnd
+Built BEMUnit
+Built BEMAtoms
+Built BENSurface
+Built BENRows
+Built BENMass
+Built BEPRecovery
+Built BEPTransfer
+Built BEPUniform
+Built BEPScore
+Built BEPScalar
+Built BEPSpatial
+Built BEPSaddle
+Built BEPResult
+Built BEXBase
+Built BEXReal
+Built BEXResult
+Built BEABase
+Built BEACertificate
+Built BEATranslate
+Built BEHExact
+Built BEIFixed
+Built BEICompact
+Built BEIAlign
+Built BEIRead
+Built BEIResult
+Built BEISmall
+Built BENTail
+Built BENClip
+Built BENExpand
+Built BENPair
+Built BEQBase
+Built BEQScale
+Built BEQResult
+Built BEQBridge
+Built BERScalar
+Built BEAResult
+Built BEKBase
+Built BEKSequence
+Built BEYBase
+Built BELGeometry
+Built BELShift
+Built BELSample
+Built BERTail
+Built BERLimit
+Built BERSelf
+Built BERTests
+Built BEYLocal
+Built BEYShape
+Built BEZGlobal
+Built BEGFixed
+Built BEJApprox
+Built BEJSample
+Built BEJShape
+Built BEJResult
+Built BEJShift
+Built BEKPositions
+Built BEKShape
+Built BEKResult
+Built BELDensity
+Built BELGood
+Built BELNormalize
+Built BELPeak
+Built BELResult
+Built BEGMark
+Built BEGNecessary
+Built BEZResult
+Built BEJEnvelope
+Built Z7PBase
+Built Z7DTail
+Built Z7LCov
+Built Z7LCross
+Built Z7NLower
+Built Z7DDefs
+Built Z7NStream
+Built Z7PArray
+Built Z7PCurve
+Built Z7PFirst
+Built Z7PPerspective
+Built Z7PScore
+Built Z7DGap
+Built Z7LClip
+Built Z7PNoise
+Built Z7DFirst
+Built Z7DMoments
+Built Z7DWeights
+Built Z7NLat
+Built Z7NEnd
+Built Z7PPush
+Built Z7DOptimal
+Built Z7LGamma
+Built Z7LQuant
+Built Z7NCoupled
+Built Z7NShape
+Built Z7PShape
+Built Z7LRate
+Built Z7DLimit
+Built Z7NLimit
+Built Z7PCert
+Built Z7LCDF
+Built Z7PRealize
+Built Z7LLift
+Built Z7NResult
+Built Z7LResult
+Built Z7DVersion
+Built Z8ABox
+Built Z8BScore
+Built Z8BSupport
+Built Z8CLayer
+Built Z8FConcave
+Built Z8IBool
+Built Z8JData
+Built Z8ARank
+Built Z8BHyper
+Built Z8BMinorant
+Built Z8BPoint
+Built Z8CValue
+Built Z8EMass
+Built Z8BShape
+Built Z8FDensity
+Built Z8FInt
+Built Z8KN00
+Built Z8KN01
+Built Z8KN02
+Built Z8KN03
+Built Z8KN04
+Built Z8KN05
+Built Z8KN06
+Built Z8KN07
+Built Z8KN08
+Built Z8KN09
+Built Z8KN10
+Built Z8KN11
+Built Z8KP00
+Built Z8KP01
+Built Z8KP02
+Built Z8ASupport
+Built Z8BParameters
+Built Z8DCubic
+Built Z8BMajorant
+Built Z8BNumeric
+Built Z8ECombine
+Built Z8BLimit
+Built Z8FTails
+Built Z8AMean
+Built Z8BBracket
+Built Z8BMotion
+Built Z8BOutside
+Built Z8DNegative
+Built Z8DVariance
+Built Z8CMoments
+Built Z8FGeometry
+Built Z8BTest
+Built Z8BReverse
+Built Z8BUnique
+Built Z8DNormal
+Built Z8DMonotone
+Built Z8CDistance
+Built Z8ESmall
+Built Z8BOptimum
+Built Z8DBox
+Built Z8DSign
+Built Z8ITaylor
+Built Z8CResult
+Built Z8EMills
+Built Z8DReduction
+Built Z8IInts
+Built Z8CCap
+Built Z8CCross
+Built Z8EPoint
+Built Z8EScale
+Built Z8GLayer
+Built Z8IPoints
+Built Z8APrim
+Built Z8CGap
+Built Z8EDeriv
+Built Z8EPositive
+Built Z8GFirst
+Built Z8GSquare
+Built Z8GWindow
+Built Z8IPhi
+Built Z8ATilt
+Built Z8CRank
+Built Z8EEnd
+Built Z8EJump
+Built Z8GCenter
+Built Z8GUpper
+Built Z8GLower
+Built Z8AWeight
+Built Z8CEdge
+Built Z8ERegular
+Built Z8GJoin
+Built Z8AMix
+Built Z8CLow
+Built Z8EOrdered
+Built Z8FScalar
+Built Z8GCells
+Built Z8AExclude
+Built Z8CApproach
+Built Z8EJoin
+Built Z8FPair
+Built Z8GCheck
+Built Z8GEndpoint
+Built Z8AConv
+Built Z8CRem
+Built Z8LKernel
+Built Z8FShift
+Built Z8GLeaves
+Built Z8AWeak
+Built Z8LSlopes
+Built Z8FEnd
+Built Z8GTrees
+Built Z8JLog
+Built Z8CWeak
+Built Z8LPaired
+Built Z8JFrame
+Built Z8CIff
+Built Z8LFTC
+Built Z8JSound
+Built Z8CBridge
+Built Z8LIntegral
+Built Z8KTreeNeg
+Built Z8KTreePos
+Built Z8CStrong
+Built Z8CJoin
+Built Z8CRestricted
+Built Z8KCertificate
+Built Z8LBridge
+Built Z8KVerified
+Built Z8KRaw
+Built Z9GCdf
+Built Z9GKernel
+Built Z9RBase
+Built Z9SBase
+Built Z9GRank
+Built Z9GScale
+Built Z9GMedian
+Built Z9RExt
+Built Z9RSlope
+Built Z9SDensity
+Built Z9SFTC
+Built Z9SMoment
+Built Z9STube
+Built Z9WD
+Built Z9GBase
+Built Z9RDerivative
+Built Z9ROrder
+Built Z9SScale
+Built Z9SStein
+Built Z9TBase
+Built Z9SPrimitive
+Built Z9Joint
+Built Z9MSup
+Built Z9Order
+Built Z9GResult
+Built Z9RMeasure
+Built Z9TTail
+Built Z9SPairing
+Built Z9Trend
+Built Z9RPair
+Built Z9TCov
+Built Z9TMoments
+Built Z9Frame
+Built Z9Rev
+Built Z9UGamma
+Built Z9UQuantile
+Built Z9TSingular
+Built Z9TFour
+Built Z9Push
+Built Z9Rank
+Built Z9Marginal
+Built Z9UCross
+Built Z9URatio
+Built Z9UResult
+Built Z9TSplits
+Built Z9Tail
+Built Z9Close
+Built Z9Result
+Built Z9Raw
+Built Planar

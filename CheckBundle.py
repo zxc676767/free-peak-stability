@@ -191,7 +191,55 @@ def check_batch(label, modules, replay, index):
     return checked, proved
 
 
+
+def check_comparison_tables():
+    labels={'theorem':'定理','corollary':'推论','lemma':'引理','proposition':'命题','remark':'注记'}
+    def numbered(tex):
+        section=number=0
+        items=[]
+        for line in read(tex).splitlines():
+            if re.match(r'^\\section\{',line):
+                section+=1
+                number=0
+            m=re.match(r'^\\begin\{(theorem|lemma|corollary|proposition|remark)\}',line)
+            if m:
+                number+=1
+                items.append((labels[m[1]],str(section)+'.'+str(number)))
+        return items
+    def matchrow(line):
+        return re.search(r'(定理|推论|引理|命题|注记)\s*(\d+\.\d+)',line.split('|')[1]) if line.startswith('|') else None
+    extra={}
+    for letter in 'ABC':
+        doc=read('Extra'+letter+'.md')
+        article=None
+        for line in doc.splitlines():
+            if line.startswith('## '):
+                f=re.search(r'\((\w+\.tex)\)',line)
+                article=f[1] if f else None
+            m=matchrow(line)
+            if not m:continue
+            if letter=='B':
+                article=re.search(r'[a-zA-Z]+',line.split('|')[1])[0]+'.tex'
+            require(article is not None,line)
+            extra.setdefault(article,[]).append(m.groups())
+    require(len(extra)==20 and sum(map(len,extra.values()))==108,'Supplement inventory')
+    for article,items in extra.items():
+        require(items==numbered(article),article+' numbering '+str(items)+' vs '+str(numbered(article)))
+    rows=[]
+    for doc in ('Check14.md','Check57.md','Check8.md'):
+        for line in read(doc).splitlines():
+            m=matchrow(line)
+            if m and (not rows or rows[-1]!=m.groups()):rows.append(m.groups())
+    require(rows==numbered('Manuscript.tex'),'Main claim numbering '+str(rows))
+    require(read('Threshold.tex').count(r'\textbf{Claim.}')==3,'Threshold proof supplement')
+    for doc in ('Check14','Check57','Check8','Extra','ExtraA','ExtraB','ExtraC'):
+        for dest in re.findall(r'\]\(([^)#]+)',read(doc+'.md')):
+            if not dest.startswith('http'):require((base/dest).is_file(),doc+' link '+dest)
+    print('TABLES OK | 29 main results | 20 supplements, 108 entries | 3 additional claims')
+
+
 def main():
+    check_comparison_tables()
     manifest = {}
     for row in read("SHA256SUMS").splitlines():
         digest, name = row.split("  ", 1)
@@ -202,6 +250,11 @@ def main():
         require(path.is_relative_to(base) and name not in manifest, name)
         require(sha256(path.read_bytes()).hexdigest() == digest, name)
         manifest[name] = digest
+    from CheckFresh import checker
+    summary,omitted,_=checker(base)
+    rows=read("logs/fresh/batches.tsv").splitlines()[1:]
+    require(rows==["\t".join(map(str,z)) for z in summary],"fresh batch counts")
+    require(read("logs/fresh/compiler-helpers.txt").splitlines()==omitted,"fresh compiler exceptions")
     mods = re.findall(r"^import (\S+)$", read("Planar.lean"), re.M)
     roots = tomllib.loads(read("lakefile.toml"))["lean_lib"][0]["roots"]
     require(len(set(mods)) == len(mods) and roots == mods + ["Planar"], "Lake roots")

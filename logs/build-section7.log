@@ -1,8 +1,5 @@
-Section 7 build summary from per-module Lean output and successful object files.
-Lean 4.19.0 (6caaee842e94), Windows x86_64. Mathlib and the original 3043 modules were reused.
-Each module was compiled with lean -j2 -o NAME.olean NAME.lean in the new build directory.
-All compiler output files were empty. The final process theorem and Planar were rebuilt after strengthening the third moment.
-The list follows dependency order, not the completion order of parallel jobs.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Compiled from project source in an empty object directory (ordered by library root).
 Built Z7PBase
 Built Z7DTail
 Built Z7LCov

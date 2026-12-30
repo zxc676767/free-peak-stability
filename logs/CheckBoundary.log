@@ -1,0 +1,4 @@
+BOUNDARY OK | n=3 s=0 | epsilon=1/16 | lower bound on excess cost per unit drop > 1/6250
+Unmarked cost / d in (0.001713861484342, 0.001713861484343)
+Marked cost / d in (0.001890841889567, 0.001890841889568)
+Gap / d in (0.000176980405224, 0.000176980405225)

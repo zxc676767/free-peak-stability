@@ -1,0 +1,11 @@
+BOUNDARY OK | n=3 s=0 | epsilon=1/16 | lower bound on excess cost per unit drop > 1/6250
+Unmarked cost / d in (0.001713861484342, 0.001713861484343)
+Marked cost / d in (0.001890841889567, 0.001890841889568)
+Gap / d in (0.000176980405224, 0.000176980405225)
+Ordinary depth in (0.341440073338, 0.341440073339)
+Contact depth in (0.487839889991, 0.487839889992)
+Distance / d in (0.000017601100, 0.000017601101)
+Distance / sqrt(b) in (0.000788357074, 0.000788357075)
+Ordinary model / sqrt(b) in (0.000714567851, 0.000714567852)
+Premium / sqrt(b) in (0.000073789223, 0.000073789224)
+Relative increase in (0.103264124225, 0.103264124226)

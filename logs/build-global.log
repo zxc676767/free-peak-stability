@@ -1,4 +1,5 @@
-Lean 4.19.0 | individual modules with pinned prebuilt dependencies
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Compiled from project source in an empty object directory (ordered by library root).
 Built Z9GCdf
 Built Z9GKernel
 Built Z9RBase
